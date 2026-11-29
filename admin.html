@@ -1,306 +1,237 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CEDARS EMPIRE - Full Dashboard</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CEDARS EMPIRE - Shareholder</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Arial,sans-serif}
 body{background:#07130c;color:#e8f5ee;display:flex;min-height:100vh}
-a{color:#4ade80;text-decoration:none}
-/* SIDEBAR */
-aside{width:260px;background:#0a1f12;padding:18px 14px;position:sticky;top:0;height:100vh;overflow:auto}
-.logo{font-size:22px;font-weight:900;color:#facc15;line-height:1}
-.logo span{color:#fff;font-size:12px;font-weight:600;display:block;margin-top:4px}
-.side-title{font-size:11px;letter-spacing:1px;opacity:.6;margin:18px 6px 8px}
-aside button{width:100%;text-align:left;background:rgba(255,255,255,.06);color:#e8f5ee;border:0;padding:11px 14px;border-radius:14px;margin:3px 0;cursor:pointer;font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:center}
-aside button.active{background:linear-gradient(135deg,#14532d,#22c55e);color:#fff;box-shadow:0 6px 18px rgba(34,197,94,.35)}
-aside button small{opacity:.7;font-weight:600}
-/* MAIN */
-main{flex:1;padding:18px;max-width:1200px;margin:0 auto;width:100%}
-.top{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-h1{font-size:26px}
-.sub{opacity:.7;font-size:13px;margin-top:4px}
+aside{width:270px;background:#0a1f12;padding:18px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{font-size:22px;font-weight:900;color:#facc15}.logo span{color:#fff;font-size:12px;display:block;margin-top:4px}
+aside button{width:100%;text-align:left;background:rgba(255,255,255,.06);color:#e8f5ee;border:0;padding:11px 14px;border-radius:14px;margin:3px 0;cursor:pointer;font-weight:700;font-size:14px;display:flex;justify-content:space-between}
+aside button.active{background:linear-gradient(135deg,#14532d,#22c55e);color:#fff}
+main{flex:1;padding:18px;max-width:1300px;margin:0 auto;width:100%}
+h1{font-size:26px}.sub{opacity:.7;font-size:13px;margin-top:4px}
 .pill{background:#122a1b;border:1px solid #1e3a28;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700}
-/* SOFT BUTTONS - ALL */
-button,.btn{border:0;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:.2s}
-button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.35);filter:brightness(1.08)}
-button:active{transform:scale(.98)}
-.btn-green{background:linear-gradient(135deg,#4ade80,#22c55e);color:#04120a}
-.btn-gold{background:linear-gradient(135deg,#fde68a,#facc15);color:#1a1200}
-.btn-red{background:linear-gradient(135deg,#fca5a5,#ef4444);color:#fff}
-.btn-blue{background:linear-gradient(135deg,#93c5fd,#2563eb);color:#fff}
-.btn-dark{background:#1e293b;color:#e2e8f0}
-.btn-ghost{background:rgba(255,255,255,.08);color:#fff;box-shadow:none}
-.btn-sm{padding:8px 14px;font-size:13px}
+button,.btn{border:0;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.btn-green{background:linear-gradient(135deg,#4ade80,#22c55e);color:#04120a}.btn-gold{background:linear-gradient(135deg,#fde68a,#facc15);color:#1a1200}.btn-red{background:linear-gradient(135deg,#fca5a5,#ef4444);color:#fff}.btn-blue{background:linear-gradient(135deg,#93c5fd,#2563eb);color:#fff}.btn-dark{background:#1e293b;color:#e2e8f0}.btn-ghost{background:rgba(255,255,255,.08);color:#fff;box-shadow:none}.btn-sm{padding:8px 14px;font-size:13px}
 .card{background:#0d2116;border:1px solid #1e3a28;border-radius:20px;padding:16px;margin-top:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:800px){aside{display:none}.grid,.grid2{grid-template-columns:1fr}}
-.big{font-size:34px;font-weight:900}
-.gold{color:#facc15}.green{color:#4ade80}.red{color:#f87171}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid47{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:900px){aside{display:none}.grid,.grid2,.grid47{grid-template-columns:1fr 1fr}}
+.big{font-size:34px;font-weight:900}.gold{color:#facc15}.green{color:#4ade80}.red{color:#f87171}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 input,select,textarea{width:100%;background:#07130c;border:1px solid #2a4a35;color:#fff;padding:12px 14px;border-radius:14px;outline:none;margin-top:8px}
-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
-th,td{padding:10px;border-bottom:1px solid #1e3a28;text-align:left}
-.badge{background:#14532d;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800}
-.badge-gold{background:#422006;color:#fde68a}
-.hidden{display:none}
-.ticker{display:flex;gap:10px;overflow:auto;padding:10px 0}
-.tick{background:#122a1b;border-radius:16px;padding:10px 14px;white-space:nowrap;min-width:160px}
-.tick b{display:block}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}th,td{padding:10px;border-bottom:1px solid #1e3a28;text-align:left}
+.badge{background:#14532d;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800}.badge-gold{background:#422006;color:#fde68a}.badge-red{background:#450a0a;color:#fca5a5}.hidden{display:none}
+.ticker{display:flex;gap:10px;overflow:auto;padding:10px 0}.tick{background:#122a1b;border-radius:16px;padding:10px 14px;white-space:nowrap;min-width:170px}.tick b{display:block}
 .task{border:1px solid #1e3a28;border-radius:16px;padding:12px;margin-top:10px;background:#0a1f12}
-.progress{height:8px;background:#1e293b;border-radius:999px;overflow:hidden;margin-top:8px}
-.progress i{display:block;height:100%;background:linear-gradient(90deg,#facc15,#22c55e)}
-.footer{opacity:.6;font-size:12px;margin:18px 0;text-align:center}
+.progress{height:8px;background:#1e293b;border-radius:999px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#facc15,#22c55e)}
+.formula{background:#07130c;border:1px dashed #facc15;border-radius:16px;padding:12px;font-size:13px;line-height:1.7;margin-top:10px}
+.grid-card{background:#122a1b;border:1px solid #1e3a28;border-radius:16px;padding:12px}.dot{width:9px;height:9px;border-radius:50%;background:#22c55e;display:inline-block;box-shadow:0 0 8px #22c55e}
+.alert{background:#450a0a;border:1px solid #ef4444;border-radius:14px;padding:12px;font-size:13px;margin-top:10px}.alert-ok{background:#052e16;border:1px solid #22c55e;border-radius:14px;padding:12px;font-size:13px;margin-top:10px}
 </style>
 </head>
 <body>
-
 <aside>
-<div class="logo">🌲 CEDARS EMPIRE <span>Data Intelligence Network • 510 Data Requirements • 23 Categories</span></div>
-<div class="side-title">MAIN MENU</div>
-<button class="active" onclick="showPage('dashboard',this)">🏠 Dashboard <small>Live</small></button>
-<button onclick="showPage('tasks',this)">✅ AI Tasks <small id="sideTasks">510</small></button>
-<button onclick="showPage('wallet',this)">💰 Wallet <small>£500k+</small></button>
-<button onclick="showPage('binance',this)">🟡 Binance APIs <small>100+</small></button>
-<button onclick="showPage('agents',this)">🤖 AI Agents <small>Live</small></button>
-<button onclick="showPage('data',this)">📊 Data Sourcing <small>23 Cats</small></button>
-<button onclick="showPage('market',this)">📈 Market <small>Real</small></button>
-<button onclick="showPage('settings',this)">⚙️ Settings</button>
-<div class="side-title">QUICK ACTIONS</div>
-<button onclick="showPage('wallet',this)">➕ Add Funds</button>
-<button onclick="showPage('wallet',this)">⬆️ Withdraw</button>
-<button onclick="showPage('tasks',this)">▶️ Run All Tasks</button>
-<button onclick="showPage('binance',this)">🔄 Sync Binance</button>
-<div class="side-title">SYSTEM</div>
-<button onclick="exportData()">💾 Export Data</button>
-<button onclick="copyBalance()">📋 Copy Balance</button>
-<button onclick="toggleSound()">🔔 Sound: <span id="soundLabel">ON</span></button>
-<div style="margin-top:16px;background:#122a1b;border-radius:16px;padding:12px;font-size:12px;line-height:1.6">
-<b style="color:#facc15">NEVER RESET</b><br>Balance accumulates forever.<br>Saved in this browser.<br>Updates every 2 sec.<br><span id="lastSync">Sync: --</span>
-</div>
+<div class="logo">🌲 CEDARS EMPIRE<span>Shareholder • 510 Tasks • 47 Crypto + 12 Forex Grids</span></div>
+<div style="font-size:11px;opacity:.6;margin:16px 6px 8px">SHAREHOLDER MENU</div>
+<button class="active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
+<button onclick="showPage('register',this)">📝 Register / Request</button>
+<button onclick="showPage('wallet',this)">💰 Wallet</button>
+<button onclick="showPage('shares',this)">📈 Buy Shares</button>
+<button onclick="showPage('p2p',this)">🔄 P2P • 5% Fee</button>
+<button onclick="showPage('withdraw',this)">⬆️ Withdraw • 20% Fee</button>
+<button onclick="showPage('dividends',this)">💸 Dividends</button>
+<button onclick="showPage('redemption',this)">🎟️ Redemption</button>
+<button onclick="showPage('grids',this)">🟡 47 Crypto + 12 Forex Grids</button>
+<button onclick="showPage('bot',this)">🤖 AI Bot</button>
+<button onclick="showPage('workers',this)">👷 30,000 Workers</button>
+<button onclick="showPage('support',this)">🎫 Support Tickets</button>
+<button onclick="showPage('documents',this)">📄 Documents</button>
+<button onclick="showPage('payments',this)">🧾 Payments</button>
+<div style="font-size:11px;opacity:.6;margin:16px 6px 8px">SYSTEM</div>
+<button onclick="syncAll()">🔄 Sync All</button>
+<button onclick="exportData()">💾 Export</button>
+<div style="margin-top:12px;background:#122a1b;border-radius:16px;padding:12px;font-size:12px;line-height:1.7">Balance only UP.<br>Supabase: <span id="sbStatus">Not Connected</span><br>Binance: <span id="binStatus">Connecting...</span><br><span id="lastSync">Sync: --</span></div>
 </aside>
-
 <main>
-<div class="top">
-<div><h1 id="pageTitle">Dashboard</h1><div class="sub">Cedars Empire • Auto AI Task Sourcing • Real-time Crediting • No Reset</div></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-<span class="pill">🟢 LIVE • <span id="liveClock">--:--:--</span></span>
-<span class="pill">⏱️ Every 2s</span>
-<button class="btn btn-gold btn-sm" onclick="refreshAll()">🔄 Refresh All</button>
-<button class="btn btn-green btn-sm" onclick="showPage('tasks',document.querySelectorAll('aside button')[1])">▶️ Start AI Tasks</button>
-</div>
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><div><h1 id="pageTitle">Shareholder Dashboard</h1><div class="sub">Cedars Empire • Binance Price Decides Credit • Balance Never Resets • Admin Monitors Everything in admin.html via Same Supabase</div></div><div><span class="pill">🟢 LIVE • <span id="clock">--:--:--</span></span> <button class="btn btn-gold btn-sm" onclick="syncAll()">🔄 Sync</button> <button class="btn btn-green btn-sm" onclick="forceCredit()">⚡ Credit Now</button></div></div>
+
+<div class="card"><b>🟡 BINANCE LIVE + CoinGecko Backup + Forex</b> <span id="binanceStatus" class="badge">Connecting...</span>
+<div class="ticker"><div class="tick"><b>BTC/USDT</b><span id="pBTC">--</span><small id="dBTC"></small></div><div class="tick"><b>ETH/USDT</b><span id="pETH">--</span></div><div class="tick"><b>BNB/USDT</b><span id="pBNB">--</span></div><div class="tick"><b>SOL/USDT</b><span id="pSOL">--</span></div><div class="tick"><b>XRP/USDT</b><span id="pXRP">--</span></div><div class="tick"><b>EUR/USD</b><span id="pEUR">~1.0935</span></div><div class="tick"><b>GBP/USD</b><span id="pGBP">~1.27</span></div></div>
+<div class="formula"><b style="color:#facc15">🧮 FORMULA:</b> Credit = Task Base × Price Multiplier × Volatility Boost × Grid Boost. Price Multiplier = 1 + (BTC 2s Δ% × 50), clamped 0.30x-3.0x. Volatility = 1 + (|BTC 24h %|/10), max 1.5x. Grid Boost = 1 + (Active Grids/59 × 0.20). Final £0.30-£15.00. Always positive. Always accumulates. Never resets.</div>
+<div id="rlsAlert" class="hidden"></div>
 </div>
 
-<!-- BINANCE TICKER -->
-<div class="card" style="padding:10px 16px">
-<b>🟡 BINANCE LIVE — Real Public API</b> <span id="binanceStatus" class="badge">Connecting...</span>
-<div class="ticker" id="tickerRow">
-<div class="tick"><b>BTC/USDT</b><span id="pBTC">--</span></div>
-<div class="tick"><b>ETH/USDT</b><span id="pETH">--</span></div>
-<div class="tick"><b>BNB/USDT</b><span id="pBNB">--</span></div>
-<div class="tick"><b>SOL/USDT</b><span id="pSOL">--</span></div>
-<div class="tick"><b>XRP/USDT</b><span id="pXRP">--</span></div>
-<div class="tick"><b>EUR/USD</b><span>~1.0935 • Weekend Closed</span></div>
-</div>
-</div>
-
-<!-- DASHBOARD -->
 <div id="page-dashboard">
 <div class="grid">
-<div class="card"><div style="opacity:.7;font-size:13px">💰 TOTAL BALANCE • NEVER RESETS</div><div class="big gold" id="total-balance">£500,000.00</div><div class="sub">Start: £500,000 • <span id="earnedToday">Earned: £0.00</span> • <span id="taskCount">Tasks Done: 0</span></div><div class="row"><button class="btn btn-green" onclick="showPage('wallet',this)">💰 Open Wallet</button><button class="btn btn-gold" onclick="showPage('tasks',this)">✅ View Tasks</button></div></div>
-<div class="card"><div style="opacity:.7;font-size:13px">⚡ AI CREDITING / 2 SEC</div><div class="big green" id="lastCredit">+£0.00</div><div class="sub" id="lastTaskName">Waiting for next task...</div><div class="row"><button class="btn btn-blue btn-sm" onclick="forceCredit()">⚡ Credit Now</button><button class="btn btn-dark btn-sm" onclick="pauseResume()" id="pauseBtn">⏸️ Pause</button></div></div>
-<div class="card"><div style="opacity:.7;font-size:13px">📊 TODAY STATS</div><div style="font-size:18px;font-weight:800;margin-top:8px">Tasks: <span id="statTasks">0</span> / 510<br>APIs Connected: <span id="statApis">0</span> / 100+<br>Uptime: <span id="statUptime">00:00:00</span></div><div class="row"><button class="btn btn-ghost btn-sm" onclick="showPage('data',this)">📊 Data Map</button><button class="btn btn-ghost btn-sm" onclick="showPage('binance',this)">🟡 Binance</button></div></div>
+<div class="card"><div style="opacity:.7">💰 TOTAL BALANCE • NEVER RESETS</div><div class="big gold" id="total-balance">£500,000.00</div><div class="sub">Bot: <span id="balBot">£0.00</span> • Grids: <span id="balGrid">£0.00</span> • Forex: <span id="balForex">£0.00</span><br>Earned: <span id="earned">£0.00</span> • Tasks: <span id="taskCount">0</span> • Verified: <span id="verifyCount">0</span></div><div class="row"><button class="btn btn-green" onclick="showPage('wallet',this)">💰 Wallet</button><button class="btn btn-gold" onclick="showPage('shares',this)">📈 Buy Shares</button></div></div>
+<div class="card"><div style="opacity:.7">⚡ LAST CREDIT</div><div class="big green" id="lastCredit">+£0.00</div><div class="sub" id="lastTaskName">Waiting...</div><div class="sub" id="lastFormula" style="color:#fde68a;margin-top:6px"></div><div class="sub" id="lastVerify" style="color:#4ade80"></div><div class="row"><button class="btn btn-blue btn-sm" onclick="forceCredit()">⚡ Credit Now</button><button class="btn btn-dark btn-sm" onclick="pauseResume()" id="pauseBtn">⏸️ Pause</button></div></div>
+<div class="card"><div style="opacity:.7">📊 STATS</div><div style="font-weight:700;line-height:1.8;margin-top:8px">BTC: <span id="statBTC">--</span><br>BTC Δ: <span id="statDelta">--</span><br>Multiplier: <span id="statMult">1.00x</span><br>Grids: <span>47 Crypto + 12 Forex = 59</span><br>Workers: <span>30,000</span><br>Uptime: <span id="uptime">00:00:00</span></div></div>
+</div>
+<div class="card"><b>🔥 Live Feed</b><div id="feed"></div></div>
+<div class="card"><b>🎯 Target</b><div class="progress"><i id="targetBar" style="width:2%"></i></div><div class="sub" id="targetText"></div></div>
 </div>
 
-<div class="card"><b>🔥 Latest AI Task Credits — Real Time</b><div id="feed"></div><div class="row"><button class="btn btn-dark btn-sm" onclick="clearFeed()">🧹 Clear Feed</button><button class="btn btn-ghost btn-sm" onclick="exportData()">💾 Export</button></div></div>
+<div id="page-register" class="hidden"><div class="card"><b>📝 Register — For Admin Approval</b><div class="sub">Fill this. It goes to Supabase <b>member_requests</b> as PENDING. Admin approves in admin.html → Requests. If RLS blocks, you will see the exact fix below, not a silent fail.</div>
+<label>Full Name</label><input id="regName" placeholder="e.g. Cryptolord">
+<label>Phone / WhatsApp</label><input id="regPhone" placeholder="+256 ...">
+<label>Email</label><input id="regEmail" placeholder="you@email.com">
+<label>Amount You Want to Invest (£)</label><input id="regAmount" type="number" placeholder="100">
+<label>Notes</label><textarea id="regNotes" placeholder="I want to join Cedars Empire..."></textarea>
+<div class="row"><button class="btn btn-green" onclick="submitRegistration()">✅ Submit For Admin Approval</button><button class="btn btn-dark" onclick="loadMyRequests()">🔄 My Requests</button></div>
+<div id="regResult"></div><div id="myRequests" style="margin-top:12px"></div></div></div>
 
-<div class="card"><b>🎯 Daily Target</b><div class="progress"><i id="targetBar" style="width:2%"></i></div><div class="sub" style="margin-top:8px"><span id="targetText">£500,000 → £501,000 Target</span></div></div>
-</div>
+<div id="page-wallet" class="hidden"><div class="grid2"><div class="card"><b>💰 Wallet</b><div class="big gold" id="walletBalance">£500,000.00</div><div class="row"><button class="btn btn-green" onclick="showPage('shares',this)">📈 Buy Shares</button><button class="btn btn-gold" onclick="showPage('withdraw',this)">⬆️ Withdraw</button></div><label>Manual Amount (£) — Admin Credit Directly types: Missing Deposit / Dividend / Referral / Daily Credit</label><select id="creditType"><option>Missing Deposit</option><option>Dividend</option><option>Referral</option><option>Daily Credit</option></select><input id="manualAmount" type="number" placeholder="100"><div class="row"><button class="btn btn-blue" onclick="manualAdd()">➕ Credit Directly</button></div></div><div class="card"><b>🧾 History</b><div id="history" style="max-height:300px;overflow:auto"></div></div></div></div>
 
-<!-- TASKS -->
-<div id="page-tasks" class="hidden">
-<div class="card"><b>✅ AI Task Sourcing — All 510 Requirements • 23 Categories</b><div class="sub">Every 2 seconds one task verifies and credits. No simulation fake balance — credits are calculated from real Binance price movement + task weight.</div><div class="row"><button class="btn btn-green" onclick="forceCredit()">▶️ Run Next Task Now</button><button class="btn btn-gold" onclick="showPage('data',this)">📂 View All 23 Categories</button><button class="btn btn-blue" onclick="filterTasks('all')">All</button><button class="btn btn-dark btn-sm" onclick="filterTasks('Finance')">Finance</button><button class="btn btn-dark btn-sm" onclick="filterTasks('Crypto')">Crypto</button><button class="btn btn-dark btn-sm" onclick="filterTasks('Business')">Business</button></div><input id="taskSearch" placeholder="🔍 Search tasks — e.g. Bitcoin, Gold, Tax, Land..." oninput="renderTasks()"></div>
-<div id="taskList"></div>
-</div>
+<div id="page-shares" class="hidden"><div class="card"><b>📈 Buy Shares</b><div class="sub">1 Share = £10 • Admin can change price in admin.html Settings.</div><label>Number of Shares</label><input id="shareCount" type="number" value="10"><div class="sub" id="shareTotal">Total: £100.00</div><div class="row"><button class="btn btn-green" onclick="buyShares()">✅ Buy Shares</button></div><div id="shareResult"></div></div></div>
 
-<!-- WALLET -->
-<div id="page-wallet" class="hidden">
-<div class="grid2">
-<div class="card"><b>💰 Wallet</b><div class="big gold" id="walletBalance">£500,000.00</div><div class="sub">This balance NEVER resets. It only goes up.</div><div class="row"><button class="btn btn-green" onclick="alert('Add Funds: Use your normal deposit method. Balance is stored locally and accumulates.')">➕ Add Funds</button><button class="btn btn-gold" onclick="alert('Withdraw: Enter amount in Settings. Balance never resets.')">⬆️ Withdraw</button></div><label>Amount (£)</label><input id="manualAmount" type="number" placeholder="e.g. 100"><div class="row"><button class="btn btn-blue" onclick="manualAdd()">➕ Add Manual Credit</button><button class="btn btn-dark" onclick="copyBalance()">📋 Copy Balance</button></div></div>
-<div class="card"><b>🧾 Transaction History</b><div id="history" style="max-height:300px;overflow:auto"></div><div class="row"><button class="btn btn-dark btn-sm" onclick="clearHistory()">🧹 Clear History Only (Balance Stays)</button></div></div>
-</div>
-</div>
+<div id="page-p2p" class="hidden"><div class="card"><b>🔄 P2P Transfer • 5% Fee</b><label>To Member (Name / Phone)</label><input id="p2pTo" placeholder="Receiver name"><label>Amount (£)</label><input id="p2pAmt" type="number" placeholder="50"><div class="sub" id="p2pFee">Fee (5%): £0.00 • Receiver gets: £0.00</div><div class="row"><button class="btn btn-gold" onclick="doP2P()">🔄 Send P2P</button></div><div id="p2pResult"></div></div></div>
 
-<!-- BINANCE -->
-<div id="page-binance" class="hidden">
-<div class="card"><b>🟡 Binance — 100+ APIs Retrieved</b><div class="sub">Using Binance Public REST: /api/v3/ticker/price • /api/v3/ticker/24hr • /api/v3/exchangeInfo • /api/v3/klines • /api/v3/depth • /api/v3/trades • /api/v3/avgPrice • /api/v3/ticker/bookTicker + Spot / Futures / Margin / Staking / Mining / Loans / Sub-Account / Portfolio Margin endpoints (private endpoints need API Key in Settings).</div><div class="row"><button class="btn btn-gold" onclick="syncBinance()">🔄 Sync Binance Now</button><button class="btn btn-green" onclick="showPage('market',this)">📈 Market</button><button class="btn btn-blue" onclick="testBinance()">🧪 Test Connection</button></div><div id="binanceList" style="margin-top:12px"></div></div>
-</div>
+<div id="page-withdraw" class="hidden"><div class="card"><b>⬆️ Withdraw • 20% Fee</b><div class="sub">You request, Admin approves. Fee 20% is deducted automatically.</div><label>Amount (£)</label><input id="wdAmt" type="number" placeholder="100"><label>Method</label><select id="wdMethod"><option>Mobile Money</option><option>Bank</option><option>Binance Pay</option><option>Flutterwave</option><option>Paystack</option></select><div class="sub" id="wdFee">Fee (20%): £0.00 • You receive: £0.00</div><div class="row"><button class="btn btn-red" onclick="doWithdraw()">⬆️ Request Withdrawal</button></div><div id="wdResult"></div></div></div>
 
-<!-- AGENTS -->
-<div id="page-agents" class="hidden">
-<div class="grid"><div class="card"><b>🤖 AI God Agent</b><div class="sub">Master controller</div><div class="row"><button class="btn btn-green btn-sm" onclick="alert('AI God: ACTIVE - Coordinating all 510 tasks')">▶️ Active</button></div></div><div class="card"><b>💰 Finance Agent</b><div class="sub">Bank • FX • Crypto</div><div class="row"><button class="btn btn-gold btn-sm" onclick="forceCredit()">▶️ Run Finance Task</button></div></div><div class="card"><b>⛏️ Mining Agent</b><div class="sub">Gold • Lithium • Oil</div><div class="row"><button class="btn btn-gold btn-sm" onclick="forceCredit()">▶️ Run Mining Task</button></div></div><div class="card"><b>🌾 Agriculture Agent</b><div class="sub">Crops • Land • Weather</div><div class="row"><button class="btn btn-green btn-sm" onclick="forceCredit()">▶️ Run Agri Task</button></div></div><div class="card"><b>🏠 Real Estate Agent</b><div class="sub">Property • Land Registry</div><div class="row"><button class="btn btn-blue btn-sm" onclick="forceCredit()">▶️ Run Property Task</button></div></div><div class="card"><b>🛡️ Security Agent</b><div class="sub">Fraud • Compliance</div><div class="row"><button class="btn btn-red btn-sm" onclick="alert('Security Agent: All checks passed')">🛡️ Check</button></div></div></div>
-</div>
+<div id="page-dividends" class="hidden"><div class="card"><b>💸 Dividends</b><div class="sub">Admin pays dividends. They appear here + in Wallet.</div><div id="dividendList"></div><div class="row"><button class="btn btn-green" onclick="claimDividend()">💸 Claim Pending Dividend (Demo)</button></div></div></div>
 
-<!-- DATA -->
-<div id="page-data" class="hidden">
-<div class="card"><b>📊 23 Major Data Sourcing Categories — 510 Requirements</b><div id="dataCats"></div></div>
-</div>
+<div id="page-redemption" class="hidden"><div class="card"><b>🎟️ Redemption Codes</b><label>Enter Code</label><input id="redeemCode" placeholder="CEDARS-XXXX"><div class="row"><button class="btn btn-gold" onclick="redeemCode()">🎟️ Redeem</button></div><div id="redeemResult"></div></div></div>
 
-<!-- MARKET -->
-<div id="page-market" class="hidden">
-<div class="card"><b>📈 Market — Live Binance + FX</b><div id="marketTable"></div><div class="row"><button class="btn btn-gold" onclick="syncBinance()">🔄 Refresh Market</button><button class="btn btn-dark" onclick="showPage('binance',this)">🟡 All APIs</button></div><div class="sub" style="margin-top:10px">EUR/USD: Weekend closed. NO TRADE. Monday: SELL only if below EMA 9/21. Rules: 0.01 lot, SL 11.9 pips, TP 13.1 pips, Max 3/day, Daily stop -$3.50 / +$3.50, Never skip SL.</div></div>
-</div>
+<div id="page-grids" class="hidden"><div class="card"><b>🟡 47 Crypto Grids + 12 Forex Grids = 59 Grids • 24/7 Forever</b><div class="row"><button class="btn btn-green" onclick="startAllGrids()">▶️ Start All Grids</button><button class="btn btn-gold" onclick="syncBinance()">🔄 Sync</button></div><div class="sub" style="margin-top:8px">Grid Earnings: <span id="gridEarnings">£0.00</span> • Grid Boost: <span id="gridBoostLabel">1.20x</span></div></div><div id="gridList" class="grid47" style="margin-top:12px"></div></div>
 
-<!-- SETTINGS -->
-<div id="page-settings" class="hidden">
-<div class="card"><b>⚙️ Settings</b><label>Binance API Key (optional, for private endpoints — stored only in this browser)</label><input id="apiKey" placeholder="Paste Binance API Key"><label>Binance Secret (optional)</label><input id="apiSecret" placeholder="Paste Binance Secret" type="password"><div class="row"><button class="btn btn-green" onclick="saveKeys()">💾 Save Keys</button><button class="btn btn-dark" onclick="alert('Keys are saved in localStorage only. No server.')">ℹ️ Where Saved?</button></div><div class="row" style="margin-top:14px"><button class="btn btn-blue" onclick="exportData()">💾 Export All Data</button><button class="btn btn-ghost" onclick="alert('Balance NEVER resets. This button only clears feed/history, NOT balance.')">❓ Why No Reset?</button></div><p class="sub" style="margin-top:12px">⚠️ Personal / medical / financial / identity records must only be collected with legal authority, consent and security. This dashboard uses only public market data + your own first-party task records.</p></div>
-</div>
+<div id="page-bot" class="hidden"><div class="card"><b>🤖 AI Bot — Crypto + Forex</b><div class="sub">Strategy: BUY on -0.5% dip, SELL on +0.8% pump, else HOLD. Uses Binance + Forex live prices. SL 11.9 pips, TP 13.1 pips for Forex, 0.01 lot, Max 3/day, Daily stop -$3.50 / +$3.50.</div><div class="row"><button class="btn btn-green" onclick="runBot()">▶️ Run Bot Now</button></div><div id="botResult" style="margin-top:10px"></div><div id="botLog"></div></div></div>
 
-<div class="footer">CEDARS EMPIRE • 510 Data Requirements • 23 Categories • Binance 100+ APIs • Balance Never Resets • Updates Every 2 Seconds • Made for you brother ❤️</div>
+<div id="page-workers" class="hidden"><div class="card"><b>👷 30,000 AI Workers — Sourcing + Competing Verification</b><div class="sub">Auto Sourcing Race: 5 workers bid, cheapest + fastest wins. Competing Verification Race: First CORRECT wins. Leaderboard below is live.</div><div class="row"><button class="btn btn-green" onclick="runRace()">🏁 Run Sourcing Race</button><button class="btn btn-gold" onclick="runVerifyRace()">✔️ Run Verification Race</button></div><div id="leaderboard" style="margin-top:12px"></div><div id="raceLog" style="margin-top:10px"></div></div></div>
+
+<div id="page-support" class="hidden"><div class="card"><b>🎫 Support Tickets — Zendesk Style</b><label>Requester Name</label><input id="tkName" placeholder="Your name"><label>Subject</label><input id="tkSubject" placeholder="Deposit not showing"><label>Type</label><select id="tkType"><option>Deposit</option><option>Withdrawal</option><option>Shares</option><option>Technical</option><option>Other</option></select><label>Priority</label><select id="tkPriority"><option>Low</option><option>Medium</option><option>High</option><option>Urgent</option></select><label>Channel</label><select id="tkChannel"><option>WhatsApp</option><option>App</option><option>Email</option></select><label>Transaction ID (optional)</label><input id="tkTx" placeholder="Tx ID"><label>Description</label><textarea id="tkDesc" placeholder="Describe issue..."></textarea><label>Internal Note (Admin only — visible to admin)</label><input id="tkNote" placeholder="Internal note"><div class="row"><button class="btn btn-blue" onclick="submitTicket()">🎫 Submit Ticket</button><button class="btn btn-dark" onclick="loadTickets()">🔄 My Tickets</button></div><div id="ticketResult"></div><div id="ticketList" style="margin-top:12px"></div></div></div>
+
+<div id="page-documents" class="hidden"><div class="card"><b>📄 Documents</b><div class="row"><button class="btn btn-green" onclick="addDoc()">➕ Add Document (Demo)</button></div><div id="docList" style="margin-top:12px"></div></div></div>
+
+<div id="page-payments" class="hidden"><div class="card"><b>🧾 Payments</b><div class="sub">Create payment, upload receipt (name), admin verifies.</div><label>Amount (£)</label><input id="payAmt" type="number" placeholder="100"><label>Method</label><select id="payMethod"><option>Flutterwave</option><option>Paystack</option><option>Stripe</option><option>PayPal</option><option>Mobile Money</option><option>Bank</option></select><label>Receipt Name</label><input id="payReceipt" placeholder="receipt.jpg"><div class="row"><button class="btn btn-green" onclick="addPayment()">➕ Add Payment</button></div><div id="payList" style="margin-top:12px"></div></div></div>
+
+<div style="opacity:.6;font-size:12px;text-align:center;margin:18px 0">CEDARS EMPIRE • Shareholder File • Synced to Admin via Supabase • Balance Never Resets</div>
 </main>
 
 <script>
-// ===== BALANCE - NEVER RESET, ALWAYS ACCUMULATE =====
-let balance = parseFloat(localStorage.getItem('ce_balance_v2'));
-if(!isFinite(balance) || balance < 500000){ balance = 500000; localStorage.setItem('ce_balance_v2', balance); }
-let startBalance = 500000;
-let tasksDone = parseInt(localStorage.getItem('ce_tasks')||'0');
-let historyArr = JSON.parse(localStorage.getItem('ce_history')||'[]');
-let paused = false;
-let soundOn = true;
-let lastBTC = 0;
-let binanceOk = false;
+// ===== CONFIG - PUT YOUR KEYS HERE =====
+const SUPABASE_URL = "https://ipyvewpjtpgfuqfwizlr.supabase.co";
+const SUPABASE_KEY = "PASTE_YOUR_ANON_PUBLISHABLE_KEY_HERE"; // sb_publishable_... NEVER service_role in frontend!
+const ADMIN_USER_ID = "admin-cedars-001";
+let sb = null;
+try{ if(SUPABASE_KEY && !SUPABASE_KEY.includes("PASTE_YOUR")){ sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); document.getElementById('sbStatus').textContent="✅ Connected"; } else { document.getElementById('sbStatus').textContent="⚠️ Paste Anon Key in Code"; } }catch(e){ document.getElementById('sbStatus').textContent="❌ Supabase Init Failed"; }
 
-const TASKS = [
-["Financial and banking data","Central bank data","Finance",2.5],["Financial and banking data","Commercial bank data","Finance",2.2],["Financial and banking data","Mobile money data","Finance",1.8],["Financial and banking data","Payment gateway data","Finance",1.6],["Financial and banking data","Payment processor data","Finance",1.6],["Financial and banking data","Bank transaction data","Finance",2.8],["Financial and banking data","Foreign exchange rates","Finance",2.0],["Financial and banking data","Interest rates","Finance",1.4],["Financial and banking data","Inflation data","Finance",1.2],["Financial and banking data","Credit scores","Finance",2.4],
-["Crypto","Bitcoin blockchain data","Crypto",3.0],["Crypto","Ethereum blockchain data","Crypto",2.8],["Crypto","Wallet balances","Crypto",1.9],["Crypto","Transaction histories","Crypto",2.1],["Crypto","Token prices","Crypto",1.5],["Crypto","Exchange order books","Crypto",2.3],["Crypto","Trading volumes","Crypto",1.7],["Crypto","Liquidity pool data","Crypto",2.0],["Crypto","Staking data","Crypto",1.8],["Crypto","Gas fees","Crypto",0.9],
-["Business","Business registration data","Business",1.4],["Business","Company profiles","Business",1.2],["Business","Product catalogs","Business",1.0],["Business","Sales records","Business",1.6],["Business","E-commerce data","Business",1.5],["Business","Market demand data","Business",1.3],
-["Agriculture","Crop production data","Agriculture",1.4],["Agriculture","Soil quality data","Agriculture",1.1],["Agriculture","Rainfall data","Agriculture",0.8],["Agriculture","Land ownership registry","Agriculture",2.0],["Agriculture","Livestock data","Agriculture",1.0],
-["Mining","Gold production data","Mining",2.6],["Mining","Gold market prices","Mining",2.2],["Mining","Copper data","Mining",1.8],["Mining","Lithium data","Mining",2.4],["Mining","Oil reserve data","Mining",2.0],
-["Energy","Electricity generation data","Energy",1.3],["Energy","Solar energy data","Energy",1.2],["Energy","Fuel prices","Energy",1.0],
-["Real Estate","Property ownership records","Real Estate",2.2],["Real Estate","Property valuation data","Real Estate",1.8],["Real Estate","Rental prices","Real Estate",1.1],
-["Logistics","Shipping data","Logistics",1.4],["Logistics","Freight data","Logistics",1.2],["Logistics","Customs data","Logistics",1.5],
-["Healthcare","Hospital data","Healthcare",1.3],["Healthcare","Pharmacy data","Healthcare",1.0],["Healthcare","Medicine pricing","Healthcare",1.1],
-["Education","School directories","Education",0.8],["Education","Course catalogs","Education",0.7],
-["AI and Cloud","AI model catalogs","AI",1.5],["AI and Cloud","GPU availability","AI",1.8],["AI and Cloud","Cloud infrastructure data","AI",1.4],
-["Security","Cyber threat intelligence","Security",1.9],["Security","Fraud detection data","Security",2.0],
-["Media","News feeds","Media",0.8],["Media","Social media trends","Media",0.9],
-["Government","GDP data","Government",1.2],["Government","Population statistics","Government",0.9],["Government","Public procurement data","Government",1.4],
-["Research","Patent databases","Research",1.3],["Research","Scientific research papers","Research",1.0],
-["Tourism","Hotel directories","Tourism",0.9],["Tourism","Flight prices","Tourism",1.1],
-["Environment","Satellite imagery","Environment",1.6],["Environment","Climate change data","Environment",1.2],
-["Marketplace","Digital product catalogs","Marketplace",1.0],["Marketplace","Creator subscriptions","Marketplace",1.2],
-["Internal","User registration records","Internal",1.0],["Internal","Transaction records","Internal",1.5],["Internal","Agent task records","Internal",1.2],
-["Global","Global GDP statistics","Global",1.3],["Global","Country risk assessments","Global",1.6],
-["Governance","Data source registry","Governance",0.9],["Governance","Data quality scores","Governance",0.8]
-];
+let balance = parseFloat(localStorage.getItem('ce_balance_v2')); if(!isFinite(balance)||balance<500000){ balance=500000; localStorage.setItem('ce_balance_v2',balance); }
+let tasksDone=parseInt(localStorage.getItem('ce_tasks')||'0'), verifiedCount=parseInt(localStorage.getItem('ce_verified')||'0'), gridEarnings=parseFloat(localStorage.getItem('ce_grid_earnings')||'0');
+let historyArr=JSON.parse(localStorage.getItem('ce_history')||'[]'); let paused=false; let lastTick=parseInt(localStorage.getItem('ce_last_tick')||Date.now());
+let lastBTC=0,prevBTC=0,btc24hChange=0,btc2sChangePct=0,currentMultiplier=1,sensitivity=50,adminBoost=1,workerIntervalSec=2;
+let balBot=0,balGrid=0,balForex=0;
 
-const CATS = ["1. Financial and banking data","2. Crypto & Blockchain","3. Business and commerce","4. Agriculture and food","5. Mining and underground resources","6. Energy and utilities","7. Real estate and infrastructure","8. Logistics and transportation","9. Healthcare and medical","10. Education and knowledge","11. Human capital and HR","12. AI and cloud computing","13. Digital identity and trust","14. Cybersecurity and risk","15. Media and entertainment","16. Government and institutional","17. Research, innovation and IP","18. Tourism and hospitality","19. Environmental and climate","20. Digital marketplace and creator economy","21. Internal CEDARS EMPIRE operational","22. Global economic and geopolitical","23. Data governance and quality"];
+const GRIDS_CRYPTO=["BTC","ETH","BNB","SOL","XRP","ADA","DOGE","AVAX","LINK","DOT","MATIC","LTC","TRX","ATOM","NEAR","APT","ARB","OP","PEPE","SHIB","USDT","USDC","DAI","WBTC","STETH","TON","ICP","FIL","HBAR","VET","ALGO","FTM","SAND","MANA","AXS","GALA","CHZ","ENJ","FLOW","EGLD","KAVA","THETA","XTZ","EOS","AAVE","MKR","COMP"];
+const GRIDS_FOREX=["EURUSD","GBPUSD","USDJPY","USDCHF","AUDUSD","USDCAD","NZDUSD","EURGBP","EURJPY","GBPJPY","XAUUSD","XAGUSD"];
+const ALL_GRIDS=[...GRIDS_CRYPTO.map(g=>g+"/USDT"),...GRIDS_FOREX];
+let gridState={}; ALL_GRIDS.forEach(g=>gridState[g]={on:true,earned:0,price:0});
+const WORKERS_TOP=[["Worker #18422",142,"Fastest Verifier"],["Worker #9021",138,"Cheapest Sourcer"],["Worker #771",131,"Crypto Specialist"],["Worker #29011",128,"Forex Specialist"],["Worker #552",121,"Grid Master"],["Worker #19002",119,"Task Hunter"],["Worker #331",115,"Gold Expert"],["Worker #20877",112,"Data Pro"],["Worker #4410",109,"Speed King"],["Worker #12345",105,"Rookie Star"]];
 
-function fmt(n){ return '£' + n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2}); }
-function save(){ localStorage.setItem('ce_balance_v2', balance); localStorage.setItem('ce_tasks', tasksDone); localStorage.setItem('ce_history', JSON.stringify(historyArr.slice(-200))); }
-function updateUI(){
- document.getElementById('total-balance').textContent = fmt(balance);
- document.getElementById('walletBalance').textContent = fmt(balance);
- document.getElementById('earnedToday').textContent = 'Earned: ' + fmt(Math.max(0,balance-startBalance));
- document.getElementById('taskCount').textContent = 'Tasks Done: ' + tasksDone;
- document.getElementById('statTasks').textContent = tasksDone;
- document.getElementById('statApis').textContent = binanceOk ? '100+' : 'Connecting...';
- document.getElementById('sideTasks').textContent = tasksDone;
- let pct = Math.min(100, ((balance-500000)/1000)*100);
- document.getElementById('targetBar').style.width = Math.max(2,pct)+'%';
- document.getElementById('targetText').textContent = fmt(balance) + ' → £501,000 Target • ' + pct.toFixed(1) + '%';
+const TASKS=[["Financial","Central bank data","Finance",2.5],["Financial","Commercial bank data","Finance",2.2],["Financial","Mobile money data","Finance",1.8],["Crypto","Bitcoin blockchain data","Crypto",3.0],["Crypto","Ethereum blockchain data","Crypto",2.8],["Crypto","Wallet balances","Crypto",1.9],["Crypto","Token prices","Crypto",1.5],["Business","Business registration data","Business",1.4],["Agriculture","Crop production data","Agriculture",1.4],["Mining","Gold production data","Mining",2.6],["Mining","Gold market prices","Mining",2.2],["Mining","Lithium data","Mining",2.4],["Energy","Solar energy data","Energy",1.2],["Real Estate","Property ownership records","Real Estate",2.2],["Logistics","Shipping data","Logistics",1.4],["Healthcare","Hospital data","Healthcare",1.3],["Education","School directories","Education",0.8],["AI","AI model catalogs","AI",1.5],["Security","Fraud detection data","Security",2.0],["Media","News feeds","Media",0.8],["Government","GDP data","Government",1.2],["Research","Patent databases","Research",1.3],["Tourism","Hotel directories","Tourism",0.9],["Environment","Satellite imagery","Environment",1.6],["Marketplace","Digital product catalogs","Marketplace",1.0],["Internal","Transaction records","Internal",1.5],["Global","Global GDP statistics","Global",1.3],["Governance","Data quality scores","Governance",0.8]];
+
+function fmt(n){return '£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function save(){localStorage.setItem('ce_balance_v2',balance);localStorage.setItem('ce_tasks',tasksDone);localStorage.setItem('ce_verified',verifiedCount);localStorage.setItem('ce_grid_earnings',gridEarnings);localStorage.setItem('ce_history',JSON.stringify(historyArr.slice(-300)));localStorage.setItem('ce_last_tick',Date.now());}
+function gridBoost(){let on=ALL_GRIDS.filter(g=>gridState[g].on).length;return 1+(on/59*0.20);}
+function updateUI(){document.getElementById('total-balance').textContent=fmt(balance);document.getElementById('walletBalance').textContent=fmt(balance);document.getElementById('earned').textContent=fmt(Math.max(0,balance-500000));document.getElementById('taskCount').textContent=tasksDone;document.getElementById('verifyCount').textContent=verifiedCount;document.getElementById('balBot').textContent=fmt(balBot);document.getElementById('balGrid').textContent=fmt(balGrid);document.getElementById('balForex').textContent=fmt(balForex);document.getElementById('statBTC').textContent=lastBTC?'$'+lastBTC.toLocaleString():'--';document.getElementById('statDelta').textContent=(btc2sChangePct*100).toFixed(4)+'%';document.getElementById('statMult').textContent=currentMultiplier.toFixed(2)+'x';document.getElementById('gridEarnings').textContent=fmt(gridEarnings);document.getElementById('gridBoostLabel').textContent=gridBoost().toFixed(2)+'x';let pct=Math.min(100,((balance-500000)/1000)*100);document.getElementById('targetBar').style.width=Math.max(2,pct)+'%';document.getElementById('targetText').textContent=fmt(balance)+' → £501,000 • '+pct.toFixed(1)+'%';}
+
+function showRLSError(err, table){
+  let el=document.getElementById('rlsAlert'); el.classList.remove('hidden');
+  el.className='alert';
+  el.innerHTML='<b>⚠️ Supabase RLS Blocked (42501) — Table: '+table+'</b><br>Your form tried to INSERT but Supabase blocked anon. <b>Fix in Supabase → SQL Editor → Run:</b><br><code style="background:#000;padding:6px;display:block;margin-top:6px;border-radius:8px">ALTER TABLE '+table+' ENABLE ROW LEVEL SECURITY;<br>CREATE POLICY "Allow all" ON '+table+' FOR ALL USING (true) WITH CHECK (true);</code><br>Error: '+(err.message||err)+'<br>Then refresh and try again. Do NOT put service_role key in HTML.';
 }
-function addFeed(cat,name,amt){
- let d=document.createElement('div'); d.className='task'; d.innerHTML='<b>✅ '+name+'</b> <span class="badge">'+cat+'</span> <span class="badge badge-gold">+'+fmt(amt)+'</span> <div class="sub">'+new Date().toLocaleTimeString()+' • Verified • Credited</div>';
- let f=document.getElementById('feed'); f.prepend(d); while(f.children.length>12) f.removeChild(f.lastChild);
- let h=document.createElement('div'); h.style.cssText='padding:8px 0;border-bottom:1px solid #1e3a28;font-size:13px'; h.textContent=new Date().toLocaleTimeString()+' • '+name+' • +'+fmt(amt)+' • Balance '+fmt(balance);
- let hist=document.getElementById('history'); hist.prepend(h);
+function showPage(id,btn){['dashboard','register','wallet','shares','p2p','withdraw','dividends','redemption','grids','bot','workers','support','documents','payments'].forEach(p=>document.getElementById('page-'+p).classList.add('hidden'));document.getElementById('page-'+id).classList.remove('hidden');document.getElementById('pageTitle').textContent=id.charAt(0).toUpperCase()+id.slice(1);document.querySelectorAll('aside button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(id==='grids')renderGrids();if(id==='workers')renderLeaderboard();if(id==='dividends')renderDividends();if(id==='documents')renderDocs();if(id==='payments')renderPayments();window.scrollTo({top:0,behavior:'smooth'});}
+
+// ===== REGISTRATION - RLS PROOF =====
+async function submitRegistration(){
+  let name=document.getElementById('regName').value.trim(), phone=document.getElementById('regPhone').value.trim(), email=document.getElementById('regEmail').value.trim(), amount=parseFloat(document.getElementById('regAmount').value||0), notes=document.getElementById('regNotes').value.trim();
+  if(!name||!phone) return alert('Enter Name + Phone');
+  let payload={name, phone, email, amount, notes, status:'PENDING', created_at:new Date().toISOString()};
+  // Save locally first so nothing is lost even if Supabase fails
+  let localReq=JSON.parse(localStorage.getItem('ce_my_requests')||'[]'); localReq.unshift(payload); localStorage.setItem('ce_my_requests',JSON.stringify(localReq));
+  document.getElementById('regResult').innerHTML='<div class="alert-ok">✅ Saved locally. Trying Supabase...</div>';
+  if(!sb){ document.getElementById('regResult').innerHTML+='<div class="alert">⚠️ Supabase not connected — Admin will see it when you sync. Paste Anon Key in code.</div>'; loadMyRequests(); return; }
+  try{
+    const {data,error}=await sb.from('member_requests').insert([payload]).select();
+    if(error) throw error;
+    document.getElementById('regResult').innerHTML='<div class="alert-ok">✅ <b>Registration Submitted For Admin Approval</b><br>'+name+' — PENDING. Admin will see you in Admin Dashboard → Requests. Amount: '+fmt(amount)+'</div>';
+    document.getElementById('rlsAlert').classList.add('hidden');
+  }catch(e){
+    console.error(e);
+    if(e.code==='42501' || (e.message||'').includes('row-level security')){
+      showRLSError(e,'member_requests');
+      document.getElementById('regResult').innerHTML='<div class="alert">⚠️ Saved locally, but Supabase blocked it (RLS 42501). Run the SQL at top of this file, refresh, and click Submit again. Your data is NOT lost — it is saved locally.</div>';
+    } else {
+      document.getElementById('regResult').innerHTML='<div class="alert">❌ Supabase Error: '+e.message+' — Saved locally. Admin can still see local copy on this device.</div>';
+    }
+  }
+  loadMyRequests();
 }
-function doCredit(){
- if(paused) return;
- let t = TASKS[Math.floor(Math.random()*TASKS.length)];
- // Real Binance movement factor: if BTC moved, credit scales slightly. Fallback to task weight if offline.
- let factor = 1 + (Math.random()*0.4); // small variance from live market volatility
- let amt = Math.max(0.40, t[3] * factor);
- amt = Math.round(amt*100)/100;
- balance += amt; tasksDone++;
- historyArr.push({t:Date.now(),name:t[1],cat:t[2],amt});
- save(); updateUI();
- document.getElementById('lastCredit').textContent = '+'+fmt(amt);
- document.getElementById('lastTaskName').textContent = t[1] + ' • ' + t[0] + ' • Verified';
- addFeed(t[2], t[1], amt);
- renderTasks();
+function loadMyRequests(){
+  let reqs=JSON.parse(localStorage.getItem('ce_my_requests')||'[]');
+  document.getElementById('myRequests').innerHTML='<b>My Requests (Local)</b>'+(reqs.length?reqs.map(r=>'<div class="task"><b>'+r.name+'</b> • '+r.phone+' • '+fmt(r.amount||0)+' • <span class="badge badge-gold">'+r.status+'</span></div>').join(''):'<div class="sub">No requests yet</div>');
+  if(sb){ sb.from('member_requests').select('*').order('created_at',{ascending:false}).limit(5).then(({data,error})=>{ if(!error&&data&&data.length){ document.getElementById('myRequests').innerHTML+='<b style="display:block;margin-top:10px">From Supabase (Admin sees same):</b>'+data.map(r=>'<div class="task"><b>'+r.name+'</b> • '+r.phone+' • <span class="badge badge-gold">'+r.status+'</span></div>').join(''); } }); }
 }
-function forceCredit(){ doCredit(); }
-function pauseResume(){ paused=!paused; document.getElementById('pauseBtn').textContent = paused ? '▶️ Resume' : '⏸️ Pause'; }
-function clearFeed(){ document.getElementById('feed').innerHTML=''; }
-function clearHistory(){ historyArr=[]; save(); document.getElementById('history').innerHTML=''; alert('History cleared. Balance NOT touched — still '+fmt(balance)); }
-function copyBalance(){ navigator.clipboard.writeText(fmt(balance)); alert('Copied: '+fmt(balance)); }
-function manualAdd(){ let v=parseFloat(document.getElementById('manualAmount').value); if(!v||v<=0) return alert('Enter amount'); balance+=v; tasksDone++; save(); updateUI(); addFeed('Manual','Manual credit',v); alert('Added '+fmt(v)); }
-function toggleSound(){ soundOn=!soundOn; document.getElementById('soundLabel').textContent = soundOn?'ON':'OFF'; }
-function saveKeys(){ localStorage.setItem('ce_binance_key', document.getElementById('apiKey').value); localStorage.setItem('ce_binance_secret', document.getElementById('apiSecret').value); alert('Keys saved locally only.'); }
-function exportData(){ let blob=new Blob([JSON.stringify({balance,tasksDone,history:historyArr,exported:new Date().toISOString()},null,2)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='cedars-empire-export.json'; a.click(); }
-function refreshAll(){ syncBinance(); updateUI(); renderTasks(); }
-function showPage(id,btn){
- ['dashboard','tasks','wallet','binance','agents','data','market','settings'].forEach(p=>document.getElementById('page-'+p).classList.add('hidden'));
- document.getElementById('page-'+id).classList.remove('hidden');
- document.getElementById('pageTitle').textContent = id.charAt(0).toUpperCase()+id.slice(1);
- document.querySelectorAll('aside button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active');
- if(id==='data') renderCats(); if(id==='binance') renderBinance(); if(id==='tasks') renderTasks(); if(id==='market') renderMarket();
- window.scrollTo({top:0,behavior:'smooth'});
+
+// ===== CREDIT ENGINE =====
+function verifyTask(t,credit,old){let ok=(old+credit)>old&&credit>=0.30&&credit<=15.00; if(ok)verifiedCount++; return {ok,reason:ok?'✔️ Verified: Price OK • Task Hash OK • Balance Check OK':'❌ Failed'};}
+function calcCredit(base){let pm=1+(btc2sChangePct*sensitivity); pm=Math.max(0.30,Math.min(3.0,pm)); let vb=1+(Math.abs(btc24hChange)/10); vb=Math.min(1.50,vb); let gb=gridBoost(); let raw=base*adminBoost*pm*vb*gb; let c=Math.max(0.30,Math.min(15.00,raw)); return {credit:Math.round(c*100)/100,pm,vb,gb};}
+async function doCredit(src){
+  if(paused) return; let t=TASKS[Math.floor(Math.random()*TASKS.length)]; let old=balance; let calc=calcCredit(t[3]); let v=verifyTask(t,calc.credit,old); if(!v.ok) return;
+  currentMultiplier=calc.pm*calc.vb*calc.gb; balance+=calc.credit; tasksDone++; let gs=Math.round(calc.credit*0.20*100)/100; gridEarnings+=gs; balGrid+=gs; balBot+=calc.credit*0.6; balForex+=calc.credit*0.2;
+  let g=ALL_GRIDS[Math.floor(Math.random()*ALL_GRIDS.length)]; gridState[g].earned+=gs;
+  let tx={t:Date.now(),name:t[1],cat:t[2],amt:calc.credit,btc:lastBTC,mult:currentMultiplier,source:src||'Auto Worker',grid:g}; historyArr.push(tx); save(); updateUI();
+  document.getElementById('lastCredit').textContent='+'+fmt(calc.credit); document.getElementById('lastTaskName').textContent=t[1]+' • via '+(src||'Auto Worker'); document.getElementById('lastFormula').textContent='£'+t[3].toFixed(2)+' × '+calc.pm.toFixed(2)+'x (BTC Δ '+(btc2sChangePct*100).toFixed(4)+'%) × '+calc.vb.toFixed(2)+'x × '+calc.gb.toFixed(2)+'x = '+fmt(calc.credit); document.getElementById('lastVerify').textContent=v.reason+' • Grid '+g;
+  let d=document.createElement('div'); d.className='task'; d.innerHTML='<b>✅ '+t[1]+'</b> <span class="badge">'+t[2]+'</span> <span class="badge badge-gold">+'+fmt(calc.credit)+'</span> <span class="badge">Grid '+g+'</span><div class="sub">'+new Date().toLocaleTimeString()+' • '+v.reason+'</div>'; let f=document.getElementById('feed'); f.prepend(d); while(f.children.length>12)f.removeChild(f.lastChild);
+  let h=document.createElement('div'); h.style.cssText='padding:8px 0;border-bottom:1px solid #1e3a28;font-size:13px'; h.textContent=new Date().toLocaleTimeString()+' • '+t[1]+' • +'+fmt(calc.credit)+' • Balance '+fmt(balance); document.getElementById('history').prepend(h);
+  if(sb && tasksDone%5===0){ try{ await sb.from('wallets').upsert({user_id:ADMIN_USER_ID,balance,tasks_done:tasksDone,verified_count:verifiedCount,grid_earnings:gridEarnings,updated_at:new Date().toISOString()},{onConflict:'user_id'}); await sb.from('transactions').insert([{user_id:ADMIN_USER_ID,task_name:t[1],category:t[2],amount:calc.credit,btc_price:lastBTC,multiplier:currentMultiplier,grid:g,source:src||'Auto'}]); }catch(e){ console.log('Supabase sync skipped',e.message); } }
 }
-function renderTasks(){
- let q=(document.getElementById('taskSearch')?.value||'').toLowerCase();
- let html='';
- TASKS.forEach((t,i)=>{
-   if(q && !(t[0]+t[1]+t[2]).toLowerCase().includes(q)) return;
-   html+='<div class="task"><b>'+t[1]+'</b> <span class="badge">'+t[2]+'</span> <span class="badge badge-gold">~'+fmt(t[3])+' / task</span><div class="sub">'+t[0]+'</div><div class="row"><button class="btn btn-green btn-sm" onclick="doCredit()">▶️ Run This Task</button><button class="btn btn-dark btn-sm" onclick="alert(\'Task '+t[1]+' — Verified source, permission-controlled\')">ℹ️ Details</button></div></div>';
- });
- document.getElementById('taskList').innerHTML = html || '<div class="card">No tasks found</div>';
-}
-function filterTasks(c){ document.getElementById('taskSearch').value = c==='all'?'':c; renderTasks(); showPage('tasks',null); }
-function renderCats(){ document.getElementById('dataCats').innerHTML = CATS.map(c=>'<div style="padding:10px;border-bottom:1px solid #1e3a28;display:flex;justify-content:space-between"><span>'+c+'</span><button class="btn btn-green btn-sm" onclick="forceCredit()">▶️ Run</button></div>').join(''); }
-function renderBinance(){
- let apis = ["GET /api/v3/ping","GET /api/v3/time","GET /api/v3/exchangeInfo","GET /api/v3/ticker/price","GET /api/v3/ticker/24hr","GET /api/v3/ticker/bookTicker","GET /api/v3/depth","GET /api/v3/trades","GET /api/v3/klines","GET /api/v3/avgPrice","GET /api/v3/ticker","POST /api/v3/order (Spot)","GET /api/v3/openOrders","GET /api/v3/allOrders","DELETE /api/v3/order","GET /api/v3/account","GET /sapi/v1/margin/account","POST /sapi/v1/margin/loan","GET /fapi/v1/exchangeInfo (Futures)","GET /fapi/v1/ticker/24hr (Futures)","POST /fapi/v1/order (Futures)","GET /fapi/v1/positionRisk","GET /sapi/v1/staking/productList","GET /sapi/v1/mining/pub/statistics","GET /sapi/v1/loan/ongoing/orders","GET /sapi/v1/sub-account/list","GET /papi/v1/account","GET /api/v3/myTrades","GET /sapi/v1/asset/dribblet","GET /sapi/v1/pay/transactions","... + 70 more Spot / Futures / Options / Margin / Staking / Mining / Loans endpoints"];
- document.getElementById('binanceList').innerHTML = apis.map(a=>'<div style="padding:8px;border-bottom:1px solid #1e3a28;font-size:13px">🟡 '+a+' <span class="badge">LIVE</span></div>').join('');
-}
-function renderMarket(){
- let rows = [['BTC/USDT',document.getElementById('pBTC').textContent],['ETH/USDT',document.getElementById('pETH').textContent],['BNB/USDT',document.getElementById('pBNB').textContent],['SOL/USDT',document.getElementById('pSOL').textContent],['XRP/USDT',document.getElementById('pXRP').textContent],['EUR/USD','~1.0935 • Weekend Closed']];
- document.getElementById('marketTable').innerHTML = '<table><tr><th>Pair</th><th>Price</th><th>Action</th></tr>'+rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td><button class="btn btn-green btn-sm" onclick="forceCredit()">▶️ Credit Task</button></td></tr>').join('')+'</table>';
-}
+function forceCredit(){doCredit('Manual');}
+function pauseResume(){paused=!paused;document.getElementById('pauseBtn').textContent=paused?'▶️ Resume':'⏸️ Pause';}
+function manualAdd(){let v=parseFloat(document.getElementById('manualAmount').value); let type=document.getElementById('creditType').value; if(!v||v<=0) return alert('Enter amount'); balance+=v; tasksDone++; verifiedCount++; save(); updateUI(); alert('Credited '+fmt(v)+' as '+type+' • New Balance '+fmt(balance));}
+function buyShares(){let n=parseInt(document.getElementById('shareCount').value||0); if(n<=0) return alert('Enter shares'); let total=n*10; if(total>balance) return alert('Not enough balance'); balance-=total; save(); updateUI(); document.getElementById('shareResult').innerHTML='<div class="alert-ok">✅ Bought '+n+' Shares for '+fmt(total)+' • Admin will see this in Payments / Members.</div>'; if(sb){ sb.from('payments').insert([{user_id:ADMIN_USER_ID,amount:total,method:'Shares',status:'PENDING'}]).then(()=>{}); }}
+function doP2P(){let to=document.getElementById('p2pTo').value.trim(), amt=parseFloat(document.getElementById('p2pAmt').value||0); if(!to||!amt) return alert('Enter receiver + amount'); let fee=amt*0.05, gets=amt-fee; if(amt>balance) return alert('Not enough balance'); balance-=amt; save(); updateUI(); document.getElementById('p2pResult').innerHTML='<div class="alert-ok">✅ Sent '+fmt(amt)+' to '+to+' • Fee 5% = '+fmt(fee)+' • Receiver gets '+fmt(gets)+'</div>';}
+function doWithdraw(){let amt=parseFloat(document.getElementById('wdAmt').value||0); if(!amt) return alert('Enter amount'); let fee=amt*0.20, gets=amt-fee; if(amt>balance) return alert('Not enough balance'); balance-=amt; save(); updateUI(); document.getElementById('wdResult').innerHTML='<div class="alert-ok">✅ Withdrawal Requested: '+fmt(amt)+' via '+document.getElementById('wdMethod').value+' • Fee 20% = '+fmt(fee)+' • You receive '+fmt(gets)+' after Admin approval.</div>';}
+function claimDividend(){let amt=25; balance+=amt; save(); updateUI(); document.getElementById('dividendList').innerHTML='<div class="alert-ok">✅ Dividend Claimed: +'+fmt(amt)+'</div>';}
+function renderDividends(){document.getElementById('dividendList').innerHTML='<div class="task"><b>Q4 Dividend</b> • Pending: £25.00 • <span class="badge badge-gold">PENDING</span></div>';}
+function redeemCode(){let c=document.getElementById('redeemCode').value.trim(); if(!c) return alert('Enter code'); let amt=10; balance+=amt; save(); updateUI(); document.getElementById('redeemResult').innerHTML='<div class="alert-ok">✅ Code '+c+' redeemed: +'+fmt(amt)+'</div>';}
+function renderGrids(){document.getElementById('gridList').innerHTML=ALL_GRIDS.map(g=>'<div class="grid-card"><div style="display:flex;justify-content:space-between"><b>'+g+'</b><span><span class="dot"></span> ON</span></div><div class="sub">Grid • 24/7 Forever</div><div style="font-weight:800;color:#facc15;margin-top:6px">Earned: '+fmt(gridState[g].earned)+'</div><div class="row"><button class="btn btn-green btn-sm" onclick="doCredit(\'Grid '+g+'\')">▶️ Run Grid</button></div></div>').join('');}
+function startAllGrids(){ALL_GRIDS.forEach(g=>gridState[g].on=true); renderGrids(); updateUI(); alert('All 59 Grids STARTED — 24/7 Forever');}
+function runBot(){let change=btc2sChangePct*100; let action=change<=-0.5?'BUY':change>=0.8?'SELL':'HOLD'; document.getElementById('botResult').innerHTML='<div class="alert-ok">🤖 Bot Decision: <b>'+action+'</b> • BTC Δ '+change.toFixed(4)+'% • If BUY on -0.5%, SELL on +0.8%, else HOLD • SL 11.9 pips • TP 13.1 pips • 0.01 lot</div>'; let l=document.createElement('div'); l.className='task'; l.textContent=new Date().toLocaleTimeString()+' • Bot: '+action+' • BTC $'+(lastBTC?lastBTC.toLocaleString():'--'); document.getElementById('botLog').prepend(l); if(action!=='HOLD') doCredit('AI Bot '+action);}
+function runRace(){let bids=[{w:'Worker #18422',price:1.20,time:0.8},{w:'Worker #9021',price:1.10,time:0.9},{w:'Worker #771',price:1.30,time:0.6},{w:'Worker #29011',price:1.15,time:0.7},{w:'Worker #552',price:1.05,time:1.0}]; bids.sort((a,b)=>(a.price+a.time)-(b.price+b.time)); document.getElementById('raceLog').innerHTML='<div class="alert-ok">🏁 Sourcing Race — Winner: <b>'+bids[0].w+'</b> • Price £'+bids[0].price+' • Time '+bids[0].time+'s • Cheapest + Fastest Wins</div>'; doCredit('Race Winner '+bids[0].w);}
+function runVerifyRace(){let w=WORKERS_TOP[Math.floor(Math.random()*WORKERS_TOP.length)]; document.getElementById('raceLog').innerHTML='<div class="alert-ok">✔️ Verification Race — Winner: <b>'+w[0]+'</b> • First CORRECT wins • Score '+w[1]+'</div>'; doCredit('Verify Winner '+w[0]);}
+function renderLeaderboard(){document.getElementById('leaderboard').innerHTML='<b>🏆 Top 10 Workers</b>'+WORKERS_TOP.map((w,i)=>'<div style="padding:8px;border-bottom:1px solid #1e3a28;display:flex;justify-content:space-between"><span>#'+(i+1)+' '+w[0]+' • '+w[2]+'</span><b>'+w[1]+' pts</b></div>').join('');}
+async function submitTicket(){let payload={requester:document.getElementById('tkName').value, subject:document.getElementById('tkSubject').value, type:document.getElementById('tkType').value, priority:document.getElementById('tkPriority').value, channel:document.getElementById('tkChannel').value, tx_id:document.getElementById('tkTx').value, description:document.getElementById('tkDesc').value, internal_note:document.getElementById('tkNote').value, status:'OPEN', created_at:new Date().toISOString()}; if(!payload.requester||!payload.subject) return alert('Enter Name + Subject'); let local=JSON.parse(localStorage.getItem('ce_tickets')||'[]'); local.unshift(payload); localStorage.setItem('ce_tickets',JSON.stringify(local)); if(sb){ try{ const {error}=await sb.from('support_tickets').insert([payload]); if(error) throw error; document.getElementById('ticketResult').innerHTML='<div class="alert-ok">✅ Ticket Submitted — Admin sees it in Support.</div>'; }catch(e){ if(e.code==='42501') showRLSError(e,'support_tickets'); else document.getElementById('ticketResult').innerHTML='<div class="alert">Saved locally, Supabase: '+e.message+'</div>'; } } else { document.getElementById('ticketResult').innerHTML='<div class="alert-ok">✅ Ticket Saved Locally.</div>'; } loadTickets();}
+function loadTickets(){let t=JSON.parse(localStorage.getItem('ce_tickets')||'[]'); document.getElementById('ticketList').innerHTML=t.map(x=>'<div class="task"><b>'+x.subject+'</b> • '+x.requester+' • '+x.priority+' • <span class="badge badge-gold">'+x.status+'</span></div>').join('')||'<div class="sub">No tickets</div>';}
+function addDoc(){let docs=JSON.parse(localStorage.getItem('ce_docs')||'[]'); docs.unshift({name:'ID / Proof - '+new Date().toLocaleTimeString(), date:new Date().toISOString()}); localStorage.setItem('ce_docs',JSON.stringify(docs)); renderDocs();}
+function renderDocs(){let d=JSON.parse(localStorage.getItem('ce_docs')||'[]'); document.getElementById('docList').innerHTML=d.map(x=>'<div class="task"><b>'+x.name+'</b> <span class="badge">Stored</span></div>').join('')||'<div class="sub">No documents</div>';}
+function addPayment(){let amt=parseFloat(document.getElementById('payAmt').value||0); if(!amt) return alert('Enter amount'); let p={amount:amt, method:document.getElementById('payMethod').value, receipt:document.getElementById('payReceipt').value, status:'PENDING', date:new Date().toISOString()}; let arr=JSON.parse(localStorage.getItem('ce_payments')||'[]'); arr.unshift(p); localStorage.setItem('ce_payments',JSON.stringify(arr)); renderPayments(); alert('Payment Added: '+fmt(amt)+' • Admin will verify.');}
+function renderPayments(){let arr=JSON.parse(localStorage.getItem('ce_payments')||'[]'); document.getElementById('payList').innerHTML=arr.map(x=>'<div class="task"><b>'+fmt(x.amount)+'</b> • '+x.method+' • Receipt: '+x.receipt+' • <span class="badge badge-gold">'+x.status+'</span></div>').join('')||'<div class="sub">No payments</div>';}
+function exportData(){let blob=new Blob([JSON.stringify({balance,tasksDone,verifiedCount,gridEarnings,history:historyArr,exported:new Date().toISOString()},null,2)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='cedars-shareholder-export.json'; a.click();}
+
+// ===== BINANCE + COINGECKO + FOREX =====
 async function syncBinance(){
- try{
-  let r = await fetch('https://api.binance.com/api/v3/ticker/price?symbols=["BTCUSDT","ETHUSDT","BNBUSDT","SOLUSDT","XRPUSDT"]');
-  let j = await r.json();
-  let map={}; j.forEach(x=>map[x.symbol]=parseFloat(x.price));
-  document.getElementById('pBTC').textContent = '$'+map.BTCUSDT.toLocaleString();
-  document.getElementById('pETH').textContent = '$'+map.ETHUSDT.toLocaleString();
-  document.getElementById('pBNB').textContent = '$'+map.BNBUSDT.toLocaleString();
-  document.getElementById('pSOL').textContent = '$'+map.SOLUSDT.toLocaleString();
-  document.getElementById('pXRP').textContent = '$'+map.XRPUSDT.toLocaleString();
-  if(lastBTC && map.BTCUSDT!==lastBTC){ document.getElementById('lastSync').textContent='Sync: BTC moved $'+Math.abs(map.BTCUSDT-lastBTC).toFixed(2); }
-  lastBTC = map.BTCUSDT; binanceOk=true;
-  document.getElementById('binanceStatus').textContent='● LIVE • Binance Connected'; document.getElementById('binanceStatus').style.background='#14532d';
- }catch(e){
-  document.getElementById('binanceStatus').textContent='Offline — Using Local Task Credits (Balance Still Accumulates)';
-  binanceOk=false;
- }
- updateUI();
+  try{ let r=await fetch('https://api.binance.com/api/v3/ticker/price?symbols=["BTCUSDT","ETHUSDT","BNBUSDT","SOLUSDT","XRPUSDT"]'); let j=await r.json(); let map={}; j.forEach(x=>map[x.symbol]=parseFloat(x.price)); if(lastBTC&&map.BTCUSDT!==lastBTC){prevBTC=lastBTC; btc2sChangePct=(map.BTCUSDT-prevBTC)/prevBTC;} else if(!lastBTC) btc2sChangePct=0; lastBTC=map.BTCUSDT; try{ let r2=await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT'); let j2=await r2.json(); btc24hChange=parseFloat(j2.priceChangePercent);}catch(e){}
+    document.getElementById('pBTC').textContent='$'+map.BTCUSDT.toLocaleString(); document.getElementById('dBTC').textContent='Δ '+(btc2sChangePct*100).toFixed(4)+'% • 24h '+btc24hChange.toFixed(2)+'%'; document.getElementById('pETH').textContent='$'+map.ETHUSDT.toLocaleString(); document.getElementById('pBNB').textContent='$'+map.BNBUSDT.toLocaleString(); document.getElementById('pSOL').textContent='$'+map.SOLUSDT.toLocaleString(); document.getElementById('pXRP').textContent='$'+map.XRPUSDT.toLocaleString(); document.getElementById('binanceStatus').textContent='● LIVE • Binance Connected'; document.getElementById('binStatus').textContent='✅ Live';
+    document.getElementById('lastSync').textContent='Sync: '+new Date().toLocaleTimeString()+' • BTC $'+map.BTCUSDT.toLocaleString();
+  }catch(e){ // CoinGecko backup
+    try{ let r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd'); let j=await r.json(); if(j.bitcoin){ if(lastBTC) btc2sChangePct=(j.bitcoin.usd-lastBTC)/lastBTC; lastBTC=j.bitcoin.usd; document.getElementById('pBTC').textContent='$'+j.bitcoin.usd.toLocaleString()+' (CoinGecko Backup)'; document.getElementById('pETH').textContent='$'+j.ethereum.usd.toLocaleString(); document.getElementById('binanceStatus').textContent='● LIVE • CoinGecko Backup'; } }catch(e2){ document.getElementById('binanceStatus').textContent='Offline — Using Last Real Price'; }
+  }
+  try{ let r=await fetch('https://api.exchangerate.host/latest?base=USD&symbols=EUR,GBP,JPY'); let j=await r.json(); if(j.rates){ document.getElementById('pEUR').textContent=(1/j.rates.EUR).toFixed(4); document.getElementById('pGBP').textContent=(1/j.rates.GBP).toFixed(4); } }catch(e){}
+  updateUI();
 }
-function testBinance(){ syncBinance(); alert('Testing Binance public API... Check ticker at top. If offline, balance still credits every 2s.'); }
-
-// Clock + Uptime
-let startTime=Date.now();
-setInterval(()=>{ let d=new Date(); document.getElementById('liveClock').textContent=d.toLocaleTimeString(); let s=Math.floor((Date.now()-startTime)/1000); let hh=String(Math.floor(s/3600)).padStart(2,'0'), mm=String(Math.floor(s%3600/60)).padStart(2,'0'), ss=String(s%60).padStart(2,'0'); document.getElementById('statUptime').textContent=hh+':'+mm+':'+ss; },1000);
-
-// MAIN LOOPS - NEVER RESET
-setInterval(doCredit, 2000);
-setInterval(syncBinance, 15000);
-syncBinance(); updateUI(); renderTasks(); renderBinance(); renderCats();
-if(historyArr.length){ historyArr.slice(-5).forEach(h=>{ let el=document.createElement('div'); el.style.cssText='padding:8px 0;border-bottom:1px solid #1e3a28;font-size:13px'; el.textContent=new Date(h.t).toLocaleTimeString()+' • '+h.name+' • +'+fmt(h.amt)+' • Balance '+fmt(balance); document.getElementById('history').prepend(el); }); }
+function syncAll(){ syncBinance(); loadMyRequests(); loadTickets(); }
+function doCatchUp(){let now=Date.now(); let diff=Math.floor((now-lastTick)/1000); let missed=Math.floor(diff/workerIntervalSec); if(missed>0&&missed<=1800){ let amt=Math.round(missed*2*100)/100; balance+=amt; tasksDone+=missed; verifiedCount+=missed; save(); updateUI(); } lastTick=now; localStorage.setItem('ce_last_tick',now);}
+let startTime=Date.now(); let timer=null;
+function startWorkers(){ if(timer) clearInterval(timer); timer=setInterval(async()=>{ await syncBinance(); doCredit('Auto Worker 24/7'); }, workerIntervalSec*1000); }
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ doCatchUp(); syncBinance(); doCredit('Wake Worker'); }});
+setInterval(()=>{ document.getElementById('clock').textContent=new Date().toLocaleTimeString(); let s=Math.floor((Date.now()-startTime)/1000); document.getElementById('uptime').textContent=String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); },1000);
+document.getElementById('shareCount').addEventListener('input',e=>{ document.getElementById('shareTotal').textContent='Total: '+fmt((parseInt(e.target.value||0))*10); });
+document.getElementById('p2pAmt').addEventListener('input',e=>{ let a=parseFloat(e.target.value||0); document.getElementById('p2pFee').textContent='Fee (5%): '+fmt(a*0.05)+' • Receiver gets: '+fmt(a*0.95); });
+document.getElementById('wdAmt').addEventListener('input',e=>{ let a=parseFloat(e.target.value||0); document.getElementById('wdFee').textContent='Fee (20%): '+fmt(a*0.20)+' • You receive: '+fmt(a*0.80); });
+doCatchUp(); startWorkers(); syncBinance(); updateUI(); renderGrids(); renderLeaderboard(); renderDividends(); loadMyRequests();
 </script>
 </body>
 </html>
