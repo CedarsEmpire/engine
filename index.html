@@ -23,7 +23,7 @@ button.action.gold{background:#eab308;color:#000} button.action:disabled{backgro
 .hold{border:1px solid #eee;border-radius:12px;padding:12px;margin-top:10px}
 .row{padding:8px 0;border-bottom:1px solid #eee}
 .walletbox{background:#f8f5ef;padding:14px;border-radius:10px;word-break:break-all;margin-bottom:12px;text-align:center}
-.walletbox img{width:180px;height:180px;background:#fff;padding:8px;border-radius:12px;border:1px solid #eee}
+.walletbox img{width:200px;height:200px;background:#fff;padding:8px;border-radius:12px;border:1px solid #eee}
 .calc{background:#f8f5ef;padding:12px;border-radius:10px;margin:8px 0}
 .calc div{display:flex;justify-content:space-between;padding:3px 0}
 .step{background:#111;color:#fff;display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;margin-bottom:6px}
@@ -32,8 +32,12 @@ button.action.gold{background:#eab308;color:#000} button.action:disabled{backgro
 .avatarWrap{display:flex;gap:12px;align-items:center}
 .lockBox{background:#fff3cd;border:1px solid #ffe69c;padding:12px;border-radius:10px;margin-bottom:10px}
 .okBox{background:#d1e7dd;border:1px solid #a3cfbb;padding:12px;border-radius:10px;margin-bottom:10px}
+.warnBox{background:#f8d7da;border:1px solid #f5c2c7;padding:12px;border-radius:10px;margin-bottom:10px}
 .tree{border-left:3px solid #eab308;padding-left:12px;margin-left:8px} .treeNode{border:1px solid #eee;border-radius:10px;padding:8px;margin:6px 0;background:#fff}
-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px} th{background:#111;color:#fff;padding:10px;text-align:left} td{padding:10px;border-bottom:1px solid #eee} tr{cursor:pointer} tr:hover{background:#fff8e1} tr.selected{background:#fff3cd;border-left:4px solid #eab308}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px} th{background:#111;color:#fff;padding:10px;text-align:left} td{padding:10px;border-bottom:1px solid #eee} tr{cursor:pointer} tr:hover{background:#fff8e1} tr.selected{background:#fff3cd;border-left:5px solid #eab308}
+.countdown{font-weight:800;color:#dc2626} .countdown.safe{color:#16a34a}
+.selectedBanner{background:#111;color:#fff;padding:14px;border-radius:12px;margin:10px 0;text-align:center}
+.selectedBanner b{color:#eab308;font-size:18px}
 </style>
 </head>
 <body>
@@ -51,40 +55,40 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px} th{bac
 </div>
 
 <div id="home" class="tab active">
+<div id="expiryReminder"></div>
 <div class="grid3">
 <div class="card"><div class="muted">My Shares</div><div class="big" id="myShares">0</div><div class="muted" id="myPlan">-</div></div>
 <div class="card"><div class="muted">Total Invested</div><div class="big" id="totalInvested">£0.00</div><div class="muted">All memberships</div></div>
 <div class="card" style="border:2px solid #111"><div class="muted">Balance in £ — All Earnings Merged</div><div class="big" id="balance">£0.00</div><div class="muted" id="balanceBreakdown">Balance + Dividends + Referrals = £0.00</div></div>
 </div>
-<div class="grid3" style="margin-top:14px"><div class="card"><div class="muted">Crypto Balance</div><div class="big" id="usdt">0.000000 USDT</div><div class="muted">Use for Withdraw</div></div><div class="card"><div class="muted">Withdraw Status</div><div class="big" style="font-size:18px" id="withdrawStatusHome">Checking...</div><div class="muted" id="withdrawStatusDetail">Full KYC + Auth required</div></div></div>
+<div class="grid3" style="margin-top:14px"><div class="card"><div class="muted">Crypto Balance</div><div class="big" id="usdt">0.000000 USDT</div><div class="muted">Use for Withdraw</div></div><div class="card"><div class="muted">Withdraw Status</div><div class="big" style="font-size:18px" id="withdrawStatusHome">Checking...</div><div class="muted" id="withdrawStatusDetail">Full KYC + Auth required</div></div><div class="card"><div class="muted">⏳ Nearest Contract Expiry</div><div class="big" style="font-size:18px" id="nearestExpiry">-</div><div class="muted" id="nearestExpiryPlan">No active contract</div></div></div>
 <div class="card" style="margin-top:14px"><div class="avatarWrap"><img id="homeAvatar" class="avatar" src="https://via.placeholder.com/72?text=CE"><div><b><span id="userName">Shareholder</span></b> <span class="badge" id="kycBadge">KYC: PENDING</span><br><span class="muted"><span id="userEmail">-</span> | Code: <b id="myCode">-</b> <button onclick="copyCode()" style="padding:6px 10px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer">Copy</button><br>Country: <b id="homeCountry">-</b></span></div></div></div>
-<div class="card" style="margin-top:14px"><b>Holdings</b><div id="holdingsList">-</div></div>
+<div class="card" style="margin-top:14px"><b>Holdings — Live Countdown to Expiry</b><div class="muted">Sorted by nearest expiry • Updates every second</div><div id="holdingsList">-</div></div>
 <div class="card"><b>Referral Earnings — Breakdown</b><div class="muted">Already added to your Balance in £ above</div><div id="referralList">-</div></div>
 </div>
 
-<!-- DEPOSIT - CLEAN SINGLE FLOW -->
 <div id="depositbuy" class="tab">
-<div class="card"><b>Deposit / Buy Shares — Cedars Plans</b><div class="muted">1.2% Every 24h • 1095 Days • Select a plan below → Pay → Confirm</div>
+<div class="card"><b>Deposit / Buy Shares — Cedars Plans</b><div class="muted">1.2% Every 24h • 1095 Days • Tap a plan → It takes you straight to Wallet + QR</div>
 
-<div style="margin-top:14px"><span class="step">STEP 1 — SELECT YOUR CEDARS PLAN</span>
+<div style="margin-top:14px"><span class="step">STEP 1 — SELECT YOUR CEDARS PLAN — TAP A ROW</span>
 <div style="overflow-x:auto"><table id="cedarsTable">
-<tr><th>Cedars Plan</th><th>Deposit</th><th>Daily 1.2%</th><th>Total 1095 Days</th><th>Profit</th></tr>
-<tr onclick="selectCedarsRow(this,'Cedars Starter',100)"><td><b>Cedars Starter</b></td><td>£100</td><td>£1.20 / day</td><td>£1,314.00</td><td>£1,214.00</td></tr>
-<tr onclick="selectCedarsRow(this,'Cedars Bronze',500)"><td><b>Cedars Bronze</b></td><td>£500</td><td>£6.00 / day</td><td>£6,570.00</td><td>£6,070.00</td></tr>
-<tr onclick="selectCedarsRow(this,'Cedars Silver',1000)"><td><b>Cedars Silver</b></td><td>£1,000</td><td>£12.00 / day</td><td>£13,140.00</td><td>£12,140.00</td></tr>
-<tr onclick="selectCedarsRow(this,'Cedars Gold',5000)"><td><b>Cedars Gold</b></td><td>£5,000</td><td>£60.00 / day</td><td>£65,700.00</td><td>£60,700.00</td></tr>
-<tr onclick="selectCedarsRow(this,'Cedars Platinum',20000)"><td><b>Cedars Platinum</b></td><td>£20,000</td><td>£240.00 / day</td><td>£262,800.00</td><td>£242,800.00</td></tr>
-<tr onclick="selectCedarsRow(this,'Cedars Diamond',100000)"><td><b>Cedars Diamond</b></td><td>£100,000</td><td>£1,200.00 / day</td><td>£1,314,000.00</td><td>£1,214,000.00</td></tr>
+<tr><th>Cedars Plan</th><th>Deposit</th><th>Daily 1.2%</th><th>Total 1095 Days</th><th>Profit</th><th></th></tr>
+<tr onclick="selectCedarsRow(this,'Cedars Starter',100)"><td><b>Cedars Starter</b></td><td>£100</td><td>£1.20 / day</td><td>£1,314.00</td><td>£1,214.00</td><td><b>Select →</b></td></tr>
+<tr onclick="selectCedarsRow(this,'Cedars Bronze',500)"><td><b>Cedars Bronze</b></td><td>£500</td><td>£6.00 / day</td><td>£6,570.00</td><td>£6,070.00</td><td><b>Select →</b></td></tr>
+<tr onclick="selectCedarsRow(this,'Cedars Silver',1000)"><td><b>Cedars Silver</b></td><td>£1,000</td><td>£12.00 / day</td><td>£13,140.00</td><td>£12,140.00</td><td><b>Select →</b></td></tr>
+<tr onclick="selectCedarsRow(this,'Cedars Gold',5000)"><td><b>Cedars Gold</b></td><td>£5,000</td><td>£60.00 / day</td><td>£65,700.00</td><td>£60,700.00</td><td><b>Select →</b></td></tr>
+<tr onclick="selectCedarsRow(this,'Cedars Platinum',20000)"><td><b>Cedars Platinum</b></td><td>£20,000</td><td>£240.00 / day</td><td>£262,800.00</td><td>£242,800.00</td><td><b>Select →</b></td></tr>
+<tr onclick="selectCedarsRow(this,'Cedars Diamond',100000)"><td><b>Cedars Diamond</b></td><td>£100,000</td><td>£1,200.00 / day</td><td>£1,314,000.00</td><td>£1,214,000.00</td><td><b>Select →</b></td></tr>
 </table></div>
-<div class="muted" style="margin-top:6px">Tap a row to select. For custom amount (£100 - £100,000) just type amount below after selecting any plan.</div>
-<div class="calc"><div><span>Selected Plan:</span><b id="dCalcPlan">— Select a plan above —</b></div><div><span>Amount:</span><b id="dCalcAmt">£0</b></div><div><span>Daily Profit:</span><b id="dailyPreview" style="color:#16a34a">£0.00/day</b></div><div><span>Total 1095 Days:</span><b id="totalPreview">£0.00</b></div></div>
+<div class="muted">Custom? Tap any plan, then change amount below (£100 - £100,000).</div>
 </div>
 
-<div id="paySection" style="display:none;margin-top:16px"><span class="step">STEP 2 — PAY — SCAN QR OR COPY WALLET</span>
-<div class="muted" style="margin-bottom:6px">You selected: <b id="payPlanLabel">-</b> — Now send the exact amount to one wallet below.</div>
+<div id="paySection" style="display:none;margin-top:16px">
+<div class="selectedBanner">✅ You Selected<br><b id="payPlanLabel">-</b><br><span id="payAmountLabel2">-</span> — Now pay below 👇</div>
+<span class="step">STEP 2 — PAY — SCAN QR OR COPY WALLET</span>
 <select id="dNetwork" onchange="showDepositWallet()"><option value="TRC20">USDT - Tron (TRC20)</option><option value="BNB">BNB - BNB Smart Chain (BEP20)</option><option value="USDC">USDC - Polygon</option><option value="SOL">SOL - Solana</option></select>
 <div class="walletbox"><img id="dQR" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN"><br><b id="dWalletLabel">USDT - Tron (TRC20)</b><br><b id="dWalletAddr">TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN</b><br><button class="action gold" onclick="copyDepositWallet()">Copy Wallet Address</button><div class="muted" id="dWalletNote">Only send Tron (TRC20) USDT to this address.</div></div>
-<div class="calc"><div><span>Network:</span><b id="dCalcNet">TRC20</b></div><div><span>Send Exactly:</span><b id="payAmountLabel">£0</b></div></div>
+<div class="calc"><div><span>Plan:</span><b id="dCalcPlan">-</b></div><div><span>Network:</span><b id="dCalcNet">TRC20</b></div><div><span>Send Exactly:</span><b id="payAmountLabel">£0</b></div><div><span>Daily Profit:</span><b id="dailyPreview" style="color:#16a34a">£0.00/day</b></div><div><span>Total 1095 Days:</span><b id="totalPreview">£0.00</b></div></div>
 </div>
 
 <div id="confirmSection" style="display:none;margin-top:14px"><span class="step">STEP 3 — CONFIRM DEPOSIT</span>
@@ -96,7 +100,7 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px} th{bac
 
 </div>
 <div class="card" style="margin-top:12px"><b>My Deposits</b><div style="overflow-x:auto"><table><tr><th>Plan</th><th>Network</th><th>Amount</th><th>Status</th><th>TX</th></tr><tbody id="depositTableBody"><tr><td colspan="5">-</td></tr></tbody></table></div></div>
-<div class="card" style="margin-top:12px"><b>My Memberships</b><div id="membershipList">-</div></div>
+<div class="card" style="margin-top:12px"><b>My Memberships — With Countdown</b><div id="membershipList">-</div></div>
 </div>
 
 <div id="profile" class="tab">
@@ -168,8 +172,11 @@ function filterCountries(){buildCountryLists(document.getElementById('fCountrySe
 function onCountryChange(){let sel=document.getElementById('fCountry'); let opt=sel.options[sel.selectedIndex]; if(!opt||!opt.dataset.code) return; document.getElementById('fCountryCode').value=opt.dataset.code;}
 buildCountryLists('');
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let currentUser=null, myProfile=null, selectedPlan="", mergedBalance=0, pendingAvatarFile=null, pendingAvatarPreview="";
+let currentUser=null, myProfile=null, selectedPlan="", selectedAmount=0, mergedBalance=0, pendingAvatarFile=null, pendingAvatarPreview="", allMemberships=[];
 function mergedBal(p){return Number(p.balance_gbp||0)+Number(p.dividends_received||0)+Number(p.referral_earnings||0);}
+function formatCountdown(expiry){ if(!expiry) return 'No expiry date'; let diff=new Date(expiry)-new Date(); if(diff<=0) return 'EXPIRED'; let d=Math.floor(diff/86400000); let h=Math.floor(diff%86400000/3600000); let m=Math.floor(diff%3600000/60000); let s=Math.floor(diff%60000/1000); return `${d}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`; }
+function renderCountdowns(){ if(!allMemberships.length) return; let actives=allMemberships.filter(m=>m.status=='ACTIVE'&&m.expiry).sort((a,b)=>new Date(a.expiry)-new Date(b.expiry)); if(actives.length){ let n=actives[0]; let cd=formatCountdown(n.expiry); document.getElementById('nearestExpiry').innerText=cd; document.getElementById('nearestExpiryPlan').innerText=n.plan+' • Expires '+new Date(n.expiry).toLocaleDateString(); let days=(new Date(n.expiry)-new Date())/86400000; let rem=document.getElementById('expiryReminder'); if(days<=30){ rem.innerHTML=`<div class="warnBox">⏳ <b>Contract Reminder:</b> Your <b>${n.plan}</b> expires in <b>${cd}</b> (on ${new Date(n.expiry).toLocaleDateString()}). Renew before expiry to keep earning 1.2% daily. <button onclick="showTab('depositbuy',document.querySelectorAll('.tabs button')[1])" style="background:#111;color:#fff;border:0;padding:8px 14px;border-radius:20px;cursor:pointer">Renew Now →</button></div>`; } else { rem.innerHTML=`<div class="okBox">✅ Contracts healthy — Nearest expiry: <b>${n.plan}</b> in ${cd}</div>`; } } document.querySelectorAll('.liveCountdown').forEach(el=>{ let exp=el.dataset.expiry; if(exp) el.innerText=formatCountdown(exp); }); }
+setInterval(renderCountdowns,1000);
 function canWithdraw(){let missing=[]; if(!currentUser) missing.push('Login'); if(currentUser&&!currentUser.email_confirmed_at) missing.push('Verify Email'); if(!myProfile) missing.push('Complete Profile'); else{ if(!myProfile.full_name) missing.push('Full Name'); if(!myProfile.country) missing.push('Country'); if(!myProfile.phone) missing.push('Phone + Country Code'); if(!myProfile.address) missing.push('Address'); if(!myProfile.avatar_url&&!pendingAvatarPreview) missing.push('Profile Photo'); if(!myProfile.profile_complete) missing.push('Save Profile'); if(!['APPROVED','VERIFIED','APPROVED_KYC'].includes(String(myProfile.kyc||'').toUpperCase())) missing.push('KYC APPROVED by Admin (currently: '+(myProfile.kyc||'PENDING')+')'); } return missing;}
 function renderWithdrawGate(){let missing=canWithdraw(); let gate=document.getElementById('withdrawGate'); let btn=document.getElementById('withdrawBtn'); if(missing.length===0){gate.innerHTML=`<div class="okBox">✅ <b>Withdraw Unlocked</b> — Full KYC + Full Authentication complete.</div>`; if(btn) btn.disabled=false; document.getElementById('withdrawStatusHome').innerText='✅ UNLOCKED'; document.getElementById('withdrawStatusDetail').innerText='Ready to withdraw';} else{gate.innerHTML=`<div class="lockBox">🔒 <b>Withdraw Locked</b><br>Complete to unlock:<br>• ${missing.join('<br>• ')}</div>`; if(btn) btn.disabled=true; document.getElementById('withdrawStatusHome').innerText='🔒 LOCKED'; document.getElementById('withdrawStatusDetail').innerText=missing.join(', ');} let list=document.getElementById('authChecklist'); if(list){list.innerHTML=missing.length===0?`<div class="okBox">✅ All checks passed</div>`:`<div class="lockBox"><b>Missing for Withdraw:</b><br>• ${missing.join('<br>• ')}</div>`;}}
 function showTab(id,btn){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
@@ -177,11 +184,11 @@ function copyCode(){navigator.clipboard.writeText(document.getElementById('myCod
 function copyDepositWallet(){let net=document.getElementById('dNetwork').value; navigator.clipboard.writeText(WALLETS[net]); alert('Wallet Copied: '+WALLETS[net])}
 function showDepositWallet(){let net=document.getElementById('dNetwork').value; let labels={TRC20:'USDT - Tron (TRC20)',BNB:'BNB - BNB Smart Chain (BEP20)',USDC:'USDC - Polygon',SOL:'SOL - Solana'}; document.getElementById('dWalletLabel').innerText=labels[net]; document.getElementById('dWalletAddr').innerText=WALLETS[net]; document.getElementById('dWalletNote').innerText=WALLET_NOTES[net]; document.getElementById('dQR').src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(WALLETS[net]); document.getElementById('dCalcNet').innerText=net; calcDeposit();}
 function previewPhoto(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=()=>{pendingAvatarPreview=r.result; document.getElementById('profileAvatar').src=r.result; document.getElementById('homeAvatar').src=r.result; pendingAvatarFile=f;}; r.readAsDataURL(f);}
-function selectCedarsRow(row,plan,amount){document.querySelectorAll('#cedarsTable tr').forEach(r=>r.classList.remove('selected')); row.classList.add('selected'); selectedPlan=plan; document.getElementById('mAmount').value=amount; document.getElementById('payPlanLabel').innerText=plan+' — £'+amount; document.getElementById('payAmountLabel').innerText='£'+amount; document.getElementById('paySection').style.display='block'; document.getElementById('confirmSection').style.display='block'; showDepositWallet(); calcDeposit(); document.getElementById('paySection').scrollIntoView({behavior:'smooth',block:'start'});}
+function selectCedarsRow(row,plan,amount){document.querySelectorAll('#cedarsTable tr').forEach(r=>r.classList.remove('selected')); row.classList.add('selected'); selectedPlan=plan; selectedAmount=amount; document.getElementById('mAmount').value=amount; document.getElementById('payPlanLabel').innerText=plan+' — £'+amount.toLocaleString(); document.getElementById('payAmountLabel2').innerText='Send £'+amount.toLocaleString()+' to the wallet below'; document.getElementById('payAmountLabel').innerText='£'+amount; document.getElementById('paySection').style.display='block'; document.getElementById('confirmSection').style.display='block'; showDepositWallet(); calcDeposit(); setTimeout(()=>{ document.getElementById('paySection').scrollIntoView({behavior:'smooth',block:'start'}); },100);}
 function calcExchange(){let amt=parseFloat(document.getElementById('exAmount').value)||0; let to=document.getElementById('exTo').value; let rate=EX_RATES[to]||1; let rec=amt*rate; document.getElementById('exCalcPay').innerText='£'+amt.toFixed(2); document.getElementById('exCalcRate').innerText='1 £ = '+rate+' '+to; document.getElementById('exCalcReceive').innerText=rec.toFixed(6)+' '+to; document.getElementById('exCalcAfter').innerText='£'+Math.max(0,mergedBalance-amt).toFixed(2); document.getElementById('exCalcCryptoAfter').innerText=(Number(myProfile?.crypto_usdt||0)+rec).toFixed(6)+' '+to;}
 function calcWithdraw(){let amt=parseFloat(document.getElementById('wAmount').value)||0; let fee=amt*0.20; let rec=amt-fee; document.getElementById('wCalcAmt').innerText=amt.toFixed(2)+' USDT'; document.getElementById('wCalcFee').innerText='- '+fee.toFixed(2)+' USDT'; document.getElementById('wCalcReceive').innerText=rec.toFixed(2)+' USDT';}
 function calcP2P(){let amt=parseFloat(document.getElementById('p2pAmount').value)||0; let fee=amt*0.05; let rec=amt-fee; document.getElementById('pCalcAmt').innerText='£'+amt.toFixed(2); document.getElementById('pCalcFee').innerText='- £'+fee.toFixed(2); document.getElementById('pCalcReceive').innerText='£'+rec.toFixed(2);}
-function calcDeposit(){let amt=parseFloat(document.getElementById('mAmount').value)||0; if(amt>=100&&amt<500) selectedPlan='Cedars Starter'; else if(amt>=500&&amt<1000) selectedPlan='Cedars Bronze'; else if(amt>=1000&&amt<5000) selectedPlan='Cedars Silver'; else if(amt>=5000&&amt<20000) selectedPlan='Cedars Gold'; else if(amt>=20000&&amt<100000) selectedPlan='Cedars Platinum'; else if(amt>=100000) selectedPlan='Cedars Diamond'; else if(amt>0) selectedPlan='Cedars Custom'; document.getElementById('dCalcAmt').innerText='£'+amt; document.getElementById('dCalcPlan').innerText=selectedPlan||'— Select a plan above —'; document.getElementById('payAmountLabel').innerText='£'+amt; document.getElementById('payPlanLabel').innerText=selectedPlan+' — £'+amt; updateDailyPreview();}
+function calcDeposit(){let amt=parseFloat(document.getElementById('mAmount').value)||0; if(amt>0){ if(amt>=100&&amt<500) selectedPlan='Cedars Starter'; else if(amt>=500&&amt<1000) selectedPlan='Cedars Bronze'; else if(amt>=1000&&amt<5000) selectedPlan='Cedars Silver'; else if(amt>=5000&&amt<20000) selectedPlan='Cedars Gold'; else if(amt>=20000&&amt<100000) selectedPlan='Cedars Platinum'; else if(amt>=100000) selectedPlan='Cedars Diamond'; } document.getElementById('dCalcPlan').innerText=selectedPlan||'-'; document.getElementById('payAmountLabel').innerText='£'+amt; if(selectedPlan) document.getElementById('payPlanLabel').innerText=selectedPlan+' — £'+amt.toLocaleString(); updateDailyPreview();}
 function updateDailyPreview(){let amt=parseFloat(document.getElementById('mAmount').value)||0; document.getElementById('dailyPreview').innerText='£'+(amt*0.012).toFixed(2)+'/day'; document.getElementById('totalPreview').innerText='£'+(amt*0.012*1095).toFixed(2);}
 async function loadShareholder(){
  const {data:{user}}=await supabaseClient.auth.getUser();
@@ -203,13 +210,14 @@ async function loadShareholder(){
   document.getElementById('fAddress').value=profile.address||''; document.getElementById('kycBadge').innerText='KYC: '+profile.kyc; document.getElementById('kycText').innerText=profile.kyc; document.getElementById('profileComplete').innerText=profile.profile_complete?'Yes':'No'; document.getElementById('syncStatus').innerText='SYNCED ✓';}
  renderWithdrawGate(); calcExchange();
  let {data:memberships}=await supabaseClient.from('memberships').select('*').eq('owner_id',user.id).order('created_at',{ascending:false});
- if(memberships){document.getElementById('myShares').innerText=memberships.filter(m=>m.status=='ACTIVE').length; document.getElementById('myPlan').innerText=memberships.length?memberships[0].plan+' - '+memberships[0].status:'-'; document.getElementById('holdingsList').innerHTML=memberships.map(m=>{let days='-'; if(m.status=='ACTIVE'&&m.expiry){days=Math.max(0,Math.ceil((new Date(m.expiry)-new Date())/86400000))+' days left'} return `<div class="hold"><b>${m.plan}</b> - £${m.amount} - <span class="badge">${m.status}</span><br><span class="muted">Daily: £${m.daily_amount} | Expiry: ${m.expiry?new Date(m.expiry).toLocaleDateString():'-'} | ${days}</span></div>`}).join('')||'-'; document.getElementById('membershipList').innerHTML=memberships.map(m=>`<div class="row"><b>${m.plan}</b> £${m.amount} - ${m.status}</div>`).join('')||'-';}
+ allMemberships=memberships||[];
+ if(memberships){let sorted=[...memberships].sort((a,b)=>{ if(!a.expiry) return 1; if(!b.expiry) return -1; return new Date(a.expiry)-new Date(b.expiry); }); document.getElementById('myShares').innerText=memberships.filter(m=>m.status=='ACTIVE').length; document.getElementById('myPlan').innerText=memberships.length?memberships[0].plan+' - '+memberships[0].status:'-'; document.getElementById('holdingsList').innerHTML=sorted.map(m=>{let isSoon=m.expiry&&((new Date(m.expiry)-new Date())/86400000)<=30; return `<div class="hold" style="${isSoon?'border:2px solid #dc2626':''}"><b>${m.plan}</b> - £${m.amount} - <span class="badge">${m.status}</span><br><span class="muted">Daily: £${m.daily_amount} | Expiry: ${m.expiry?new Date(m.expiry).toLocaleDateString():'-'}</span><br><span class="countdown ${isSoon?'':'safe'}">⏳ <span class="liveCountdown" data-expiry="${m.expiry||''}">${formatCountdown(m.expiry)}</span> left</span>${isSoon?'<br><span class="muted" style="color:#dc2626">⚠️ Expiring soon — Renew in Deposit tab</span>':''}</div>`}).join('')||'-'; document.getElementById('membershipList').innerHTML=memberships.map(m=>`<div class="row"><b>${m.plan}</b> £${m.amount} - ${m.status} — ⏳ <span class="liveCountdown" data-expiry="${m.expiry||''}">${formatCountdown(m.expiry)}</span></div>`).join('')||'-'; renderCountdowns();}
  let {data:team}=await supabaseClient.from('team_tree_3gen').select('*').eq('root_owner',user.id);
  if(team){let g1=team.filter(t=>t.generation==1),g2=team.filter(t=>t.generation==2),g3=team.filter(t=>t.generation==3); document.getElementById('teamStats').innerHTML=`Gen1: <b>${g1.length}</b> | Gen2: <b>${g2.length}</b> | Gen3: <b>${g3.length}</b> | Total: <b>${team.length}</b>`; let treeHtml=`<div class="treeNode"><b>👤 YOU — ${myProfile?myProfile.full_name:''} (${myProfile?myProfile.referral_code:''})</b></div><div class="tree">`; treeHtml+=`<b>Gen 1 — Direct (${g1.length})</b>`+g1.map(t=>`<div class="treeNode">👤 ${t.full_name} — ${t.referral_code} — ${t.country||''}</div>`).join(''); treeHtml+=`<b>Gen 2 (${g2.length})</b>`+g2.map(t=>`<div class="treeNode">👤 ${t.full_name} — ${t.referral_code}</div>`).join(''); treeHtml+=`<b>Gen 3 (${g3.length})</b>`+g3.map(t=>`<div class="treeNode">👤 ${t.full_name} — ${t.referral_code}</div>`).join('')+`</div>`; document.getElementById('teamTree').innerHTML=treeHtml; document.getElementById('teamList').innerHTML=team.map(t=>`<div class="row">Gen ${t.generation} - <b>${t.full_name}</b> - ${t.referral_code}</div>`).join('')||'-';}
  let {data:refs}=await supabaseClient.from('referrals').select('*').eq('owner_id',user.id).order('created_at',{ascending:false});
  if(refs){document.getElementById('referralList').innerHTML=refs.map(r=>`<div class="row">Gen ${r.generation} - <b>${r.downline_name}</b> £${r.downline_deposit} = <b>£${r.commission}</b></div>`).join('')||'-';}
  let {data:deps}=await supabaseClient.from('deposits').select('*').eq('owner_id',user.id).order('created_at',{ascending:false});
- if(deps){document.getElementById('depositTableBody').innerHTML=deps.map(d=>`<tr><td>${d.plan||d.membership_plan||'Cedars Plan'}</td><td>${d.network||'-'}</td><td>£${d.amount}</td><td>${d.status}</td><td>${(d.tx_hash||'').slice(0,12)}...</td></tr>`).join('')||'<tr><td colspan="5">No deposits yet</td></tr>';}
+ if(deps){document.getElementById('depositTableBody').innerHTML=deps.map(d=>`<tr><td>${d.plan||'Cedars Plan'}</td><td>${d.network||'-'}</td><td>£${d.amount}</td><td>${d.status}</td><td>${(d.tx_hash||'').slice(0,12)}...</td></tr>`).join('')||'<tr><td colspan="5">No deposits yet</td></tr>';}
  let {data:exchs}=await supabaseClient.from('exchanges').select('*').eq('owner_id',user.id).order('created_at',{ascending:false});
  if(exchs){document.getElementById('exchangeTableBody').innerHTML=exchs.map(e=>`<tr><td>${new Date(e.created_at).toLocaleDateString()}</td><td>£${e.amount_gbp}</td><td>${e.to_currency}</td><td>${e.rate}</td><td>${e.receive_amount} ${e.to_currency}</td><td>${e.status}</td></tr>`).join('')||'<tr><td colspan="6">No exchanges yet</td></tr>';}
  let {data:wds}=await supabaseClient.from('withdraws').select('*').eq('owner_id',user.id).order('created_at',{ascending:false});
@@ -231,7 +239,7 @@ async function saveProfile(){
 async function submitDepositAndBuy(){
  if(!myProfile) return alert('Save Profile first');
  let amount=parseFloat(document.getElementById('mAmount').value)||0;
- if(!selectedPlan) return alert('Select a Cedars Plan from the table at the top first');
+ if(!selectedPlan) return alert('Select a Cedars Plan from the table at the top first — tap a row');
  if(amount<100||amount>100000) return alert('Amount must be £100 - £100,000');
  let net=document.getElementById('dNetwork').value; let tx=document.getElementById('mTx').value.trim();
  if(!tx) return alert('Enter TX Hash after sending');
