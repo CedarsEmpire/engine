@@ -17,7 +17,7 @@ header b{font-size:20px} header small{color:#777;font-size:11px;letter-spacing:1
 .pill{background:#111;color:#fff;font-size:10px;padding:3px 8px;border-radius:12px}
 input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0;font-size:14px}
 button.action{width:100%;padding:13px;border:0;border-radius:10px;background:#111;color:#fff;font-weight:bold;cursor:pointer;margin-top:8px}
-button.action.gold{background:#eab308;color:#000}
+button.action.gold{background:#eab308;color:#000} button.action:disabled{background:#ccc;cursor:not-allowed}
 .tab{display:none} .tab.active{display:block}
 .badge{padding:4px 9px;border-radius:20px;font-size:11px;background:#eee}
 .hold{border:1px solid #eee;border-radius:12px;padding:12px;margin-top:10px}
@@ -31,6 +31,12 @@ button.action.gold{background:#eab308;color:#000}
 .calc{background:#f8f5ef;padding:12px;border-radius:10px;margin:8px 0}
 .calc div{display:flex;justify-content:space-between;padding:3px 0}
 .step{background:#111;color:#fff;display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;margin-bottom:6px}
+.phoneRow{display:flex;gap:8px} .phoneRow select{width:150px;flex-shrink:0}
+.avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;background:#eee;border:2px solid #eab308}
+.avatarWrap{display:flex;gap:12px;align-items:center}
+.lockBox{background:#fff3cd;border:1px solid #ffe69c;padding:12px;border-radius:10px;margin-bottom:10px}
+.okBox{background:#d1e7dd;border:1px solid #a3cfbb;padding:12px;border-radius:10px;margin-bottom:10px}
+.tree{border-left:3px solid #eab308;padding-left:12px;margin-left:8px} .treeNode{border:1px solid #eee;border-radius:10px;padding:8px;margin:6px 0;background:#fff}
 </style>
 </head>
 <body>
@@ -44,7 +50,7 @@ button.action.gold{background:#eab308;color:#000}
 <button onclick="showTab('withdraw',this)">Withdraw (20%)</button>
 <button onclick="showTab('support',this)">Support</button>
 <button onclick="showTab('p2p',this)">P2P (5%)</button>
-<button onclick="showTab('team',this)">My Team</button>
+<button onclick="showTab('team',this)">My Team / Network Tree</button>
 </div>
 
 <div id="home" class="tab active">
@@ -55,8 +61,9 @@ button.action.gold{background:#eab308;color:#000}
 </div>
 <div class="grid3" style="margin-top:14px">
 <div class="card"><div class="muted">Crypto Balance</div><div class="big" id="usdt">0.000000 USDT</div><div class="muted">Use for Withdraw</div></div>
+<div class="card"><div class="muted">Withdraw Status</div><div class="big" style="font-size:18px" id="withdrawStatusHome">Checking...</div><div class="muted" id="withdrawStatusDetail">Full KYC + Auth required</div></div>
 </div>
-<div class="card" style="margin-top:14px"><b><span id="userName">Shareholder</span></b> <span class="badge" id="kycBadge">KYC: PENDING</span><br><span class="muted"><span id="userEmail">-</span> | Code: <b id="myCode">-</b> <button onclick="copyCode()" style="padding:6px 10px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer">Copy</button></span></div>
+<div class="card" style="margin-top:14px"><div class="avatarWrap"><img id="homeAvatar" class="avatar" src="https://via.placeholder.com/72?text=CE"><div><b><span id="userName">Shareholder</span></b> <span class="badge" id="kycBadge">KYC: PENDING</span><br><span class="muted"><span id="userEmail">-</span> | Code: <b id="myCode">-</b> <button onclick="copyCode()" style="padding:6px 10px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer">Copy</button><br>Country: <b id="homeCountry">-</b></span></div></div></div>
 <div class="card" style="margin-top:14px"><b>Holdings</b><div id="holdingsList">-</div></div>
 <div class="card"><b>Referral Earnings — Breakdown</b><div class="muted">Already added to your Balance in £ above</div><div id="referralList">-</div></div>
 </div>
@@ -103,27 +110,36 @@ button.action.gold{background:#eab308;color:#000}
 </div>
 
 <div id="profile" class="tab">
-<div class="card"><b>Profile / KYC</b>
-<input id="fName" placeholder="Full Name"><input id="fPhone" placeholder="Phone"><input id="fAddress" placeholder="Address"><input id="fRefBy" placeholder="Referred By Code (optional)">
+<div class="card"><b>Profile / KYC — Global — Full Authentication</b>
+<div class="avatarWrap"><img id="profileAvatar" class="avatar" src="https://via.placeholder.com/72?text=CE"><div><input type="file" id="fPhoto" accept="image/*" onchange="previewPhoto(event)"><div class="muted">Profile Photo — Required for Withdraw</div></div></div>
+<input id="fName" placeholder="Full Name">
+<label class="muted">Country — Search & Select</label>
+<input id="fCountrySearch" placeholder="🔍 Search Country... e.g. Uganda, Nigeria, UK, USA" oninput="filterCountries()">
+<select id="fCountry" onchange="onCountryChange()"></select>
+<label class="muted">Phone — Country Code + Number</label>
+<div class="phoneRow"><select id="fCountryCode"></select><input id="fPhone" placeholder="Phone Number without +code e.g. 777123456"></div>
+<input id="fAddress" placeholder="Address / City">
+<input id="fRefBy" placeholder="Referred By Code (optional)">
 <button class="action gold" onclick="saveProfile()">Save Profile</button>
-<div class="muted" style="margin-top:8px">KYC: <b id="kycText">PENDING</b> | Complete: <span id="profileComplete">No</span></div></div>
+<div class="muted" style="margin-top:8px">KYC: <b id="kycText">PENDING</b> | Complete: <span id="profileComplete">No</span> | Country: <b id="profileCountry">-</b> | Email Verified: <b id="emailVerified">No</b></div>
+<div id="authChecklist" style="margin-top:10px"></div></div>
 </div>
 
 <div id="exchange" class="tab">
 <div class="card"><b>Exchanger £ → Crypto</b>
 <div class="muted">Balance in £ (All Earnings): <b id="exBal">£0.00</b> | USDT: <b id="exUsdt">0</b></div>
 <input id="exAmount" type="number" placeholder="Amount £">
-<button class="action" onclick="exchangeToCrypto()">Exchange Now</button>
-<div class="muted" style="margin-top:6px">Exchanging moves money from your merged Balance in £ to Crypto Balance.</div></div>
+<button class="action" onclick="exchangeToCrypto()">Exchange Now</button></div>
 </div>
 
 <div id="withdraw" class="tab">
-<div class="card"><b>Withdraw (20%)</b>
+<div class="card"><b>Withdraw (20%) — Full KYC + Full Authentication Required</b>
+<div id="withdrawGate"></div>
 <div class="muted">Crypto Balance: <b id="wBal">0 USDT</b></div>
 <input id="wAmount" type="number" placeholder="Amount USDT" oninput="calcWithdraw()">
 <div class="calc"><div><span>Amount:</span><b id="wCalcAmt">0 USDT</b></div><div><span>Fee 20%:</span><b id="wCalcFee" style="color:#dc2626">- 0 USDT</b></div><div><span>You Receive:</span><b id="wCalcReceive" style="color:#16a34a">0 USDT</b></div></div>
 <input id="wWallet" placeholder="Your USDT Wallet (TRC20)">
-<button class="action gold" onclick="requestWithdraw()">Request Withdraw</button><div id="withdrawList" style="margin-top:12px"></div></div>
+<button class="action gold" id="withdrawBtn" onclick="requestWithdraw()">Request Withdraw</button><div id="withdrawList" style="margin-top:12px"></div></div>
 </div>
 
 <div id="support" class="tab">
@@ -139,28 +155,63 @@ button.action.gold{background:#eab308;color:#000}
 </div>
 
 <div id="team" class="tab">
-<div class="card"><b>My Team</b><div id="teamStats">-</div><div id="teamList"></div></div>
+<div class="card"><b>My Team / Network Tree</b><div class="muted">Your referral code builds your tree. Every person who joins with your code = Gen 1. Their referrals = Gen 2, etc.</div><div id="teamStats" style="margin-top:8px">-</div><div id="teamTree" style="margin-top:10px"></div><div id="teamList"></div></div>
 </div>
 
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL="https://ipyvewpjtpgfuqfwizlr.supabase.co";
-const SUPABASE_KEY="sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj";
+const SUPABASE_URL="YOUR_SUPABASE_URL";
+const SUPABASE_KEY="YOUR_SUPABASE_PUBLISHABLE_KEY";
 const ADMIN_WALLET="TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN";
 const BNB_WALLET="0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B";
 const USDC_WALLET="0x6DB27eE3ccB9c80990c45C7d80e98D08a8995e49";
 const SOL_WALLET="4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8";
 const WALLETS={TRC20:ADMIN_WALLET,BNB:BNB_WALLET,USDC:USDC_WALLET,SOL:SOL_WALLET};
-const WALLET_NOTES={TRC20:'Only send Tron (TRC20) USDT to this address.',BNB:'Only send BNB Smart Chain assets to this address.',USDC:'Only send USDC using Polygon network to this address. Any other tokens will be lost.',SOL:'Only send SOL using the Solana network to this address. Any other tokens will be lost.'};
+const WALLET_NOTES={TRC20:'Only send Tron (TRC20) USDT to this address.',BNB:'Only send BNB Smart Chain assets to this address.',USDC:'Only send USDC using Polygon network to this address.',SOL:'Only send SOL using the Solana network to this address.'};
+const COUNTRIES=[["Afghanistan","+93"],["Albania","+355"],["Algeria","+213"],["Andorra","+376"],["Angola","+244"],["Argentina","+54"],["Armenia","+374"],["Australia","+61"],["Austria","+43"],["Azerbaijan","+994"],["Bahamas","+1242"],["Bahrain","+973"],["Bangladesh","+880"],["Barbados","+1246"],["Belarus","+375"],["Belgium","+32"],["Belize","+501"],["Benin","+229"],["Bhutan","+975"],["Bolivia","+591"],["Bosnia","+387"],["Botswana","+267"],["Brazil","+55"],["Brunei","+673"],["Bulgaria","+359"],["Burkina Faso","+226"],["Burundi","+257"],["Cambodia","+855"],["Cameroon","+237"],["Canada","+1"],["Cape Verde","+238"],["Central African Republic","+236"],["Chad","+235"],["Chile","+56"],["China","+86"],["Colombia","+57"],["Comoros","+269"],["Congo","+242"],["Congo DR","+243"],["Costa Rica","+506"],["Croatia","+385"],["Cuba","+53"],["Cyprus","+357"],["Czech Republic","+420"],["Denmark","+45"],["Djibouti","+253"],["Dominica","+1767"],["Dominican Republic","+1809"],["Ecuador","+593"],["Egypt","+20"],["El Salvador","+503"],["Equatorial Guinea","+240"],["Eritrea","+291"],["Estonia","+372"],["Eswatini","+268"],["Ethiopia","+251"],["Fiji","+679"],["Finland","+358"],["France","+33"],["Gabon","+241"],["Gambia","+220"],["Georgia","+995"],["Germany","+49"],["Ghana","+233"],["Greece","+30"],["Grenada","+1473"],["Guatemala","+502"],["Guinea","+224"],["Guinea-Bissau","+245"],["Guyana","+592"],["Haiti","+509"],["Honduras","+504"],["Hong Kong","+852"],["Hungary","+36"],["Iceland","+354"],["India","+91"],["Indonesia","+62"],["Iran","+98"],["Iraq","+964"],["Ireland","+353"],["Israel","+972"],["Italy","+39"],["Ivory Coast","+225"],["Jamaica","+1876"],["Japan","+81"],["Jordan","+962"],["Kazakhstan","+7"],["Kenya","+254"],["Kiribati","+686"],["Kuwait","+965"],["Kyrgyzstan","+996"],["Laos","+856"],["Latvia","+371"],["Lebanon","+961"],["Lesotho","+266"],["Liberia","+231"],["Libya","+218"],["Liechtenstein","+423"],["Lithuania","+370"],["Luxembourg","+352"],["Madagascar","+261"],["Malawi","+265"],["Malaysia","+60"],["Maldives","+960"],["Mali","+223"],["Malta","+356"],["Mauritania","+222"],["Mauritius","+230"],["Mexico","+52"],["Moldova","+373"],["Monaco","+377"],["Mongolia","+976"],["Montenegro","+382"],["Morocco","+212"],["Mozambique","+258"],["Myanmar","+95"],["Namibia","+264"],["Nepal","+977"],["Netherlands","+31"],["New Zealand","+64"],["Nicaragua","+505"],["Niger","+227"],["Nigeria","+234"],["North Korea","+850"],["North Macedonia","+389"],["Norway","+47"],["Oman","+968"],["Pakistan","+92"],["Palestine","+970"],["Panama","+507"],["Papua New Guinea","+675"],["Paraguay","+595"],["Peru","+51"],["Philippines","+63"],["Poland","+48"],["Portugal","+351"],["Qatar","+974"],["Romania","+40"],["Russia","+7"],["Rwanda","+250"],["Saint Lucia","+1758"],["Samoa","+685"],["San Marino","+378"],["Saudi Arabia","+966"],["Senegal","+221"],["Serbia","+381"],["Seychelles","+248"],["Sierra Leone","+232"],["Singapore","+65"],["Slovakia","+421"],["Slovenia","+386"],["Solomon Islands","+682"],["Somalia","+252"],["South Africa","+27"],["South Korea","+82"],["South Sudan","+211"],["Spain","+34"],["Sri Lanka","+94"],["Sudan","+249"],["Suriname","+597"],["Sweden","+46"],["Switzerland","+41"],["Syria","+963"],["Taiwan","+886"],["Tajikistan","+992"],["Tanzania","+255"],["Thailand","+66"],["Togo","+228"],["Tonga","+676"],["Trinidad and Tobago","+1868"],["Tunisia","+216"],["Turkey","+90"],["Turkmenistan","+993"],["Uganda","+256"],["Ukraine","+380"],["United Arab Emirates","+971"],["United Kingdom","+44"],["United States","+1"],["Uruguay","+598"],["Uzbekistan","+998"],["Vanuatu","+678"],["Vatican","+379"],["Venezuela","+58"],["Vietnam","+84"],["Yemen","+967"],["Zambia","+260"],["Zimbabwe","+263"]];
+function buildCountryLists(filter){
+  let list=COUNTRIES; if(filter){let f=filter.toLowerCase(); list=COUNTRIES.filter(c=>c[0].toLowerCase().includes(f)||c[1].includes(f));}
+  let countrySel=document.getElementById('fCountry'); let codeSel=document.getElementById('fCountryCode');
+  let cur=countrySel.value; countrySel.innerHTML=list.map(c=>`<option value="${c[0]}" data-code="${c[1]}">${c[0]} (${c[1]})</option>`).join('')||'<option>No match</option>';
+  if(codeSel.options.length===0){ codeSel.innerHTML=COUNTRIES.map(c=>`<option value="${c[1]}">${c[0]} (${c[1]})</option>`).join(''); }
+  if(cur && list.some(c=>c[0]==cur)) countrySel.value=cur;
+}
+function filterCountries(){ buildCountryLists(document.getElementById('fCountrySearch').value); onCountryChange(); }
+function onCountryChange(){ let sel=document.getElementById('fCountry'); let opt=sel.options[sel.selectedIndex]; if(!opt||!opt.dataset.code) return; document.getElementById('fCountryCode').value=opt.dataset.code; }
+buildCountryLists('');
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let currentUser=null, myProfile=null, selectedPlan="Starter", mergedBalance=0;
+let currentUser=null, myProfile=null, selectedPlan="Starter", mergedBalance=0, pendingAvatarFile=null, pendingAvatarPreview="";
 function mergedBal(p){return Number(p.balance_gbp||0)+Number(p.dividends_received||0)+Number(p.referral_earnings||0);}
+function canWithdraw(){
+  let missing=[];
+  if(!currentUser) missing.push('Login');
+  if(currentUser && !currentUser.email_confirmed_at) missing.push('Verify Email');
+  if(!myProfile) missing.push('Complete Profile');
+  else{
+    if(!myProfile.full_name) missing.push('Full Name');
+    if(!myProfile.country) missing.push('Country');
+    if(!myProfile.phone) missing.push('Phone + Country Code');
+    if(!myProfile.address) missing.push('Address');
+    if(!myProfile.avatar_url && !pendingAvatarPreview) missing.push('Profile Photo');
+    if(!myProfile.profile_complete) missing.push('Save Profile / Mark Complete');
+    if(!['APPROVED','VERIFIED','APPROVED_KYC'].includes(String(myProfile.kyc||'').toUpperCase())) missing.push('KYC APPROVED by Admin (currently: '+(myProfile.kyc||'PENDING')+')');
+  }
+  return missing;
+}
+function renderWithdrawGate(){
+  let missing=canWithdraw();
+  let gate=document.getElementById('withdrawGate'); let btn=document.getElementById('withdrawBtn');
+  if(missing.length===0){ gate.innerHTML=`<div class="okBox">✅ <b>Withdraw Unlocked</b> — Full KYC + Full Authentication complete.</div>`; if(btn) btn.disabled=false; document.getElementById('withdrawStatusHome').innerText='✅ UNLOCKED'; document.getElementById('withdrawStatusDetail').innerText='Ready to withdraw'; }
+  else{ gate.innerHTML=`<div class="lockBox">🔒 <b>Withdraw Locked</b><br>Complete to unlock:<br>• ${missing.join('<br>• ')}</div>`; if(btn) btn.disabled=true; document.getElementById('withdrawStatusHome').innerText='🔒 LOCKED'; document.getElementById('withdrawStatusDetail').innerText=missing.join(', '); }
+  let list=document.getElementById('authChecklist'); if(list){ list.innerHTML=missing.length===0?`<div class="okBox">✅ All checks passed</div>`:`<div class="lockBox"><b>Missing for Withdraw:</b><br>• ${missing.join('<br>• ')}</div>`; }
+}
 function showTab(id,btn){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
 function copyCode(){navigator.clipboard.writeText(document.getElementById('myCode').innerText);alert('Copied')}
 function copyDepositWallet(){let net=document.getElementById('dNetwork').value; navigator.clipboard.writeText(WALLETS[net]); alert('Wallet Copied: '+WALLETS[net])}
 function showAllWallets(){let el=document.getElementById('allWallets'); el.style.display=el.style.display=='none'?'block':'none';}
 function showDepositWallet(){let net=document.getElementById('dNetwork').value; let labels={TRC20:'USDT - Tron (TRC20)',BNB:'BNB - BNB Smart Chain (BEP20)',USDC:'USDC - Polygon',SOL:'SOL - Solana'}; document.getElementById('dWalletLabel').innerText=labels[net]; document.getElementById('dWalletAddr').innerText=WALLETS[net]; document.getElementById('dWalletNote').innerText=WALLET_NOTES[net]; document.getElementById('dQR').src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(WALLETS[net]); document.getElementById('dCalcNet').innerText=net; calcDeposit();}
+function previewPhoto(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=()=>{ pendingAvatarPreview=r.result; document.getElementById('profileAvatar').src=r.result; document.getElementById('homeAvatar').src=r.result; pendingAvatarFile=f; }; r.readAsDataURL(f); }
 function calcWithdraw(){let amt=parseFloat(document.getElementById('wAmount').value)||0; let fee=amt*0.20; let rec=amt-fee; document.getElementById('wCalcAmt').innerText=amt.toFixed(2)+' USDT'; document.getElementById('wCalcFee').innerText='- '+fee.toFixed(2)+' USDT'; document.getElementById('wCalcReceive').innerText=rec.toFixed(2)+' USDT';}
 function calcP2P(){let amt=parseFloat(document.getElementById('p2pAmount').value)||0; let fee=amt*0.05; let rec=amt-fee; document.getElementById('pCalcAmt').innerText='£'+amt.toFixed(2); document.getElementById('pCalcFee').innerText='- £'+fee.toFixed(2); document.getElementById('pCalcReceive').innerText='£'+rec.toFixed(2);}
 function calcDeposit(){let amt=parseFloat(document.getElementById('mAmount').value)||0; document.getElementById('dCalcAmt').innerText='£'+amt; updateDailyPreview();}
@@ -169,8 +220,8 @@ function updateDailyPreview(){let amt=parseFloat(document.getElementById('mAmoun
 document.getElementById('mAmount').addEventListener('input',()=>{let amt=parseFloat(document.getElementById('mAmount').value)||0; if(amt>=100&&amt<500) selectedPlan='Starter'; else if(amt>=500&&amt<1000) selectedPlan='Bronze'; else if(amt>=1000&&amt<5000) selectedPlan='Silver'; else if(amt>=5000&&amt<20000) selectedPlan='Gold'; else if(amt>=20000&&amt<100000) selectedPlan='Platinum'; else if(amt>=100000) selectedPlan='Diamond'; else selectedPlan='Custom'; calcDeposit();});
 async function loadShareholder(){
  const {data:{user}}=await supabaseClient.auth.getUser();
- if(!user){document.getElementById('syncStatus').innerText='NOT LOGGED IN'; document.getElementById('userEmail').innerText='Open login.html'; return}
- currentUser=user; document.getElementById('userEmail').innerText=user.email;
+ if(!user){document.getElementById('syncStatus').innerText='NOT LOGGED IN'; document.getElementById('userEmail').innerText='Open login.html'; renderWithdrawGate(); return}
+ currentUser=user; document.getElementById('userEmail').innerText=user.email; document.getElementById('emailVerified').innerText=user.email_confirmed_at?'Yes':'No';
  let {data:profile}=await supabaseClient.from('profiles').select('*').eq('owner_id',user.id).maybeSingle();
  if(profile){myProfile=profile; mergedBalance=mergedBal(profile);
   document.getElementById('userName').innerText=profile.full_name; document.getElementById('myCode').innerText=profile.referral_code;
@@ -179,11 +230,24 @@ async function loadShareholder(){
   document.getElementById('exBal').innerText='£'+mergedBalance.toFixed(2); document.getElementById('p2pBal').innerText='£'+mergedBalance.toFixed(2);
   document.getElementById('usdt').innerText=Number(profile.crypto_usdt||0).toFixed(6)+' USDT'; document.getElementById('exUsdt').innerText=Number(profile.crypto_usdt||0).toFixed(6); document.getElementById('wBal').innerText=Number(profile.crypto_usdt||0).toFixed(2)+' USDT';
   document.getElementById('totalInvested').innerText='£'+Number(profile.total_invested||0).toFixed(2);
-  document.getElementById('fName').value=profile.full_name||''; document.getElementById('fPhone').value=profile.phone||''; document.getElementById('fAddress').value=profile.address||''; document.getElementById('kycBadge').innerText='KYC: '+profile.kyc; document.getElementById('kycText').innerText=profile.kyc; document.getElementById('profileComplete').innerText=profile.profile_complete?'Yes':'No'; document.getElementById('syncStatus').innerText='SYNCED ✓';}
+  document.getElementById('fName').value=profile.full_name||'';
+  if(profile.avatar_url){ document.getElementById('homeAvatar').src=profile.avatar_url; document.getElementById('profileAvatar').src=profile.avatar_url; }
+  let savedCountry=profile.country||''; let savedPhone=profile.phone||'';
+  if(savedCountry){ buildCountryLists(''); document.getElementById('fCountry').value=savedCountry; document.getElementById('fCountrySearch').value=savedCountry; document.getElementById('profileCountry').innerText=savedCountry; document.getElementById('homeCountry').innerText=savedCountry; onCountryChange(); }
+  if(savedPhone){ let m=savedPhone.match(/^(\+\d+)\s*(.*)$/); if(m){ document.getElementById('fCountryCode').value=m[1]; document.getElementById('fPhone').value=m[2]; } else { document.getElementById('fPhone').value=savedPhone; } }
+  document.getElementById('fAddress').value=profile.address||''; document.getElementById('kycBadge').innerText='KYC: '+profile.kyc; document.getElementById('kycText').innerText=profile.kyc; document.getElementById('profileComplete').innerText=profile.profile_complete?'Yes':'No'; document.getElementById('syncStatus').innerText='SYNCED ✓';}
+ renderWithdrawGate();
  let {data:memberships}=await supabaseClient.from('memberships').select('*').eq('owner_id',user.id).order('created_at',{ascending:false});
  if(memberships){ document.getElementById('myShares').innerText=memberships.filter(m=>m.status=='ACTIVE').length; document.getElementById('myPlan').innerText=memberships.length?memberships[0].plan+' - '+memberships[0].status:'-'; document.getElementById('holdingsList').innerHTML=memberships.map(m=>{let days='-'; if(m.status=='ACTIVE'&&m.expiry){days=Math.max(0,Math.ceil((new Date(m.expiry)-new Date())/86400000))+' days left'} return `<div class="hold"><b>${m.plan}</b> - £${m.amount} - <span class="badge">${m.status}</span><br><span class="muted">Daily: £${m.daily_amount} | Expiry: ${m.expiry?new Date(m.expiry).toLocaleDateString():'-'} | ${days}</span></div>`}).join('')||'-'; document.getElementById('membershipList').innerHTML=memberships.map(m=>`<div class="row"><b>${m.plan}</b> £${m.amount} - ${m.status}</div>`).join('')||'-';}
  let {data:team}=await supabaseClient.from('team_tree_3gen').select('*').eq('root_owner',user.id);
- if(team){let g1=team.filter(t=>t.generation==1).length,g2=team.filter(t=>t.generation==2).length,g3=team.filter(t=>t.generation==3).length; document.getElementById('teamStats').innerHTML=`Gen1: <b>${g1}</b> | Gen2: <b>${g2}</b> | Gen3: <b>${g3}</b> | Total: <b>${team.length}</b>`; document.getElementById('teamList').innerHTML=team.map(t=>`<div class="row">Gen ${t.generation} - <b>${t.full_name}</b> - ${t.referral_code}</div>`).join('')||'-';}
+ if(team){let g1=team.filter(t=>t.generation==1),g2=team.filter(t=>t.generation==2),g3=team.filter(t=>t.generation==3);
+  document.getElementById('teamStats').innerHTML=`Gen1: <b>${g1.length}</b> | Gen2: <b>${g2.length}</b> | Gen3: <b>${g3.length}</b> | Total: <b>${team.length}</b>`;
+  let treeHtml=`<div class="treeNode"><b>👤 YOU — ${myProfile?myProfile.full_name:''} (${myProfile?myProfile.referral_code:''})</b></div><div class="tree">`;
+  treeHtml+=`<b>Gen 1 — Direct (${g1.length})</b>`+g1.map(t=>`<div class="treeNode">👤 ${t.full_name} — ${t.referral_code} — ${t.country||''}</div>`).join('');
+  treeHtml+=`<b>Gen 2 (${g2.length})</b>`+g2.map(t=>`<div class="treeNode">👤 ${t.full_name} — ${t.referral_code}</div>`).join('');
+  treeHtml+=`<b>Gen 3 (${g3.length})</b>`+g3.map(t=>`<div class="treeNode">👤 ${t.full_name} — ${t.referral_code}</div>`).join('')+`</div>`;
+  document.getElementById('teamTree').innerHTML=treeHtml;
+  document.getElementById('teamList').innerHTML=team.map(t=>`<div class="row">Gen ${t.generation} - <b>${t.full_name}</b> - ${t.referral_code}</div>`).join('')||'-';}
  let {data:refs}=await supabaseClient.from('referrals').select('*').eq('owner_id',user.id).order('created_at',{ascending:false});
  if(refs){document.getElementById('referralList').innerHTML=refs.map(r=>`<div class="row">Gen ${r.generation} - <b>${r.downline_name}</b> £${r.downline_deposit} = <b>£${r.commission}</b></div>`).join('')||'-';}
  let {data:deps}=await supabaseClient.from('deposits').select('*').eq('owner_id',user.id).order('created_at',{ascending:false});
@@ -194,19 +258,23 @@ async function loadShareholder(){
  if(p2ps){document.getElementById('p2pList').innerHTML=p2ps.map(p=>`<div class="row">To ${p.receiver_code} - £${p.amount} - Fee £${p.fee} - Receiver £${p.receive_amount} - ${p.status}</div>`).join('')||'-';}
 }
 async function saveProfile(){
- let name=document.getElementById('fName').value.trim(),phone=document.getElementById('fPhone').value.trim(),addr=document.getElementById('fAddress').value.trim(),refBy=document.getElementById('fRefBy').value.trim().toUpperCase();
- if(!name) return alert('Enter Full Name');
- let payload={owner_id:currentUser.id,full_name:name,email:currentUser.email,phone:phone,address:addr,profile_complete:true};
+ let name=document.getElementById('fName').value.trim(),code=document.getElementById('fCountryCode').value,phoneRaw=document.getElementById('fPhone').value.trim().replace(/^0+/,''); let phone=phoneRaw?code+' '+phoneRaw:'';
+ let country=document.getElementById('fCountry').value; let addr=document.getElementById('fAddress').value.trim(); let refBy=document.getElementById('fRefBy').value.trim().toUpperCase();
+ if(!name) return alert('Enter Full Name'); if(!country) return alert('Select Country'); if(!phoneRaw) return alert('Enter Phone Number'); if(!addr) return alert('Enter Address');
+ let avatarUrl=myProfile?.avatar_url||pendingAvatarPreview||'';
+ if(pendingAvatarFile){
+   try{ let fileName=currentUser.id+'-'+Date.now()+'.jpg'; let {error:upErr}=await supabaseClient.storage.from('avatars').upload(fileName,pendingAvatarFile,{upsert:true}); if(!upErr){ let {data}=supabaseClient.storage.from('avatars').getPublicUrl(fileName); avatarUrl=data.publicUrl; } else { avatarUrl=pendingAvatarPreview; } }catch(e){ avatarUrl=pendingAvatarPreview; }
+ }
+ let payload={owner_id:currentUser.id,full_name:name,email:currentUser.email,phone:phone,country:country,address:addr,profile_complete:true,avatar_url:avatarUrl};
  if(refBy&&!myProfile){payload.referred_by_code=refBy; let {data:ref}=await supabaseClient.from('profiles').select('id').eq('referral_code',refBy).maybeSingle(); if(ref) payload.referred_by_id=ref.id;}
  if(myProfile){let {error}=await supabaseClient.from('profiles').update(payload).eq('id',myProfile.id); if(error) return alert(error.message);} else {let {error}=await supabaseClient.from('profiles').insert(payload); if(error) return alert(error.message);}
- alert('Saved'); location.reload();
+ alert('Saved - '+country+' '+phone); location.reload();
 }
 async function submitDepositAndBuy(){
  if(!myProfile) return alert('Save Profile first');
  let amount=parseFloat(document.getElementById('mAmount').value)||100;
  if(amount<100||amount>100000) return alert('Amount must be £100 - £100,000');
- let net=document.getElementById('dNetwork').value;
- let tx=document.getElementById('mTx').value.trim();
+ let net=document.getElementById('dNetwork').value; let tx=document.getElementById('mTx').value.trim();
  if(!tx) return alert('Enter TX Hash after sending');
  let plan=selectedPlan; if(amount>=100&&amount<500) plan='Starter'; else if(amount>=500&&amount<1000) plan='Bronze'; else if(amount>=1000&&amount<5000) plan='Silver'; else if(amount>=5000&&amount<20000) plan='Gold'; else if(amount>=20000&&amount<100000) plan='Platinum'; else if(amount>=100000) plan='Diamond';
  if(document.getElementById('plan').value=='Custom') plan='Custom (£'+amount+')';
@@ -219,13 +287,13 @@ async function submitDepositAndBuy(){
 async function exchangeToCrypto(){
  let amt=parseFloat(document.getElementById('exAmount').value); if(!amt||amt<=0) return alert('Enter amount');
  if(amt>mergedBalance) return alert('Not enough Balance in £');
- // Deduct from merged balance: first from balance_gbp, then dividends, then referrals - simplified: deduct from balance_gbp and keep total merged correct by reducing balance_gbp
  let remaining=amt; let bg=Number(myProfile.balance_gbp||0); let dv=Number(myProfile.dividends_received||0); let rf=Number(myProfile.referral_earnings||0);
  let takeBg=Math.min(bg,remaining); bg-=takeBg; remaining-=takeBg; let takeDv=Math.min(dv,remaining); dv-=takeDv; remaining-=takeDv; let takeRf=Math.min(rf,remaining); rf-=takeRf;
  let {error}=await supabaseClient.from('profiles').update({balance_gbp:bg,dividends_received:dv,referral_earnings:rf,crypto_usdt:Number(myProfile.crypto_usdt||0)+amt}).eq('id',myProfile.id);
  if(error) return alert(error.message); alert('Exchanged'); location.reload();
 }
 async function requestWithdraw(){
+ let missing=canWithdraw(); if(missing.length>0){ alert('Withdraw Locked — Complete:\\n• '+missing.join('\\n•')); showTab('profile',document.querySelectorAll('.tabs button')[2]); return; }
  if(!myProfile) return alert('Save Profile first');
  let amt=parseFloat(document.getElementById('wAmount').value); let wallet=document.getElementById('wWallet').value.trim();
  if(!amt||amt<=0) return alert('Enter amount');
@@ -248,7 +316,6 @@ async function sendP2P(){
  let fee=+(amt*0.05).toFixed(2); let rec=+(amt-fee).toFixed(2);
  let {error}=await supabaseClient.from('p2p_transfers').insert({sender_id:currentUser.id,sender_name:myProfile.full_name,receiver_id:receiver.owner_id,receiver_code:code,receiver_name:receiver.full_name,amount:amt,fee:fee,receive_amount:rec,status:'COMPLETED'});
  if(error) return alert(error.message);
- // Deduct from sender merged balance (balance_gbp first)
  let remaining=amt; let bg=Number(myProfile.balance_gbp||0); let dv=Number(myProfile.dividends_received||0); let rf=Number(myProfile.referral_earnings||0);
  let takeBg=Math.min(bg,remaining); bg-=takeBg; remaining-=takeBg; let takeDv=Math.min(dv,remaining); dv-=takeDv; remaining-=takeDv; let takeRf=Math.min(rf,remaining); rf-=takeRf;
  await supabaseClient.from('profiles').update({balance_gbp:bg,dividends_received:dv,referral_earnings:rf}).eq('id',myProfile.id);
