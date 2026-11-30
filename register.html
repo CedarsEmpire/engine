@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enlist - Cedars Empire</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#04140a;color:#eaffef;font-family:Arial;padding:16px}
+.box{max-width:520px;margin:20px auto;background:#0a2414;padding:22px;border-radius:18px;border:1px solid #1e4d2e}
+h2{margin:0}.sub{color:#9fd8ab;font-size:13px}label{font-size:12px;color:#9fd8ab;display:block;margin-top:12px}
+input,select,textarea{width:100%;padding:12px;margin-top:5px;border-radius:10px;border:1px solid #2a5c3a;background:#03130a;color:#fff;font-size:15px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+button{width:100%;padding:14px;background:#facc15;color:#000;font-weight:900;border:none;border-radius:12px;margin-top:16px;font-size:16px;cursor:pointer}
+a{color:#facc15}.bar{height:8px;background:#222;border-radius:99px;overflow:hidden;margin-top:6px}.bar div{height:100%;width:0%;background:red;transition:.3s}
+.small{font-size:12px;color:#ffb3b3}.ok{font-size:12px;color:#7dff9a}
+</style></head><body><div class="box">
+<h2>🎖️ ENLIST - MAXIMUM SECURITY</h2><p class="sub">Cedars Empire HQ • All fields required unless marked Optional</p>
+
+<label>Full Legal Name *</label><input id="fullName" placeholder="e.g. Emmanuel Ogwal">
+<div class="row"><div><label>Username *</label><input id="username" placeholder="e.g. emma256"></div><div><label>Date of Birth *</label><input id="dob" type="date"></div></div>
+<div class="row"><div><label>Gender *</label><select id="gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Prefer not to say</option></select></div><div><label>Country *</label><select id="country"><option>Uganda</option><option>Kenya</option><option>Tanzania</option><option>Rwanda</option><option>South Sudan</option><option>DR Congo</option><option>Other</option></select></div></div>
+
+<label>Email Address *</label><input id="email" type="email" placeholder="you@email.com">
+<label>Phone Number *</label><input id="phone" type="tel" placeholder="+256 700 000 000">
+<div class="row"><div><label>City / District *</label><input id="city" placeholder="Kampala"></div><div><label>National ID / Passport No *</label><input id="nationalId" placeholder="CM..."></div></div>
+<label>Home Address *</label><textarea id="address" rows="2" placeholder="Plot, Street, Area"></textarea>
+
+<label>Password * (12+ chars, Upper + Lower + Number + Symbol)</label><input id="pass" type="password" placeholder="Create strong password" oninput="strength()">
+<div class="bar"><div id="barFill"></div></div><p id="passMsg" class="small"></p>
+<label>Confirm Password *</label><input id="pass2" type="password" placeholder="Repeat password">
+
+<label>Security Question *</label><select id="secQ"><option>What is your mother's maiden name?</option><option>What was your first school?</option><option>What is your childhood nickname?</option></select>
+<label>Security Answer *</label><input id="secA" placeholder="Answer - keep private">
+<label>Referral Code (Optional)</label><input id="referral" placeholder="If someone invited you">
+<label><input type="checkbox" id="terms" style="width:auto"> I agree to Cedars Empire Terms & Privacy Policy *</label>
+
+<button onclick="doRegister()">CREATE SECURE ACCOUNT →</button>
+<p id="msg" class="small"></p>
+<p><a href="login.html">Already enlisted? Login →</a> • <a href="index.html">← Home</a></p>
+</div>
+<script>
+async function hash(str){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function strength(){const p=document.getElementById('pass').value;let s=0;if(p.length>=12)s+=25;if(/[A-Z]/.test(p))s+=20;if(/[a-z]/.test(p))s+=20;if(/[0-9]/.test(p))s+=15;if(/[^A-Za-z0-9]/.test(p))s+=20;
+const f=document.getElementById('barFill');f.style.width=s+'%';f.style.background=s<50?'red':s<80?'orange':'#22ff77';
+document.getElementById('passMsg').innerText=s<80?'Weak password - add Upper, Lower, Number & Symbol':'Strong password ✓';document.getElementById('passMsg').className=s<80?'small':'ok';}
+async function doRegister(){
+const v=id=>document.getElementById(id).value.trim();
+const data={fullName:v('fullName'),username:v('username'),dob:v('dob'),gender:v('gender'),country:v('country'),email:v('email').toLowerCase(),phone:v('phone'),city:v('city'),nationalId:v('nationalId'),address:v('address'),secQ:v('secQ'),secA:v('secA'),referral:v('referral'),createdAt:new Date().toISOString()};
+const p=document.getElementById('pass').value,p2=document.getElementById('pass2').value;
+const msg=document.getElementById('msg');
+if(Object.values(data).some(x=>!x))return msg.innerText='❌ Fill ALL required fields';
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email))return msg.innerText='❌ Invalid email';
+if(!/^\+?[0-9\s-]{9,15}$/.test(data.phone))return msg.innerText='❌ Invalid phone number';
+if(new Date().getFullYear()-new Date(data.dob).getFullYear()<18)return msg.innerText='❌ Must be 18+ to enlist';
+if(p.length<12||!/[A-Z]/.test(p)||!/[a-z]/.test(p)||!/[0-9]/.test(p)||!/[^A-Za-z0-9]/.test(p))return msg.innerText='❌ Password too weak - 12+ with Upper, Lower, Number, Symbol';
+if(p!==p2)return msg.innerText='❌ Passwords do not match';
+if(!document.getElementById('terms').checked)return msg.innerText='❌ You must accept Terms';
+let users=JSON.parse(localStorage.getItem('cedars_users')||'[]');
+if(users.find(u=>u.email===data.email))return msg.innerText='❌ Email already registered. Login instead.';
+if(users.find(u=>u.username===data.username))return msg.innerText='❌ Username taken. Choose another.';
+data.passHash=await hash(p+'::CEDARS_SALT_2026::');data.secAHash=await hash(data.secA.toLowerCase()+'::CEDARS_SALT_2026::');delete data.secA;
+users.push(data);localStorage.setItem('cedars_users',JSON.stringify(users));
+msg.className='ok';msg.innerText='✅ Account created securely! Redirecting to Login...';setTimeout(()=>location.href='login.html',1200);}
+</script></body></html>
