@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login - Cedars Empire</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#04140a;color:#eaffef;font-family:Arial;padding:16px}
+.box{max-width:440px;margin:50px auto;background:#0a2414;padding:24px;border-radius:18px;border:1px solid #1e4d2e}
+input{width:100%;padding:13px;margin-top:8px;border-radius:10px;border:1px solid #2a5c3a;background:#03130a;color:#fff}
+button{width:100%;padding:14px;background:#facc15;color:#000;font-weight:900;border:none;border-radius:12px;margin-top:14px;cursor:pointer}
+a{color:#facc15}.small{font-size:13px;color:#ffb3b3}.ok{font-size:13px;color:#7dff9a}
+label{font-size:12px;color:#9fd8ab;display:block;margin-top:12px}
+</style></head><body><div class="box">
+<h2>🔐 HQ SECURE LOGIN</h2><p style="color:#9fd8ab;font-size:13px">5 wrong tries = 30 sec lock • Session 30 mins</p>
+<label>Email or Username</label><input id="loginId" placeholder="Email or Username">
+<label>Password</label><input id="pass" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')doLogin()">
+<label><input type="checkbox" id="show" onclick="document.getElementById('pass').type=this.checked?'text':'password'" style="width:auto"> Show password</label>
+<button onclick="doLogin()">LOGIN SECURELY →</button>
+<p id="msg" class="small"></p>
+<p><a href="register.html">No account? Enlist →</a> • <a href="index.html">← Home</a></p>
+<p style="font-size:11px;color:#777">Protected: Brute-force lock, Hashed passwords, No plain-text storage</p>
+</div>
+<script>
+async function hash(str){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function doLogin(){
+const id=document.getElementById('loginId').value.trim().toLowerCase();
+const p=document.getElementById('pass').value;const msg=document.getElementById('msg');
+let lockUntil=Number(localStorage.getItem('cedars_lock')||0);
+if(Date.now()<lockUntil){msg.innerText='🔒 Locked. Try again in '+Math.ceil((lockUntil-Date.now())/1000)+' sec';return;}
+let fails=Number(localStorage.getItem('cedars_fails')||0);
+let users=JSON.parse(localStorage.getItem('cedars_users')||'[]');
+let h=await hash(p+'::CEDARS_SALT_2026::');
+let u=users.find(x=>(x.email===id||x.username.toLowerCase()===id)&&x.passHash===h);
+if(!u){fails++;localStorage.setItem('cedars_fails',fails);
+if(fails>=5){localStorage.setItem('cedars_lock',Date.now()+30000);localStorage.setItem('cedars_fails',0);msg.innerText='🔒 Too many tries. Locked for 30 seconds.';}
+else msg.innerText='❌ Wrong login. Attempts left: '+(5-fails);return;}
+localStorage.setItem('cedars_fails',0);localStorage.removeItem('cedars_lock');
+localStorage.setItem('cedars_session',JSON.stringify({email:u.email,username:u.username,fullName:u.fullName,loginAt:Date.now(),expiresAt:Date.now()+30*60*1000}));
+msg.className='ok';msg.innerText='✅ Welcome back, '+u.fullName+'! Entering HQ...';setTimeout(()=>location.href='index.html',1000);}
+</script></body></html>
