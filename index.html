@@ -3,263 +3,304 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CEDARS EMPIRE — MILITARY COMMAND</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Black+Ops+One&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<title>CEDARS COMMAND | Global Shareholder Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--olive:#4A5D23;--olive2:#6B7F2A;--khaki:#C5B78A;--gold:#F5D67A;--green:#00FF7A;--amber:#FFAA00;--bg:#0B0F08;--panel:#141A0F;--line:#2E3A1F;--muted:#9AA98A}
-html,body{overflow-x:hidden}
-body{margin:0;font-family:'Inter',system-ui;background:#0B0F08;color:#EAF6E0;padding-bottom:96px;background-image:radial-gradient(circle at 20% 20%, rgba(74,93,35,.25) 0, transparent 30%),radial-gradient(circle at 80% 0%, rgba(107,127,42,.22) 0, transparent 30%)}
-button{font-family:inherit;cursor:pointer;touch-action:manipulation}
-.mil{font-family:'Black Ops One',cursive;letter-spacing:.04em}
-.mono{font-family:'Share Tech Mono',monospace}
-.btn{min-height:48px;border-radius:6px;padding:13px 20px;font-weight:800;font-size:14px;border:2px solid #4A5D23;background:#1A2412;color:#EAF6E0;box-shadow:0 0 0 1px #000, inset 0 1px 0 rgba(255,255,255,.12);display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;text-transform:uppercase;letter-spacing:.02em}
-.btn:active{transform:scale(.96)}
-.btn-gold{background:linear-gradient(135deg,#8A6D1A,#F5D67A);color:#111;border-color:#F5D67A}
-.btn-neon{background:linear-gradient(135deg,#4A5D23,#00FF7A);color:#02141F;border-color:#00FF7A}
-.btn-soft{background:#1A2412;border-color:#2E3A1F}
-.btn:disabled{opacity:.5;pointer-events:none}
-header{position:sticky;top:0;z-index:100;background:rgba(11,15,8,.97);border-bottom:3px solid #4A5D23}
-.h-top{max-width:1280px;margin:0 auto;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{display:flex;gap:12px;align-items:center}
-.mark{width:52px;height:52px;border-radius:6px;background:linear-gradient(135deg,#4A5D23,#0B0F08);display:grid;place-items:center;font-size:26px;border:2px solid #00FF7A;box-shadow:0 0 16px rgba(0,255,122,.35);flex-shrink:0}
-.brand b{font-family:'Black Ops One';font-size:19px;letter-spacing:.04em;color:#EAF6E0}.brand small{color:#9AA98A;letter-spacing:.22em;font-size:10px;font-weight:800}
-.h-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.balance-pill{background:#141A0F;border:2px solid #00FF7A;padding:11px 16px;border-radius:6px;font-weight:800;min-height:48px;display:flex;align-items:center;gap:6px;white-space:nowrap}.balance-pill b{color:var(--gold)}
-.pill{font-size:10px;background:#141A0F;border:1px solid #00FF7A;color:#00FF7A;padding:7px 10px;border-radius:999px;font-weight:800}
-.avatar-top{width:48px;height:48px;border-radius:6px;object-fit:cover;border:2px solid #00FF7A;cursor:pointer}
-.nav{max-width:1280px;margin:0 auto;padding:0 16px 12px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav button{flex:0 0 auto;white-space:nowrap;min-height:44px;border-radius:6px;padding:10px 14px;font-weight:800;font-size:12px;border:2px solid #2E3A1F;background:#141A0F;color:#EAF6E0}.nav button.active{background:#00FF7A;color:#02141F}
-.wrap{max-width:1280px;margin:0 auto;padding:14px 16px;width:100%}
-.card{background:linear-gradient(180deg,#141A0F,#0E130A);border:2px solid #2E3A1F;border-radius:10px;padding:18px;margin-top:14px;box-shadow:0 4px 0 #000;overflow:hidden;width:100%;position:relative}
-.card:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:repeating-linear-gradient(90deg,#4A5D23 0 12px,#C5B78A 12px 24px,#0B0F08 24px 36px)}
-.muted{color:var(--muted);font-size:13px;line-height:1.5}
-input,select,textarea{width:100%;padding:15px 16px;border-radius:6px;border:2px solid #2E3A1F;margin:7px 0;font-size:15px;background:#0B0F08;color:#fff;outline:none;min-height:48px}
-input:focus{border-color:#00FF7A;box-shadow:0 0 0 3px rgba(0,255,122,.2)}
-.tab{display:none}.tab.active{display:block}
-.badge{padding:5px 10px;border-radius:4px;font-size:11px;background:#1A2412;font-weight:800;color:#00FF7A;border:1px solid #00FF7A;white-space:nowrap}
-.row{padding:10px 0;border-bottom:1px solid #2E3A1F}.hold{border:1px solid #2E3A1F;border-radius:8px;padding:14px;margin-top:10px;background:#0B0F08}
-.refBox{background:#0B0F08;border:2px solid #00FF7A;padding:16px;border-radius:8px;margin-top:12px;word-break:break-all}.refBox b{color:var(--gold)}
-.okBox{background:#0A2A15;border:1px solid #00FF7A;padding:12px;border-radius:8px;margin:10px 0}.warnBox{background:#2A1A00;border:1px solid #F5D67A;padding:12px;border-radius:8px;margin:10px 0}
-.calc{background:#0B0F08;border:1px solid #2E3A1F;padding:14px;border-radius:8px;margin:8px 0}.calc div{display:flex;justify-content:space-between;padding:4px 0;gap:10px}
-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}th{background:#4A5D23;color:#fff;padding:11px;text-align:left}td{padding:11px;border-bottom:1px solid #2E3A1F}
-.hero{background:linear-gradient(135deg,#0B0F08,#1A2412 50%,#2E3A1F);border:2px solid #4A5D23;border-radius:12px;padding:22px;box-shadow:0 6px 0 #000;width:100%;overflow:hidden}
-.hero h1{font-size:clamp(24px,5vw,36px);line-height:1.08;margin:12px 0;font-family:'Black Ops One';word-wrap:break-word}
-.hero p{color:#C5B78A;margin:0;max-width:720px}
-.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}@media(max-width:760px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
-.kpi{background:#141A0F;border:2px solid #2E3A1F;border-radius:10px;padding:16px;min-width:0;box-shadow:0 4px 0 #000}.kpi small{color:var(--muted);letter-spacing:.12em;font-size:10px;font-weight:800}.kpi b{font-size:21px;display:block;margin-top:6px;word-break:break-word}.kpi span{font-size:12px;color:#00FF7A}
-.pulseDot{width:12px;height:12px;background:#00FF7A;border-radius:50%;display:inline-block;animation:pulse 1.4s infinite;box-shadow:0 0 12px #00FF7A}@keyframes pulse{0%{transform:scale(1)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
-.command{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:14px;margin-top:14px}@media(max-width:960px){.command{grid-template-columns:1fr}}
-.panel{background:#141A0F;border:2px solid #2E3A1F;border-radius:10px;padding:16px;min-width:0}
-.panel h3{margin:0 0 10px;font-family:'Black Ops One';font-size:12px;letter-spacing:.08em;color:#00FF7A}
-.world-wrap{background:#0B0F08;border:2px solid #00FF7A;border-radius:8px;padding:8px;overflow:hidden;box-shadow:0 0 20px rgba(0,255,122,.2)}
-.world-wrap svg{width:100%;height:auto;min-height:200px;display:block}
-.map-legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;justify-content:center}
-.dot{width:10px;height:10px;border-radius:50%;display:inline-block;box-shadow:0 0 10px currentColor;animation:pulse 1.6s infinite}
-.globe{width:96px;height:96px;border-radius:50%;margin:10px auto;background:radial-gradient(circle at 30% 30%,#6B7F2A,#0B0F08 70%);display:grid;place-items:center;font-size:42px;box-shadow:0 0 30px rgba(0,255,122,.4);animation:spin 12s linear infinite}@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-.bar-row{display:flex;align-items:end;gap:6px;height:80px;margin-top:10px}.bar{flex:1;background:linear-gradient(180deg,#00FF7A,#1A2412);border-radius:4px 4px 0 0;min-height:10px}
-.donut{width:110px;height:110px;border-radius:50%;margin:10px auto;background:conic-gradient(#00FF7A 0 55%,#4A5D23 55% 80%,#F5D67A 80% 100%);display:grid;place-items:center}.donut div{width:70px;height:70px;background:#0E130A;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;text-align:center}
-.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}@media(max-width:760px){.menu-grid{grid-template-columns:repeat(2,1fr)}}
-.menu-btn{background:#141A0F;border:2px solid #2E3A1F;border-radius:10px;padding:18px 10px;text-align:center;cursor:pointer;flex-direction:column;min-height:96px;display:flex;align-items:center;justify-content:center}.menu-btn div{font-size:30px}.menu-btn b{display:block;margin-top:6px;color:#fff}.menu-btn span{font-size:12px;color:var(--muted)}
-.media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}@media(max-width:760px){.media-grid{grid-template-columns:repeat(2,1fr)}}
-.media-item{border-radius:10px;overflow:hidden;background:#000;position:relative;aspect-ratio:4/3;cursor:pointer;border:1px solid #2E3A1F}.media-item img,.media-item video{width:100%;height:100%;object-fit:cover;display:block}.media-item .play{position:absolute;inset:0;display:grid;place-items:center;font-size:36px;color:#fff}.media-item .tag{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.7);color:#fff;font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px}
-.story{background:#0B0F08;border:1px solid #F5D67A;border-radius:10px;padding:18px;text-align:center}
-.faq-item{background:#0B0F08;border:1px solid #2E3A1F;border-radius:10px;margin-top:10px;overflow:hidden}.faq-q{padding:16px;cursor:pointer;font-weight:800;display:flex;justify-content:space-between;min-height:48px;align-items:center}.faq-a{display:none;padding:0 16px 16px;color:#9AA98A;font-size:14px;line-height:1.6}.faq-item.open .faq-a{display:block}
-.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;margin-top:12px}@media(max-width:760px){.flow{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg);justify-self:center}}
-.flow-step{background:#0B0F08;border:1px solid #2E3A1F;border-radius:10px;padding:14px;text-align:center}.flow-step b{font-size:15px}.flow .arrow{font-size:22px;font-weight:900;color:#00FF7A}
-footer{background:#0B0F08;border-top:2px solid #4A5D23;padding:14px 16px 86px;margin-top:20px}.foot{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;font-size:12px;color:#9AA98A}.foot a{color:#00FF7A;font-weight:700;text-decoration:none}
-.bottomNav{position:fixed;bottom:0;left:0;right:0;background:rgba(11,15,8,.97);border-top:2px solid #00FF7A;display:flex;z-index:100;padding:8px 0}.bottomNav button{flex:1;border:0;background:none;padding:10px 2px;font-weight:800;font-size:11px;cursor:pointer;min-height:48px;color:#9AA98A}.bottomNav button.active{color:#00FF7A}
-.avatar{width:74px;height:74px;border-radius:6px;object-fit:cover;background:#eee;border:2px solid #00FF7A}
-#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#00FF7A;color:#02141F;padding:12px 18px;border-radius:999px;font-weight:800;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:999;box-shadow:0 0 30px rgba(0,255,122,.6);max-width:92%;text-align:center}
-#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.progress{height:12px;background:#0B0F08;border:1px solid #2E3A1F;border-radius:999px;overflow:hidden;margin-top:8px}.progress div{height:100%;background:linear-gradient(90deg,#4A5D23,#00FF7A)}
-#errorBox{display:none;background:#3A0000;border:1px solid #FF4444;color:#fff;padding:10px 14px;border-radius:8px;margin:12px 16px 0;font-size:13px}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+  body{background:#070d07;color:#eef2e6;min-height:100vh;display:flex;flex-direction:column}
+  header{background:#0e1a0e;border-bottom:4px solid #c9a227;padding:14px 16px;position:sticky;top:0;z-index:10}
+  .top-bar{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{font-size:28px;font-weight:900;letter-spacing:2px;line-height:1}
+  .logo span{color:#c9a227}
+  .logo small{display:block;font-size:11px;letter-spacing:4px;color:#9bb07a;margin-top:4px}
+  .live{border:1px solid #4caf50;padding:9px 14px;border-radius:999px;font-weight:800;font-size:13px;background:#0f2410}
+  .live i{width:10px;height:10px;background:#3dff5e;border-radius:50%;display:inline-block;animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:.2}}
+  nav{max-width:1200px;margin:12px auto 0;display:flex;gap:10px;flex-wrap:wrap}
+  nav button{flex:1;min-width:130px;padding:13px 8px;background:#1e2e1a;color:#fff;border:2px solid #3a4f2e;border-radius:8px;font-weight:900;letter-spacing:1px;cursor:pointer;font-size:13px}
+  nav button.active,nav button:hover{background:#c9a227;color:#111;border-color:#c9a227}
+  main{max-width:1200px;width:100%;margin:0 auto;padding:20px 16px 30px;flex:1}
+  .hero{background:linear-gradient(90deg,#16260f,#243a16,#16260f);border:2px solid #c9a227;border-radius:16px;padding:26px 22px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .hero h1{font-size:36px;line-height:1.1;text-transform:uppercase}
+  .hero h1 em{color:#c9a227;font-style:normal}
+  .hero p{margin-top:12px;color:#c6d3b0;font-size:16px;line-height:1.6;max-width:640px}
+  .hero .motto{margin-top:14px;font-weight:900;letter-spacing:2px;color:#fff;font-size:13px}
+  .radar{width:110px;height:110px;border:3px solid #4caf50;border-radius:50%;position:relative;flex-shrink:0;background:radial-gradient(circle,#0f2a10 0%,#070d07 70%)}
+  .radar:after{content:"";position:absolute;inset:22px;border:1px solid #2e5a2e;border-radius:50%}
+  .radar:before{content:"";position:absolute;left:50%;top:50%;width:50px;height:2px;background:#3dff5e;transform-origin:left;animation:spin 2s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+  @media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:29px}}
+  .card{background:#141f12;border:1px solid #33462a;border-radius:14px;padding:18px}
+  .card small{color:#9bb07a;letter-spacing:2px;font-weight:800;font-size:11px}
+  .card b{display:block;font-size:30px;margin-top:8px;color:#fff;line-height:1.1}
+  .card span{color:#c9a227;font-size:13px;font-weight:700}
+  .commands{margin-top:22px}
+  .commands h2{font-size:20px;letter-spacing:2px;margin-bottom:12px}
+  .commands h2 span{color:#c9a227}
+  .btn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:700px){.btn-grid{grid-template-columns:1fr 1fr}}
+  .cmd{border-radius:14px;padding:20px 14px;text-align:left;cursor:pointer;border:2px solid #000;color:#fff}
+  .cmd b{font-size:19px;display:block;line-height:1.15}
+  .cmd small{display:block;margin-top:8px;opacity:.95;font-size:13px;line-height:1.45}
+  .cmd:active{transform:scale(.98)}
+  .c1{background:#1b4d2e;border-color:#2e8b57}
+  .c2{background:#7a1f1f;border-color:#c0392b}
+  .c3{background:#8a6d00;border-color:#c9a227}
+  .c4{background:#1a3a5a;border-color:#3498db}
+  .c5{background:#3a1a5a;border-color:#9b59b6}
+  .c6{background:#222;border-color:#c9a227}
+  .panel{background:#f2f0e6;color:#111;border-radius:14px;padding:20px;margin-top:20px;border:3px solid #c9a227}
+  .panel h3{font-size:22px;text-transform:uppercase;letter-spacing:1px}
+  .panel p.sub{color:#555;margin:6px 0 14px;line-height:1.5}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .row input,.row select{flex:1;min-width:160px;padding:14px;border:2px solid #111;border-radius:10px;font-size:16px;background:#fff}
+  .row button{padding:14px 22px;background:#111;color:#fff;border:0;border-radius:10px;font-weight:900;cursor:pointer;font-size:15px}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  th{background:#111;color:#fff;padding:12px;text-align:left}
+  td{padding:12px;border-bottom:1px solid #ddd;vertical-align:top}
+  .pill{padding:5px 10px;border-radius:999px;font-weight:800;font-size:12px;background:#e8e8e8;display:inline-block}
+  .warn{background:#fff3cd}.ok{background:#d4edda}
+  .hidden{display:none}
+  .notice{margin-top:12px;background:#fff3cd;border:1px solid #c9a227;padding:12px;border-radius:10px;font-size:14px;line-height:1.5}
+  .convert{background:#111;color:#fff;border-radius:12px;padding:16px;margin-top:14px}
+  .convert b{color:#c9a227}
+  footer{background:#0e1a0e;border-top:4px solid #c9a227;padding:24px 16px;text-align:center}
+  footer b{font-size:20px;letter-spacing:3px}
+  footer p{color:#9bb07a;margin-top:10px;font-size:14px;line-height:1.6}
+  footer .world{margin-top:14px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+  footer .world span{border:1px solid #3a4f2e;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:800}
 </style>
 </head>
 <body>
-<div id="toast"></div>
-<div id="errorBox"></div>
+
+<!-- HEADER -->
 <header>
-<div class="h-top">
-<div class="brand"><div class="mark">🎖️</div><div><b>CEDARS EMPIRE</b><br><small>MILITARY COMMAND • SHAREHOLDER UNIT</small></div></div>
-<div class="h-actions">
-<div class="balance-pill">💷 SUPPLY: <b id="headerBalance">£0.00</b> <span style="color:#00FF7A;font-size:11px">• LIVE</span></div>
-<span class="pill" id="syncStatus">SYNCING...</span>
-<button class="btn btn-gold" onclick="handlePress(this,'copyRef')">🔗 RECRUIT</button>
-<button class="btn" id="headerRegister" onclick="handlePress(this,'register')">ENLIST</button>
-<button class="btn btn-soft" id="headerLogin" onclick="handlePress(this,'loginPage')">LOGIN</button>
-<img id="topAvatar" class="avatar-top" src="https://via.placeholder.com/74?text=CE" onclick="handlePress(this,'profile')" alt="Profile">
-</div>
-</div>
-<div class="nav">
-<button onclick="handlePress(this,'tab-home')">🏠 HQ</button>
-<button onclick="handlePress(this,'tab-shares')">📈 MY RANK / SHARES</button>
-<button onclick="handlePress(this,'tab-earnings')">💷 SUPPLY £</button>
-<button onclick="handlePress(this,'tab-exchange')">🔄 CONVERT</button>
-<button onclick="handlePress(this,'tab-withdraw')">🏧 EXTRACT</button>
-<button onclick="handlePress(this,'tab-team')">👥 MY UNIT</button>
-<button onclick="handlePress(this,'tab-deposit')">💰 ENLIST / BUY</button>
-<button onclick="handlePress(this,'tab-media')">🎬 INTEL MEDIA</button>
-<button onclick="handlePress(this,'tab-profile')">👤 SOLDIER FILE / KYC</button>
-<button onclick="handlePress(this,'tab-p2p')">🤝 P2P TRANSFER</button>
-<button onclick="handlePress(this,'tab-forest')">🌲 FOREST BASE</button>
-<button onclick="handlePress(this,'tab-hope')">✨ MORALE</button>
-</div>
+  <div class="top-bar">
+    <div class="logo">CEDARS <span>COMMAND</span><small>GLOBAL • WORLDWIDE • SECURE</small></div>
+    <div class="live"><i></i> LIVE • <span id="clock">--:--:--</span> UTC • WORLDWIDE</div>
+  </div>
+  <nav>
+    <button class="active" onclick="showTab('home',this)">COMMAND HOME</button>
+    <button onclick="showTab('members',this)">TROOPS / MEMBERS</button>
+    <button onclick="showTab('money',this)">WAR CHEST / MONEY</button>
+    <button onclick="showTab('plans',this)">RANKS / PLANS</button>
+  </nav>
 </header>
 
-<div id="loginGate" style="display:none;max-width:460px;margin:24px auto;padding:0 14px">
-<div class="card" style="text-align:center"><div style="font-size:44px">🎖️</div><h2 class="mil">SOLDIER LOGIN</h2><p class="muted">Welcome back, Soldier. Your unit is waiting.</p><br>
-<input id="gateEmail" type="email" placeholder="Email"><input id="gatePass" type="password" placeholder="Password">
-<button class="btn btn-gold" style="width:100%" onclick="handlePress(this,'gateLogin')">LOGIN TO HQ</button>
-<button class="btn" style="width:100%;margin-top:8px" onclick="handlePress(this,'register')">NO ACCOUNT? ENLIST NOW</button><div id="gateMsg"></div></div>
-</div>
+<!-- BODY -->
+<main>
+  <div id="tab-home">
+    <div class="hero">
+      <div>
+        <h1>ONE ARMY.<br><em>ONE MISSION.</em><br>ONE FUTURE.</h1>
+        <p>Welcome Commander. You are not alone. From every corner of the world, soldiers stand with you. We protect each other. We grow together. We finish what we start. No one is left behind.</p>
+        <div class="motto">DISCIPLINE • LOYALTY • UNITY • VICTORY</div>
+      </div>
+      <div class="radar"></div>
+    </div>
 
-<div class="wrap" id="mainWrap">
-<div id="home" class="tab active">
-<div class="hero"><div><span class="pulseDot"></span> <b style="letter-spacing:.08em;font-size:12px;color:#00FF7A">● LIVE COMMAND</b> • <span id="onlineCount">248</span> SOLDIERS ONLINE • <span id="lightsCount">12,408</span> LIGHTS PLANTED • <span style="color:#F5D67A">GLOBAL OPERATION</span></div>
-<h1>WE DON'T BUILD A COMPANY.<br>WE GROW A FOREST.</h1><p>NO OWNER. NO BOSS. A GLOBAL UNIT GROWING TOGETHER — TRACKED LIVE FROM THIS HQ.</p>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn btn-neon" onclick="handlePress(this,'plantLight')">✨ PLANT LIGHT — 60 SEC</button><button class="btn btn-gold" onclick="handlePress(this,'tab-media')">WATCH OUR STORY 🎬</button><button class="btn btn-soft" onclick="handlePress(this,'tab-team')">VIEW MY UNIT →</button></div></div>
+    <div class="stats">
+      <div class="card"><small>GLOBAL TROOPS</small><b id="statMembers">0</b><span>Shareholders worldwide</span></div>
+      <div class="card"><small>WAR CHEST IN</small><b id="statDeposits">£0</b><span>Total deposits in GBP</span></div>
+      <div class="card"><small>PAID OUT</small><b id="statWithdrawals">£0</b><span>Total withdrawals in GBP value</span></div>
+      <div class="card"><small>TOTAL BALANCE</small><b id="statBalance">£0</b><span>Earnings tracked in GBP</span></div>
+    </div>
 
-<div class="kpi-grid">
-<div class="kpi"><small>📈 MY SHARES / RANK</small><b id="kpiShares">0 Shares</b><span id="kpiSharesSub">0 Active Holdings</span></div>
-<div class="kpi"><small>💷 TOTAL INVESTED £</small><b id="kpiInvested">£0.00</b><span>Your Contribution</span></div>
-<div class="kpi"><small>💰 DIVIDENDS / EARNINGS £</small><b id="kpiBal">£0.00</b><span>ONE Balance in £</span></div>
-<div class="kpi"><small>🪙 CRYPTO READY</small><b id="kpiCrypto">0 USDT</b><span>Convert £ → Withdraw</span></div>
-</div>
+    <div class="commands">
+      <h2>COMMAND <span>ORDERS</span> — TAP ONE TO ACT</h2>
+      <div class="btn-grid">
+        <div class="cmd c1" onclick="goMoney('deposit')"><b>OPERATION DEPOSIT</b><small>Send reinforcement in GBP £. Strengthen your position in the War Chest.</small></div>
+        <div class="cmd c2" onclick="goMoney('withdrawal')"><b>OPERATION WITHDRAW</b><small>Convert your GBP £ balance to Crypto and withdraw. Mission completed.</small></div>
+        <div class="cmd c3" onclick="showTab('members',null)"><b>OPERATION ENLIST</b><small>Recruit a new soldier worldwide. Share your referral code. Grow the army.</small></div>
+        <div class="cmd c4" onclick="showTab('plans',null)"><b>OPERATION RANK UP</b><small>Upgrade your rank. Higher discipline, higher honour, higher responsibility.</small></div>
+        <div class="cmd c5" onclick="loadAll()"><b>OPERATION REFRESH</b><small>Rescan the battlefield. Sync live data from Supabase worldwide.</small></div>
+        <div class="cmd c6" onclick="copyReferral()"><b>OPERATION SPREAD</b><small>Copy your referral code. Carry the Cedars flag to the whole world.</small></div>
+      </div>
+    </div>
 
-<div class="command">
-<div style="display:flex;flex-direction:column;gap:14px">
-<div class="panel"><h3>🎖️ MY RANK — SHAREHOLDER LEVEL</h3><div style="text-align:center;font-size:52px" id="myTreeBig2">🌱</div><div style="text-align:center"><b id="myLevel" style="font-size:18px">🌱 SEED — RECRUIT</b><br><span class="muted" id="myPlan">-</span></div><div class="progress"><div id="levelProgress" style="width:10%"></div></div><div class="muted" style="font-size:11px;margin-top:6px;text-align:center" id="levelHint">£100 TO REACH STARTER</div><div class="bar-row"><div class="bar" style="height:30%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:40%"></div><div class="bar" style="height:75%"></div><div class="bar" style="height:90%"></div><div class="bar" style="height:65%"></div></div><div class="muted" style="text-align:center;font-size:11px">HOLDING GROWTH — LAST 6 WEEKS</div></div>
-<div class="panel"><h3>⚡ NEXT MISSION</h3><div id="nextActionBox"><div class="warnBox" style="margin:0">Complete Soldier File + KYC to unlock Extract</div></div><button class="btn btn-neon" style="width:100%;margin-top:10px" onclick="handlePress(this,'tab-profile')">COMPLETE FILE →</button><button class="btn btn-gold" style="width:100%;margin-top:8px" onclick="handlePress(this,'tab-deposit')">BUY SHARES →</button></div>
-<div class="panel"><h3>🌍 GLOBAL GLOBE</h3><div class="globe">🌍</div><div style="text-align:center"><b>12,408</b> <span class="muted">lights planted</span><br><span style="color:#00FF7A;font-size:12px">● 248 ONLINE NOW</span></div></div>
-</div>
+    <div class="panel">
+      <h3>Live Global Feed</h3>
+      <p class="sub">Latest deposits, withdrawals and new soldiers, synced live from Supabase. Earnings are tracked in GBP £. Withdrawals are paid in Crypto.</p>
+      <div id="feed">Loading live feed...</div>
+      <div class="notice">Safe: This page only uses your Supabase <b>anon public key</b>. Never paste your service_role secret key in HTML. Keep RLS ON in Supabase.</div>
+    </div>
+  </div>
 
-<div style="display:flex;flex-direction:column;gap:14px">
-<div class="panel"><h3>🗺️ WORLD MAP — LIVE OPERATION — CLEARLY VISIBLE</h3>
-<div class="world-wrap">
-<svg viewBox="0 0 800 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="World map">
-<rect width="800" height="380" rx="10" fill="#0B0F08"/>
-<g fill="#1A2412"><ellipse cx="160" cy="110" rx="110" ry="55"/><ellipse cx="220" cy="170" rx="60" ry="30"/><ellipse cx="250" cy="270" rx="55" ry="70"/><ellipse cx="410" cy="95" rx="55" ry="35"/><ellipse cx="430" cy="200" rx="65" ry="80"/><ellipse cx="580" cy="110" rx="130" ry="70"/><ellipse cx="640" cy="200" rx="60" ry="40"/><ellipse cx="680" cy="290" rx="55" ry="30"/></g>
-<g fill="#4A5D23" opacity="0.6"><circle cx="160" cy="110" r="3"/><circle cx="410" cy="95" r="3"/><circle cx="430" cy="200" r="3"/><circle cx="580" cy="110" r="3"/><circle cx="680" cy="290" r="3"/></g>
-<circle cx="135" cy="105" r="10" fill="#00FF7A" opacity="0.25"><animate attributeName="r" values="8;16;8" dur="2s" repeatCount="indefinite"/></circle><circle cx="135" cy="105" r="6" fill="#00FF7A"/><text x="150" y="100" fill="#fff" font-size="13" font-weight="700">NEW YORK</text>
-<circle cx="400" cy="90" r="10" fill="#00FF7A" opacity="0.25"><animate attributeName="r" values="8;16;8" dur="2s" repeatCount="indefinite"/></circle><circle cx="400" cy="90" r="6" fill="#00FF7A"/><text x="415" y="85" fill="#fff" font-size="13" font-weight="700">LONDON</text>
-<circle cx="425" cy="195" r="10" fill="#F5D67A" opacity="0.25"><animate attributeName="r" values="8;16;8" dur="2s" repeatCount="indefinite"/></circle><circle cx="425" cy="195" r="6" fill="#F5D67A"/><text x="440" y="190" fill="#fff" font-size="13" font-weight="700">LAGOS</text>
-<circle cx="540" cy="165" r="10" fill="#00FF7A" opacity="0.25"><animate attributeName="r" values="8;16;8" dur="2s" repeatCount="indefinite"/></circle><circle cx="540" cy="165" r="6" fill="#00FF7A"/><text x="555" y="160" fill="#fff" font-size="13" font-weight="700">DUBAI</text>
-<circle cx="650" cy="210" r="10" fill="#00FF7A" opacity="0.25"><animate attributeName="r" values="8;16;8" dur="2s" repeatCount="indefinite"/></circle><circle cx="650" cy="210" r="6" fill="#00FF7A"/><text x="665" y="205" fill="#fff" font-size="13" font-weight="700">MANILA</text>
-<path d="M135 105 Q 270 20 400 90" stroke="#00FF7A" stroke-width="1.5" fill="none" stroke-dasharray="5 5" opacity="0.7"/><path d="M400 90 Q 470 120 540 165" stroke="#00FF7A" stroke-width="1.5" fill="none" stroke-dasharray="5 5" opacity="0.7"/><path d="M400 90 Q 410 140 425 195" stroke="#F5D67A" stroke-width="1.5" fill="none" stroke-dasharray="5 5" opacity="0.7"/>
-</svg>
-</div>
-<div class="map-legend"><span class="badge"><span class="dot" style="background:#00FF7A;color:#00FF7A"></span> NEW YORK ●</span><span class="badge"><span class="dot" style="background:#00FF7A;color:#00FF7A"></span> LONDON ●</span><span class="badge"><span class="dot" style="background:#F5D67A;color:#F5D67A"></span> LAGOS ●</span><span class="badge">DUBAI ●</span><span class="badge">MANILA ●</span></div>
-<p class="muted" style="text-align:center;margin:8px 0 0">YOUR UNIT IS DEPLOYED ON 5 CONTINENTS.</p>
-<div style="margin-top:12px"><b>💷 SUPPLY CHAIN — MONEY FLOW</b><p class="muted" style="margin:4px 0">Earnings £ → Convert → Withdraw Crypto. No other way.</p><div class="flow" style="margin-top:8px"><div class="flow-step"><div>💷</div><b>1. EARNINGS £</b><br><b id="flowBal">£0.00</b><br><button class="btn btn-soft" onclick="handlePress(this,'tab-earnings')">VIEW →</button></div><div class="arrow">→</div><div class="flow-step"><div>🔄</div><b>2. CONVERT</b><br><b id="flowCrypto">0 USDT</b><br><button class="btn btn-soft" onclick="handlePress(this,'tab-exchange')">CONVERT →</button></div><div class="arrow">→</div><div class="flow-step"><div>🏧</div><b>3. EXTRACT</b><br><b id="flowWithdraw">Checking...</b><br><button class="btn btn-gold" onclick="handlePress(this,'tab-withdraw')">EXTRACT →</button></div></div></div></div>
-<div class="panel"><h3>📊 HQ INTEL FEED</h3><div id="recentFeed"><div class="row">🌱 HQ Ready — Supabase LIVE</div><div class="row">✨ Light planted — Forest growing</div><div class="row">👥 Unit Tree — Gen 1-3 tracking active</div></div><button class="btn btn-soft" style="width:100%;margin-top:10px" onclick="handlePress(this,'tab-shares')">VIEW MY SHARES →</button></div>
-</div>
+  <div id="tab-members" class="hidden">
+    <div class="panel">
+      <h3>Enlist New Soldier</h3>
+      <p class="sub">Worldwide enlistment. One army, no borders. Referral code is generated automatically.</p>
+      <div class="row">
+        <input id="mUsername" placeholder="Username e.g. commander_01">
+        <input id="mEmail" placeholder="Email">
+        <input id="mPassword" type="password" placeholder="Password">
+        <input id="mReferrer" placeholder="Referrer code (optional)">
+        <button onclick="addMember()">ENLIST NOW</button>
+      </div>
+      <div id="memberMsg"></div>
+      <div class="row" style="margin-top:14px">
+        <input id="myReferralCode" placeholder="Your referral code will appear here" readonly>
+        <button onclick="copyReferral()">COPY MY CODE</button>
+      </div>
+      <table><thead><tr><th>Username</th><th>Email</th><th>Referral Code</th><th>Joined</th></tr></thead><tbody id="membersBody"></tbody></table>
+    </div>
+  </div>
 
-<div style="display:flex;flex-direction:column;gap:14px">
-<div class="panel"><h3>🎯 MY UNIT — TEAM SPLIT</h3><div class="donut"><div id="donutVal">0 TEAM</div></div><div class="calc"><div><span>Gen 1 Direct:</span><b id="donutG1">0</b></div><div><span>Gen 2:</span><b id="donutG2">0</b></div><div><span>Gen 3:</span><b id="donutG3">0</b></div></div><button class="btn btn-gold" style="width:100%" onclick="handlePress(this,'copyRef')">🔗 RECRUIT NEW SOLDIER</button><div class="muted" style="margin-top:8px;text-align:center">Your Code: <b id="myCodeMini" style="color:#F5D67A">-</b></div></div>
-<div class="panel"><h3>🎬 INTEL MEDIA</h3><div class="media-grid" id="homeMedia" style="grid-template-columns:1fr 1fr;margin-top:0"></div><button class="btn btn-soft" style="width:100%;margin-top:10px" onclick="handlePress(this,'tab-media')">VIEW ALL MEDIA →</button></div>
-<div class="panel"><h3>✨ MORALE — TODAY'S WORD</h3><p id="dailyWord" style="font-size:16px;font-weight:700">Small steps, done together, become something global.</p><button class="btn btn-soft" style="width:100%" onclick="handlePress(this,'newWord')">NEW WORD ↻</button></div>
-</div>
-</div>
+  <div id="tab-money" class="hidden">
+    <div class="panel">
+      <h3>War Chest — GBP £ In / Crypto Out</h3>
+      <p class="sub">Deposits and balances are in GBP £. For withdrawal, choose your Crypto and enter your wallet address. Your GBP £ balance will be converted to Crypto at payout.</p>
+      <div class="row">
+        <select id="moneyAction"><option value="deposit">DEPOSIT — GBP £</option><option value="withdrawal">WITHDRAW — TO CRYPTO</option></select>
+        <input id="moneyEmail" placeholder="Member email">
+        <input id="moneyAmount" type="number" placeholder="Amount in GBP £ e.g. 100">
+        <input id="moneyCurrency" value="GBP" readonly>
+        <select id="moneyMethod">
+          <option>Bank / Card — GBP</option>
+          <option>BTC — Bitcoin</option>
+          <option>USDT — Tether</option>
+          <option>ETH — Ethereum</option>
+          <option>BNB — BNB</option>
+          <option>TRX — Tron</option>
+        </select>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <input id="moneyWallet" placeholder="Crypto wallet address — required for withdrawal, leave empty for deposit">
+        <button onclick="sendMoney()">EXECUTE ORDER</button>
+      </div>
+      <div id="moneyMsg"></div>
+      <div class="convert">How it works: <b>1.</b> Deposit in GBP £ &nbsp; <b>2.</b> Balance grows in GBP £ &nbsp; <b>3.</b> Withdraw: GBP £ balance is converted to your chosen Crypto and sent to your wallet. Crypto value changes with market rate at payout time.</div>
+      <h3 style="margin-top:20px">Recent Deposits — GBP £</h3>
+      <table><thead><tr><th>Amount</th><th>Method</th><th>Status</th><th>Date</th></tr></thead><tbody id="depositsBody"></tbody></table>
+      <h3 style="margin-top:20px">Recent Withdrawals — To Crypto</h3>
+      <table><thead><tr><th>Amount GBP £</th><th>Crypto / Wallet</th><th>Status</th><th>Date</th></tr></thead><tbody id="withdrawalsBody"></tbody></table>
+    </div>
+  </div>
 
-<div class="card"><b class="mil" style="letter-spacing:.08em;font-size:13px;color:#00FF7A">🎛️ COMMAND DESK — QUICK MISSIONS</b><div class="menu-grid">
-<div class="menu-btn" onclick="handlePress(this,'tab-shares')"><div>📈</div><b>My Shares</b><span>Holdings + Dividends</span></div>
-<div class="menu-btn" onclick="handlePress(this,'tab-earnings')"><div>💷</div><b>Earnings £</b><span>ONE Balance</span></div>
-<div class="menu-btn" onclick="handlePress(this,'tab-exchange')"><div>🔄</div><b>Convert</b><span>£ → Crypto</span></div>
-<div class="menu-btn" onclick="handlePress(this,'tab-withdraw')"><div>🏧</div><b>Extract</b><span>Crypto only</span></div>
-<div class="menu-btn" onclick="handlePress(this,'tab-deposit')"><div>💰</div><b>Buy Shares</b><span>Participate</span></div>
-<div class="menu-btn" onclick="handlePress(this,'tab-team')"><div>👥</div><b>My Unit</b><span>Gen 1-3</span></div>
-<div class="menu-btn" onclick="handlePress(this,'tab-profile')"><div>👤</div><b>Soldier File / KYC</b><span>Unlock Extract</span></div>
-<div class="menu-btn" onclick="handlePress(this,'tab-hope')"><div>✨</div><b>Morale</b><span>Wall + Capsule</span></div>
-</div></div>
+  <div id="tab-plans" class="hidden">
+    <div class="panel">
+      <h3>Ranks / Membership Plans — GBP £</h3>
+      <p class="sub">Choose your rank. Every rank is a commitment to discipline and growth. Prices in GBP £.</p>
+      <div class="row">
+        <input id="planName" placeholder="Rank name e.g. General">
+        <input id="planDesc" placeholder="Description">
+        <input id="planPrice" type="number" placeholder="Price in GBP £">
+        <input id="planCurrency" value="GBP" readonly>
+        <button onclick="addPlan()">CREATE RANK</button>
+      </div>
+      <table><thead><tr><th>Rank</th><th>Description</th><th>Price GBP £</th></tr></thead><tbody id="plansBody"></tbody></table>
+      <div class="notice">Referrals: When a new soldier joins with your code, a row is saved in the <b>referrals</b> table in Supabase. Your army grows with your honour.</div>
+    </div>
+  </div>
+</main>
 
-<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b class="mil" style="font-size:14px;color:#00FF7A">🌟 SOLDIER STORIES</b><div><button class="btn btn-soft" onclick="handlePress(this,'prevStory')">←</button> <button class="btn btn-gold" onclick="handlePress(this,'nextStory')">→</button></div></div><div class="story" id="storySlide" style="margin-top:12px"><b>I started with doubt. Today I believe again.</b><p class="muted">— A soldier</p></div><p class="muted" style="text-align:center;margin-top:8px"><span id="slideDots">● ○ ○ ○</span></p></div>
-<div class="card"><b>SOLDIER DOSSIER</b><div class="row">Name: <b id="userName">Soldier</b> <span class="badge" id="kycBadge">KYC: PENDING</span></div><div class="row">Email: <span id="userEmail">-</span></div><div class="row">My Supabase Code: <b id="myCode" style="color:#F5D67A">-</b> <button class="btn btn-soft" onclick="handlePress(this,'copyCode')">Copy Code</button></div><div class="row">Active Holdings: <b id="myShares">0</b> • Total Contributed: <b id="totalInvested">£0.00</b> • Earnings £: <b id="totalEarningsMini">£0.00</b></div><div class="refBox">Recruit New Soldier<br><b id="myRefLink">-</b><br><button class="btn btn-gold" onclick="handlePress(this,'copyRef')" style="margin-top:10px">Copy Signup Link</button> <button class="btn btn-soft" onclick="handlePress(this,'copyLoginRef')" style="margin-top:10px">Copy Login Link</button></div></div>
-</div>
+<!-- FOOTER -->
+<footer>
+  <b>CEDARS • DISCIPLINE • UNITY • VICTORY</b>
+  <p>One global army. No borders. No one left behind.<br>Every transaction is logged. Every soldier counts. We rise together, worldwide.</p>
+  <div class="world"><span>GLOBAL</span><span>WORLDWIDE</span><span>24 / 7 COMMAND</span><span>GBP £ / CRYPTO</span></div>
+  <p style="margin-top:12px">© 2026 Cedars Command. All rights reserved. Stay disciplined. Stay united.</p>
+</footer>
 
-<div id="shares" class="tab"><div class="card"><b class="mil" style="font-size:18px;color:#00FF7A">📈 MY SHARES — MY RANK</b><p class="muted">Every approved participation = a holding. No guaranteed returns.</p><div style="font-size:32px;font-weight:900" id="sharesTotal">0 Active Holdings</div><div class="calc"><div><span>Total Contributed £:</span><b id="sharesInvested">£0.00</b></div><div><span>Active Holdings:</span><b id="sharesActive">0</b></div><div><span>Pending Holdings:</span><b id="sharesPending">0</b></div><div><span>Rank / Level:</span><b id="sharesLevel">🌱 SEED</b></div></div><div class="progress"><div id="sharesProgress" style="width:10%"></div></div><div class="muted" id="sharesNext">-</div><button class="btn btn-gold" style="margin-top:12px" onclick="handlePress(this,'tab-deposit')">💰 BUY MORE SHARES →</button></div><div class="card"><b>My Holdings List</b><div id="holdingsList">-</div></div><div class="card"><b>Dividend / Earnings Breakdown</b><div class="calc"><div><span>Base Balance £:</span><b id="earnBase2">£0.00</b></div><div><span>Referral Earnings £:</span><b id="earnReferral2">£0.00</b></div><div><span>Dividends Received £:</span><b id="earnOther2">£0.00</b></div><div><span><b>ONE Total £:</b></span><b id="earnTotal2">£0.00</b></div></div><button class="btn" onclick="handlePress(this,'tab-earnings')">VIEW EARNINGS £ →</button></div></div>
-<div id="earnings" class="tab"><div class="card"><b class="mil" style="font-size:18px;color:#00FF7A">💷 SUPPLY — EARNINGS IN £</b><div style="font-size:38px;font-weight:900" id="earnBalance">£0.00</div><div class="muted" id="earnBreakdown">-</div><div class="calc"><div><span>Base Balance £:</span><b id="earnBase">£0.00</b></div><div><span>Referral Earnings £:</span><b id="earnReferral">£0.00</b></div><div><span>Dividends £:</span><b id="earnOther">£0.00</b></div><div><span><b>ONE Total £:</b></span><b id="earnTotal">£0.00</b></div></div><button class="btn btn-gold" onclick="handlePress(this,'tab-exchange')">CONVERT £ → CRYPTO →</button> <button class="btn" onclick="handlePress(this,'tab-team')">SEE MY UNIT →</button></div><div class="card"><b>Referral Earnings Detail</b><div id="referralList">-</div></div><div class="card"><b>My Participations</b><div id="membershipList">-</div></div></div>
-<div id="exchange" class="tab"><div class="card"><b class="mil" style="color:#00FF7A">🔄 CONVERT — £ → CRYPTO</b><div class="calc"><div><span>£ Balance:</span><b id="exBal">£0.00</b></div><div><span>Crypto Balance:</span><b id="exUsdt">0 USDT</b></div></div><input id="exAmount" type="number" placeholder="Amount £ to convert" oninput="calcExchange()"><select id="exTo" onchange="calcExchange()"><option value="USDT">USDT</option><option value="USDC">USDC</option><option value="BNB">BNB</option><option value="SOL">SOL</option></select><div class="calc"><div><span>Pay £:</span><b id="exCalcPay">£0.00</b></div><div><span>Receive Crypto:</span><b id="exCalcReceive" style="color:#00FF7A">0</b></div><div><span>New £ Balance:</span><b id="exCalcAfter">£0.00</b></div></div><button class="btn btn-gold" onclick="handlePress(this,'exchangeNow')">CONVERT NOW</button></div><div class="card"><b>Conversion History</b><table><tr><th>Date</th><th>From £</th><th>To</th><th>Rate</th><th>Received</th><th>Status</th></tr><tbody id="exchangeTableBody"><tr><td colspan="6">No conversions yet</td></tr></tbody></table></div></div>
-<div id="withdraw" class="tab"><div class="card"><b class="mil" style="color:#00FF7A">🏧 EXTRACT — CRYPTO ONLY</b><div class="warnBox">You withdraw <b>Crypto only</b>. If you have £, first Convert → Crypto.</div><div id="withdrawGate"></div><div class="muted">Crypto Available: <b id="wBal">0 USDT</b> • Status: <b id="withdrawStatusHome">Checking...</b> <span id="withdrawStatusDetail"></span></div><input id="wAmount" type="number" placeholder="Amount USDT" oninput="calcWithdraw()"><div class="calc"><div><span>Amount:</span><b id="wCalcAmt">0 USDT</b></div><div><span>You Receive:</span><b id="wCalcReceive">0 USDT</b></div></div><input id="wWallet" placeholder="Your USDT Wallet Address"><button class="btn btn-gold" id="withdrawBtn" onclick="handlePress(this,'withdrawNow')">REQUEST EXTRACT</button><div id="withdrawList"></div></div></div>
-<div id="team" class="tab"><div class="card"><b class="mil" style="color:#00FF7A">👥 MY UNIT — TEAM TREE</b><div class="refBox">My Supabase Code: <b id="myCode2">-</b><br>Recruit Link<br><b id="myRefLink2">-</b><br><button class="btn btn-gold" onclick="handlePress(this,'copyRef')" style="margin-top:10px">Copy Signup Link</button></div><div id="teamStats">-</div><div class="card" style="border:2px solid #00FF7A"><b>🌲 UNIT TREE VISUAL</b><div id="teamTree"></div></div><div id="teamList"></div></div><div class="card"><b>Referral Earnings — From Unit</b><div id="referralList2">-</div></div></div>
-<div id="media" class="tab"><div class="card"><b class="mil" style="color:#00FF7A">🎬 INTEL MEDIA</b><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="handlePress(this,'filterAll')">ALL</button><button class="btn btn-soft" onclick="handlePress(this,'filterPhoto')">📸 PHOTOS</button><button class="btn btn-soft" onclick="handlePress(this,'filterVideo')">🎥 VIDEOS</button></div><div class="media-grid" id="mediaGrid"></div></div></div>
-<div id="aboutTab" class="tab"><div class="card"><b class="mil" style="color:#00FF7A">WHO WE ARE</b><p style="line-height:1.7">Cedars Empire is a <b>global unit</b> — soldiers from everywhere, growing together like a forest.</p></div><div class="card"><b>❓ BRIEFING / FAQ</b><div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How does money move? <span>+</span></div><div class="faq-a">Earnings in £ → Convert £ → Crypto → Withdraw Crypto only.</div></div><div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Is my return guaranteed? <span>+</span></div><div class="faq-a">No. Nothing is guaranteed. Participation involves risk.</div></div></div></div>
-<div id="forestTab" class="tab"><div class="card"><b>🌲 FOREST BASE</b><div style="font-size:56px;text-align:center" id="myTreeBig">🌱</div><p style="text-align:center"><b id="myLevel2">🌱 SEED</b> • <span id="myPlan">-</span></p><div id="forest2" style="background:#0B0F08;border:1px solid #2E3A1F;border-radius:10px;padding:12px;display:flex;flex-wrap:wrap;gap:6px"></div></div></div>
-<div id="hopeTab" class="tab"><div class="card"><b>✨ MORALE WALL</b><textarea id="hopeInput" placeholder="Write one sentence of hope..."></textarea><button class="btn btn-gold" onclick="handlePress(this,'shareHope')">SHARE MORALE</button><div id="hopeList"></div></div><div class="card"><b>⏳ TIME CAPSULE</b><textarea id="capsuleText" placeholder="Dear future me..."></textarea><button class="btn btn-gold" onclick="handlePress(this,'saveCapsule')">LOCK FOR 1 YEAR</button><div id="capsuleList"></div></div><div class="card"><b>🪞 MIRROR</b><input id="mirrorDream" placeholder="What do you dream of?"><input id="mirrorGood" placeholder="What are you good at?"><input id="mirrorFear" placeholder="What scares you?"><button class="btn" onclick="handlePress(this,'makeMirror')">GENERATE MY VISION CARD</button><div id="mirrorOut"></div></div></div>
-<div id="depositbuy" class="tab"><div class="card"><b>💰 ENLIST / BUY SHARES</b><p class="muted">Select a rank to enlist / grow. No guaranteed returns.</p><div style="overflow-x:auto"><table><tr><th>Rank</th><th>Amount</th><th>Action</th></tr><tr onclick="toggleDeposit(this,'Starter',100)"><td><b>STARTER — RECRUIT</b></td><td>£100</td><td><b>Select ↓</b></td></tr><tr onclick="toggleDeposit(this,'Bronze',500)"><td><b>BRONZE — CORPORAL</b></td><td>£500</td><td><b>Select ↓</b></td></tr><tr onclick="toggleDeposit(this,'Silver',1000)"><td><b>SILVER — SERGEANT</b></td><td>£1,000</td><td><b>Select ↓</b></td></tr><tr onclick="toggleDeposit(this,'Gold',5000)"><td><b>GOLD — LIEUTENANT</b></td><td>£5,000</td><td><b>Select ↓</b></td></tr><tr onclick="toggleDeposit(this,'Platinum',20000)"><td><b>PLATINUM — CAPTAIN</b></td><td>£20,000</td><td><b>Select ↓</b></td></tr><tr onclick="toggleDeposit(this,'Diamond',100000)"><td><b>DIAMOND — GENERAL</b></td><td>£100,000</td><td><b>Select ↓</b></td></tr></table></div><div id="depositDetail" style="display:none;background:#0B0F08;border:1px solid #2E3A1F;border-radius:10px;padding:16px;margin-top:12px"><b id="payPlanLabel">-</b><br><span class="muted">HQ will confirm. Do not send to any wallet shared in chat.</span><select id="dNetwork"><option value="USDT">USDT</option><option value="BNB">BNB</option><option value="USDC">USDC</option><option value="SOL">SOL</option></select><input id="mAmount" type="number" placeholder="Amount £"><input id="mTx" placeholder="TX Hash / Reference"><button class="btn btn-gold" onclick="handlePress(this,'submitDeposit')">SUBMIT FOR REVIEW</button></div></div><div class="card"><b>My Enlistments / Deposits</b><table><tr><th>Rank</th><th>Network</th><th>Amount</th><th>Status</th><th>TX</th></tr><tbody id="depositTableBody"><tr><td colspan="5">-</td></tr></tbody></table></div></div>
-<div id="profile" class="tab"><div class="card"><b>SOLDIER FILE / KYC</b><div style="display:flex;gap:14px;align-items:center"><img id="profileAvatar" class="avatar" src="https://via.placeholder.com/74?text=CE"><div><input type="file" id="fPhoto" accept="image/*" onchange="previewPhoto(event)"><div class="muted">Photo — Required for Extract</div></div></div><input id="fName" placeholder="Full Name"><input id="fEmail" placeholder="Email" readonly><input id="fPhone" placeholder="Phone Number"><input id="fAddress" placeholder="Address"><input id="fRefBy" placeholder="Recruited By Code — e.g. CE-XXXXXX (optional)"><button class="btn btn-gold" id="saveProfileBtn" onclick="handlePress(this,'saveProfile')">SAVE FILE</button><div id="saveMsg"></div><div class="muted">KYC: <b id="kycText">PENDING</b> | Complete: <span id="profileComplete">No</span> | Email: <b id="emailVerified">No</b> | <b id="loginStatusText">Checking...</b></div><div id="authChecklist"></div></div></div>
-<div id="support" class="tab"><div class="card"><b>HQ SUPPORT</b><textarea id="supportMsg" placeholder="Message to HQ..."></textarea><button class="btn" onclick="handlePress(this,'sendSupport')">SEND</button><div id="supportList"></div></div></div>
-<div id="p2p" class="tab"><div class="card"><b>P2P — TRANSFER £ TO SOLDIER</b><div class="muted">ONE Balance £: <b id="p2pBal">£0.00</b></div><input id="p2pCode" placeholder="Receiver Code e.g. CE-XXXXXX"><input id="p2pAmount" type="number" placeholder="Amount £" oninput="calcP2P()"><div class="calc"><div><span>Amount £:</span><b id="pCalcAmt">£0.00</b></div><div><span>Receiver Gets £:</span><b id="pCalcReceive">£0.00</b></div></div><button class="btn" onclick="handlePress(this,'sendP2P')">SEND P2P</button><div id="p2pList"></div></div></div>
-</div>
-
-<footer><div class="foot"><span>© CEDARS EMPIRE — MILITARY COMMAND • OWNED BY NO ONE</span><span><a href="#" onclick="handlePress(this,'tab-about');return false">About</a> • <a href="#" onclick="handlePress(this,'tab-media');return false">Media</a> • <a href="#" onclick="handlePress(this,'tab-support');return false">Support</a></span></div></footer>
-<div class="bottomNav"><button onclick="handlePress(this,'tab-home')">🏠 HQ</button><button onclick="handlePress(this,'tab-shares')">📈 SHARES</button><button onclick="handlePress(this,'tab-earnings')">💷 SUPPLY</button><button onclick="handlePress(this,'tab-team')">👥 UNIT</button><button onclick="handlePress(this,'tab-profile')">👤 FILE</button></div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-// ===== ALL STATE AT TOP — FIXES currentUser ERROR =====
-var currentUser = null;
-var myProfile = null;
-var selectedPlan = "";
-var mergedBalance = 0;
-var pendingAvatarFile = null;
-var pendingAvatarPreview = "";
-var myStreetCode = "";
-var cryptoUsdtVal = 0;
-var lights = 12408;
-var storyIdx = 0;
-var mediaFilter = 'all';
-var isSupabaseConfigured = true;
-var supabaseClient = null;
-var MEDIA = [];
-var EX_RATES = {USDT:1.405,USDC:1.405,BNB:0.00216,SOL:0.00702};
+  const SUPABASE_URL = "YOUR_SUPABASE_URL";
+  const SUPABASE_KEY = "YOUR_SUPABASE_ANON_KEY";
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-// ===== YOUR SUPABASE — ALREADY INSERTED, DO NOT CHANGE =====
-var SUPABASE_URL = "https://ipyvewpjtpgfuqfwizlr.supabase.co";
-var SUPABASE_KEY = "sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj";
-try{ if(window.supabase) supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); }catch(e){ console.log(e.message); }
-
-function showError(msg){var b=document.getElementById('errorBox');if(!b)return;b.style.display='block';b.textContent='⚠️ '+msg}
-window.addEventListener('error',function(e){ if(e.message) showError(e.message); });
-function toast(msg){var t=document.getElementById('toast');if(!t)return;t.innerText=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},2200)}
-function vibrate(){try{if(navigator.vibrate) navigator.vibrate(12)}catch(e){}}
-function handlePress(btn,action){try{vibrate();toast('Opening... '+String(action).replace('tab-',''));if(action.indexOf('tab-')===0){var map={'tab-home':'home','tab-shares':'shares','tab-media':'media','tab-earnings':'earnings','tab-exchange':'exchange','tab-withdraw':'withdraw','tab-deposit':'depositbuy','tab-profile':'profile','tab-p2p':'p2p','tab-team':'team','tab-forest':'forestTab','tab-hope':'hopeTab','tab-about':'aboutTab','tab-support':'support'};showTab(map[action]||'home');return}if(action==='copyRef') return copyRefLink('register');if(action==='copyLoginRef') return copyRefLink('login');if(action==='copyCode') return copyCode();if(action==='register') return location.href='register.html';if(action==='loginPage') return location.href='login.html';if(action==='profile') return showTab('profile');if(action==='gateLogin') return gateLogin();if(action==='plantLight') return plantLight();if(action==='newWord') return newWord();if(action==='prevStory') return prevStory();if(action==='nextStory') return nextStory();if(action==='filterAll') return filterMedia('all');if(action==='filterPhoto') return filterMedia('photo');if(action==='filterVideo') return filterMedia('video');if(action==='shareHope') return shareHope();if(action==='saveCapsule') return saveCapsule();if(action==='makeMirror') return makeMirror();if(action==='submitDeposit') return submitDepositAndBuy();if(action==='saveProfile') return saveProfile();if(action==='sendSupport') return sendSupport();if(action==='sendP2P') return sendP2P();if(action==='exchangeNow') return exchangeToCrypto();if(action==='withdrawNow') return requestWithdraw();}catch(e){showError(e.message);toast('Error: '+e.message)}}
-MEDIA=[{type:'photo',src:'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80',tag:'🌲 Our Forest'},{type:'video',src:'https://www.w3schools.com/html/mov_bbb.mp4',poster:'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800&q=80',tag:'🎥 Our Story'},{type:'photo',src:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80',tag:'📸 Together'},{type:'video',src:'https://www.w3schools.com/html/movie.mp4',poster:'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&q=80',tag:'🎥 Community'},{type:'photo',src:'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800&q=80',tag:'📸 Growing'},{type:'photo',src:'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=800&q=80',tag:'🌲 Cedars'}];
-function renderMedia(){var list=MEDIA.filter(function(m){return mediaFilter==='all'||m.type===mediaFilter});var html=list.map(function(m){return m.type==='photo' ? '<div class="media-item" onclick="window.open(\''+m.src+'\',\'_blank\')"><img src="'+m.src+'"><span class="tag">'+m.tag+'</span></div>' : '<div class="media-item" onclick="this.querySelector(\'video\').play()"><video src="'+m.src+'" poster="'+(m.poster||'')+'" controls preload="none"></video><span class="tag">'+m.tag+'</span></div>'}).join('');document.getElementById('mediaGrid').innerHTML=html||'No media yet';document.getElementById('homeMedia').innerHTML=list.slice(0,4).map(function(m){return m.type==='photo' ? '<div class="media-item" onclick="showTab(\'media\')"><img src="'+m.src+'"><span class="tag">'+m.tag+'</span></div>' : '<div class="media-item" onclick="showTab(\'media\')"><video src="'+m.src+'" poster="'+(m.poster||'')+'" preload="none"></video><div class="play">▶</div><span class="tag">'+m.tag+'</span></div>'}).join('')}
-function filterMedia(f){mediaFilter=f;renderMedia();toast(f==='all'?'Showing All':f==='photo'?'Photos':'Videos')}
-var STORIES=[{t:"I started with doubt. Today I believe again.",s:"— A soldier"},{t:"I joined for money. I stayed for family.",s:"— A soldier"},{t:"My tree was a seed. Now it shades others.",s:"— A soldier"},{t:"I lost everything last year. Today I started again.",s:"— A soldier"}];
-function showStory(i){storyIdx=(i+STORIES.length)%STORIES.length;document.getElementById('storySlide').innerHTML='<b>'+STORIES[storyIdx].t+'</b><p class="muted">'+STORIES[storyIdx].s+'</p>';document.getElementById('slideDots').innerText=STORIES.map(function(_,j){return j===storyIdx?'●':'○'}).join(' ')}
-function nextStory(){showStory(storyIdx+1)} function prevStory(){showStory(storyIdx-1)} setInterval(nextStory,6000);
-function genStreetCode(){var ch="ABCDEFGHJKMNPQRSTUVWXYZ23456789";var s="";for(var i=0;i<6;i++)s+=ch[Math.floor(Math.random()*ch.length)];return "CE-"+s}
-function buildRefLink(kind){if(!myStreetCode)return location.href;var base=location.href.split('?')[0].replace('index.html','');if(base.slice(-1)!=='/')base+='/';return base+(kind==='login'?'login.html':'register.html')+'?ref='+myStreetCode}
-function copyRefLink(kind){var l=buildRefLink(kind||'register');try{navigator.clipboard.writeText(l)}catch(e){};toast('Recruit Link Copied ✓');setTimeout(function(){alert('Copied:\n'+l)},300)}
-function copyCode(){try{navigator.clipboard.writeText(myStreetCode||'')}catch(e){};toast('Code Copied: '+myStreetCode)}
-function mergedBal(p){return Number(p.balance_gbp||0)+Number(p.dividends_received||0)+Number(p.referral_earnings||0)}
-function shareholderLevel(total){if(total>=100000)return {label:'💎 DIAMOND — GENERAL',next:'MAX RANK',pct:100,emoji:'💎'};if(total>=20000)return {label:'🌲 PLATINUM — CAPTAIN',next:'£100,000 to GENERAL',pct:75,emoji:'🌲'};if(total>=5000)return {label:'🌲 GOLD — LIEUTENANT',next:'£20,000 to CAPTAIN',pct:60,emoji:'🌲'};if(total>=1000)return {label:'🌳 SILVER — SERGEANT',next:'£5,000 to LIEUTENANT',pct:45,emoji:'🌳'};if(total>=500)return {label:'🌿 BRONZE — CORPORAL',next:'£1,000 to SERGEANT',pct:30,emoji:'🌿'};if(total>=100)return {label:'🌿 STARTER — RECRUIT',next:'£500 to CORPORAL',pct:18,emoji:'🌿'};return {label:'🌱 SEED — RECRUIT',next:'£100 to reach STARTER',pct:8,emoji:'🌱'}}
-function showTab(id,btn){if(id!=='home'&&id!=='aboutTab'&&id!=='media'&&!currentUser){document.getElementById('loginGate').style.display='block';document.getElementById('mainWrap').style.display='none';toast('Please Login');return}document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active')});var el=document.getElementById(id);if(el)el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});toast('Opened '+id)}
-function canWithdraw(){var m=[];if(!currentUser)m.push('Login');if(currentUser&&!currentUser.email_confirmed_at)m.push('Verify Email');if(!myProfile)m.push('Complete Soldier File');else{if(!myProfile.full_name)m.push('Full Name');if(!myProfile.phone)m.push('Phone');if(!myProfile.address)m.push('Address');if(!myProfile.avatar_url&&!pendingAvatarPreview)m.push('Profile Photo');if(!myProfile.profile_complete)m.push('Save File');if(['APPROVED','VERIFIED'].indexOf(String(myProfile.kyc||'').toUpperCase())===-1)m.push('KYC APPROVED ('+(myProfile.kyc||'PENDING')+')')}return m}
-function renderWithdrawGate(){var missing=canWithdraw();var g=document.getElementById('withdrawGate');var b=document.getElementById('withdrawBtn');if(missing.length===0){g.innerHTML='<div class="okBox">✅ EXTRACT UNLOCKED — Crypto Only</div>';if(b)b.disabled=false;document.getElementById('withdrawStatusHome').innerText='✅ UNLOCKED';document.getElementById('flowWithdraw').innerText='✅ UNLOCKED'}else{g.innerHTML='<div class="warnBox">🔒 EXTRACT LOCKED<br>• '+missing.join('<br>• ')+'</div>';if(b)b.disabled=true;document.getElementById('withdrawStatusHome').innerText='🔒 LOCKED';document.getElementById('flowWithdraw').innerText='🔒 LOCKED'}var l=document.getElementById('authChecklist');if(l)l.innerHTML=missing.length===0?'<div class="okBox">✅ All checks passed</div>':'<div class="warnBox">Still needed:<br>• '+missing.join('<br>• ')+'</div>'}
-var WORDS=["You are not late. You are early.","Small steps, done together, become something global.","Keep going. Your future self is watching.","Today you plant. Tomorrow the forest shades you.","One light is small. Together we are dawn."];
-function newWord(){document.getElementById('dailyWord').innerText=WORDS[Math.floor(Math.random()*WORDS.length)];toast('New Word ✨')}
-function plantLight(){lights++;document.getElementById('lightsCount').innerText=lights.toLocaleString();toast('✨ Light planted! Thank you')}
-function renderForest(){var html='';var trees=['🌱','🌿','🌲','🌳'];for(var i=0;i<28;i++)html+='<span style="font-size:22px;cursor:pointer" onclick="toast(\'We grow together.\')">'+trees[i%4]+'</span>';var f2=document.getElementById('forest2');if(f2)f2.innerHTML=html}
-async function shareHope(){var v=document.getElementById('hopeInput').value.trim();if(!v){toast('Write morale first');return}var d=document.createElement('div');d.className='row';d.innerText=v;document.getElementById('hopeList').prepend(d);document.getElementById('hopeInput').value='';toast('Morale Shared ✨');if(!currentUser)return;await supabaseClient.from('hope_wall').insert({owner_id:currentUser.id,message:v})}
-function makeMirror(){var d=document.getElementById('mirrorDream').value||'a better future',g=document.getElementById('mirrorGood').value||'heart',f=document.getElementById('mirrorFear').value||'giving up';document.getElementById('mirrorOut').innerHTML='<div class="card" style="text-align:center"><div style="font-size:32px">🎖️</div><b>MY VISION</b><p>I dream of <b>'+d+'</b>. My strength is <b>'+g+'</b>. I will not let <b>'+f+'</b> stop me.</p></div>';toast('Vision Created ✨')}
-async function saveCapsule(){var v=document.getElementById('capsuleText').value.trim();if(!v){toast('Write letter first');return}document.getElementById('capsuleList').innerHTML='<div class="okBox">⏳ Locked for 1 year.</div>';toast('Capsule Locked ⏳');if(!currentUser)return;await supabaseClient.from('time_capsules').insert({owner_id:currentUser.id,message:v,unlock_at:new Date(Date.now()+365*24*3600*1000).toISOString()})}
-function previewPhoto(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){pendingAvatarPreview=r.result;document.getElementById('profileAvatar').src=r.result;document.getElementById('topAvatar').src=r.result;pendingAvatarFile=f;toast('Photo Selected ✓')};r.readAsDataURL(f)}
-function toggleDeposit(row,plan,amount){vibrate();selectedPlan=plan;document.getElementById('mAmount').value=amount;document.getElementById('payPlanLabel').innerText=plan+' — £'+amount.toLocaleString();document.getElementById('depositDetail').style.display='block';toast(plan+' Selected — £'+amount)}
-function calcExchange(){var a=parseFloat(document.getElementById('exAmount').value)||0;var t=document.getElementById('exTo').value;var rec=a*(EX_RATES[t]||1.405);document.getElementById('exCalcPay').innerText='£'+a.toFixed(2);document.getElementById('exCalcReceive').innerText=rec.toFixed(6)+' '+t;document.getElementById('exCalcAfter').innerText='£'+Math.max(0,mergedBalance-a).toFixed(2)}
-function calcWithdraw(){var a=parseFloat(document.getElementById('wAmount').value)||0;document.getElementById('wCalcAmt').innerText=a.toFixed(2)+' USDT';document.getElementById('wCalcReceive').innerText=a.toFixed(2)+' USDT'}
-function calcP2P(){var a=parseFloat(document.getElementById('p2pAmount').value)||0;document.getElementById('pCalcAmt').innerText='£'+a.toFixed(2);document.getElementById('pCalcReceive').innerText='£'+a.toFixed(2)}
-async function gateLogin(){var e=document.getElementById('gateEmail').value.trim(),p=document.getElementById('gatePass').value,m=document.getElementById('gateMsg');if(!e||!p){m.innerHTML='<div class="warnBox">Enter Email + Password</div>';toast('Enter Email + Password');return}var res=await supabaseClient.auth.signInWithPassword({email:e,password:p});if(res.error){m.innerHTML='<div class="warnBox">'+res.error.message+'</div>';toast(res.error.message);return}toast('Welcome Back Soldier ✓');location.reload()}
-async function buildTeamTreeForNewAccount(newProfile){try{if(!newProfile.referred_by_id)return;await supabaseClient.from('team_tree_3gen').insert({root_owner:newProfile.referred_by_id,member_id:newProfile.owner_id,member_name:newProfile.full_name,referral_code:newProfile.referral_code,generation:1,status:'ACTIVE'});var ref1=(await supabaseClient.from('profiles').select('referred_by_id,owner_id').eq('owner_id',newProfile.referred_by_id).maybeSingle()).data;if(ref1&&ref1.referred_by_id){await supabaseClient.from('team_tree_3gen').insert({root_owner:ref1.referred_by_id,member_id:newProfile.owner_id,member_name:newProfile.full_name,referral_code:newProfile.referral_code,generation:2,status:'ACTIVE'});var ref2=(await supabaseClient.from('profiles').select('referred_by_id').eq('owner_id',ref1.referred_by_id).maybeSingle()).data;if(ref2&&ref2.referred_by_id){await supabaseClient.from('team_tree_3gen').insert({root_owner:ref2.referred_by_id,member_id:newProfile.owner_id,member_name:newProfile.full_name,referral_code:newProfile.referral_code,generation:3,status:'ACTIVE'})}}}catch(e){console.log('Team tree:',e.message)}}
-async function loadShareholder(){try{renderForest();showStory(0);renderMedia();var userRes=await supabaseClient.auth.getUser();var user=userRes.data.user;if(!user){document.getElementById('syncStatus').innerText='NOT LOGGED IN — ENLIST';renderWithdrawGate();return}currentUser=user;document.getElementById('loginGate').style.display='none';document.getElementById('mainWrap').style.display='block';document.getElementById('headerRegister').style.display='none';document.getElementById('headerLogin').style.display='none';document.getElementById('userEmail').innerText=user.email;document.getElementById('emailVerified').innerText=user.email_confirmed_at?'Yes':'No';document.getElementById('loginStatusText').innerText='Logged in: '+user.email;document.getElementById('syncStatus').innerText='SYNCED ✓ LIVE';document.getElementById('fEmail').value=user.email;var urlRef=new URLSearchParams(location.search).get('ref');var profRes=await supabaseClient.from('profiles').select('*').eq('owner_id',user.id).maybeSingle();var profile=profRes.data;if(!profile){var sc=genStreetCode();var payload={owner_id:user.id,email:user.email,full_name:user.email.split('@')[0],referral_code:sc,street_code:sc,kyc:'PENDING',profile_complete:false};if(urlRef){payload.referred_by_code=urlRef.toUpperCase();var refRes=await supabaseClient.from('profiles').select('id,owner_id').eq('referral_code',urlRef.toUpperCase()).maybeSingle();if(refRes.data)payload.referred_by_id=refRes.data.owner_id}var npRes=await supabaseClient.from('profiles').upsert(payload,{onConflict:'owner_id'}).select().single();profile=npRes.data;if(profile)await buildTeamTreeForNewAccount(profile)}if(profile){myProfile=profile;myStreetCode=profile.street_code||profile.referral_code||'';if(!myStreetCode){myStreetCode=genStreetCode();await supabaseClient.from('profiles').update({referral_code:myStreetCode,street_code:myStreetCode}).eq('owner_id',user.id)}mergedBalance=mergedBal(profile);cryptoUsdtVal=Number(profile.crypto_usdt||0);var totalInv=Number(profile.total_invested||0);var lvl=shareholderLevel(totalInv);document.getElementById('userName').innerText=profile.full_name||'Soldier';document.getElementById('myCode').innerText=myStreetCode;document.getElementById('myCodeMini').innerText=myStreetCode;var c2=document.getElementById('myCode2');if(c2)c2.innerText=myStreetCode;document.getElementById('myRefLink').innerText=buildRefLink('register');document.getElementById('myRefLink2').innerText=buildRefLink('register');document.getElementById('headerBalance').innerText='£'+mergedBalance.toFixed(2);document.getElementById('kpiBal').innerText='£'+mergedBalance.toFixed(2);document.getElementById('kpiCrypto').innerText=cryptoUsdtVal.toFixed(2)+' USDT';document.getElementById('kpiInvested').innerText='£'+totalInv.toFixed(2);document.getElementById('flowBal').innerText='£'+mergedBalance.toFixed(2);document.getElementById('flowCrypto').innerText=cryptoUsdtVal.toFixed(2)+' USDT';document.getElementById('earnBalance').innerText='£'+mergedBalance.toFixed(2);document.getElementById('earnBase').innerText='£'+Number(profile.balance_gbp||0).toFixed(2);document.getElementById('earnReferral').innerText='£'+Number(profile.referral_earnings||0).toFixed(2);document.getElementById('earnOther').innerText='£'+Number(profile.dividends_received||0).toFixed(2);document.getElementById('earnTotal').innerText='£'+mergedBalance.toFixed(2);document.getElementById('earnBase2').innerText='£'+Number(profile.balance_gbp||0).toFixed(2);document.getElementById('earnReferral2').innerText='£'+Number(profile.referral_earnings||0).toFixed(2);document.getElementById('earnOther2').innerText='£'+Number(profile.dividends_received||0).toFixed(2);document.getElementById('earnTotal2').innerText='£'+mergedBalance.toFixed(2);document.getElementById('earnBreakdown').innerText='Base £'+Number(profile.balance_gbp||0).toFixed(2)+' + Referral £'+Number(profile.referral_earnings||0).toFixed(2)+' + Dividends £'+Number(profile.dividends_received||0).toFixed(2);document.getElementById('exBal').innerText='£'+mergedBalance.toFixed(2);document.getElementById('p2pBal').innerText='£'+mergedBalance.toFixed(2);document.getElementById('exUsdt').innerText=cryptoUsdtVal.toFixed(6)+' USDT';document.getElementById('wBal').innerText=cryptoUsdtVal.toFixed(2)+' USDT';document.getElementById('totalInvested').innerText='£'+totalInv.toFixed(2);document.getElementById('totalEarningsMini').innerText='£'+mergedBalance.toFixed(2);document.getElementById('sharesInvested').innerText='£'+totalInv.toFixed(2);document.getElementById('sharesLevel').innerText=lvl.label;document.getElementById('sharesProgress').style.width=lvl.pct+'%';document.getElementById('sharesNext').innerText=lvl.next+' — '+lvl.label;document.getElementById('fName').value=profile.full_name||'';if(profile.avatar_url){document.getElementById('profileAvatar').src=profile.avatar_url;document.getElementById('topAvatar').src=profile.avatar_url}if(profile.phone)document.getElementById('fPhone').value=profile.phone;document.getElementById('fAddress').value=profile.address||'';document.getElementById('kycBadge').innerText='KYC: '+(profile.kyc||'PENDING');document.getElementById('kycText').innerText=profile.kyc||'PENDING';document.getElementById('profileComplete').innerText=profile.profile_complete?'Yes':'No';document.getElementById('myLevel').innerText=lvl.label;document.getElementById('myLevel2').innerText=lvl.label;document.getElementById('myTreeBig').innerText=lvl.emoji;document.getElementById('myTreeBig2').innerText=lvl.emoji;document.getElementById('levelProgress').style.width=lvl.pct+'%';document.getElementById('levelHint').innerText=lvl.next;document.getElementById('myPlan').innerText=lvl.label+' • £'+totalInv.toLocaleString();var miss=canWithdraw();document.getElementById('nextActionBox').innerHTML=miss.length===0?'<div class="okBox" style="margin:0">✅ Soldier Verified — Extract Unlocked</div>':'<div class="warnBox" style="margin:0">🔒 '+miss.join(' • ')+'</div>'}renderWithdrawGate();calcExchange();var memRes=await supabaseClient.from('memberships').select('*').eq('owner_id',user.id).order('created_at',{ascending:false});var memberships=memRes.data||[];if(memberships){var active=memberships.filter(function(m){return m.status=='ACTIVE'}),pending=memberships.filter(function(m){return m.status=='PENDING'});document.getElementById('myShares').innerText=active.length;document.getElementById('kpiShares').innerText=active.length+' Shares';document.getElementById('kpiSharesSub').innerText=active.length+' Active • '+pending.length+' Pending';document.getElementById('sharesTotal').innerText=active.length+' Active Holdings';document.getElementById('sharesActive').innerText=active.length;document.getElementById('sharesPending').innerText=pending.length;document.getElementById('myPlan').innerText=memberships.length?memberships[0].plan+' - '+memberships[0].status:'-';document.getElementById('holdingsList').innerHTML=memberships.map(function(m){return '<div class="hold"><b>'+m.plan+'</b> - £'+m.amount+' - <span class="badge">'+m.status+'</span><br><span class="muted">'+new Date(m.created_at).toLocaleDateString()+'</span></div>'}).join('')||'No holdings yet — Enlist now';document.getElementById('membershipList').innerHTML=memberships.map(function(m){return '<div class="row"><b>'+m.plan+'</b> £'+m.amount+' - '+m.status+'</div>'}).join('')||'-'}var teamRes=await supabaseClient.from('team_tree_3gen').select('*').eq('root_owner',user.id).eq('status','ACTIVE').order('generation',{ascending:true});var team=teamRes.data||[];if(team){var g1=team.filter(function(t){return t.generation==1}),g2=team.filter(function(t){return t.generation==2}),g3=team.filter(function(t){return t.generation==3});document.getElementById('donutVal').innerText=team.length+' TEAM';document.getElementById('donutG1').innerText=g1.length;document.getElementById('donutG2').innerText=g2.length;document.getElementById('donutG3').innerText=g3.length;document.getElementById('teamStats').innerHTML='<div class="calc"><div><span>Gen 1 Direct:</span><b>'+g1.length+'</b></div><div><span>Gen 2:</span><b>'+g2.length+'</b></div><div><span>Gen 3:</span><b>'+g3.length+'</b></div><div><span>Total:</span><b>'+team.length+' active</b></div></div>';var treeHtml='<div class="hold" style="border:2px solid #00FF7A"><b>👤 YOU — '+(myProfile?myProfile.full_name:'')+' ('+myStreetCode+') — COMMANDER</b></div>';treeHtml+='<div style="text-align:center;margin:6px 0;color:#00FF7A">↓ Gen 1</div>'+(g1.map(function(t){return '<div class="hold"><b>🌿 '+(t.member_name||'Soldier')+'</b> — '+t.referral_code+' — ACTIVE</div>'}).join('')||'<div class="row">No Gen 1 yet — Recruit a soldier</div>');if(g2.length){treeHtml+='<div style="text-align:center;margin:6px 0;color:#00FF7A">↓ Gen 2</div>'+g2.map(function(t){return '<div class="hold" style="margin-left:18px"><b>🌱 '+(t.member_name||'Soldier')+'</b> — '+t.referral_code+'</div>'}).join('')}if(g3.length){treeHtml+='<div style="text-align:center;margin:6px 0;color:#00FF7A">↓ Gen 3</div>'+g3.map(function(t){return '<div class="hold" style="margin-left:36px"><b>🌱 '+(t.member_name||'Soldier')+'</b> — '+t.referral_code+'</div>'}).join('')}document.getElementById('teamTree').innerHTML=treeHtml;document.getElementById('teamList').innerHTML=team.map(function(t){return '<div class="row">Gen '+t.generation+' - <b>'+(t.member_name||'')+'</b> - '+t.referral_code+' - ACTIVE</div>'}).join('')||'-';document.getElementById('recentFeed').innerHTML='<div class="row">👥 Unit: <b>'+team.length+'</b> active — Gen1 '+g1.length+' / Gen2 '+g2.length+' / Gen3 '+g3.length+'</div>'+team.slice(0,3).map(function(t){return '<div class="row">🌿 '+t.member_name+' joined Gen '+t.generation+' — '+t.referral_code+'</div>'}).join('')}var refsRes=await supabaseClient.from('referrals').select('*').eq('owner_id',user.id).order('created_at',{ascending:false});var refs=refsRes.data||[];if(refs){var h=refs.map(function(r){return '<div class="row">Gen '+r.generation+' - <b>'+r.downline_name+'</b> £'+r.downline_deposit+' = <b>£'+r.commission+'</b> → £ Balance</div>'}).join('')||'No referral earnings yet';document.getElementById('referralList').innerHTML=h;var r2=document.getElementById('referralList2');if(r2)r2.innerHTML=h}var depsRes=await supabaseClient.from('deposits').select('*').eq('owner_id',user.id).order('created_at',{ascending:false});var deps=depsRes.data||[];if(deps)document.getElementById('depositTableBody').innerHTML=deps.map(function(d){return '<tr><td>'+(d.plan||'Rank')+'</td><td>'+(d.network||'-')+'</td><td>£'+d.amount+'</td><td>'+d.status+'</td><td>'+(d.tx_hash||'').slice(0,12)+'...</td></tr>'}).join('')||'<tr><td colspan="5">No deposits yet</td></tr>';var exRes=await supabaseClient.from('exchanges').select('*').eq('owner_id',user.id).order('created_at',{ascending:false});var exchs=exRes.data||[];if(exchs)document.getElementById('exchangeTableBody').innerHTML=exchs.map(function(e){return '<tr><td>'+new Date(e.created_at).toLocaleDateString()+'</td><td>£'+e.amount_gbp+'</td><td>'+e.to_currency+'</td><td>'+e.rate+'</td><td>'+e.receive_amount+' '+e.to_currency+'</td><td>'+e.status+'</td></tr>'}).join('')||'<tr><td colspan="6">No conversions yet</td></tr>';var wdRes=await supabaseClient.from('withdraws').select('*').eq('owner_id',user.id).order('created_at',{ascending:false});var wds=wdRes.data||[];if(wds)document.getElementById('withdrawList').innerHTML=wds.map(function(w){return '<div class="row">'+w.amount+' USDT - Receive '+w.receive_amount+' - '+w.status+'</div>'}).join('')||'-';var p2pRes=await supabaseClient.from('p2p_transfers').select('*').eq('sender_id',user.id).order('created_at',{ascending:false});var p2ps=p2pRes.data||[];if(p2ps)document.getElementById('p2pList').innerHTML=p2ps.map(function(p){return '<div class="row">To '+p.receiver_code+' - £'+p.amount+' - Receiver £'+p.receive_amount+' - '+p.status+'</div>'}).join('')||'-';var hopesRes=await supabaseClient.from('hope_wall').select('*').order('created_at',{ascending:false}).limit(20);var hopes=hopesRes.data||[];if(hopes&&hopes.length)document.getElementById('hopeList').innerHTML=hopes.map(function(h){return '<div class="row">'+h.message+'</div>'}).join('');var mediaRes=await supabaseClient.from('media').select('*').order('created_at',{ascending:false}).limit(30);var media=mediaRes.data||[];if(media&&media.length){MEDIA=media.map(function(m){return {type:m.type||'photo',src:m.url,poster:m.poster||'',tag:m.title||'Cedars'}});renderMedia()}}catch(e){showError(e.message);console.error(e)}}
-async function saveProfile(){var msgEl=document.getElementById('saveMsg');var btn=document.getElementById('saveProfileBtn');if(!currentUser){msgEl.innerHTML='<div class="warnBox">Not logged in</div>';toast('Login first');return}var name=document.getElementById('fName').value.trim(),phone=document.getElementById('fPhone').value.trim(),addr=document.getElementById('fAddress').value.trim(),refBy=document.getElementById('fRefBy').value.trim().toUpperCase();if(!name){toast('Enter Full Name');return}if(!phone){toast('Enter Phone');return}if(!addr){toast('Enter Address');return}btn.disabled=true;btn.innerText='SAVING...';try{var avatarUrl=myProfile?myProfile.avatar_url:'';avatarUrl=avatarUrl||pendingAvatarPreview||'';if(pendingAvatarFile){try{var fn=currentUser.id+'-'+Date.now()+'.jpg';var up=await supabaseClient.storage.from('avatars').upload(fn,pendingAvatarFile,{upsert:true});if(!up.error){var pub=supabaseClient.storage.from('avatars').getPublicUrl(fn);avatarUrl=pub.data.publicUrl}}catch(e){avatarUrl=pendingAvatarPreview||avatarUrl}}var payload={owner_id:currentUser.id,full_name:name,email:currentUser.email,phone:phone,address:addr,profile_complete:true,avatar_url:avatarUrl,referral_code:myStreetCode||(myProfile?myProfile.referral_code:''),street_code:myStreetCode||(myProfile?myProfile.street_code:'')};if(refBy&&!(myProfile&&myProfile.referred_by_code)){payload.referred_by_code=refBy;var refRes2=await supabaseClient.from('profiles').select('id,owner_id').eq('referral_code',refBy).maybeSingle();if(refRes2.data){payload.referred_by_id=refRes2.data.owner_id}}if(myProfile&&myProfile.kyc)payload.kyc=myProfile.kyc;var up2=await supabaseClient.from('profiles').upsert(payload,{onConflict:'owner_id'}).select().single();if(up2.error){var r2=await supabaseClient.from('profiles').update(payload).eq('owner_id',currentUser.id);if(r2.error)throw r2.error}if(refBy&&!(myProfile&&myProfile.referred_by_code)){var np2Res=await supabaseClient.from('profiles').select('*').eq('owner_id',currentUser.id).maybeSingle();if(np2Res.data)await buildTeamTreeForNewAccount(np2Res.data)}msgEl.innerHTML='<div class="okBox">✅ Saved! Code: '+myStreetCode+' — Synced ✓</div>';toast('File Saved ✓');setTimeout(function(){location.reload()},900)}catch(e){msgEl.innerHTML='<div class="warnBox">❌ '+e.message+'</div>';toast(e.message)}finally{btn.disabled=false;btn.innerText='SAVE FILE'}}
-async function submitDepositAndBuy(){if(!myProfile){toast('Save File first');return}var amount=parseFloat(document.getElementById('mAmount').value)||0;if(!selectedPlan){toast('Select Rank');return}if(amount<100){toast('Minimum £100');return}var net=document.getElementById('dNetwork').value;var tx=document.getElementById('mTx').value.trim();if(!tx){toast('Enter TX Hash');return}var e1=await supabaseClient.from('deposits').insert({owner_id:currentUser.id,profile_id:myProfile.id,member_name:myProfile.full_name,network:net,amount:amount,tx_hash:tx,status:'PENDING',plan:selectedPlan});if(e1.error){toast(e1.error.message);return}var e2=await supabaseClient.from('memberships').insert({owner_id:currentUser.id,profile_id:myProfile.id,member_name:myProfile.full_name,plan:selectedPlan+' - £'+amount,amount:amount,status:'PENDING',deposit_tx:tx});if(e2.error){toast(e2.error.message);return}toast('Enlistment Submitted — PENDING');alert('Submitted — '+selectedPlan+' PENDING Review');location.reload()}
-async function exchangeToCrypto(){var amt=parseFloat(document.getElementById('exAmount').value);var to=document.getElementById('exTo').value;var rate=EX_RATES[to]||1.405;var rec=+(amt*rate).toFixed(6);if(!amt||amt<=0){toast('Enter amount £');return}if(amt>mergedBalance){toast('Not enough £');return}var rem=amt,bg=Number(myProfile.balance_gbp||0),dv=Number(myProfile.dividends_received||0),rf=Number(myProfile.referral_earnings||0);var tb=Math.min(bg,rem);bg-=tb;rem-=tb;var td=Math.min(dv,rem);dv-=td;rem-=td;var tr=Math.min(rf,rem);rf-=tr;var err=await supabaseClient.from('profiles').update({balance_gbp:bg,dividends_received:dv,referral_earnings:rf,crypto_usdt:cryptoUsdtVal+rec}).eq('id',myProfile.id);if(err.error){toast(err.error.message);return}await supabaseClient.from('exchanges').insert({owner_id:currentUser.id,profile_id:myProfile.id,member_name:myProfile.full_name,from_currency:'GBP',to_currency:to,amount_gbp:amt,rate:rate,receive_amount:rec,status:'COMPLETED'});toast('Converted £'+amt+' → '+rec+' '+to);alert('Converted £'+amt+' → '+rec+' '+to+' — Go to Extract');location.reload()}
-async function requestWithdraw(){var missing=canWithdraw();if(missing.length>0){toast('Extract Locked');alert('Extract Locked:\n• '+missing.join('\n• '));showTab('profile');return}var amt=parseFloat(document.getElementById('wAmount').value);var wallet=document.getElementById('wWallet').value.trim();if(!amt||amt<=0){toast('Enter amount');return}if(amt>cryptoUsdtVal){toast('Not enough Crypto — Convert first');return}if(!wallet){toast('Enter wallet');return}var err=await supabaseClient.from('withdraws').insert({owner_id:currentUser.id,profile_id:myProfile.id,member_name:myProfile.full_name,amount:amt,fee:0,receive_amount:amt,wallet:wallet,status:'PENDING_APPROVAL'});if(err.error){toast(err.error.message);return}await supabaseClient.from('profiles').update({crypto_usdt:cryptoUsdtVal-amt}).eq('id',myProfile.id);toast('Extract Requested ✓');alert('Extract Requested — '+amt+' USDT');location.reload()}
-async function sendP2P(){if(!myProfile){toast('Save File first');return}var code=document.getElementById('p2pCode').value.trim().toUpperCase();var amt=parseFloat(document.getElementById('p2pAmount').value);if(!code){toast('Enter Receiver Code');return}if(!amt||amt<=0){toast('Enter amount');return}if(amt>mergedBalance){toast('Not enough £');return}if(code==myStreetCode){toast('Cannot send to yourself');return}var recv=await supabaseClient.from('profiles').select('*').eq('referral_code',code).maybeSingle();var receiver=recv.data;if(!receiver){var recv2=await supabaseClient.from('profiles').select('*').eq('street_code',code).maybeSingle();receiver=recv2.data}if(!receiver){toast('Receiver not found');return}var err=await supabaseClient.from('p2p_transfers').insert({sender_id:currentUser.id,sender_name:myProfile.full_name,receiver_id:receiver.owner_id,receiver_code:code,receiver_name:receiver.full_name,amount:amt,fee:0,receive_amount:amt,status:'COMPLETED'});if(err.error){toast(err.error.message);return}var rem=amt,bg=Number(myProfile.balance_gbp||0),dv=Number(myProfile.dividends_received||0),rf=Number(myProfile.referral_earnings||0);var tb=Math.min(bg,rem);bg-=tb;rem-=tb;var td=Math.min(dv,rem);dv-=td;rem-=td;var tr=Math.min(rf,rem);rf-=tr;await supabaseClient.from('profiles').update({balance_gbp:bg,dividends_received:dv,referral_earnings:rf}).eq('id',myProfile.id);await supabaseClient.from('profiles').update({balance_gbp:Number(receiver.balance_gbp||0)+amt}).eq('id',receiver.id);toast('P2P Sent £'+amt);alert('P2P Sent £'+amt+' to '+code);location.reload()}
-async function sendSupport(){var m=document.getElementById('supportMsg').value.trim();if(!m){toast('Write message');return}toast('Message Sent ✓');alert('Message noted');document.getElementById('supportMsg').value=''}
-loadShareholder();setInterval(loadShareholder,30000);
+  function showTab(name, btn){
+    ['home','members','money','plans'].forEach(t=>document.getElementById('tab-'+t).classList.add('hidden'));
+    document.getElementById('tab-'+name).classList.remove('hidden');
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+    if(btn) btn.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function goMoney(action){
+    showTab('money',null);
+    document.getElementById('moneyAction').value=action;
+  }
+  setInterval(()=>{ document.getElementById('clock').textContent = new Date().toISOString().slice(11,19); },1000);
+  function fmt(n){ return Number(n||0).toLocaleString('en-GB',{maximumFractionDigits:2}); }
+  function fmtGBP(n){ return '£' + fmt(n); }
+  function myCode(){ return localStorage.getItem('cedars_my_code') || ''; }
+  function copyReferral(){
+    const code=myCode();
+    if(!code){ alert('Enlist a member first, then your referral code will be saved here.'); return; }
+    navigator.clipboard.writeText(code).then(()=>alert('Referral code copied: '+code));
+  }
+  async function addMember(){
+    const username=document.getElementById('mUsername').value.trim();
+    const email=document.getElementById('mEmail').value.trim();
+    const password=document.getElementById('mPassword').value.trim();
+    const ref=document.getElementById('mReferrer').value.trim();
+    if(!username||!email||!password){ document.getElementById('memberMsg').innerHTML='<div class="notice">Fill username, email and password.</div>'; return; }
+    const referral_code='CEDARS-'+Math.random().toString(36).slice(2,8).toUpperCase();
+    let referrer_id=null;
+    if(ref){
+      const r=await supabase.from('members').select('id').eq('referral_code',ref).maybeSingle();
+      if(r.data) referrer_id=r.data.id;
+    }
+    const {data,error}=await supabase.from('members').insert([{username,email,password,referral_code,referrer_id}]).select().single();
+    if(error){ document.getElementById('memberMsg').innerHTML='<div class="notice">'+error.message+'</div>'; return; }
+    localStorage.setItem('cedars_my_code',referral_code);
+    document.getElementById('myReferralCode').value=referral_code;
+    document.getElementById('memberMsg').innerHTML='<div class="notice">Soldier enlisted. Your referral code: <b>'+referral_code+'</b> — Keep it safe.</div>';
+    if(referrer_id && data){ await supabase.from('referrals').insert([{referrer_id, referred_member_id:data.id}]); }
+    loadAll();
+  }
+  async function sendMoney(){
+    const action=document.getElementById('moneyAction').value;
+    const email=document.getElementById('moneyEmail').value.trim();
+    const amount=Number(document.getElementById('moneyAmount').value);
+    const currency='GBP';
+    const method=document.getElementById('moneyMethod').value;
+    const wallet=document.getElementById('moneyWallet').value.trim();
+    if(!email||!amount){ document.getElementById('moneyMsg').innerHTML='<div class="notice">Enter email and amount in GBP £.</div>'; return; }
+    if(action==='withdrawal' && !wallet){ document.getElementById('moneyMsg').innerHTML='<div class="notice">For withdrawal, enter your Crypto wallet address.</div>'; return; }
+    const m=await supabase.from('members').select('id').eq('email',email).maybeSingle();
+    if(!m.data){ document.getElementById('moneyMsg').innerHTML='<div class="notice">Member not found. Enlist first.</div>'; return; }
+    const table = action==='deposit' ? 'deposits' : 'withdrawals';
+    const payment_method = action==='withdrawal' ? (method + ' | Wallet: ' + wallet) : method;
+    const {error}=await supabase.from(table).insert([{member_id:m.data.id, amount, currency, payment_method, status:'pending'}]);
+    if(error){ document.getElementById('moneyMsg').innerHTML='<div class="notice">'+error.message+'</div>'; return; }
+    document.getElementById('moneyMsg').innerHTML='<div class="notice">'+action.toUpperCase()+' order received in GBP £. Status: pending. Balance updates automatically by Supabase trigger.</div>';
+    loadAll();
+  }
+  async function addPlan(){
+    const plan_name=document.getElementById('planName').value.trim();
+    const plan_description=document.getElementById('planDesc').value.trim();
+    const price=Number(document.getElementById('planPrice').value);
+    const currency='GBP';
+    if(!plan_name||!price) return alert('Enter rank name and price in GBP £');
+    const {error}=await supabase.from('membership_plans').insert([{plan_name,plan_description,price,currency}]);
+    if(error) return alert(error.message);
+    loadAll();
+  }
+  async function loadAll(){
+    const [members,deposits,withdrawals,balances,plans]=await Promise.all([
+      supabase.from('members').select('*').order('created_at',{ascending:false}).limit(20),
+      supabase.from('deposits').select('*').order('timestamp',{ascending:false}).limit(10),
+      supabase.from('withdrawals').select('*').order('timestamp',{ascending:false}).limit(10),
+      supabase.from('member_balances').select('*'),
+      supabase.from('membership_plans').select('*')
+    ]);
+    const m=members.data||[], d=deposits.data||[], w=withdrawals.data||[], b=balances.data||[], p=plans.data||[];
+    document.getElementById('statMembers').textContent=m.length;
+    document.getElementById('statDeposits').textContent=fmtGBP(d.reduce((s,x)=>s+Number(x.amount||0),0));
+    document.getElementById('statWithdrawals').textContent=fmtGBP(w.reduce((s,x)=>s+Number(x.amount||0),0));
+    document.getElementById('statBalance').textContent=fmtGBP(b.reduce((s,x)=>s+Number(x.balance||0),0));
+    document.getElementById('myReferralCode').value=myCode();
+    document.getElementById('membersBody').innerHTML=m.map(x=>`<tr><td><b>${x.username}</b></td><td>${x.email}</td><td>${x.referral_code||'-'}</td><td>${new Date(x.created_at||Date.now()).toLocaleDateString()}</td></tr>`).join('')||'<tr><td colspan=4>No soldiers yet. Enlist first.</td></tr>';
+    document.getElementById('depositsBody').innerHTML=d.map(x=>`<tr><td><b>${fmtGBP(x.amount)}</b></td><td>${x.payment_method}</td><td><span class="pill warn">${x.status}</span></td><td>${new Date(x.timestamp).toLocaleString()}</td></tr>`).join('')||'<tr><td colspan=4>No deposits yet.</td></tr>';
+    document.getElementById('withdrawalsBody').innerHTML=w.map(x=>`<tr><td><b>${fmtGBP(x.amount)}</b></td><td>${x.payment_method}</td><td><span class="pill warn">${x.status}</span></td><td>${new Date(x.timestamp).toLocaleString()}</td></tr>`).join('')||'<tr><td colspan=4>No withdrawals yet.</td></tr>';
+    document.getElementById('plansBody').innerHTML=p.map(x=>`<tr><td><b>${x.plan_name}</b></td><td>${x.plan_description||''}</td><td><b>${fmtGBP(x.price)}</b></td></tr>`).join('')||'<tr><td colspan=3>No ranks yet. Create one.</td></tr>';
+    const feed=[...d.map(x=>({t:x.timestamp,txt:`Deposit: <b>${fmtGBP(x.amount)}</b> — ${x.payment_method}`})),
+      ...w.map(x=>({t:x.timestamp,txt:`Withdrawal to Crypto: <b>${fmtGBP(x.amount)}</b> — ${x.payment_method}`})),
+      ...m.slice(0,5).map(x=>({t:x.created_at,txt:`New soldier enlisted: <b>${x.username}</b>`}))]
+      .sort((a,b)=>new Date(b.t)-new Date(a.t)).slice(0,8);
+    document.getElementById('feed').innerHTML=feed.map(f=>`<div style="padding:10px 0;border-bottom:1px solid #ddd">${f.txt}</div>`).join('')||'No activity yet.';
+  }
+  loadAll();
 </script>
 </body>
 </html>
