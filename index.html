@@ -26,9 +26,11 @@ button.action.gold{background:#eab308;color:#000}
 .plan{border:1px solid #eee;border-radius:12px;padding:14px;background:#fff}
 .plan b{font-size:18px} .plan button{background:#111;color:#fff;border:0;border-radius:20px;padding:11px 18px;font-weight:bold;cursor:pointer;margin-top:8px}
 .plan.active{border:2px solid #111}
-.walletbox{background:#f8f5ef;padding:14px;border-radius:10px;word-break:break-all;margin-bottom:12px}
+.walletbox{background:#f8f5ef;padding:14px;border-radius:10px;word-break:break-all;margin-bottom:12px;text-align:center}
+.walletbox img{width:180px;height:180px;background:#fff;padding:8px;border-radius:12px;border:1px solid #eee}
 .calc{background:#f8f5ef;padding:12px;border-radius:10px;margin:8px 0}
 .calc div{display:flex;justify-content:space-between;padding:3px 0}
+.step{background:#111;color:#fff;display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -36,11 +38,10 @@ button.action.gold{background:#eab308;color:#000}
 <div class="wrap">
 <div class="tabs">
 <button class="active" onclick="showTab('home',this)">Home</button>
-<button onclick="showTab('buy',this)">Buy Shares</button>
+<button onclick="showTab('depositbuy',this)">Deposit / Buy Shares</button>
 <button onclick="showTab('profile',this)">Profile / KYC</button>
 <button onclick="showTab('exchange',this)">Exchanger £ → Crypto</button>
 <button onclick="showTab('withdraw',this)">Withdraw (20%)</button>
-<button onclick="showTab('deposit',this)">Deposit</button>
 <button onclick="showTab('support',this)">Support</button>
 <button onclick="showTab('p2p',this)">P2P (5%)</button>
 <button onclick="showTab('team',this)">My Team</button>
@@ -49,33 +50,55 @@ button.action.gold{background:#eab308;color:#000}
 <div id="home" class="tab active">
 <div class="grid3">
 <div class="card"><div class="muted">My Shares</div><div class="big" id="myShares">0</div><div class="muted" id="myPlan">-</div></div>
-<div class="card"><div class="muted">Total Invested</div><div class="big" id="totalInvested">£0.00</div></div>
-<div class="card"><div class="muted">Dividends Received</div><div class="big" id="dividends">£0.00</div></div>
-<div class="card"><div class="muted">Balance £</div><div class="big" id="balance">£0.00</div></div>
-<div class="card"><div class="muted">Crypto Balance</div><div class="big" id="usdt">0.000000 USDT</div></div>
-<div class="card"><div class="muted">Referral Earnings</div><div class="big" id="refEarn">£0.00</div></div>
+<div class="card"><div class="muted">Total Invested</div><div class="big" id="totalInvested">£0.00</div><div class="muted">All memberships</div></div>
+<div class="card" style="border:2px solid #111"><div class="muted">Balance in £ — All Earnings Merged</div><div class="big" id="balance">£0.00</div><div class="muted" id="balanceBreakdown">Balance + Dividends + Referrals = £0.00</div></div>
+</div>
+<div class="grid3" style="margin-top:14px">
+<div class="card"><div class="muted">Crypto Balance</div><div class="big" id="usdt">0.000000 USDT</div><div class="muted">Use for Withdraw</div></div>
 </div>
 <div class="card" style="margin-top:14px"><b><span id="userName">Shareholder</span></b> <span class="badge" id="kycBadge">KYC: PENDING</span><br><span class="muted"><span id="userEmail">-</span> | Code: <b id="myCode">-</b> <button onclick="copyCode()" style="padding:6px 10px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer">Copy</button></span></div>
 <div class="card" style="margin-top:14px"><b>Holdings</b><div id="holdingsList">-</div></div>
-<div class="card"><b>Referral Earnings</b><div id="referralList">-</div></div>
+<div class="card"><b>Referral Earnings — Breakdown</b><div class="muted">Already added to your Balance in £ above</div><div id="referralList">-</div></div>
 </div>
 
-<div id="buy" class="tab">
-<div class="card"><b>Membership — £100 to £100,000 — 1.2% Every 24h — 1095 Days</b>
-<div class="plans" style="margin-top:12px">
-<div class="plan"><b>Starter £100</b><br><span class="muted">£1.20/day</span><br><button onclick="selectPlan(this,'Starter',100)">Buy £100</button></div>
-<div class="plan"><b>Bronze £500</b><br><span class="muted">£6.00/day</span><br><button onclick="selectPlan(this,'Bronze',500)">Buy £500</button></div>
-<div class="plan"><b>Silver £1,000</b><br><span class="muted">£12.00/day</span><br><button onclick="selectPlan(this,'Silver',1000)">Buy £1,000</button></div>
-<div class="plan"><b>Gold £5,000</b><br><span class="muted">£60.00/day</span><br><button onclick="selectPlan(this,'Gold',5000)">Buy £5,000</button></div>
-<div class="plan"><b>Platinum £20,000</b><br><span class="muted">£240.00/day</span><br><button onclick="selectPlan(this,'Platinum',20000)">Buy £20,000</button></div>
-<div class="plan"><b>Diamond £100,000</b><br><span class="muted">£1,200.00/day</span><br><button onclick="selectPlan(this,'Diamond',100000)">Buy £100,000</button></div>
+<div id="depositbuy" class="tab">
+<div class="card"><b>Deposit / Buy Shares — £100 to £100,000 — 1.2% Every 24h — 1095 Days</b>
+<div style="margin-top:14px"><span class="step">STEP 1 - SEND PAYMENT - SCAN QR OR COPY</span>
+<select id="dNetwork" onchange="showDepositWallet()"><option value="TRC20">USDT - Tron (TRC20)</option><option value="BNB">BNB - BNB Smart Chain (BEP20)</option><option value="USDC">USDC - Polygon</option><option value="SOL">SOL - Solana</option></select>
+<div class="walletbox">
+<img id="dQR" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN" alt="QR Code"><br>
+<b id="dWalletLabel">USDT - Tron (TRC20)</b><br><b id="dWalletAddr">TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN</b><br>
+<button class="action gold" onclick="copyDepositWallet()">Copy Wallet Address</button>
+<div class="muted" id="dWalletNote">Only send Tron (TRC20) USDT to this address.</div>
 </div>
-<div style="margin-top:14px"><b>Custom (£100 - £100,000)</b>
-<input id="mAmount" type="number" value="100" min="100" max="100000">
+<div style="text-align:center"><button onclick="showAllWallets()" style="background:#fff;border:1px solid #ddd;padding:8px 14px;border-radius:20px;cursor:pointer">Show All 4 Wallets + QRs ▼</button></div>
+<div id="allWallets" style="display:none;margin-top:12px">
+<div class="walletbox"><b>USDT - Tron (TRC20)</b><br><img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN"><br><b>TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN</b></div>
+<div class="walletbox"><b>BNB - BNB Smart Chain (BEP20)</b><br><img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B"><br><b>0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B</b></div>
+<div class="walletbox"><b>USDC - Polygon</b><br><img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=0x6DB27eE3ccB9c80990c45C7d80e98D08a8995e49"><br><b>0x6DB27eE3ccB9c80990c45C7d80e98D08a8995e49</b></div>
+<div class="walletbox"><b>SOL - Solana</b><br><img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8"><br><b>4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8</b></div>
+</div>
+</div>
+<div style="margin-top:14px"><span class="step">STEP 2 - CHOOSE PLAN</span>
+<div class="plans" style="margin-top:8px">
+<div class="plan"><b>Starter £100</b><br><span class="muted">£1.20/day</span><br><button onclick="selectPlan(this,'Starter',100)">Select £100</button></div>
+<div class="plan"><b>Bronze £500</b><br><span class="muted">£6.00/day</span><br><button onclick="selectPlan(this,'Bronze',500)">Select £500</button></div>
+<div class="plan"><b>Silver £1,000</b><br><span class="muted">£12.00/day</span><br><button onclick="selectPlan(this,'Silver',1000)">Select £1,000</button></div>
+<div class="plan"><b>Gold £5,000</b><br><span class="muted">£60.00/day</span><br><button onclick="selectPlan(this,'Gold',5000)">Select £5,000</button></div>
+<div class="plan"><b>Platinum £20,000</b><br><span class="muted">£240.00/day</span><br><button onclick="selectPlan(this,'Platinum',20000)">Select £20,000</button></div>
+<div class="plan"><b>Diamond £100,000</b><br><span class="muted">£1,200.00/day</span><br><button onclick="selectPlan(this,'Diamond',100000)">Select £100,000</button></div>
+</div>
+</div>
+<div style="margin-top:14px"><span class="step">STEP 3 - CONFIRM DEPOSIT + BUY</span>
+<input id="mAmount" type="number" value="100" min="100" max="100000" placeholder="Amount £ (100 - 100000)">
 <select id="plan"><option>Starter - £100</option><option>Bronze - £500</option><option>Silver - £1000</option><option>Gold - £5000</option><option>Platinum - £20000</option><option>Diamond - £100000</option><option>Custom</option></select>
-<input id="mTx" placeholder="Deposit TX Hash">
-<button class="action" onclick="requestMembership()">Request Membership</button>
-<div class="muted" id="dailyPreview" style="margin-top:6px">Daily: £1.20/day</div></div></div>
+<input id="mTx" placeholder="TX Hash - paste after sending">
+<div class="calc"><div><span>Network:</span><b id="dCalcNet">TRC20</b></div><div><span>Amount:</span><b id="dCalcAmt">£100</b></div><div><span>Daily Profit (1.2%):</span><b id="dailyPreview" style="color:#16a34a">£1.20/day</b></div><div><span>Total in 1095 Days:</span><b id="totalPreview">£1,314.00</b></div></div>
+<button class="action gold" onclick="submitDepositAndBuy()">Submit Deposit + Buy Shares</button>
+<div class="muted" style="margin-top:6px">One click saves Deposit (PENDING) + Membership (PENDING) with same TX. Admin approves both.</div>
+</div>
+</div>
+<div class="card" style="margin-top:12px"><b>My Deposits</b><div id="depositList">-</div></div>
 <div class="card" style="margin-top:12px"><b>My Memberships</b><div id="membershipList">-</div></div>
 </div>
 
@@ -88,9 +111,10 @@ button.action.gold{background:#eab308;color:#000}
 
 <div id="exchange" class="tab">
 <div class="card"><b>Exchanger £ → Crypto</b>
-<div class="muted">£ Balance: <b id="exBal">£0.00</b> | USDT: <b id="exUsdt">0</b></div>
+<div class="muted">Balance in £ (All Earnings): <b id="exBal">£0.00</b> | USDT: <b id="exUsdt">0</b></div>
 <input id="exAmount" type="number" placeholder="Amount £">
-<button class="action" onclick="exchangeToCrypto()">Exchange Now</button></div>
+<button class="action" onclick="exchangeToCrypto()">Exchange Now</button>
+<div class="muted" style="margin-top:6px">Exchanging moves money from your merged Balance in £ to Crypto Balance.</div></div>
 </div>
 
 <div id="withdraw" class="tab">
@@ -102,22 +126,13 @@ button.action.gold{background:#eab308;color:#000}
 <button class="action gold" onclick="requestWithdraw()">Request Withdraw</button><div id="withdrawList" style="margin-top:12px"></div></div>
 </div>
 
-<div id="deposit" class="tab">
-<div class="card"><b>Deposit</b>
-<select id="dNetwork" onchange="showDepositWallet()"><option value="TRC20">USDT - Tron (TRC20)</option><option value="BNB">BNB - BNB Smart Chain (BEP20)</option><option value="USDC">USDC - Polygon</option><option value="SOL">SOL - Solana</option></select>
-<div class="walletbox"><b id="dWalletLabel">USDT - Tron (TRC20)</b><br><b id="dWalletAddr">TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN</b><br><button class="action gold" onclick="copyDepositWallet()">Copy Wallet</button></div>
-<input id="dAmount" type="number" placeholder="Amount You Sent (e.g. 100)">
-<div class="calc"><div><span>Network:</span><b id="dCalcNet">TRC20</b></div><div><span>Amount:</span><b id="dCalcAmt">0</b></div></div>
-<input id="dTx" placeholder="TX Hash"><button class="action" onclick="submitDeposit()">Submit Deposit - PENDING</button><button class="action" onclick="gotoBuy()">Use TX in Buy Shares</button><div id="depositList" style="margin-top:12px"></div></div>
-</div>
-
 <div id="support" class="tab">
 <div class="card"><b>Support</b><textarea id="supportMsg" placeholder="Message to Admin..."></textarea><button class="action" onclick="sendSupport()">Send</button><div id="supportList" style="margin-top:10px"></div></div>
 </div>
 
 <div id="p2p" class="tab">
 <div class="card"><b>P2P Transfer (5%)</b>
-<div class="muted">£ Balance: <b id="p2pBal">£0.00</b></div>
+<div class="muted">Balance in £ (All Earnings): <b id="p2pBal">£0.00</b></div>
 <input id="p2pCode" placeholder="Receiver Referral Code"><input id="p2pAmount" type="number" placeholder="Amount £" oninput="calcP2P()">
 <div class="calc"><div><span>Amount:</span><b id="pCalcAmt">£0.00</b></div><div><span>Fee 5%:</span><b id="pCalcFee" style="color:#dc2626">- £0.00</b></div><div><span>Receiver Gets:</span><b id="pCalcReceive" style="color:#16a34a">£0.00</b></div></div>
 <button class="action" onclick="sendP2P()">Send P2P</button><div id="p2pList" style="margin-top:10px"></div></div>
@@ -137,27 +152,34 @@ const BNB_WALLET="0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B";
 const USDC_WALLET="0x6DB27eE3ccB9c80990c45C7d80e98D08a8995e49";
 const SOL_WALLET="4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8";
 const WALLETS={TRC20:ADMIN_WALLET,BNB:BNB_WALLET,USDC:USDC_WALLET,SOL:SOL_WALLET};
+const WALLET_NOTES={TRC20:'Only send Tron (TRC20) USDT to this address.',BNB:'Only send BNB Smart Chain assets to this address.',USDC:'Only send USDC using Polygon network to this address. Any other tokens will be lost.',SOL:'Only send SOL using the Solana network to this address. Any other tokens will be lost.'};
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let currentUser=null, myProfile=null, selectedPlan="Starter";
+let currentUser=null, myProfile=null, selectedPlan="Starter", mergedBalance=0;
+function mergedBal(p){return Number(p.balance_gbp||0)+Number(p.dividends_received||0)+Number(p.referral_earnings||0);}
 function showTab(id,btn){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
 function copyCode(){navigator.clipboard.writeText(document.getElementById('myCode').innerText);alert('Copied')}
 function copyDepositWallet(){let net=document.getElementById('dNetwork').value; navigator.clipboard.writeText(WALLETS[net]); alert('Wallet Copied: '+WALLETS[net])}
-function showDepositWallet(){let net=document.getElementById('dNetwork').value; let labels={TRC20:'USDT - Tron (TRC20)',BNB:'BNB - BNB Smart Chain (BEP20)',USDC:'USDC - Polygon',SOL:'SOL - Solana'}; document.getElementById('dWalletLabel').innerText=labels[net]; document.getElementById('dWalletAddr').innerText=WALLETS[net]; document.getElementById('dCalcNet').innerText=net; calcDeposit();}
+function showAllWallets(){let el=document.getElementById('allWallets'); el.style.display=el.style.display=='none'?'block':'none';}
+function showDepositWallet(){let net=document.getElementById('dNetwork').value; let labels={TRC20:'USDT - Tron (TRC20)',BNB:'BNB - BNB Smart Chain (BEP20)',USDC:'USDC - Polygon',SOL:'SOL - Solana'}; document.getElementById('dWalletLabel').innerText=labels[net]; document.getElementById('dWalletAddr').innerText=WALLETS[net]; document.getElementById('dWalletNote').innerText=WALLET_NOTES[net]; document.getElementById('dQR').src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(WALLETS[net]); document.getElementById('dCalcNet').innerText=net; calcDeposit();}
 function calcWithdraw(){let amt=parseFloat(document.getElementById('wAmount').value)||0; let fee=amt*0.20; let rec=amt-fee; document.getElementById('wCalcAmt').innerText=amt.toFixed(2)+' USDT'; document.getElementById('wCalcFee').innerText='- '+fee.toFixed(2)+' USDT'; document.getElementById('wCalcReceive').innerText=rec.toFixed(2)+' USDT';}
 function calcP2P(){let amt=parseFloat(document.getElementById('p2pAmount').value)||0; let fee=amt*0.05; let rec=amt-fee; document.getElementById('pCalcAmt').innerText='£'+amt.toFixed(2); document.getElementById('pCalcFee').innerText='- £'+fee.toFixed(2); document.getElementById('pCalcReceive').innerText='£'+rec.toFixed(2);}
-function calcDeposit(){let amt=parseFloat(document.getElementById('dAmount').value)||0; document.getElementById('dCalcAmt').innerText=amt;}
-document.getElementById('dAmount')?.addEventListener('input',calcDeposit);
-function gotoBuy(){document.getElementById('mTx').value=document.getElementById('dTx').value; showTab('buy',document.querySelectorAll('.tabs button')[1]);}
-function selectPlan(el,plan,amount){document.querySelectorAll('.plan').forEach(p=>p.classList.remove('active'));el.closest('.plan').classList.add('active'); selectedPlan=plan; document.getElementById('plan').value=plan+' - £'+amount; document.getElementById('mAmount').value=amount; updateDailyPreview();}
-function updateDailyPreview(){let amt=parseFloat(document.getElementById('mAmount').value)||0; document.getElementById('dailyPreview').innerText='Daily: £'+(amt*0.012).toFixed(2)+'/day';}
-document.getElementById('mAmount').addEventListener('input',()=>{let amt=parseFloat(document.getElementById('mAmount').value)||0; if(amt>=100&&amt<500) selectedPlan='Starter'; else if(amt>=500&&amt<1000) selectedPlan='Bronze'; else if(amt>=1000&&amt<5000) selectedPlan='Silver'; else if(amt>=5000&&amt<20000) selectedPlan='Gold'; else if(amt>=20000&&amt<100000) selectedPlan='Platinum'; else if(amt>=100000) selectedPlan='Diamond'; else selectedPlan='Custom'; updateDailyPreview();});
+function calcDeposit(){let amt=parseFloat(document.getElementById('mAmount').value)||0; document.getElementById('dCalcAmt').innerText='£'+amt; updateDailyPreview();}
+function selectPlan(el,plan,amount){document.querySelectorAll('.plan').forEach(p=>p.classList.remove('active'));el.closest('.plan').classList.add('active'); selectedPlan=plan; document.getElementById('plan').value=plan+' - £'+amount; document.getElementById('mAmount').value=amount; calcDeposit();}
+function updateDailyPreview(){let amt=parseFloat(document.getElementById('mAmount').value)||0; document.getElementById('dailyPreview').innerText='£'+(amt*0.012).toFixed(2)+'/day'; document.getElementById('totalPreview').innerText='£'+(amt*0.012*1095).toFixed(2);}
+document.getElementById('mAmount').addEventListener('input',()=>{let amt=parseFloat(document.getElementById('mAmount').value)||0; if(amt>=100&&amt<500) selectedPlan='Starter'; else if(amt>=500&&amt<1000) selectedPlan='Bronze'; else if(amt>=1000&&amt<5000) selectedPlan='Silver'; else if(amt>=5000&&amt<20000) selectedPlan='Gold'; else if(amt>=20000&&amt<100000) selectedPlan='Platinum'; else if(amt>=100000) selectedPlan='Diamond'; else selectedPlan='Custom'; calcDeposit();});
 async function loadShareholder(){
  const {data:{user}}=await supabaseClient.auth.getUser();
  if(!user){document.getElementById('syncStatus').innerText='NOT LOGGED IN'; document.getElementById('userEmail').innerText='Open login.html'; return}
  currentUser=user; document.getElementById('userEmail').innerText=user.email;
- let {data:profile,error:perr}=await supabaseClient.from('profiles').select('*').eq('owner_id',user.id).maybeSingle();
- if(perr){document.getElementById('syncStatus').innerText='SYNC ERROR - CHECK TABLES'; console.log(perr); return;}
- if(profile){myProfile=profile; document.getElementById('userName').innerText=profile.full_name; document.getElementById('myCode').innerText=profile.referral_code; document.getElementById('balance').innerText='£'+Number(profile.balance_gbp||0).toFixed(2); document.getElementById('exBal').innerText='£'+Number(profile.balance_gbp||0).toFixed(2); document.getElementById('p2pBal').innerText='£'+Number(profile.balance_gbp||0).toFixed(2); document.getElementById('usdt').innerText=Number(profile.crypto_usdt||0).toFixed(6)+' USDT'; document.getElementById('exUsdt').innerText=Number(profile.crypto_usdt||0).toFixed(6); document.getElementById('wBal').innerText=Number(profile.crypto_usdt||0).toFixed(2)+' USDT'; document.getElementById('refEarn').innerText='£'+Number(profile.referral_earnings||0).toFixed(2); document.getElementById('invested').innerText='£'+Number(profile.total_invested||0).toFixed(2); document.getElementById('dividends').innerText='£'+Number(profile.dividends_received||0).toFixed(2); document.getElementById('fName').value=profile.full_name||''; document.getElementById('fPhone').value=profile.phone||''; document.getElementById('fAddress').value=profile.address||''; document.getElementById('kycBadge').innerText='KYC: '+profile.kyc; document.getElementById('kycText').innerText=profile.kyc; document.getElementById('profileComplete').innerText=profile.profile_complete?'Yes':'No'; document.getElementById('syncStatus').innerText='SYNCED ✓';}
+ let {data:profile}=await supabaseClient.from('profiles').select('*').eq('owner_id',user.id).maybeSingle();
+ if(profile){myProfile=profile; mergedBalance=mergedBal(profile);
+  document.getElementById('userName').innerText=profile.full_name; document.getElementById('myCode').innerText=profile.referral_code;
+  document.getElementById('balance').innerText='£'+mergedBalance.toFixed(2);
+  document.getElementById('balanceBreakdown').innerText='£'+Number(profile.balance_gbp||0).toFixed(2)+' Balance + £'+Number(profile.dividends_received||0).toFixed(2)+' Dividends + £'+Number(profile.referral_earnings||0).toFixed(2)+' Referrals = £'+mergedBalance.toFixed(2);
+  document.getElementById('exBal').innerText='£'+mergedBalance.toFixed(2); document.getElementById('p2pBal').innerText='£'+mergedBalance.toFixed(2);
+  document.getElementById('usdt').innerText=Number(profile.crypto_usdt||0).toFixed(6)+' USDT'; document.getElementById('exUsdt').innerText=Number(profile.crypto_usdt||0).toFixed(6); document.getElementById('wBal').innerText=Number(profile.crypto_usdt||0).toFixed(2)+' USDT';
+  document.getElementById('totalInvested').innerText='£'+Number(profile.total_invested||0).toFixed(2);
+  document.getElementById('fName').value=profile.full_name||''; document.getElementById('fPhone').value=profile.phone||''; document.getElementById('fAddress').value=profile.address||''; document.getElementById('kycBadge').innerText='KYC: '+profile.kyc; document.getElementById('kycText').innerText=profile.kyc; document.getElementById('profileComplete').innerText=profile.profile_complete?'Yes':'No'; document.getElementById('syncStatus').innerText='SYNCED ✓';}
  let {data:memberships}=await supabaseClient.from('memberships').select('*').eq('owner_id',user.id).order('created_at',{ascending:false});
  if(memberships){ document.getElementById('myShares').innerText=memberships.filter(m=>m.status=='ACTIVE').length; document.getElementById('myPlan').innerText=memberships.length?memberships[0].plan+' - '+memberships[0].status:'-'; document.getElementById('holdingsList').innerHTML=memberships.map(m=>{let days='-'; if(m.status=='ACTIVE'&&m.expiry){days=Math.max(0,Math.ceil((new Date(m.expiry)-new Date())/86400000))+' days left'} return `<div class="hold"><b>${m.plan}</b> - £${m.amount} - <span class="badge">${m.status}</span><br><span class="muted">Daily: £${m.daily_amount} | Expiry: ${m.expiry?new Date(m.expiry).toLocaleDateString():'-'} | ${days}</span></div>`}).join('')||'-'; document.getElementById('membershipList').innerHTML=memberships.map(m=>`<div class="row"><b>${m.plan}</b> £${m.amount} - ${m.status}</div>`).join('')||'-';}
  let {data:team}=await supabaseClient.from('team_tree_3gen').select('*').eq('root_owner',user.id);
@@ -179,29 +201,29 @@ async function saveProfile(){
  if(myProfile){let {error}=await supabaseClient.from('profiles').update(payload).eq('id',myProfile.id); if(error) return alert(error.message);} else {let {error}=await supabaseClient.from('profiles').insert(payload); if(error) return alert(error.message);}
  alert('Saved'); location.reload();
 }
-async function requestMembership(){
+async function submitDepositAndBuy(){
  if(!myProfile) return alert('Save Profile first');
  let amount=parseFloat(document.getElementById('mAmount').value)||100;
  if(amount<100||amount>100000) return alert('Amount must be £100 - £100,000');
+ let net=document.getElementById('dNetwork').value;
+ let tx=document.getElementById('mTx').value.trim();
+ if(!tx) return alert('Enter TX Hash after sending');
  let plan=selectedPlan; if(amount>=100&&amount<500) plan='Starter'; else if(amount>=500&&amount<1000) plan='Bronze'; else if(amount>=1000&&amount<5000) plan='Silver'; else if(amount>=5000&&amount<20000) plan='Gold'; else if(amount>=20000&&amount<100000) plan='Platinum'; else if(amount>=100000) plan='Diamond';
  if(document.getElementById('plan').value=='Custom') plan='Custom (£'+amount+')';
- let tx=document.getElementById('mTx').value;
- let {error}=await supabaseClient.from('memberships').insert({owner_id:currentUser.id,profile_id:myProfile.id,member_name:myProfile.full_name,plan:plan+' - £'+amount,amount:amount,status:'PENDING',deposit_tx:tx});
- if(error) return alert(error.message); alert('Sent - PENDING'); location.reload();
+ let {error:e1}=await supabaseClient.from('deposits').insert({owner_id:currentUser.id,profile_id:myProfile.id,member_name:myProfile.full_name,network:net,wallet_used:WALLETS[net],amount:amount,tx_hash:tx,status:'PENDING'});
+ if(e1) return alert(e1.message);
+ let {error:e2}=await supabaseClient.from('memberships').insert({owner_id:currentUser.id,profile_id:myProfile.id,member_name:myProfile.full_name,plan:plan+' - £'+amount,amount:amount,status:'PENDING',deposit_tx:tx});
+ if(e2) return alert(e2.message);
+ alert('Submitted - Deposit + Membership PENDING Admin Approval'); location.reload();
 }
 async function exchangeToCrypto(){
  let amt=parseFloat(document.getElementById('exAmount').value); if(!amt||amt<=0) return alert('Enter amount');
- if(amt>Number(myProfile.balance_gbp)) return alert('Not enough £');
- let {error}=await supabaseClient.from('profiles').update({balance_gbp:Number(myProfile.balance_gbp)-amt,crypto_usdt:Number(myProfile.crypto_usdt||0)+amt}).eq('id',myProfile.id);
+ if(amt>mergedBalance) return alert('Not enough Balance in £');
+ // Deduct from merged balance: first from balance_gbp, then dividends, then referrals - simplified: deduct from balance_gbp and keep total merged correct by reducing balance_gbp
+ let remaining=amt; let bg=Number(myProfile.balance_gbp||0); let dv=Number(myProfile.dividends_received||0); let rf=Number(myProfile.referral_earnings||0);
+ let takeBg=Math.min(bg,remaining); bg-=takeBg; remaining-=takeBg; let takeDv=Math.min(dv,remaining); dv-=takeDv; remaining-=takeDv; let takeRf=Math.min(rf,remaining); rf-=takeRf;
+ let {error}=await supabaseClient.from('profiles').update({balance_gbp:bg,dividends_received:dv,referral_earnings:rf,crypto_usdt:Number(myProfile.crypto_usdt||0)+amt}).eq('id',myProfile.id);
  if(error) return alert(error.message); alert('Exchanged'); location.reload();
-}
-async function submitDeposit(){
- if(!myProfile) return alert('Save Profile first');
- let net=document.getElementById('dNetwork').value; let amt=parseFloat(document.getElementById('dAmount').value); let tx=document.getElementById('dTx').value.trim();
- if(!amt||amt<=0) return alert('Enter amount you sent');
- if(!tx) return alert('Enter TX Hash');
- let {error}=await supabaseClient.from('deposits').insert({owner_id:currentUser.id,profile_id:myProfile.id,member_name:myProfile.full_name,network:net,wallet_used:WALLETS[net],amount:amt,tx_hash:tx,status:'PENDING'});
- if(error) return alert(error.message); alert('Deposit Submitted - PENDING Admin check'); location.reload();
 }
 async function requestWithdraw(){
  if(!myProfile) return alert('Save Profile first');
@@ -219,19 +241,22 @@ async function sendP2P(){
  if(!myProfile) return alert('Save Profile first');
  let code=document.getElementById('p2pCode').value.trim().toUpperCase(); let amt=parseFloat(document.getElementById('p2pAmount').value);
  if(!code) return alert('Enter Receiver Code'); if(!amt||amt<=0) return alert('Enter amount');
- if(amt>Number(myProfile.balance_gbp)) return alert('Not enough £ Balance');
+ if(amt>mergedBalance) return alert('Not enough Balance in £');
  if(code==myProfile.referral_code) return alert('Cannot send to yourself');
  let {data:receiver}=await supabaseClient.from('profiles').select('*').eq('referral_code',code).maybeSingle();
  if(!receiver) return alert('Receiver not found');
  let fee=+(amt*0.05).toFixed(2); let rec=+(amt-fee).toFixed(2);
  let {error}=await supabaseClient.from('p2p_transfers').insert({sender_id:currentUser.id,sender_name:myProfile.full_name,receiver_id:receiver.owner_id,receiver_code:code,receiver_name:receiver.full_name,amount:amt,fee:fee,receive_amount:rec,status:'COMPLETED'});
  if(error) return alert(error.message);
- await supabaseClient.from('profiles').update({balance_gbp:Number(myProfile.balance_gbp)-amt}).eq('id',myProfile.id);
+ // Deduct from sender merged balance (balance_gbp first)
+ let remaining=amt; let bg=Number(myProfile.balance_gbp||0); let dv=Number(myProfile.dividends_received||0); let rf=Number(myProfile.referral_earnings||0);
+ let takeBg=Math.min(bg,remaining); bg-=takeBg; remaining-=takeBg; let takeDv=Math.min(dv,remaining); dv-=takeDv; remaining-=takeDv; let takeRf=Math.min(rf,remaining); rf-=takeRf;
+ await supabaseClient.from('profiles').update({balance_gbp:bg,dividends_received:dv,referral_earnings:rf}).eq('id',myProfile.id);
  await supabaseClient.from('profiles').update({balance_gbp:Number(receiver.balance_gbp||0)+rec}).eq('id',receiver.id);
  alert('P2P Sent - Receiver gets £'+rec+' (Fee £'+fee+')'); location.reload();
 }
 async function sendSupport(){ alert('Support table is in next SQL - after that this will save'); }
-document.getElementById('plan').addEventListener('change',()=>{let p=document.getElementById('plan').value; if(p.includes('£')){let amt=p.split('£')[1]; if(amt) document.getElementById('mAmount').value=amt;} updateDailyPreview();});
+document.getElementById('plan').addEventListener('change',()=>{let p=document.getElementById('plan').value; if(p.includes('£')){let amt=p.split('£')[1]; if(amt) document.getElementById('mAmount').value=amt;} calcDeposit();});
 loadShareholder();
 setInterval(loadShareholder,30000);
 </script>
