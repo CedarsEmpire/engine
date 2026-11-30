@@ -6,129 +6,140 @@
 <style>
 *{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f8f5ef;color:#1a1a1a}
 header{background:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5e0d5;position:sticky;top:0;z-index:10}
-header b{font-size:20px;letter-spacing:.5px} header small{color:#777;font-size:11px;letter-spacing:1px}
+header b{font-size:20px} header small{color:#777;font-size:11px;letter-spacing:1px}
 .wrap{max-width:1000px;margin:0 auto;padding:14px}
-.notice{background:#fffbe6;border:1px solid #f0e6b0;border-radius:12px;padding:14px;font-size:14px;line-height:1.5}
-.btn{border:0;border-radius:20px;padding:10px 16px;font-weight:bold;cursor:pointer}
-.btn-dark{background:#111;color:#fff} .btn-gold{background:#eab308} .btn-grey{background:#eee}
-.tabs{display:flex;gap:8px;overflow:auto;padding:12px 0;white-space:nowrap;scrollbar-width:none}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0}
 .tabs button{background:#fff;border:1px solid #e5e0d5;border-radius:20px;padding:9px 14px;cursor:pointer;font-weight:600}
 .tabs button.active{background:#111;color:#fff}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px} @media(max-width:700px){.grid3{grid-template-columns:1fr}}
 .card{background:#fff;border-radius:14px;padding:16px;border:1px solid #eee}
 .muted{color:#888;font-size:13px} .big{font-size:28px;font-weight:800;margin:6px 0}
 .pill{background:#111;color:#fff;font-size:10px;padding:3px 8px;border-radius:12px}
-.pill2{background:#f3f3f3;font-size:10px;padding:3px 8px;border-radius:12px}
 input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:6px 0;font-size:14px}
 button.action{width:100%;padding:13px;border:0;border-radius:10px;background:#111;color:#fff;font-weight:bold;cursor:pointer;margin-top:8px}
 button.action.gold{background:#eab308;color:#000}
 .tab{display:none} .tab.active{display:block}
-table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:9px;border-bottom:1px solid #eee;text-align:left}
 .badge{padding:4px 9px;border-radius:20px;font-size:11px;background:#eee}
 .hold{border:1px solid #eee;border-radius:12px;padding:12px;margin-top:10px}
+.row{padding:8px 0;border-bottom:1px solid #eee}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:14px} @media(max-width:600px){.plans{grid-template-columns:1fr}}
+.plan{border:1px solid #eee;border-radius:12px;padding:14px;background:#fff}
+.plan b{font-size:18px} .plan button{background:#111;color:#fff;border:0;border-radius:20px;padding:11px 18px;font-weight:bold;cursor:pointer;margin-top:8px}
+.plan.active{border:2px solid #111}
 </style>
 </head>
 <body>
-<header><div><b>CEDARS EMPIRE</b><br><small>SHAREHOLDER • SYNCED - Supabase Crypto Shareholder Portal — Natural White, Real Data Only</small></div><div><span class="pill" id="syncStatus">SYNCING...</span></div></header>
+<header><div><b>CEDARS EMPIRE</b><br><small>SHAREHOLDER</small></div><div><span class="pill" id="syncStatus">SYNCING...</span></div></header>
 <div class="wrap">
-<div class="notice"><b>You earn in £. To withdraw you must Exchange £ → Crypto then withdraw to your crypto wallet.</b><br>Withdraw fee 20% | P2P fee 5% | Referral is how we grow. No dividends are guaranteed — paid only when Admin declares a real profit pool.<br><br>
-<button class="btn btn-dark" onclick="loadShareholder()">↻ Sync Now - Admin ↔ Shareholder</button>
-<button class="btn btn-grey" onclick="testSupabase()">Test Supabase</button>
-<span id="testMsg" class="muted"></span><br><span class="muted">Admin: <span id="adminCheck">Checking...</span></span>
-</div>
 
 <div class="tabs">
-<button class="active" onclick="showTab('home',this)">🏠 Home</button>
-<button onclick="showTab('buy',this)">🛒 Buy Shares</button>
-<button onclick="showTab('profile',this)">👤 Profile / KYC</button>
-<button onclick="showTab('exchange',this)">🔁 Exchanger £ → Crypto</button>
-<button onclick="showTab('withdraw',this)">💎 Withdraw (20%)</button>
-<button onclick="showTab('deposit',this)">🔥 Deposit</button>
-<button onclick="showTab('support',this)">💬 Support</button>
-<button onclick="showTab('p2p',this)">🔄 P2P (5%)</button>
-<button onclick="showTab('team',this)">👥 My Team</button>
+<button class="active" onclick="showTab('home',this)">Home</button>
+<button onclick="showTab('buy',this)">Buy Shares</button>
+<button onclick="showTab('profile',this)">Profile / KYC</button>
+<button onclick="showTab('exchange',this)">Exchanger £ → Crypto</button>
+<button onclick="showTab('withdraw',this)">Withdraw (20%)</button>
+<button onclick="showTab('deposit',this)">Deposit</button>
+<button onclick="showTab('support',this)">Support</button>
+<button onclick="showTab('p2p',this)">P2P (5%)</button>
+<button onclick="showTab('team',this)">My Team</button>
 </div>
 
 <div id="home" class="tab active">
 <div class="grid3">
-<div class="card"><div class="muted">My Shares</div><div class="big" id="myShares">0</div><div class="muted" id="myPlan">No plan yet</div></div>
-<div class="card"><div class="muted">Total Invested</div><div class="big" id="totalInvested">£0.00</div><div><span class="muted">Approved</span> <span class="pill">SHAREHOLDER_BUY</span></div></div>
-<div class="card"><div class="muted">Dividends Received</div><div class="big" id="dividends">£0.00</div><div><span class="muted">Ledger</span> <span class="pill2">DIVIDEND £</span></div></div>
-<div class="card"><div class="muted">Balance £</div><div class="big" id="balance">£0.00</div><div class="muted">Available to Exchange</div></div>
-<div class="card"><div class="muted">Crypto Balance</div><div class="big" id="usdt">0.000000 USDT</div><div class="muted">Available to Withdraw</div></div>
-<div class="card"><div class="muted">Referral Earnings</div><div class="big" id="refEarn">£0.00</div><div class="muted">10% / 3% / 2% — Auto Calculator</div></div>
+<div class="card"><div class="muted">My Shares</div><div class="big" id="myShares">0</div><div class="muted" id="myPlan">-</div></div>
+<div class="card"><div class="muted">Total Invested</div><div class="big" id="totalInvested">£0.00</div></div>
+<div class="card"><div class="muted">Dividends Received</div><div class="big" id="dividends">£0.00</div></div>
+<div class="card"><div class="muted">Balance £</div><div class="big" id="balance">£0.00</div></div>
+<div class="card"><div class="muted">Crypto Balance</div><div class="big" id="usdt">0.000000 USDT</div></div>
+<div class="card"><div class="muted">Referral Earnings</div><div class="big" id="refEarn">£0.00</div></div>
 </div>
-<div class="card" style="margin-top:14px"><b>Welcome, <span id="userName">Shareholder</span></b> <span class="badge" id="kycBadge">KYC: PENDING</span><br><span class="muted">Email: <span id="userEmail">-</span> | Referral Code: <b id="myCode" style="color:#b45309">-</b> <button class="btn btn-grey" style="padding:6px 10px" onclick="copyCode()">Copy</button></span></div>
-<div class="card" style="margin-top:14px"><b>Holdings — Contract Countdown 1095 Days — Starts Immediately After Funding + Activating</b><div id="holdingsList">No holdings yet — Buy a plan above.</div><p class="muted">If status is PENDING, deposit has NOT been confirmed by Admin yet. No daily earnings until Admin confirms deposit + activates. Countdown does NOT run while PENDING.</p></div>
-<div class="card"><b>My Referral Earnings (Ledger)</b><div id="referralList">Loading...</div></div>
+<div class="card" style="margin-top:14px"><b><span id="userName">Shareholder</span></b> <span class="badge" id="kycBadge">KYC: PENDING</span><br><span class="muted"><span id="userEmail">-</span> | Code: <b id="myCode">-</b> <button onclick="copyCode()" style="padding:6px 10px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer">Copy</button></span></div>
+<div class="card" style="margin-top:14px"><b>Holdings</b><div id="holdingsList">-</div></div>
+<div class="card"><b>Referral Earnings</b><div id="referralList">-</div></div>
 </div>
 
 <div id="buy" class="tab">
-<div class="card"><b>Buy Shares / Membership</b><p class="muted">Creates PENDING. Admin must confirm deposit + activate. Daily = Amount × 1.2% . Expiry = Activated + 1095 days.</p>
-<select id="plan"><option>Starter - £100</option><option>Silver - £500</option><option>Gold - £1000</option><option>Platinum - £5000</option><option>Diamond - £10000</option></select>
-<input id="mAmount" type="number" placeholder="Amount £" value="100">
-<input id="mTx" placeholder="Deposit TX Hash / Reference (USDT TRC20)">
-<button class="action" onclick="requestMembership()">Request Membership - Wait Admin Approval</button>
-<p class="muted">Deposit to Admin wallet first, then paste TX here.</p></div>
+<div class="card"><b>Membership — £100 to £100,000 — 1.2% Every 24h — 1095 Days</b>
+<div class="plans" style="margin-top:12px">
+<div class="plan" data-plan="Starter" data-amount="100"><b>Starter £100</b><br><span class="muted">£1.20/day</span><br><button onclick="selectPlan(this,'Starter',100)">Buy £100</button></div>
+<div class="plan" data-plan="Bronze" data-amount="500"><b>Bronze £500</b><br><span class="muted">£6.00/day</span><br><button onclick="selectPlan(this,'Bronze',500)">Buy £500</button></div>
+<div class="plan" data-plan="Silver" data-amount="1000"><b>Silver £1,000</b><br><span class="muted">£12.00/day</span><br><button onclick="selectPlan(this,'Silver',1000)">Buy £1,000</button></div>
+<div class="plan" data-plan="Gold" data-amount="5000"><b>Gold £5,000</b><br><span class="muted">£60.00/day</span><br><button onclick="selectPlan(this,'Gold',5000)">Buy £5,000</button></div>
+<div class="plan" data-plan="Platinum" data-amount="20000"><b>Platinum £20,000</b><br><span class="muted">£240.00/day</span><br><button onclick="selectPlan(this,'Platinum',20000)">Buy £20,000</button></div>
+<div class="plan" data-plan="Diamond" data-amount="100000"><b>Diamond £100,000</b><br><span class="muted">£1,200.00/day</span><br><button onclick="selectPlan(this,'Diamond',100000)">Buy £100,000</button></div>
+</div>
+<div style="margin-top:14px"><b>Custom (£100 - £100,000)</b>
+<input id="mAmount" type="number" value="100" min="100" max="100000" placeholder="Custom Amount £">
+<select id="plan"><option>Starter - £100</option><option>Bronze - £500</option><option>Silver - £1000</option><option>Gold - £5000</option><option>Platinum - £20000</option><option>Diamond - £100000</option><option>Custom</option></select>
+<input id="mTx" placeholder="Deposit TX Hash">
+<button class="action" onclick="requestMembership()">Request Membership</button>
+<div class="muted" id="dailyPreview" style="margin-top:6px">Daily: £1.20/day</div></div></div>
+<div class="card" style="margin-top:12px"><b>My Memberships</b><div id="membershipList">-</div></div>
 </div>
 
 <div id="profile" class="tab">
-<div class="card"><b>Profile / KYC</b><p class="muted">Complete once. Admin checks KYC. Referral code is auto-generated.</p>
-<input id="fName" placeholder="Full Name"><input id="fPhone" placeholder="Phone"><input id="fAddress" placeholder="Address"><input id="fRefBy" placeholder="Referred By Code (optional, only first time)">
-<button class="action gold" onclick="saveProfile()">Save Profile</button><div class="muted" style="margin-top:8px">KYC Status: <b id="kycText">PENDING</b> | Profile Complete: <span id="profileComplete">No</span></div></div>
+<div class="card"><b>Profile / KYC</b>
+<input id="fName" placeholder="Full Name"><input id="fPhone" placeholder="Phone"><input id="fAddress" placeholder="Address"><input id="fRefBy" placeholder="Referred By Code (optional)">
+<button class="action gold" onclick="saveProfile()">Save Profile</button>
+<div class="muted" style="margin-top:8px">KYC: <b id="kycText">PENDING</b> | Complete: <span id="profileComplete">No</span></div></div>
 </div>
 
 <div id="exchange" class="tab">
-<div class="card"><b>Exchanger £ → Crypto</b><p class="muted">Balance £: <b id="exBal">£0.00</b> | USDT: <b id="exUsdt">0</b><br>Rate: £1 = 1 USDT (demo rate - Admin sets real rate). This moves money from £ balance to Crypto balance.</p>
-<input id="exAmount" type="number" placeholder="Amount £ to Exchange">
+<div class="card"><b>Exchanger £ → Crypto</b>
+<div class="muted">£ Balance: <b id="exBal">£0.00</b> | USDT: <b id="exUsdt">0</b></div>
+<input id="exAmount" type="number" placeholder="Amount £">
 <button class="action" onclick="exchangeToCrypto()">Exchange Now</button></div>
 </div>
 
 <div id="withdraw" class="tab">
-<div class="card"><b>Withdraw (20% Fee)</b><p class="muted">You can only withdraw Crypto Balance. Fee 20% deducted. Example: Withdraw 100 USDT → You receive 80 USDT. Status: PENDING_APPROVAL until Admin pays.</p>
-<input id="wAmount" type="number" placeholder="Amount USDT"><input id="wWallet" placeholder="Your USDT Wallet (TRC20)">
+<div class="card"><b>Withdraw (20%)</b>
+<input id="wAmount" type="number" placeholder="Amount USDT"><input id="wWallet" placeholder="USDT Wallet (TRC20)">
 <button class="action gold" onclick="requestWithdraw()">Request Withdraw</button><div id="withdrawList" style="margin-top:12px"></div></div>
 </div>
 
 <div id="deposit" class="tab">
-<div class="card"><b>Deposit</b><p class="muted">Send USDT (TRC20) to Admin wallet, then paste TX in Buy Shares. Admin will confirm.</p><div style="background:#f8f5ef;padding:12px;border-radius:10px"><b>Admin USDT Wallet (TRC20):</b><br><span id="adminWallet">ASK ADMIN FOR WALLET - Will be shown here after Admin sets it</span></div><input id="dTx" placeholder="Paste your TX Hash after sending"><button class="action" onclick="gotoBuy()">Use TX in Buy Shares →</button></div>
+<div class="card"><b>Deposit</b>
+<div style="background:#f8f5ef;padding:12px;border-radius:10px"><b>Admin Wallet (TRC20):</b><br><span id="adminWallet">-</span></div>
+<input id="dTx" placeholder="TX Hash"><button class="action" onclick="gotoBuy()">Use TX in Buy Shares</button></div>
 </div>
 
 <div id="support" class="tab">
-<div class="card"><b>Support</b><p class="muted">Message Admin. Admin replies in Admin Dashboard.</p><textarea id="supportMsg" placeholder="Write your message to Admin..."></textarea><button class="action" onclick="sendSupport()">Send to Admin</button><div id="supportList" style="margin-top:10px"></div></div>
+<div class="card"><b>Support</b><textarea id="supportMsg" placeholder="Message to Admin..."></textarea><button class="action" onclick="sendSupport()">Send</button><div id="supportList" style="margin-top:10px"></div></div>
 </div>
 
 <div id="p2p" class="tab">
-<div class="card"><b>P2P Transfer (5% Fee)</b><p class="muted">Send £ to another shareholder by their Referral Code. Fee 5%.</p><input id="p2pCode" placeholder="Receiver Referral Code"><input id="p2pAmount" type="number" placeholder="Amount £"><button class="action" onclick="sendP2P()">Send P2P</button></div>
+<div class="card"><b>P2P Transfer (5%)</b><input id="p2pCode" placeholder="Receiver Referral Code"><input id="p2pAmount" type="number" placeholder="Amount £"><button class="action" onclick="sendP2P()">Send P2P</button><div id="p2pList" style="margin-top:10px"></div></div>
 </div>
 
 <div id="team" class="tab">
-<div class="card"><b>My Team - 3 Generations Only</b><p class="muted">Gen1 10% | Gen2 3% | Gen3 2% — Auto paid on Admin approval of their membership.</p><div id="teamStats">Loading...</div><div id="teamList"></div></div>
+<div class="card"><b>My Team</b><div id="teamStats">-</div><div id="teamList"></div></div>
 </div>
 
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL="https://ipyvewpjtpgfuqfwizlr.supabase.co";
-const SUPABASE_KEY="sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj";
+const SUPABASE_KEY="PASTE-YOUR-ANON-KEY-HERE";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let currentUser=null, myProfile=null;
+let currentUser=null, myProfile=null, selectedPlan="Starter";
 function showTab(id,btn){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
-function copyCode(){navigator.clipboard.writeText(document.getElementById('myCode').innerText);alert('Copied: '+document.getElementById('myCode').innerText)}
-function gotoBuy(){let tx=document.getElementById('dTx').value; document.getElementById('mTx').value=tx; showTab('buy',document.querySelectorAll('.tabs button')[1]);}
-async function testSupabase(){let {error}=await supabaseClient.from('profiles').select('id').limit(1); document.getElementById('testMsg').innerText=error?('Supabase: '+error.message):'Supabase: Connected OK ✓';}
+function copyCode(){navigator.clipboard.writeText(document.getElementById('myCode').innerText);alert('Copied')}
+function gotoBuy(){document.getElementById('mTx').value=document.getElementById('dTx').value; showTab('buy',document.querySelectorAll('.tabs button')[1]);}
+function selectPlan(el,plan,amount){document.querySelectorAll('.plan').forEach(p=>p.classList.remove('active'));el.closest('.plan').classList.add('active'); selectedPlan=plan; document.getElementById('plan').value=plan+' - £'+amount; document.getElementById('mAmount').value=amount; updateDailyPreview();}
+function updateDailyPreview(){let amt=parseFloat(document.getElementById('mAmount').value)||0; document.getElementById('dailyPreview').innerText='Daily: £'+(amt*0.012).toFixed(2)+'/day';}
+document.getElementById('mAmount').addEventListener('input',()=>{let amt=parseFloat(document.getElementById('mAmount').value)||0; if(amt>=100&&amt<500) selectedPlan='Starter'; else if(amt>=500&&amt<1000) selectedPlan='Bronze'; else if(amt>=1000&&amt<5000) selectedPlan='Silver'; else if(amt>=5000&&amt<20000) selectedPlan='Gold'; else if(amt>=20000&&amt<100000) selectedPlan='Platinum'; else if(amt>=100000) selectedPlan='Diamond'; else selectedPlan='Custom'; updateDailyPreview();});
 async function loadShareholder(){
  const {data:{user}}=await supabaseClient.auth.getUser();
- if(!user){document.getElementById('syncStatus').innerText='NOT LOGGED IN'; document.getElementById('userEmail').innerText='Not logged in - Open login.html'; return}
+ if(!user){document.getElementById('syncStatus').innerText='NOT LOGGED IN'; document.getElementById('userEmail').innerText='Open login.html'; return}
  currentUser=user; document.getElementById('userEmail').innerText=user.email;
  let {data:profile}=await supabaseClient.from('profiles').select('*').eq('owner_id',user.id).maybeSingle();
  if(profile){myProfile=profile; document.getElementById('userName').innerText=profile.full_name; document.getElementById('myCode').innerText=profile.referral_code; document.getElementById('balance').innerText='£'+Number(profile.balance_gbp||0).toFixed(2); document.getElementById('exBal').innerText='£'+Number(profile.balance_gbp||0).toFixed(2); document.getElementById('usdt').innerText=Number(profile.crypto_usdt||0).toFixed(6)+' USDT'; document.getElementById('exUsdt').innerText=Number(profile.crypto_usdt||0).toFixed(6); document.getElementById('refEarn').innerText='£'+Number(profile.referral_earnings||0).toFixed(2); document.getElementById('invested').innerText='£'+Number(profile.total_invested||0).toFixed(2); document.getElementById('dividends').innerText='£'+Number(profile.dividends_received||0).toFixed(2); document.getElementById('fName').value=profile.full_name||''; document.getElementById('fPhone').value=profile.phone||''; document.getElementById('fAddress').value=profile.address||''; document.getElementById('kycBadge').innerText='KYC: '+profile.kyc; document.getElementById('kycText').innerText=profile.kyc; document.getElementById('profileComplete').innerText=profile.profile_complete?'Yes':'No'; document.getElementById('syncStatus').innerText='SYNCED ✓';}
  let {data:memberships}=await supabaseClient.from('memberships').select('*').eq('owner_id',user.id).order('created_at',{ascending:false});
- if(memberships){ document.getElementById('myShares').innerText=memberships.filter(m=>m.status=='ACTIVE').length; document.getElementById('myPlan').innerText=memberships.length?memberships[0].plan+' - '+memberships[0].status:'No plan yet'; document.getElementById('holdingsList').innerHTML=memberships.map(m=>{let days='Countdown NOT running - PENDING'; if(m.status=='ACTIVE'&&m.expiry){days=Math.max(0,Math.ceil((new Date(m.expiry)-new Date())/86400000))+' days left of 1095'} return `<div class="hold"><b>${m.plan}</b> - £${m.amount} - <span class="badge">${m.status}</span><br><span class="muted">Daily: £${m.daily_amount} | Activated: ${m.activated_at?new Date(m.activated_at).toLocaleDateString():'Not yet'} | Expiry: ${m.expiry?new Date(m.expiry).toLocaleDateString():'-'}<br>${days}</span></div>`}).join('')||'No holdings yet';}
+ if(memberships){ document.getElementById('myShares').innerText=memberships.filter(m=>m.status=='ACTIVE').length; document.getElementById('myPlan').innerText=memberships.length?memberships[0].plan+' - '+memberships[0].status:'-'; document.getElementById('holdingsList').innerHTML=memberships.map(m=>{let days='-'; if(m.status=='ACTIVE'&&m.expiry){days=Math.max(0,Math.ceil((new Date(m.expiry)-new Date())/86400000))+' days left'} return `<div class="hold"><b>${m.plan}</b> - £${m.amount} - <span class="badge">${m.status}</span><br><span class="muted">Daily: £${m.daily_amount} | Expiry: ${m.expiry?new Date(m.expiry).toLocaleDateString():'-'} | ${days}</span></div>`}).join('')||'-'; document.getElementById('membershipList').innerHTML=memberships.map(m=>`<div class="row"><b>${m.plan}</b> £${m.amount} - ${m.status}</div>`).join('')||'-';}
  let {data:team}=await supabaseClient.from('team_tree_3gen').select('*').eq('root_owner',user.id);
- if(team){let g1=team.filter(t=>t.generation==1).length,g2=team.filter(t=>t.generation==2).length,g3=team.filter(t=>t.generation==3).length; document.getElementById('teamStats').innerHTML=`Gen1: <b>${g1}</b> | Gen2: <b>${g2}</b> | Gen3: <b>${g3}</b> | Total: <b>${team.length}</b>`; document.getElementById('teamList').innerHTML=team.map(t=>`<div style="padding:6px 0;border-bottom:1px solid #eee">Gen ${t.generation} - <b>${t.full_name}</b> - ${t.referral_code}</div>`).join('')||'No team yet - Share your code';}
+ if(team){let g1=team.filter(t=>t.generation==1).length,g2=team.filter(t=>t.generation==2).length,g3=team.filter(t=>t.generation==3).length; document.getElementById('teamStats').innerHTML=`Gen1: <b>${g1}</b> | Gen2: <b>${g2}</b> | Gen3: <b>${g3}</b> | Total: <b>${team.length}</b>`; document.getElementById('teamList').innerHTML=team.map(t=>`<div class="row">Gen ${t.generation} - <b>${t.full_name}</b> - ${t.referral_code}</div>`).join('')||'-';}
  let {data:refs}=await supabaseClient.from('referrals').select('*').eq('owner_id',user.id).order('created_at',{ascending:false});
- if(refs){document.getElementById('referralList').innerHTML=refs.map(r=>`<div style="padding:8px 0;border-bottom:1px solid #eee">Gen ${r.generation} - <b>${r.downline_name}</b> deposited £${r.downline_deposit} = <b>£${r.commission}</b></div>`).join('')||'No earnings yet';}
+ if(refs){document.getElementById('referralList').innerHTML=refs.map(r=>`<div class="row">Gen ${r.generation} - <b>${r.downline_name}</b> £${r.downline_deposit} = <b>£${r.commission}</b></div>`).join('')||'-';}
 }
 async function saveProfile(){
  let name=document.getElementById('fName').value.trim(),phone=document.getElementById('fPhone').value.trim(),addr=document.getElementById('fAddress').value.trim(),refBy=document.getElementById('fRefBy').value.trim().toUpperCase();
@@ -136,25 +147,30 @@ async function saveProfile(){
  let payload={owner_id:currentUser.id,full_name:name,email:currentUser.email,phone:phone,address:addr,profile_complete:true};
  if(refBy&&!myProfile){payload.referred_by_code=refBy; let {data:ref}=await supabaseClient.from('profiles').select('id').eq('referral_code',refBy).maybeSingle(); if(ref) payload.referred_by_id=ref.id;}
  if(myProfile){let {error}=await supabaseClient.from('profiles').update(payload).eq('id',myProfile.id); if(error) return alert(error.message);} else {let {error}=await supabaseClient.from('profiles').insert(payload); if(error) return alert(error.message);}
- alert('Profile Saved'); location.reload();
+ alert('Saved'); location.reload();
 }
 async function requestMembership(){
- if(!myProfile) return alert('Save Profile first in Profile / KYC tab');
- let amount=parseFloat(document.getElementById('mAmount').value)||100; let plan=document.getElementById('plan').value; let tx=document.getElementById('mTx').value;
- let {error}=await supabaseClient.from('memberships').insert({owner_id:currentUser.id,profile_id:myProfile.id,member_name:myProfile.full_name,plan:plan,amount:amount,status:'PENDING',deposit_tx:tx});
- if(error) return alert(error.message); alert('Sent to Admin - PENDING approval'); location.reload();
+ if(!myProfile) return alert('Save Profile first');
+ let amount=parseFloat(document.getElementById('mAmount').value)||100;
+ if(amount<100||amount>100000) return alert('Amount must be £100 - £100,000');
+ let plan=selectedPlan; if(amount>=100&&amount<500) plan='Starter'; else if(amount>=500&&amount<1000) plan='Bronze'; else if(amount>=1000&&amount<5000) plan='Silver'; else if(amount>=5000&&amount<20000) plan='Gold'; else if(amount>=20000&&amount<100000) plan='Platinum'; else if(amount>=100000) plan='Diamond';
+ if(document.getElementById('plan').value=='Custom') plan='Custom (£'+amount+')';
+ let tx=document.getElementById('mTx').value;
+ let {error}=await supabaseClient.from('memberships').insert({owner_id:currentUser.id,profile_id:myProfile.id,member_name:myProfile.full_name,plan:plan+' - £'+amount,amount:amount,status:'PENDING',deposit_tx:tx});
+ if(error) return alert(error.message); alert('Sent - PENDING'); location.reload();
 }
 async function exchangeToCrypto(){
  let amt=parseFloat(document.getElementById('exAmount').value); if(!amt||amt<=0) return alert('Enter amount');
- if(amt>Number(myProfile.balance_gbp)) return alert('Not enough £ balance');
+ if(amt>Number(myProfile.balance_gbp)) return alert('Not enough £');
  let {error}=await supabaseClient.from('profiles').update({balance_gbp:Number(myProfile.balance_gbp)-amt,crypto_usdt:Number(myProfile.crypto_usdt||0)+amt}).eq('id',myProfile.id);
- if(error) return alert(error.message); alert('Exchanged £'+amt+' → '+amt+' USDT'); location.reload();
+ if(error) return alert(error.message); alert('Exchanged'); location.reload();
 }
-async function requestWithdraw(){ alert('Withdraws table is next SQL part. After we add it, this will save as PENDING_APPROVAL. For now use Support tab to tell Admin.'); }
-async function sendSupport(){ let m=document.getElementById('supportMsg').value; if(!m) return alert('Write message'); alert('Support: This will be saved in next SQL part (support_messages). For now screenshot and send to Admin on WhatsApp.'); }
-async function sendP2P(){ alert('P2P table is next SQL part. After we add it, this will transfer with 5% fee.'); }
-document.getElementById('plan').addEventListener('change',()=>{let p=document.getElementById('plan').value; let amt=p.split('£')[1]; if(amt) document.getElementById('mAmount').value=amt;});
+async function requestWithdraw(){ alert('Withdraws table is in next SQL - after that this will save as PENDING_APPROVAL'); }
+async function sendSupport(){ alert('Support table is in next SQL - after that this will save'); }
+async function sendP2P(){ alert('P2P table is in next SQL - after that this will transfer with 5% fee'); }
+document.getElementById('plan').addEventListener('change',()=>{let p=document.getElementById('plan').value; if(p.includes('£')){let amt=p.split('£')[1]; if(amt) document.getElementById('mAmount').value=amt;} updateDailyPreview();});
 loadShareholder();
+setInterval(loadShareholder,30000);
 </script>
 </body>
 </html>
