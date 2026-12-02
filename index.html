@@ -1,58 +1,98 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cedars Empire - Deposit QR Demo</title>
+<title>Cedars Empire - Dashboard</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<style>body{margin:0;background:#0b0f08;color:#eaf6e0;font-family:Arial}header{padding:16px;background:#11170c;border-bottom:2px solid #4a5d23;text-align:center}
-.wrap{max-width:900px;margin:auto;padding:18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{background:#141a0f;border:2px solid #2e3a1f;border-radius:12px;padding:16px;text-align:center}
-.qr{background:#fff;padding:12px;border-radius:10px;display:inline-block;margin:10px 0}
-.addr{word-break:break-all;background:#0b0f08;border:1px solid #2e3a1f;padding:10px;border-radius:8px;font-size:13px}
-.btn{margin-top:10px;border:0;border-radius:6px;padding:12px;background:#f5d67a;font-weight:900;cursor:pointer;width:100%}
-.warn{background:#2a1200;border:1px solid #ff9d00;padding:12px;border-radius:10px;margin-bottom:14px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}}</style></head>
+<style>*{box-sizing:border-box}body{margin:0;background:#0b0f08;color:#eaf6e0;font-family:Arial}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#11170c;border-bottom:2px solid #4a5d23}
+.wrap{max-width:1100px;margin:auto;padding:18px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#141a0f;border:2px solid #2e3a1f;border-radius:10px;padding:16px;margin-bottom:12px}
+.section{display:none}.section.active{display:block}nav{display:flex;gap:8px;overflow-x:auto;padding:12px 18px;border-bottom:1px solid #2e3a1f}
+nav button{flex:0 0 auto;border:1px solid #4a5d23;border-radius:6px;background:#141a0f;color:#eaf6e0;padding:10px 12px;font-weight:700;cursor:pointer}
+nav button.active{background:#00ff7a;color:#0b0f08}.value{display:block;margin-top:8px;font-size:24px;font-weight:900;color:#f5d67a}
+.muted{color:#9aa98a;font-size:13px}input,select,textarea{width:100%;margin-top:8px;padding:12px;border:2px solid #2e3a1f;border-radius:6px;background:#0b0f08;color:#fff}
+.btn{margin-top:10px;border:0;border-radius:6px;padding:12px 14px;background:#f5d67a;color:#111;font-weight:900;cursor:pointer;width:100%}
+.btn2{background:#00ff7a}.ok{background:#0a2a15;border:1px solid #00ff7a;padding:10px;border-radius:8px;margin-top:10px}
+.warn{background:#2a1200;border:1px solid #ff9d00;padding:12px;border-radius:10px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}th{background:#4a5d23;padding:10px;text-align:left}td{padding:10px;border-bottom:1px solid #2e3a1f}
+.qr{background:#fff;padding:10px;border-radius:10px;display:inline-block;margin:10px 0}.addr{word-break:break-all;background:#0b0f08;border:1px solid #2e3a1f;padding:10px;border-radius:8px;font-size:12px}
+@media(max-width:700px){.grid,.grid2{grid-template-columns:1fr}}</style></head>
 <body>
-<header><b>CEDARS EMPIRE - DEPOSIT QR - DEMO ONLY</b></header>
-<div class="wrap">
-<div class="warn"><b>⚠️ DEMO ONLY - DO NOT SEND REAL MONEY</b><br>Target is NOT guaranteed. Check Coin + Network before sending. Send £1 test first. Wrong network = lost forever.</div>
+<header><b>CEDARS EMPIRE</b><div><button id="loginTopBtn" style="padding:10px 14px;border-radius:6px;border:0;background:#00ff7a;font-weight:900;cursor:pointer">Login</button> <button id="signOutBtn" style="padding:10px 14px;border-radius:6px;border:0;background:#f5d67a;font-weight:900;cursor:pointer">Sign out</button></div></header>
+<nav><button class="active" data-section="overview">Overview / Dashboard</button><button data-section="login">Login</button><button data-section="register">Register</button><button data-section="deposit">Deposit / Membership + QR</button><button data-section="withdraw">Withdraw</button><button data-section="p2p">P2P</button><button data-section="referral">Referral</button><button data-section="exchanger">Exchanger</button><button data-section="support">Live Support</button><button data-section="media">Media</button><button data-section="morale">Morale</button><button data-section="profile">Profile / KYC</button></nav>
+<main class="wrap"><div id="msg"></div>
 
-<div class="grid">
-<div class="card"><h3>1. BNB Smart Chain</h3><p>Coin: BNB / USDT on BSC<br>Network: <b>BEP20</b></p><div class="qr"><div id="qr1"></div></div><div class="addr" id="addr1">YOUR_BSC_ADDRESS_HERE</div><button class="btn" onclick="copyAddr('addr1')">Copy Address</button></div>
+<section id="overview" class="section active"><h1>Dashboard - Welcome, <span id="userName">Guest</span></h1>
+<div class="grid"><div class="card">Balance<span class="value" id="balVal">£0.00</span></div><div class="card">Invested / Membership<span class="value" id="invVal">£0.00</span></div><div class="card">Total Withdrawn<span class="value" id="withVal">£0.00</span></div></div>
+<div class="card"><h2>Announcements</h2><p class="muted">DEMO ONLY. Target is NOT guaranteed. Check Coin + Network before sending. Send £1 test first.</p></div>
+<div class="card"><h2>Recent Activity - Table</h2><table><tr><th>Time</th><th>Type</th><th>Amount</th><th>Status</th></tr><tbody id="activityTable"><tr><td colspan="4">No activity yet</td></tr></tbody></table></div></section>
 
-<div class="card"><h3>2. USDT Tron</h3><p>Coin: USDT<br>Network: <b>TRC20</b></p><div class="qr"><div id="qr2"></div></div><div class="addr" id="addr2">YOUR_TRON_ADDRESS_HERE</div><button class="btn" onclick="copyAddr('addr2')">Copy Address</button></div>
+<section id="login" class="section"><div class="card"><h2>Login</h2><input id="logEmail" placeholder="Email"><input id="logPass" type="password" placeholder="Password"><button class="btn" id="loginBtn">Login</button><div id="loginOut"></div></div></section>
+<section id="register" class="section"><div class="card"><h2>Register</h2><input id="regName" placeholder="Full Name"><input id="regEmail" placeholder="Email"><input id="regPass" type="password" placeholder="Password"><input id="regRef" placeholder="Referral Code (optional)"><button class="btn" id="registerBtn">Create Account (Demo)</button><div id="registerOut"></div></div></section>
 
-<div class="card"><h3>3. USDC Polygon</h3><p>Coin: USDC<br>Network: <b>Polygon</b></p><div class="qr"><div id="qr3"></div></div><div class="addr" id="addr3">YOUR_POLYGON_ADDRESS_HERE</div><button class="btn" onclick="copyAddr('addr3')">Copy Address</button></div>
+<section id="deposit" class="section">
+<div class="warn"><b>DEPOSIT - DEMO ONLY - DO NOT SEND REAL MONEY</b><br>Pick CORRECT Coin + Network. Wrong network = lost forever.</div>
+<div class="card"><h2>Membership Plans</h2><div class="grid"><div class="card"><h3>🌱 Seed</h3><p>£100 - £999</p><button class="btn" onclick="pickPlan('Seed')">Select Seed</button></div><div class="card"><h3>🌿 Growth</h3><p>£1,000 - £4,999</p><button class="btn" onclick="pickPlan('Growth')">Select Growth</button></div><div class="card"><h3>🌳 Prosperity</h3><p>£5,000 - £19,999</p><button class="btn" onclick="pickPlan('Prosperity')">Select Prosperity</button></div><div class="card"><h3>🌲 Legacy</h3><p>£20,000 - £49,999</p><button class="btn" onclick="pickPlan('Legacy')">Select Legacy</button></div><div class="card"><h3>👑 Elite</h3><p>£50,000 - £99,999</p><button class="btn" onclick="pickPlan('Elite')">Select Elite</button></div><div class="card"><h3>💎 Sovereign</h3><p>£100,000+</p><button class="btn" onclick="pickPlan('Sovereign')">Select Sovereign</button></div></div>
+<p>Selected Plan: <b id="selPlan">None</b> | Fee: <b>Free</b></p></div>
+<div class="card"><h2>Deposit QR - Select Network</h2><div class="grid2">
+<div class="card" style="text-align:center"><h3>1. BNB Smart Chain</h3><p>Coin: BNB / USDT on BSC<br>Network: <b>BEP20</b></p><div class="qr"><div id="qr1"></div></div><div class="addr">YOUR_BSC_ADDRESS_HERE</div></div>
+<div class="card" style="text-align:center"><h3>2. USDT Tron</h3><p>Coin: USDT<br>Network: <b>TRC20</b></p><div class="qr"><div id="qr2"></div></div><div class="addr">YOUR_TRON_ADDRESS_HERE</div></div>
+<div class="card" style="text-align:center"><h3>3. USDC Polygon</h3><p>Coin: USDC<br>Network: <b>Polygon</b></p><div class="qr"><div id="qr3"></div></div><div class="addr">YOUR_POLYGON_ADDRESS_HERE</div></div>
+<div class="card" style="text-align:center"><h3>4. SOL Solana</h3><p>Coin: SOL<br>Network: <b>Solana</b></p><div class="qr"><div id="qr4"></div></div><div class="addr">YOUR_SOLANA_ADDRESS_HERE</div></div>
+</div></div>
+<div class="card"><h2>Deposit Calculator - Automated</h2>
+<select id="dCoin"><option>BNB Smart Chain - BEP20</option><option>USDT Tron - TRC20</option><option>USDC Polygon</option><option>SOL Solana</option></select>
+<input id="dAmt" type="number" placeholder="Deposit Amount £" oninput="calcD()">
+<div class="ok" id="dCalc">Fee: £0.00 (Free) | Net Credited: £0.00 | Plan: None</div>
+<input id="dTx" placeholder="Transaction Hash / Reference"><button class="btn btn2" id="depositBtn">Submit Deposit Request</button></div>
+<div class="card"><h2>Deposit Table</h2><table><tr><th>Plan</th><th>Network</th><th>Amount</th><th>Fee</th><th>Net</th><th>Tx Hash</th><th>Status</th></tr><tbody id="depositTable"><tr><td colspan="7">No deposits yet</td></tr></tbody></table></div>
+</section>
 
-<div class="card"><h3>4. SOL Solana</h3><p>Coin: SOL<br>Network: <b>Solana</b></p><div class="qr"><div id="qr4"></div></div><div class="addr" id="addr4">YOUR_SOLANA_ADDRESS_HERE</div><button class="btn" onclick="copyAddr('addr4')">Copy Address</button></div>
-</div>
+<section id="withdraw" class="section"><div class="card"><h2>Withdraw - Automated Calculator - 20% Fee</h2>
+<select id="wCoin"><option>USDT</option><option>USDC</option><option>BNB</option><option>SOL</option></select>
+<input id="wAmt" type="number" placeholder="Amount £" oninput="calcW()">
+<div class="ok" id="wCalc">Fee (20%): £0.00 | You Receive: £0.00 | Net After Fee: £0.00</div>
+<input id="wWallet" placeholder="Your Wallet Address"><button class="btn" id="withdrawBtn">Request Withdrawal</button></div>
+<div class="card"><h2>Withdraw Table</h2><table><tr><th>Coin</th><th>Amount</th><th>Fee 20%</th><th>You Receive</th><th>Wallet</th><th>Status</th></tr><tbody id="withdrawTable"><tr><td colspan="6">No withdrawals yet</td></tr></tbody></table></div></section>
 
-<div class="card" style="margin-top:14px"><h3>Confirm Deposit Request (Demo)</h3>
-<select id="depCoin" style="width:100%;padding:12px;border-radius:6px;background:#0b0f08;color:#fff"><option>BNB Smart Chain - BEP20</option><option>USDT Tron - TRC20</option><option>USDC Polygon</option><option>SOL Solana</option></select>
-<input id="depAmt" type="number" placeholder="Amount £" style="width:100%;padding:12px;margin-top:10px;border-radius:6px;background:#0b0f08;color:#fff">
-<input id="depTx" placeholder="Transaction Hash / Reference" style="width:100%;padding:12px;margin-top:10px;border-radius:6px;background:#0b0f08;color:#fff">
-<button class="btn" style="background:#00ff7a" onclick="submitDep()">Submit Request For Admin Review</button>
-<div id="depOut"></div></div>
+<section id="p2p" class="section"><div class="card"><h2>P2P Transfer - Automated Calculator - 5% Fee</h2>
+<input id="p2pTo" placeholder="Receiver Code / Email"><input id="p2pAmt" type="number" placeholder="Amount £" oninput="calcP()">
+<div class="ok" id="p2pCalc">Fee (5%): £0.00 | Receiver Gets: £0.00 | You Pay: £0.00</div>
+<button class="btn" id="p2pBtn">Send P2P</button></div>
+<div class="card"><h2>P2P Table</h2><table><tr><th>To</th><th>Amount</th><th>Fee 5%</th><th>Receiver Gets</th><th>Status</th></tr><tbody id="p2pTable"><tr><td colspan="5">No P2P transfers yet</td></tr></tbody></table></div></section>
 
-</div>
+<section id="referral" class="section"><div class="card"><h2>Referral - 10%</h2><input id="myCode" readonly value="CE-DEMO01"><button class="btn btn2" onclick="navigator.clipboard.writeText(document.getElementById('myCode').value);alert('Copied')">Copy Referral Code</button><input id="refDep" type="number" placeholder="Referral deposit £" oninput="document.getElementById('refOut').textContent='Example 10%: £'+((parseFloat(this.value)||0)*0.10).toFixed(2)"><div class="ok" id="refOut">Example 10%: £0.00</div></div></section>
+<section id="exchanger" class="section"><div class="card"><h2>Exchanger - 2% Fee</h2><select id="exTo"><option>USDT</option><option>USDC</option><option>BNB</option><option>SOL</option></select><input id="exAmt" type="number" placeholder="Amount £" oninput="calcE()"><div class="ok" id="exOut">Fee (2%): £0.00 | You Receive: £0.00</div><button class="btn" id="exBtn">Preview Exchange</button></div></section>
+<section id="support" class="section"><div class="card"><h2>Live Support</h2><textarea id="supMsg" placeholder="How can we help?"></textarea><label class="muted">Upload Document</label><input id="supFile" type="file" accept="image/*,.pdf,.doc,.docx"><button class="btn" id="supportBtn">Send Message</button><div id="supOut"></div></div><div class="card"><h3>Tickets</h3><ul id="supList"><li>No tickets</li></ul></div></section>
+<section id="media" class="section"><div class="card"><h2>Media</h2><div class="grid2"><div class="card"><b>Photos</b><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80" style="width:100%;border-radius:8px"></div><div class="card"><b>Videos</b><video src="https://www.w3schools.com/html/mov_bbb.mp4" controls style="width:100%"></video></div></div><input id="mediaUrl" placeholder="Paste image URL"><button class="btn" id="mediaBtn">Add Media</button><div id="mediaOut"></div></div></section>
+<section id="morale" class="section"><div class="card"><h2>Morale Wall</h2><textarea id="moraleText" placeholder="Write a message of support"></textarea><button class="btn" id="moraleBtn">Share Morale</button><ul id="moraleList"><li>Every mighty cedar starts as a seed.</li></ul></div></section>
+<section id="profile" class="section"><div class="card"><h2>Profile / KYC</h2><input id="pName" placeholder="Full Name"><input id="pPhone" placeholder="Phone"><label class="muted">Profile Photo</label><input id="pPhoto" type="file" accept="image/*"><label class="muted">KYC Document</label><input id="kycFile" type="file" accept="image/*,.pdf"><p class="muted">KYC Status: <span id="kycStatus">PENDING</span></p><button class="btn" id="profileBtn">Save Profile</button><button class="btn btn2" id="kycBtn">Submit KYC (Demo)</button><div id="profileOut"></div></div></section>
+</main>
 <script>
-const ADDRESSES = {
-  addr1: "0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B",
-  addr2: "TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN",
-  addr3: "0x6DB27eE3ccB9c80990c45C7d80e98D08a8995e49",
-  addr4: "4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8"
-};
-// QR is generated from the address text above. Change ONLY the text above to change the QR.
-new QRCode(document.getElementById("qr1"), {text: ADDRESSES.addr1, width: 180, height: 180});
-new QRCode(document.getElementById("qr2"), {text: ADDRESSES.addr2, width: 180, height: 180});
-new QRCode(document.getElementById("qr3"), {text: ADDRESSES.addr3, width: 180, height: 180});
-new QRCode(document.getElementById("qr4"), {text: ADDRESSES.addr4, width: 180, height: 180});
-function copyAddr(id){
-  navigator.clipboard.writeText(document.getElementById(id).textContent);
-  alert("Copied - check first 4 + last 4 before sending");
-}
-function submitDep(){
-  var a = document.getElementById("depAmt").value;
-  var t = document.getElementById("depTx").value.trim();
-  if(!a || !t){ alert("Enter Amount + Tx Hash"); return; }
-  document.getElementById("depOut").innerHTML = "<p style='color:#00ff7a'>Request saved (Demo) - Admin must verify Tx Hash on blockchain explorer.</p>";
-}
+function toast(m){var d=document.getElementById('msg');d.innerHTML='<div class="ok">'+m+'</div>';setTimeout(function(){d.innerHTML=''},3000)}
+function addAct(type,amt,status){var tb=document.getElementById('activityTable');if(tb.innerText.includes('No activity'))tb.innerHTML='';tb.innerHTML='<tr><td>'+new Date().toLocaleString()+'</td><td>'+type+'</td><td>£'+Number(amt||0).toFixed(2)+'</td><td>'+(status||'PENDING')+'</td></tr>'+tb.innerHTML}
+function pickPlan(p){document.getElementById('selPlan').textContent=p;calcD();toast('Selected: '+p)}
+function calcD(){var a=parseFloat(document.getElementById('dAmt').value)||0;document.getElementById('dCalc').textContent='Fee: £0.00 (Free) | Net Credited: £'+a.toFixed(2)+' | Plan: '+document.getElementById('selPlan').textContent}
+function calcW(){var a=parseFloat(document.getElementById('wAmt').value)||0;document.getElementById('wCalc').textContent='Fee (20%): £'+(a*0.20).toFixed(2)+' | You Receive: £'+(a*0.80).toFixed(2)+' | Net After Fee: £'+(a*0.80).toFixed(2)}
+function calcP(){var a=parseFloat(document.getElementById('p2pAmt').value)||0;document.getElementById('p2pCalc').textContent='Fee (5%): £'+(a*0.05).toFixed(2)+' | Receiver Gets: £'+(a*0.95).toFixed(2)+' | You Pay: £'+a.toFixed(2)}
+function calcE(){var a=parseFloat(document.getElementById('exAmt').value)||0;document.getElementById('exOut').textContent='Fee (2%): £'+(a*0.02).toFixed(2)+' | You Receive: £'+(a*0.98).toFixed(2)+' '+document.getElementById('exTo').value}
+document.querySelectorAll('nav button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('active')});document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active')});b.classList.add('active');document.getElementById(b.dataset.section).classList.add('active')})});
+function goLogin(){document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('active')});document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active')});document.querySelector('[data-section="login"]').classList.add('active');document.getElementById('login').classList.add('active')}
+document.getElementById('loginTopBtn').onclick=goLogin;
+document.getElementById('loginBtn').onclick=function(){var e=document.getElementById('logEmail').value.trim();if(!e){toast('Enter Email');return}document.getElementById('userName').textContent=e;localStorage.setItem('ce_user',e);document.getElementById('loginOut').innerHTML='<div class="ok">Logged in (Demo): '+e+'</div>';toast('Logged in');addAct('Login',0,'SUCCESS')};
+document.getElementById('registerBtn').onclick=function(){var n=document.getElementById('regName').value.trim();var e=document.getElementById('regEmail').value.trim();if(!n||!e){toast('Enter Name + Email');return}document.getElementById('userName').textContent=n;localStorage.setItem('ce_user',n);document.getElementById('registerOut').innerHTML='<div class="ok">Registered (Demo): '+n+'</div>';toast('Registered')};
+document.getElementById('depositBtn').onclick=function(){var a=parseFloat(document.getElementById('dAmt').value)||0;var tx=document.getElementById('dTx').value.trim();var p=document.getElementById('selPlan').textContent;var net=document.getElementById('dCoin').value;if(!a||!tx){toast('Enter Amount + Tx Hash');return}var tb=document.getElementById('depositTable');if(tb.innerText.includes('No deposits'))tb.innerHTML='';tb.innerHTML+='<tr><td>'+p+'</td><td>'+net+'</td><td>£'+a.toFixed(2)+'</td><td>£0.00</td><td>£'+a.toFixed(2)+'</td><td>'+tx.slice(0,12)+'...</td><td>PENDING REVIEW</td></tr>';var inv=document.getElementById('invVal');inv.textContent='£'+(parseFloat(inv.textContent.replace('£',''))+a).toFixed(2);toast('Deposit request submitted');addAct('Deposit',a,'PENDING')};
+document.getElementById('withdrawBtn').onclick=function(){var a=parseFloat(document.getElementById('wAmt').value)||0;var w=document.getElementById('wWallet').value.trim();var c=document.getElementById('wCoin').value;if(!a||!w){toast('Enter Amount + Wallet');return}var tb=document.getElementById('withdrawTable');if(tb.innerText.includes('No withdrawals'))tb.innerHTML='';tb.innerHTML+='<tr><td>'+c+'</td><td>£'+a.toFixed(2)+'</td><td>£'+(a*0.20).toFixed(2)+'</td><td>£'+(a*0.80).toFixed(2)+'</td><td>'+w.slice(0,8)+'...</td><td>PENDING</td></tr>';var wv=document.getElementById('withVal');wv.textContent='£'+(parseFloat(wv.textContent.replace('£',''))+a*0.80).toFixed(2);toast('Withdrawal requested - 20% fee');addAct('Withdraw',a,'PENDING')};
+document.getElementById('p2pBtn').onclick=function(){var to=document.getElementById('p2pTo').value.trim();var a=parseFloat(document.getElementById('p2pAmt').value)||0;if(!to||!a){toast('Enter Receiver + Amount');return}var tb=document.getElementById('p2pTable');if(tb.innerText.includes('No P2P'))tb.innerHTML='';tb.innerHTML+='<tr><td>'+to+'</td><td>£'+a.toFixed(2)+'</td><td>£'+(a*0.05).toFixed(2)+'</td><td>£'+(a*0.95).toFixed(2)+'</td><td>SENT</td></tr>';toast('P2P sent - 5% fee');addAct('P2P',a,'SENT')};
+document.getElementById('exBtn').onclick=function(){calcE();toast('Exchange preview')};
+document.getElementById('supportBtn').onclick=function(){var m=document.getElementById('supMsg').value.trim();var f=document.getElementById('supFile').files[0];if(!m){toast('Write message');return}var l=document.getElementById('supList');if(l.innerText.includes('No tickets'))l.innerHTML='';l.innerHTML+='<li>'+m+(f?' - File: '+f.name:'')+'</li>';document.getElementById('supOut').innerHTML='<div class="ok">Ticket sent'+(f?' - File: '+f.name:'')+'</div>';document.getElementById('supMsg').value=''};
+document.getElementById('mediaBtn').onclick=function(){var u=document.getElementById('mediaUrl').value.trim();if(!u){toast('Paste image URL');return}document.getElementById('mediaOut').innerHTML='<img src="'+u+'" style="width:100%;border-radius:8px;margin-top:10px">';toast('Media added')};
+document.getElementById('moraleBtn').onclick=function(){var t=document.getElementById('moraleText').value.trim();if(!t){toast('Write morale');return}var l=document.getElementById('moraleList');l.innerHTML='<li>'+t+'</li>'+l.innerHTML;document.getElementById('moraleText').value='';toast('Morale shared')};
+document.getElementById('profileBtn').onclick=function(){var n=document.getElementById('pName').value.trim();if(!n){toast('Enter Name');return}document.getElementById('userName').textContent=n;document.getElementById('profileOut').innerHTML='<div class="ok">Profile saved</div>';toast('Profile saved')};
+document.getElementById('kycBtn').onclick=function(){var f=document.getElementById('kycFile').files[0];if(!f){toast('Select KYC file');return}document.getElementById('kycStatus').textContent='SUBMITTED - PENDING REVIEW';document.getElementById('profileOut').innerHTML='<div class="ok">KYC submitted: '+f.name+'</div>';toast('KYC submitted')};
+document.getElementById('signOutBtn').onclick=function(){localStorage.clear();document.getElementById('userName').textContent='Guest';toast('Signed out')};
+var s=localStorage.getItem('ce_user');if(s)document.getElementById('userName').textContent=s;calcD();calcW();calcP();calcE();
+new QRCode(document.getElementById("qr1"), {text: "YOUR_BSC_ADDRESS_HERE", width: 170, height: 170});
+new QRCode(document.getElementById("qr2"), {text: "YOUR_TRON_ADDRESS_HERE", width: 170, height: 170});
+new QRCode(document.getElementById("qr3"), {text: "YOUR_POLYGON_ADDRESS_HERE", width: 170, height: 170});
+new QRCode(document.getElementById("qr4"), {text: "YOUR_SOLANA_ADDRESS_HERE", width: 170, height: 170});
 </script></body></html>
