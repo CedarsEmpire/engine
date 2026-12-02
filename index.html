@@ -1,167 +1,58 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cedars Empire - Dashboard</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#0b0f08;color:#eaf6e0;font-family:Arial,sans-serif}
-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:2px solid #4a5d23;background:#11170c}
-.wrap{max-width:1100px;margin:auto;padding:18px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.card{background:#141a0f;border:2px solid #2e3a1f;border-radius:10px;padding:16px;margin-bottom:12px}
-.section{display:none}.section.active{display:block}
-nav{display:flex;gap:8px;overflow-x:auto;padding:12px 18px;border-bottom:1px solid #2e3a1f}
-nav button{flex:0 0 auto;border:1px solid #4a5d23;border-radius:6px;background:#141a0f;color:#eaf6e0;padding:10px 12px;font-weight:700;cursor:pointer}
-nav button.active{background:#00ff7a;color:#0b0f08}
-.value{display:block;margin-top:8px;font-size:24px;font-weight:900;color:#f5d67a}
-.muted{color:#9aa98a;font-size:13px}
-input,select,textarea{width:100%;margin-top:8px;padding:12px;border:2px solid #2e3a1f;border-radius:6px;background:#0b0f08;color:#fff}
-textarea{min-height:90px}.btn{margin-top:10px;border:0;border-radius:6px;padding:12px 14px;background:#f5d67a;color:#111;font-weight:900;cursor:pointer;width:100%}
-.btn2{background:#00ff7a}.list{margin:8px 0 0;padding:0;list-style:none}.list li{padding:10px 0;border-bottom:1px solid #2e3a1f}
-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}th{background:#4a5d23;padding:10px;text-align:left}td{padding:10px;border-bottom:1px solid #2e3a1f}
-.ok{background:#0a2a15;border:1px solid #00ff7a;padding:10px;border-radius:8px;margin-top:10px}
-.warn{background:#2a1a00;border:1px solid #f5d67a;padding:10px;border-radius:8px;margin-top:10px}
-@media(max-width:700px){.grid{grid-template-columns:1fr}}
-</style>
-</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cedars Empire - Deposit QR Demo</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>body{margin:0;background:#0b0f08;color:#eaf6e0;font-family:Arial}header{padding:16px;background:#11170c;border-bottom:2px solid #4a5d23;text-align:center}
+.wrap{max-width:900px;margin:auto;padding:18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#141a0f;border:2px solid #2e3a1f;border-radius:12px;padding:16px;text-align:center}
+.qr{background:#fff;padding:12px;border-radius:10px;display:inline-block;margin:10px 0}
+.addr{word-break:break-all;background:#0b0f08;border:1px solid #2e3a1f;padding:10px;border-radius:8px;font-size:13px}
+.btn{margin-top:10px;border:0;border-radius:6px;padding:12px;background:#f5d67a;font-weight:900;cursor:pointer;width:100%}
+.warn{background:#2a1200;border:1px solid #ff9d00;padding:12px;border-radius:10px;margin-bottom:14px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}</style></head>
 <body>
-<header><b>CEDARS EMPIRE</b><button id="signOutBtn" style="padding:10px 14px;border-radius:6px;border:0;background:#f5d67a;font-weight:900;cursor:pointer">Sign out</button></header>
+<header><b>CEDARS EMPIRE - DEPOSIT QR - DEMO ONLY</b></header>
+<div class="wrap">
+<div class="warn"><b>⚠️ DEMO ONLY - DO NOT SEND REAL MONEY</b><br>Target is NOT guaranteed. Check Coin + Network before sending. Send £1 test first. Wrong network = lost forever.</div>
 
-<nav>
-<button class="active" data-section="overview">Overview</button>
-<button data-section="register">Register</button>
-<button data-section="withdraw">Withdraw</button>
-<button data-section="p2p">P2P</button>
-<button data-section="deposit">Deposit</button>
-<button data-section="referral">Referral</button>
-<button data-section="exchanger">Exchanger</button>
-<button data-section="support">Live Support</button>
-<button data-section="media">Media</button>
-<button data-section="morale">Morale</button>
-<button data-section="profile">Profile / KYC</button>
-<button data-section="settings">Supabase / Bravo</button>
-</nav>
-
-<main class="wrap">
-<div id="msg"></div>
-
-<!-- OVERVIEW -->
-<section id="overview" class="section active">
-<h1>Welcome, <span id="userName">Guest</span></h1>
 <div class="grid">
-<div class="card">Balance<span class="value" id="balVal">£0.00</span><span class="muted">Demo balance - local only</span></div>
-<div class="card">Invested<span class="value" id="invVal">£0.00</span></div>
-<div class="card">Shares<span class="value" id="sharesVal">0</span></div>
+<div class="card"><h3>1. BNB Smart Chain</h3><p>Coin: BNB / USDT on BSC<br>Network: <b>BEP20</b></p><div class="qr"><div id="qr1"></div></div><div class="addr" id="addr1">YOUR_BSC_ADDRESS_HERE</div><button class="btn" onclick="copyAddr('addr1')">Copy Address</button></div>
+
+<div class="card"><h3>2. USDT Tron</h3><p>Coin: USDT<br>Network: <b>TRC20</b></p><div class="qr"><div id="qr2"></div></div><div class="addr" id="addr2">YOUR_TRON_ADDRESS_HERE</div><button class="btn" onclick="copyAddr('addr2')">Copy Address</button></div>
+
+<div class="card"><h3>3. USDC Polygon</h3><p>Coin: USDC<br>Network: <b>Polygon</b></p><div class="qr"><div id="qr3"></div></div><div class="addr" id="addr3">YOUR_POLYGON_ADDRESS_HERE</div><button class="btn" onclick="copyAddr('addr3')">Copy Address</button></div>
+
+<div class="card"><h3>4. SOL Solana</h3><p>Coin: SOL<br>Network: <b>Solana</b></p><div class="qr"><div id="qr4"></div></div><div class="addr" id="addr4">YOUR_SOLANA_ADDRESS_HERE</div><button class="btn" onclick="copyAddr('addr4')">Copy Address</button></div>
 </div>
-<div class="card"><h2>Announcements</h2><p class="muted">Demo dashboard. No guaranteed returns. Do not send money to wallets shared in chat.</p></div>
-<div class="card"><h2>Recent Activity</h2><ul class="list" id="activityList"><li>No activity yet</li></ul></div>
-</section>
 
-<!-- REGISTER -->
-<section id="register" class="section"><div class="card"><h2>Register</h2>
-<input id="regName" placeholder="Full Name"><input id="regEmail" type="email" placeholder="Email"><input id="regPass" type="password" placeholder="Password"><input id="regRef" placeholder="Referral Code (optional) e.g. CE-XXXXXX">
-<button class="btn" id="registerBtn">Create Account (Demo)</button><div id="registerOut"></div>
-<p class="muted">Demo: saves locally in your browser only. Real register needs Supabase Auth on your backend.</p></div></section>
+<div class="card" style="margin-top:14px"><h3>Confirm Deposit Request (Demo)</h3>
+<select id="depCoin" style="width:100%;padding:12px;border-radius:6px;background:#0b0f08;color:#fff"><option>BNB Smart Chain - BEP20</option><option>USDT Tron - TRC20</option><option>USDC Polygon</option><option>SOL Solana</option></select>
+<input id="depAmt" type="number" placeholder="Amount £" style="width:100%;padding:12px;margin-top:10px;border-radius:6px;background:#0b0f08;color:#fff">
+<input id="depTx" placeholder="Transaction Hash / Reference" style="width:100%;padding:12px;margin-top:10px;border-radius:6px;background:#0b0f08;color:#fff">
+<button class="btn" style="background:#00ff7a" onclick="submitDep()">Submit Request For Admin Review</button>
+<div id="depOut"></div></div>
 
-<!-- WITHDRAW - 20% -->
-<section id="withdraw" class="section"><div class="card"><h2>Withdraw - 20% Fee</h2>
-<p class="muted">You receive 80% after fee. Crypto only.</p>
-<select id="wCoin"><option>USDT</option><option>USDC</option><option>BNB</option><option>SOL</option></select>
-<input id="wAmt" type="number" placeholder="Amount £" oninput="calcWithdraw()">
-<div class="ok" id="wCalc">Fee: £0.00 | You Receive: £0.00</div>
-<input id="wWallet" placeholder="Wallet address">
-<button class="btn" id="withdrawBtn">Request Withdrawal</button></div>
-<div class="card"><h3>Withdrawal History</h3><table><tr><th>Date</th><th>Amount</th><th>Fee 20%</th><th>Receive</th><th>Status</th></tr><tbody id="withdrawTable"><tr><td colspan="5">No withdrawals</td></tr></tbody></table></div></section>
-
-<!-- P2P - 5% -->
-<section id="p2p" class="section"><div class="card"><h2>P2P Transfer - 5% Fee</h2>
-<input id="p2pTo" placeholder="Receiver Code e.g. CE-XXXXXX"><input id="p2pAmt" type="number" placeholder="Amount £" oninput="calcP2P()">
-<div class="ok" id="p2pCalc">Fee: £0.00 | Receiver Gets: £0.00</div>
-<button class="btn" id="p2pBtn">Send Transfer</button></div>
-<div class="card"><h3>P2P History</h3><table><tr><th>To</th><th>Amount</th><th>Fee 5%</th><th>Receiver Gets</th></tr><tbody id="p2pTable"><tr><td colspan="4">No transfers</td></tr></tbody></table></div></section>
-
-<!-- DEPOSIT - FREE -->
-<section id="deposit" class="section"><div class="card"><h2>Deposit - Free</h2>
-<select id="dCoin"><option>USDT</option><option>USDC</option><option>BNB</option><option>SOL</option></select>
-<input id="dAmt" type="number" placeholder="Amount £"><input id="dTx" placeholder="Transaction Reference / TX Hash">
-<button class="btn" id="depositBtn">Submit Deposit For Review</button><p class="muted">Fee: Free. Status will be PENDING until admin reviews.</p></div>
-<div class="card"><h3>Deposit History</h3><table><tr><th>Coin</th><th>Amount</th><th>TX</th><th>Status</th></tr><tbody id="depositTable"><tr><td colspan="4">No deposits</td></tr></tbody></table></div></section>
-
-<!-- REFERRAL - 10% -->
-<section id="referral" class="section"><div class="card"><h2>Referral - 10%</h2>
-<p class="muted">Your Code:</p><input id="myCode" readonly value="CE-DEMO01">
-<button class="btn btn2" onclick="navigator.clipboard.writeText(document.getElementById('myCode').value);alert('Copied')">Copy Referral Code</button>
-<div class="ok">Example: If your referral deposits £100, you earn £10 (10%) in demo calculation.</div>
-<input id="refDeposit" type="number" placeholder="Referral deposit £ to calculate" oninput="document.getElementById('refOut').textContent='You earn: £'+((parseFloat(this.value)||0)*0.10).toFixed(2)">
-<div class="ok" id="refOut">You earn: £0.00</div></div></section>
-
-<!-- EXCHANGER - 2% -->
-<section id="exchanger" class="section"><div class="card"><h2>Exchanger - 2% Fee</h2>
-<select id="exTo"><option>USDT</option><option>USDC</option><option>BNB</option><option>SOL</option></select>
-<input id="exAmt" type="number" placeholder="Amount £" oninput="calcEx()">
-<div class="ok" id="exOut">Fee: £0.00 | You Receive: £0.00</div>
-<button class="btn" id="exBtn">Preview / Convert (Demo)</button></div></section>
-
-<!-- SUPPORT -->
-<section id="support" class="section"><div class="card"><h2>Live Support</h2>
-<textarea id="supMsg" placeholder="How can we help?"></textarea>
-<label class="muted">Upload Document (ID / Receipt / Screenshot)</label>
-<input id="supFile" type="file" accept="image/*,.pdf,.doc,.docx">
-<button class="btn" id="supportBtn">Send Message</button><div id="supOut"></div></div>
-<div class="card"><h3>Support Tickets</h3><ul class="list" id="supList"><li>No tickets</li></ul></div></section>
-
-<!-- MEDIA -->
-<section id="media" class="section"><div class="card"><h2>Media</h2>
-<div class="grid"><div class="card"><b>Photos</b><p class="muted">Community photos</p><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80" style="width:100%;border-radius:8px"></div>
-<div class="card"><b>Videos</b><p class="muted">Video briefings</p><video src="https://www.w3schools.com/html/mov_bbb.mp4" controls style="width:100%"></video></div></div>
-<label class="muted">Add Media URL (Demo)</label><input id="mediaUrl" placeholder="Paste image URL"><button class="btn" id="mediaBtn">Add Media</button><div id="mediaOut"></div></div></section>
-
-<!-- MORALE -->
-<section id="morale" class="section"><div class="card"><h2>Morale Wall</h2>
-<textarea id="moraleText" placeholder="Write a message of support"></textarea>
-<button class="btn" id="moraleBtn">Share Morale</button><ul class="list" id="moraleList"><li>Small steps, done together, become something global.</li></ul></div></section>
-
-<!-- PROFILE / KYC -->
-<section id="profile" class="section"><div class="card"><h2>Profile / KYC & Authentication</h2>
-<input id="pName" placeholder="Full Name"><input id="pPhone" placeholder="Phone"><input id="pAddr" placeholder="Address">
-<label class="muted">Profile Photo</label><input id="pPhoto" type="file" accept="image/*">
-<label class="muted">KYC Document (ID / Passport)</label><input id="kycFile" type="file" accept="image/*,.pdf">
-<label class="muted">Email Verified? <span id="emailVer">No</span> | KYC Status: <span id="kycStatus">PENDING</span></label>
-<button class="btn" id="profileBtn">Save Profile</button><button class="btn btn2" id="kycBtn">Submit KYC (Demo)</button><div id="profileOut"></div></div></section>
-
-<!-- SETTINGS -->
-<section id="settings" class="section"><div class="card"><h2>Supabase / Bravo Configuration</h2>
-<p class="muted">Paste your keys here - they stay in YOUR browser only in this demo. NEVER paste a service_role / secret key in chat.</p>
-<input id="cfgSupaUrl" placeholder="Supabase URL e.g. https://xyz.supabase.co">
-<input id="cfgSupaKey" placeholder="Supabase Publishable / Anon Key (NOT secret)">
-<input id="cfgBravo" placeholder="Bravo API Key / Project ID">
-<button class="btn" id="saveCfgBtn">Save Config Locally</button><div id="cfgOut"></div>
-<div class="warn">To connect real Supabase: use Supabase Auth + Tables (profiles, deposits, withdraws, p2p_transfers). This demo file does not connect by itself - it needs your backend / RLS rules.</div></div></section>
-
-</main>
+</div>
 <script>
-var bal=0, inv=0;
-function toast(m){var d=document.getElementById('msg');d.innerHTML='<div class="ok">'+m+'</div>';setTimeout(function(){d.innerHTML=''},3000)}
-function addActivity(t){var l=document.getElementById('activityList');if(l.innerText.includes('No activity'))l.innerHTML='';var li=document.createElement('li');li.textContent=new Date().toLocaleString()+' - '+t;l.prepend(li)}
-function calcWithdraw(){var a=parseFloat(document.getElementById('wAmt').value)||0;var f=a*0.20;document.getElementById('wCalc').textContent='Fee: £'+f.toFixed(2)+' | You Receive: £'+(a-f).toFixed(2)}
-function calcP2P(){var a=parseFloat(document.getElementById('p2pAmt').value)||0;var f=a*0.05;document.getElementById('p2pCalc').textContent='Fee: £'+f.toFixed(2)+' | Receiver Gets: £'+(a-f).toFixed(2)}
-function calcEx(){var a=parseFloat(document.getElementById('exAmt').value)||0;var f=a*0.02;document.getElementById('exOut').textContent='Fee: £'+f.toFixed(2)+' | You Receive: £'+(a-f).toFixed(2)+' '+document.getElementById('exTo').value}
-document.querySelectorAll('nav button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('active')});document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active')});b.classList.add('active');document.getElementById(b.dataset.section).classList.add('active')})});
-document.getElementById('registerBtn').onclick=function(){var n=document.getElementById('regName').value.trim();var e=document.getElementById('regEmail').value.trim();if(!n||!e){toast('Enter Name + Email');return}document.getElementById('userName').textContent=n;localStorage.setItem('ce_user',n);document.getElementById('registerOut').innerHTML='<div class="ok">Registered (Demo): '+n+' - Code: CE-DEMO01</div>';addActivity('Registered: '+n)};
-document.getElementById('withdrawBtn').onclick=function(){var a=parseFloat(document.getElementById('wAmt').value)||0;var w=document.getElementById('wWallet').value.trim();if(!a||!w){toast('Enter Amount + Wallet');return}var f=a*0.20;var tb=document.getElementById('withdrawTable');if(tb.innerText.includes('No withdrawals'))tb.innerHTML='';tb.innerHTML+='<tr><td>'+new Date().toLocaleDateString()+'</td><td>£'+a.toFixed(2)+'</td><td>£'+f.toFixed(2)+'</td><td>£'+(a-f).toFixed(2)+'</td><td>PENDING</td></tr>';toast('Withdrawal requested (Demo)');addActivity('Withdraw £'+a)};
-document.getElementById('p2pBtn').onclick=function(){var to=document.getElementById('p2pTo').value.trim();var a=parseFloat(document.getElementById('p2pAmt').value)||0;if(!to||!a){toast('Enter Receiver + Amount');return}var f=a*0.05;var tb=document.getElementById('p2pTable');if(tb.innerText.includes('No transfers'))tb.innerHTML='';tb.innerHTML+='<tr><td>'+to+'</td><td>£'+a.toFixed(2)+'</td><td>£'+f.toFixed(2)+'</td><td>£'+(a-f).toFixed(2)+'</td></tr>';toast('P2P sent (Demo)');addActivity('P2P to '+to+' £'+a)};
-document.getElementById('depositBtn').onclick=function(){var a=parseFloat(document.getElementById('dAmt').value)||0;var tx=document.getElementById('dTx').value.trim();if(!a||!tx){toast('Enter Amount + TX');return}var tb=document.getElementById('depositTable');if(tb.innerText.includes('No deposits'))tb.innerHTML='';tb.innerHTML+='<tr><td>'+document.getElementById('dCoin').value+'</td><td>£'+a.toFixed(2)+'</td><td>'+tx.slice(0,12)+'</td><td>PENDING</td></tr>';inv+=a;bal+=a;document.getElementById('invVal').textContent='£'+inv.toFixed(2);document.getElementById('balVal').textContent='£'+bal.toFixed(2);toast('Deposit submitted (Demo)');addActivity('Deposit £'+a)};
-document.getElementById('exBtn').onclick=function(){calcEx();toast('Exchange preview (Demo)');addActivity('Exchange preview')};
-document.getElementById('supportBtn').onclick=function(){var m=document.getElementById('supMsg').value.trim();var f=document.getElementById('supFile').files[0];if(!m){toast('Write message first');return}var l=document.getElementById('supList');if(l.innerText.includes('No tickets'))l.innerHTML='';l.innerHTML+='<li>'+m+(f?' - File: '+f.name:'')+'</li>';document.getElementById('supOut').innerHTML='<div class="ok">Ticket sent (Demo)'+(f?' - File attached: '+f.name:'')+'</div>';document.getElementById('supMsg').value='';addActivity('Support ticket')};
-document.getElementById('mediaBtn').onclick=function(){var u=document.getElementById('mediaUrl').value.trim();if(!u){toast('Paste image URL');return}document.getElementById('mediaOut').innerHTML='<img src="'+u+'" style="width:100%;border-radius:8px;margin-top:10px">';toast('Media added (Demo)')};
-document.getElementById('moraleBtn').onclick=function(){var t=document.getElementById('moraleText').value.trim();if(!t){toast('Write morale first');return}var l=document.getElementById('moraleList');l.innerHTML='<li>'+t+'</li>'+l.innerHTML;document.getElementById('moraleText').value='';toast('Morale shared')};
-document.getElementById('profileBtn').onclick=function(){var n=document.getElementById('pName').value.trim();if(!n){toast('Enter Name');return}document.getElementById('userName').textContent=n;document.getElementById('profileOut').innerHTML='<div class="ok">Profile saved (Demo)</div>';toast('Profile saved')};
-document.getElementById('kycBtn').onclick=function(){var f=document.getElementById('kycFile').files[0];if(!f){toast('Select KYC file first');return}document.getElementById('kycStatus').textContent='SUBMITTED - PENDING REVIEW';document.getElementById('profileOut').innerHTML='<div class="ok">KYC submitted: '+f.name+'</div>';toast('KYC submitted')};
-document.getElementById('saveCfgBtn').onclick=function(){localStorage.setItem('ce_supa_url',document.getElementById('cfgSupaUrl').value);localStorage.setItem('ce_supa_key',document.getElementById('cfgSupaKey').value);localStorage.setItem('ce_bravo',document.getElementById('cfgBravo').value);document.getElementById('cfgOut').innerHTML='<div class="ok">Config saved locally in this browser only.</div>';toast('Config saved')};
-document.getElementById('signOutBtn').onclick=function(){localStorage.clear();document.getElementById('userName').textContent='Guest';toast('Signed out (Demo)');addActivity('Signed out')};
-var saved=localStorage.getItem('ce_user');if(saved)document.getElementById('userName').textContent=saved;
-calcWithdraw();calcP2P();calcEx();
-</script>
-</body>
-</html>
+const ADDRESSES = {
+  addr1: "0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B",
+  addr2: "TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN",
+  addr3: "0x6DB27eE3ccB9c80990c45C7d80e98D08a8995e49",
+  addr4: "4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8"
+};
+// QR is generated from the address text above. Change ONLY the text above to change the QR.
+new QRCode(document.getElementById("qr1"), {text: ADDRESSES.addr1, width: 180, height: 180});
+new QRCode(document.getElementById("qr2"), {text: ADDRESSES.addr2, width: 180, height: 180});
+new QRCode(document.getElementById("qr3"), {text: ADDRESSES.addr3, width: 180, height: 180});
+new QRCode(document.getElementById("qr4"), {text: ADDRESSES.addr4, width: 180, height: 180});
+function copyAddr(id){
+  navigator.clipboard.writeText(document.getElementById(id).textContent);
+  alert("Copied - check first 4 + last 4 before sending");
+}
+function submitDep(){
+  var a = document.getElementById("depAmt").value;
+  var t = document.getElementById("depTx").value.trim();
+  if(!a || !t){ alert("Enter Amount + Tx Hash"); return; }
+  document.getElementById("depOut").innerHTML = "<p style='color:#00ff7a'>Request saved (Demo) - Admin must verify Tx Hash on blockchain explorer.</p>";
+}
+</script></body></html>
