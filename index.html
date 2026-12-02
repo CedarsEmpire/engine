@@ -77,7 +77,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{background:#0e1a0e;c
 <script>
 // 5 - SUPABASE - PUT YOUR REAL KEYS HERE - SAME KEYS IN ADMIN FILE
 var SUPABASE_URL="https://YOUR-PROJECT.supabase.co";
-var SUPABASE_KEY="YOUR-ANON-PUBLIC-KEY";
+var SUPABASE_KEY="sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj";
 var supabaseClient=null;try{if(window.supabase&&SUPABASE_URL.indexOf('YOUR-PROJECT')<0){supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);document.getElementById('syncStatus').textContent='● Sync: Supabase Connected';document.getElementById('syncStatus').style.color='#00c853'}}catch(e){}
 async function saveToSupabase(table,row){if(!supabaseClient)return false;try{var r=await supabaseClient.from(table).upsert([row]);if(r.error){console.log(r.error);return false}return true}catch(e){return false}}
 async function loadFromSupabase(){if(!supabaseClient||!myEmail)return;try{var r=await supabaseClient.from('ce_users').select('*').eq('email',myEmail).single();if(r.data){if(r.data.plan)plan=r.data.plan;if(r.data.country)myCountry=r.data.country;if(r.data.full_name)myName=r.data.full_name;syncUser()}var d=await supabaseClient.from('ce_deposits').select('*').eq('user_email',myEmail);if(d.data&&d.data.length){data.deposits=d.data.map(function(x){return {plan:x.plan,network:x.network,amount:x.amount,fee:0,net:x.amount,status:x.status}});renderAll()}}catch(e){}}
