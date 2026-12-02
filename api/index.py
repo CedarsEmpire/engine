@@ -1,11 +1,16 @@
-import os
-import sys
+import os, sys, traceback
 
-# Add repo root to path so Python can find cedars_empire/
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
-
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'cedars_empire.settings')
 
-from django.core.wsgi import get_wsgi_application
+try:
+    from django.core.wsgi import get_wsgi_application
+    app = get_wsgi_application()
+except Exception as e:
+    # If Django crashes, show the error instead of generic 500
+    error_text = traceback.format_exc()
+    print(error_text)
 
-app = get_wsgi_application()
+    def app(environ, start_response):
+        start_response('500 Internal Server Error', [('Content-Type', 'text/plain')])
+        return [f"DJANGO CRASH REASON:\n\n{error_text}".encode()]
