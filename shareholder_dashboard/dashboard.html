@@ -1,0 +1,9 @@
+<h1>Welcome {{ request.user.username }}</h1>
+<p>Shares: {{ profile.shares }} | Invested: {{ profile.total_invested }} | Dividends: {{ total_dividends }}</p>
+<h3>Announcements</h3>
+{% for a in announcements %}<div><b>{{ a.title }}</b><p>{{ a.message }}</p></div>{% empty %}<p>No announcements</p>{% endfor %}
+<h3>Recent Investments</h3>
+{% for i in investments %}<p>{{ i.date }} - {{ i.amount }} - {{ i.status }}</p>{% empty %}<p>No investments yet</p>{% endfor %}
+<h3>Dividends</h3>
+{% for d in dividends %}<p>{{ d.date }} - {{ d.amount }} - Paid: {{ d.paid }}</p>{% empty %}<p>No dividends yet</p>{% endfor %}
+<a href="{% url 'shareholder_profile' %}">My Profile</a> | <a href="{% url 'logout' %}">Logout</a>
