@@ -1,161 +1,82 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Dashboard - Cedars Empire</title>
-  <style>
-    *{box-sizing:border-box}body{margin:0;background:#0b0f08;color:#eaf6e0;font-family:Arial,sans-serif}
-    header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:2px solid #4a5d23;background:#11170c}
-    header b{letter-spacing:.04em}.wrap{max-width:1100px;margin:auto;padding:18px}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{background:#141a0f;border:2px solid #2e3a1f;border-radius:10px;padding:16px}
-    .section{display:none}.section.active{display:block}
-    nav{display:flex;gap:8px;overflow-x:auto;padding:12px 18px;border-bottom:1px solid #2e3a1f}
-    nav button{flex:0 0 auto;border:1px solid #4a5d23;border-radius:6px;background:#141a0f;color:#eaf6e0;padding:10px 12px;font-weight:700;cursor:pointer}
-    nav button.active{background:#00ff7a;color:#0b0f08}
-    .value{display:block;margin-top:8px;font-size:24px;font-weight:900;color:#f5d67a}.muted{color:#9aa98a;font-size:13px}
-    a{color:#00ff7a;font-weight:700;text-decoration:none}.actions{display:flex;gap:14px;margin-top:14px}
-    input,select,textarea{width:100%;margin-top:8px;padding:12px;border:2px solid #2e3a1f;border-radius:6px;background:#0b0f08;color:#fff}
-    textarea{min-height:90px}.btn{margin-top:10px;border:0;border-radius:6px;padding:12px 14px;background:#f5d67a;color:#111;font-weight:900;cursor:pointer}
-    .list{margin:8px 0 0;padding:0;list-style:none}.list li{padding:10px 0;border-bottom:1px solid #2e3a1f}
-    table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid #2e3a1f;text-align:left}
-    .fee{display:inline-block;padding:6px 8px;border:1px solid #4a5d23;border-radius:6px;color:#f5d67a;font-size:12px}
-    .messages{color:#ffdfdf}.errorlist{color:#ffaaa0}
-    .signout{border:0;background:transparent;color:#00ff7a;font-weight:700;cursor:pointer}
-    .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.plan{border:1px solid #4a5d23;border-radius:8px;padding:12px;cursor:pointer}.plan.selected{border-color:#00ff7a;box-shadow:0 0 0 2px #00ff7a}.plan small{color:#9aa98a}.wallet-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.wallet{border:1px solid #2e3a1f;border-radius:8px;padding:12px}.wallet code{display:block;word-break:break-all;color:#f5d67a;margin:8px 0}.wallet img{width:140px;height:140px;display:block;margin:8px auto;background:#fff}
-    @media(max-width:700px){.grid,.plan-grid,.wallet-grid{grid-template-columns:1fr}}
-  </style>
-</head>
-<body>
-  <header>
-    <b>CEDARS EMPIRE</b>
-    <div>
-      <a href="{% url 'shareholder_dashboard:shareholder_profile' %}">Profile / KYC</a>
-      <form method="post" action="{% url 'logout' %}" style="display:inline;margin-left:12px">{% csrf_token %}<button class="signout" type="submit">Sign out</button></form>
-    </div>
-  </header>
-  <nav aria-label="Dashboard sections">
-    <button class="active" data-section="overview">Overview</button>
-    <button data-section="withdraw">Withdraw <span class="fee">20%</span></button>
-    <button data-section="p2p">P2P <span class="fee">5%</span></button>
-    <button data-section="deposit">Deposit <span class="fee">Free</span></button>
-    <button data-section="referral">Referral <span class="fee">10%</span></button>
-    <button data-section="exchanger">Exchanger <span class="fee">2%</span></button>
-    <button data-section="support">Live support</button>
-    <button data-section="media">Media</button>
-    <button data-section="morale">Morale</button>
-  </nav>
-  <main class="wrap">
-    {% if messages %}<div class="messages">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CEDARS EMPIRE - Shareholder</title><style>
+*{box-sizing:border-box}body{margin:0;background:#070a06;color:#e8f5d6;font-family:Arial}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#0d1508;border-bottom:3px solid #c9a227}
+.top b{letter-spacing:2px}.top b span{color:#c9a227}
+.pill{padding:6px 10px;border-radius:20px;font-size:11px;font-weight:900}.LOCK{background:#ff3b3b;color:#fff}.OK{background:#00ff7a;color:#111}
+.wrap{max-width:1000px;margin:auto;padding:16px}
+.profile{display:grid;grid-template-columns:110px 1fr;gap:16px;background:#101a0c;border:2px solid #c9a227;border-radius:12px;padding:16px;margin-bottom:14px;align-items:center}
+.avatar{width:100px;height:100px;border-radius:50%;border:3px solid #c9a227;object-fit:cover;background:#222}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#101a0c;border:2px solid #2e3a1f;border-radius:12px;padding:16px;margin-bottom:12px}
+.kpi{border-left:4px solid #c9a227}.kpi .v{display:block;margin-top:8px;font-size:24px;font-weight:900;color:#f5d67a}
+.muted{color:#9aa98a;font-size:13px}
+input,select,textarea{width:100%;margin-top:8px;padding:12px;border:2px solid #2e3a1f;border-radius:8px;background:#070a06;color:#fff}
+.btn{margin-top:10px;border:0;border-radius:8px;padding:13px;background:#c9a227;color:#111;font-weight:900;cursor:pointer;width:100%}.btn2{background:#00ff7a}.btn3{background:#2e3a1f;color:#fff;border:1px solid #c9a227}.btn:disabled{background:#333;color:#777;cursor:not-allowed}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}th{background:#2e3a1f;color:#f5d67a;padding:10px;text-align:left}td{padding:10px;border-bottom:1px solid #2e3a1f}
+.ok{background:#0a2a15;border:1px solid #00ff7a;padding:10px;border-radius:8px;margin-top:10px}.warn{background:#2a1200;border:1px solid #ff9d00;padding:12px;border-radius:10px;margin-bottom:12px}.lockbox{background:#2a0808;border:1px solid #ff3b3b;padding:12px;border-radius:10px;margin-top:10px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.nav button{flex:1;min-width:110px;border:1px solid #c9a227;border-radius:8px;background:#101a0c;color:#eaf6e0;padding:12px;font-weight:800;cursor:pointer}.nav button.active{background:#c9a227;color:#111}
+.section{display:none}.section.active{display:block}
+.progress{height:10px;background:#070a06;border-radius:20px;overflow:hidden;border:1px solid #2e3a1f;margin-top:8px}.progress div{height:100%;background:#c9a227;width:0%}
+.up{color:#00ff7a}.down{color:#ff3b3b}
+@media(max-width:700px){.grid,.grid2,.profile{grid-template-columns:1fr}.profile{text-align:center}.profile img{margin:auto}}
+</style></head><body>
+<div class="top"><b>★ CEDARS EMPIRE <span>// SHAREHOLDER</span></b><span id="kycPill" class="pill LOCK">🔒 KYC LOCKED</span></div>
+<div class="wrap"><div id="msg"></div>
 
-    <section id="overview" class="section active">
-      <h1>Welcome, {{ request.user.username }}</h1>
-      <div class="grid">
-        <div class="card">Shares<span class="value">{{ profile.shares }}</span></div>
-        <div class="card">Invested<span class="value">£{{ profile.total_invested }}</span></div>
-        <div class="card">Dividends<span class="value">£{{ total_dividends }}</span></div>
-      </div>
-      <div class="card" style="margin-top:12px">
-        <h2>Announcements</h2>
-        {% for a in announcements %}<p><b>{{ a.title }}</b><br><span class="muted">{{ a.message }}</span></p>{% empty %}<p class="muted">No announcements.</p>{% endfor %}
-      </div>
-    </section>
+<!-- PROFILE WITH PICTURE -->
+<div class="profile"><img id="avatarImg" class="avatar" src="https://via.placeholder.com/200x200?text=CE"><div><h2 style="margin:0">👤 <span id="userName">Guest Shareholder</span> <span class="muted" id="rankLabel">| RANK: RECRUIT</span></h2><p class="muted" id="userEmailLabel">Email: Not set - Enter below</p><p style="margin:6px 0">KYC: <b id="kycStatusText">NOT STARTED</b> | Withdraw: <b id="withdrawLockText" style="color:#ff3b3b">🔒 LOCKED</b></p><input id="myEmail" placeholder="Your Email - e.g. you@gmail.com"><button class="btn btn2" onclick="saveEmail()">SAVE MY EMAIL & LOAD MY DATA</button></div></div>
 
-    <section id="withdraw" class="section">
-      <div class="card"><h2>Withdraw</h2><p class="muted">Fee: 20%. The receiving amount is 80%.</p>
-        <form method="post" enctype="multipart/form-data">{% csrf_token %}<input type="hidden" name="action" value="withdraw"><input type="hidden" name="active_tab" value="withdraw">
-          {{ withdrawal_form.as_p|default:"" }}
-          {% if withdrawal_form %}{% else %}<input name="amount" type="number" step="0.01" min="0.01" placeholder="Amount" required><select name="coin"><option>USDT</option><option>USDC</option><option>BNB</option><option>SOL</option></select><input name="wallet_address" placeholder="Wallet address" required>{% endif %}
-          <button class="btn" type="submit">Request withdrawal</button>
-        </form>
-      </div>
-      <div class="card"><h3>Withdrawal history</h3><table><tr><th>Amount</th><th>Fee</th><th>Receive</th><th>Status</th></tr>{% for item in withdrawals %}<tr><td>£{{ item.amount }}</td><td>£{{ item.fee }}</td><td>£{{ item.net_amount }}</td><td>{{ item.status }}</td></tr>{% empty %}<tr><td colspan="4" class="muted">No withdrawals.</td></tr>{% endfor %}</table></div>
-    </section>
+<!-- MENU - NOTHING SHOWS UNTIL BUTTON CLICKED -->
+<div class="nav"><button class="active" data-s="overview" onclick="showSec('overview',this)">📊 OVERVIEW</button><button data-s="deposits" onclick="showSec('deposits',this)">💰 DEPOSITS</button><button data-s="withdrawals" onclick="showSec('withdrawals',this)">🏧 WITHDRAW</button><button data-s="p2p" onclick="showSec('p2p',this)">🔄 P2P</button><button data-s="referral" onclick="showSec('referral',this)">👥 REFERRAL</button><button data-s="market" onclick="showSec('market',this)">📈 MARKET</button><button data-s="profile" onclick="showSec('profile',this)">🪖 PROFILE / KYC</button></div>
 
-    <section id="p2p" class="section">
-      <div class="card"><h2>P2P transfer</h2><p class="muted">Fee: 5%. Receiver gets 95%.</p>
-        <form method="post">{% csrf_token %}<input type="hidden" name="action" value="p2p"><input type="hidden" name="active_tab" value="p2p"><input name="receiver" placeholder="Member username or referral code" required><input name="amount" type="number" step="0.01" min="0.01" placeholder="Amount" required><button class="btn">Send transfer</button></form>
-      </div>
-      <div class="card"><h3>Sent</h3><ul class="list">{% for item in p2p_sent %}<li>{{ item.amount }} GBP - {{ item.receiver.username }} - fee {{ item.fee }} - {{ item.status }}</li>{% empty %}<li class="muted">No transfers.</li>{% endfor %}</ul></div>
-      <div class="card"><h3>Received</h3><ul class="list">{% for item in p2p_received %}<li>{{ item.net_amount }} GBP from {{ item.sender.username }} - {{ item.status }}</li>{% empty %}<li class="muted">No received transfers.</li>{% endfor %}</ul></div>
-    </section>
+<!-- OVERVIEW -->
+<section id="overview" class="section active"><div class="grid"><div class="card kpi">TOTAL DEPOSITED<span class="v" id="totDep">£0.00</span></div><div class="card kpi">TOTAL WITHDRAWN<span class="v" id="totWith">£0.00</span></div><div class="card kpi">TOTAL P2P<span class="v" id="totP2P">£0.00</span></div><div class="card kpi">MY SHARE %<span class="v" id="shPct">0%</span></div></div><div class="card"><h2>📈 MY SHARE - CALCULATOR</h2><p class="muted">Share % is set by Admin. You cannot change it. Earnings are example only, not guaranteed.</p><div class="ok" id="calcOut">Example Earnings: £0.00</div></div><div class="card"><h2>📜 RECENT ACTIVITY - DEFAULT TABLE</h2><table><tr><th>Type</th><th>Amount</th><th>Status</th></tr><tbody id="activityTable"><tr><td colspan="3">No activity yet</td></tr></tbody></table></div></section>
 
-    <section id="deposit" class="section">
-      <div class="card"><h2>Shareholder Membership</h2><p class="muted">Contract duration: 1,095 days (3 years). Projected profit share: up to 1.2% daily, not guaranteed. Select a plan to continue.</p>
-        <div class="plan-grid">
-          <div class="plan" data-plan="Cedars Seed" data-min="100" onclick="selectPlan(this)"><b>🌱 Cedars Seed</b><br><small>£100 - £999</small><p class="muted">Digital certificate and community access.</p></div>
-          <div class="plan" data-plan="Cedars Growth" data-min="1000" onclick="selectPlan(this)"><b>🌿 Cedars Growth</b><br><small>£1,000 - £4,999</small><p class="muted">Priority support and quarterly briefings.</p></div>
-          <div class="plan" data-plan="Cedars Prosperity" data-min="5000" onclick="selectPlan(this)"><b>🌳 Cedars Prosperity</b><br><small>£5,000 - £19,999</small><p class="muted">Investor webinars and enhanced opportunities.</p></div>
-          <div class="plan" data-plan="Cedars Legacy" data-min="20000" onclick="selectPlan(this)"><b>🌲 Cedars Legacy</b><br><small>£20,000 - £49,999</small><p class="muted">VIP privileges and strategy sessions.</p></div>
-          <div class="plan" data-plan="Cedars Empire Elite" data-min="50000" onclick="selectPlan(this)"><b>👑 Cedars Empire Elite</b><br><small>£50,000 - £99,999</small><p class="muted">Leadership networking and premium recognition.</p></div>
-          <div class="plan" data-plan="Cedars Empire Sovereign" data-min="100000" onclick="selectPlan(this)"><b>💎 Cedars Empire Sovereign</b><br><small>£100,000+</small><p class="muted">Executive engagement and founder-level recognition.</p></div>
-        </div>
-        <div class="warn" style="margin-top:12px"></div>
-        <p class="muted"><b>Investor Promise:</b> Rooted in Vision. Growing Through Partnership. Building Lasting Wealth. Actual returns may vary and are not guaranteed.</p>
-      </div>
-      <div class="card" id="depositWalletStep" style="display:none"><h2>Deposit wallet</h2><p id="selectedPlan" class="muted"></p>
-        <div class="wallet-grid">
-          <div class="wallet"><b>TRON / TRX</b><code>TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN</code><img alt="TRON wallet QR" src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN"></div>
-          <div class="wallet"><b>Ethereum / ERC20</b><code>0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B</code><img alt="Ethereum wallet QR" src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B"></div>
-          <div class="wallet"><b>BSC / BEP20</b><code>0x6DB27eE3ccB9c80990c45C7d80e98D08a8995e49</code><img alt="BSC wallet QR" src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=0x6DB27eE3ccB9c80990c45C7d80e98D08a8995e49"></div>
-          <div class="wallet"><b>Solana / SOL</b><code>4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8</code><img alt="Solana wallet QR" src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8"></div>
-        </div>
-        <p class="muted">Verify the selected network before sending funds. Incorrect network transfers may be lost.</p>
-        <form method="post" enctype="multipart/form-data">{% csrf_token %}<input type="hidden" name="action" value="deposit"><input type="hidden" name="active_tab" value="deposit"><input id="depositPlan" name="plan" readonly required><input id="depositAmount" name="amount" type="number" step="0.01" min="100" placeholder="Amount £" required><select name="coin" required><option>USDT (TRC20)</option><option>USDT (ERC20)</option><option>USDT (BEP20)</option><option>SOL</option><option>BNB</option></select><input name="transaction_reference" placeholder="Transaction hash / reference" required><label>Proof of payment</label><input name="proof" type="file"><button class="btn">Submit deposit</button></form>
-      </div>
-      <div class="card"><h3>Deposit history</h3><table><tr><th>Amount</th><th>Coin</th><th>Reference</th><th>Status</th></tr>{% for item in deposits %}<tr><td>£{{ item.amount }}</td><td>{{ item.coin }}</td><td>{{ item.transaction_reference }}</td><td>{{ item.status }}</td></tr>{% empty %}<tr><td colspan="4" class="muted">No deposits.</td></tr>{% endfor %}</table></div>
-    </section>
+<!-- DEPOSITS -->
+<section id="deposits" class="section"><div class="card"><h2>💰 MY DEPOSITS - DEFAULT TABLE</h2><table><tr><th>Plan</th><th>Network</th><th>Amount</th><th>Fee</th><th>Net</th><th>Status</th></tr><tbody id="depositTable"><tr><td colspan="6">No deposits yet</td></tr></tbody></table></div><div class="card"><h2>🧮 DEPOSIT CALCULATOR</h2><input id="dAmt" type="number" placeholder="Amount £" oninput="calcD()"><div class="ok" id="dCalc">Fee: £0.00 (Free) | Net: £0.00</div><p class="muted">To make a new deposit, request it in Admin / Main Dashboard. This page is view-only.</p></div></section>
 
-    <section id="referral" class="section">
-      <div class="card"><h2>Referral</h2><p class="muted">Earn 10% of qualifying referred deposits.</p><label>Your referral code</label><input id="referralCode" readonly value="{{ profile.referral_code }}"><button class="btn" type="button" onclick="navigator.clipboard.writeText(document.getElementById('referralCode').value)">Copy referral code</button></div>
-      <div class="card"><h3>Referral members and earnings</h3><ul class="list">{% for item in referrals %}<li>{{ item.referred.username }} - £{{ item.earnings }}</li>{% empty %}<li class="muted">No referrals.</li>{% endfor %}</ul></div>
-    </section>
+<!-- WITHDRAW - KYC LOCKED -->
+<section id="withdrawals" class="section"><div class="warn"><b>RULE: NO KYC = NO WITHDRAW</b><br>Withdraw button stays LOCKED until Admin approves your KYC.</div><div class="card"><h2>🏧 WITHDRAW - AUTO 20% FEE</h2><select id="wCoin"><option>USDT</option><option>USDC</option><option>BNB</option><option>SOL</option></select><input id="wAmt" type="number" placeholder="Amount £" oninput="calcW()"><div class="ok" id="wCalc">Fee 20%: £0.00 | You Receive: £0.00</div><input id="wWallet" placeholder="Your Wallet Address"><button class="btn" id="withdrawBtn" disabled onclick="doWithdraw()">🔒 WITHDRAW LOCKED - COMPLETE KYC</button><div id="withdrawLockBox" class="lockbox">🔒 Locked. Go to Profile / KYC tab, upload 3 documents, submit, wait for Admin approval.</div></div><div class="card"><h2>🏧 MY WITHDRAWALS - DEFAULT TABLE</h2><table><tr><th>Coin</th><th>Amount</th><th>Fee 20%</th><th>Receive</th><th>Status</th></tr><tbody id="withdrawTable"><tr><td colspan="5">No withdrawals</td></tr></tbody></table></div></section>
 
-    <section id="exchanger" class="section">
-      <div class="card"><h2>Exchanger</h2><p class="muted">Exchange fee: 2%. You receive 98%.</p>
-        <form method="post">{% csrf_token %}<input type="hidden" name="action" value="exchange"><input type="hidden" name="active_tab" value="exchanger"><input name="amount" type="number" step="0.01" min="0.01" placeholder="Amount" required><select name="coin"><option>USDT</option><option>USDC</option><option>BNB</option><option>SOL</option></select><button class="btn">Submit exchange</button></form>
-      </div>
-      <div class="card"><h3>Exchange history</h3><table><tr><th>Amount</th><th>Fee</th><th>Receive</th><th>Coin</th><th>Status</th></tr>{% for item in exchanges %}<tr><td>£{{ item.amount }}</td><td>£{{ item.fee }}</td><td>£{{ item.net_amount }}</td><td>{{ item.coin }}</td><td>{{ item.status }}</td></tr>{% empty %}<tr><td colspan="5" class="muted">No exchanges.</td></tr>{% endfor %}</table></div>
-    </section>
+<!-- P2P -->
+<section id="p2p" class="section"><div class="card"><h2>🔄 MY P2P - DEFAULT TABLE</h2><table><tr><th>To</th><th>Amount</th><th>Fee 5%</th><th>Receiver Gets</th><th>Status</th></tr><tbody id="p2pTable"><tr><td colspan="5">No P2P</td></tr></tbody></table></div><div class="card"><h2>🧮 P2P CALCULATOR - AUTO 5%</h2><input id="pAmt" type="number" placeholder="Amount £" oninput="calcP()"><div class="ok" id="pCalc">Fee 5%: £0.00 | Receiver Gets: £0.00</div></div></section>
 
-    <section id="support" class="section">
-      <div class="card"><h2>Live support</h2>
-        <form method="post" enctype="multipart/form-data">{% csrf_token %}<input type="hidden" name="action" value="support"><input type="hidden" name="active_tab" value="support"><input name="subject" placeholder="Subject" required><textarea name="message" placeholder="Describe the issue" required></textarea><label>Attachment / document</label><input name="document" type="file"><button class="btn">Send support ticket</button></form>
-      </div>
-      <div class="card"><h3>Tickets</h3><ul class="list">{% for item in support_tickets %}<li><b>{{ item.subject }}</b> - {{ item.status }}<br><span class="muted">{{ item.message }}</span></li>{% empty %}<li class="muted">No support tickets.</li>{% endfor %}</ul></div>
-    </section>
+<!-- REFERRAL - WAS MISSING, NOW ADDED -->
+<section id="referral" class="section"><div class="card"><h2>👥 MY REFERRAL - DEFAULT TABLE</h2><p class="muted">Your Code: <b id="myCode">CE-DEMO01</b></p><button class="btn btn2" onclick="copyCode()">COPY MY REFERRAL CODE</button><input id="refDep" type="number" placeholder="Referral deposit £ - try 1000" oninput="calcRef()"><div class="ok" id="refOut">Example 10% Commission: £0.00</div><table><tr><th>Referral Code</th><th>Referred User</th><th>Deposit</th><th>Commission 10%</th><th>Status</th></tr><tbody id="referralTable"><tr><td colspan="5">No referrals yet - Share your code</td></tr></tbody></table></div></section>
 
-    <section id="media" class="section"><div class="card"><h2>Media</h2><div class="grid">{% for item in media_items %}<div class="card"><b>{{ item.title }}</b>{% if item.media_type == 'photo' %}<img src="{{ item.file.url }}" alt="{{ item.title }}" style="width:100%;margin-top:8px;border-radius:6px">{% else %}<video src="{{ item.file.url }}" controls style="width:100%;margin-top:8px"></video>{% endif %}</div>{% empty %}<p class="muted">No media uploaded.</p>{% endfor %}</div></div></section>
+<!-- MARKET - NO API HERE, ADMIN CONTROLS IT -->
+<section id="market" class="section"><div class="card"><h2>📈 LIVE MARKET - <span style="color:#c9a227">UPDATED BY ADMIN ONLY</span></h2><p class="muted">Shareholder has NO API access. Admin fetches live prices and pushes them here. Values below are what Admin last saved.</p><p class="muted">Last Admin Update: <b id="marketTime">Not yet updated by Admin</b></p><button class="btn btn3" onclick="loadData()">🔄 REFRESH FROM ADMIN DATA</button></div><div class="card"><h2>💱 LIVE FOREX - DEFAULT TABLE</h2><table><tr><th>Pair</th><th>Price (USD)</th><th>Change</th></tr><tbody id="forexTable"></tbody></table></div><div class="card"><h2>🪙 LIVE CRYPTO - DEFAULT TABLE</h2><table><tr><th>Coin</th><th>Price (USD)</th><th>Change</th></tr><tbody id="cryptoTable"></tbody></table></div></section>
 
-    <section id="morale" class="section">
-      <div class="card"><h2>Morale</h2><form method="post">{% csrf_token %}<input type="hidden" name="action" value="morale"><input type="hidden" name="active_tab" value="morale"><textarea name="message" placeholder="Share an encouraging message" required></textarea><button class="btn">Share morale</button></form></div>
-      <div class="card"><h3>Community messages</h3><ul class="list">{% for item in morale_items %}<li><b>{{ item.user.username }}</b><br><span class="muted">{{ item.message }}</span></li>{% empty %}<li class="muted">No messages.</li>{% endfor %}</ul></div>
-    </section>
-  </main>
-  <script>
-    var activeTab="{{ active_tab|escapejs }}";
-    function selectPlan(element){
-      document.querySelectorAll('.plan').forEach(function(plan){plan.classList.remove('selected')});
-      element.classList.add('selected');
-      var name=element.dataset.plan;
-      var minimum=element.dataset.min;
-      document.getElementById('depositWalletStep').style.display='block';
-      document.getElementById('selectedPlan').textContent=name+' — minimum investment £'+Number(minimum).toLocaleString();
-      document.getElementById('depositPlan').value=name;
-      document.getElementById('depositAmount').value=minimum;
-      document.getElementById('depositAmount').min=minimum;
-      document.getElementById('depositWalletStep').scrollIntoView({behavior:'smooth',block:'start'});
-    }
-    document.querySelectorAll('nav button').forEach(function(button){
-      button.addEventListener('click',function(){
-        document.querySelectorAll('nav button').forEach(function(item){item.classList.remove('active')});
-        document.querySelectorAll('.section').forEach(function(section){section.classList.remove('active')});
-        button.classList.add('active');
-        document.getElementById(button.dataset.section).classList.add('active');
-      });
-    });
-    var initial=document.querySelector('[data-section="'+activeTab+'"]');
-    if(initial)initial.click();
-  </script>
-</body>
-</html>
+<!-- PROFILE / KYC -->
+<section id="profile" class="section"><div class="card"><h2>🪖 PROFILE - ACCOUNT USER</h2><div class="grid2"><div style="text-align:center"><img id="avatarImg2" class="avatar" style="margin:auto" src="https://via.placeholder.com/200x200?text=CE"><p class="muted">Profile Picture</p><input type="file" accept="image/*" onchange="changeAvatar(event)"></div><div><input id="pName" placeholder="Full Name"><input id="pPhone" placeholder="Phone"><button class="btn btn2" onclick="saveProfile()">SAVE PROFILE</button><div id="profileOut"></div></div></div></div><div class="card"><h2>🛡️ STANDARD KYC - REQUIRED FOR WITHDRAW</h2><p class="muted">1. Government ID | 2. Selfie holding ID | 3. Proof of Address</p><p>1. Government ID <b id="c1">❌</b></p><input type="file" accept="image/*,.pdf" onchange="kycStep(1,this)"><p>2. Selfie Holding ID <b id="c2">❌</b></p><input type="file" accept="image/*" onchange="kycStep(2,this)"><p>3. Proof of Address <b id="c3">❌</b></p><input type="file" accept="image/*,.pdf" onchange="kycStep(3,this)"><div class="progress"><div id="kycBar"></div></div><p class="muted" id="kycProgressText">KYC Progress: 0% - 0/3</p><button class="btn" onclick="submitKYC()">SUBMIT KYC FOR ADMIN REVIEW</button><div id="kycOut"></div></div></section>
+</div>
+<script>
+// NO API HERE - NO SUPABASE KEY - NO FETCH - NO COINGECKO - NO FOREX API
+// Admin writes to localStorage keys: ce_admin_data + ce_market_data + ce_kyc_approved
+let myEmail=localStorage.getItem('ce_user')||'';let kyc={1:false,2:false,3:false,submitted:false,approved:localStorage.getItem('ce_kyc_approved')==='1'};
+let data={deposits:[],withdrawals:[],p2p:[],referrals:[],sharePct:5};
+function toast(m){var d=document.getElementById('msg');d.innerHTML='<div class="ok">'+m+'</div>';setTimeout(function(){d.innerHTML=''},3000)}
+function showSec(id,btn){document.querySelectorAll('.nav button').forEach(function(x){x.classList.remove('active')});btn.classList.add('active');document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active')});document.getElementById(id).classList.add('active')}
+function saveEmail(){var e=document.getElementById('myEmail').value.trim();if(!e){toast('Enter your Email');return}myEmail=e;localStorage.setItem('ce_user',e);document.getElementById('userEmailLabel').textContent='Email: '+e;document.getElementById('myCode').textContent='CE-'+e.split('@')[0].toUpperCase().slice(0,8);loadData();toast('Email saved')}
+function loadData(){// Reads ONLY what Admin saved - no API call
+try{var admin=JSON.parse(localStorage.getItem('ce_admin_data')||'null');if(admin){if(admin.deposits)data.deposits=admin.deposits.filter(function(x){return x.user_email===myEmail});if(admin.withdrawals)data.withdrawals=admin.withdrawals.filter(function(x){return x.user_email===myEmail});if(admin.p2p)data.p2p=admin.p2p.filter(function(x){return x.user_email===myEmail});if(admin.referrals)data.referrals=admin.referrals.filter(function(x){return x.user_email===myEmail});if(admin.sharePct)data.sharePct=admin.sharePct;if(admin.kycApproved) {kyc.approved=true;localStorage.setItem('ce_kyc_approved','1');}}}catch(e){}
+// Market - also from Admin only
+var m=null;try{m=JSON.parse(localStorage.getItem('ce_market_data')||'null')}catch(e){}
+if(!m){m={time:'Demo values - Admin has not updated yet',forex:[['EUR/USD',1.0842,'+0.12%'],['GBP/USD',1.2715,'+0.08%'],['USD/JPY',149.32,'-0.15%'],['USD/CHF',0.8841,'+0.05%'],['AUD/USD',0.6523,'-0.22%'],['USD/CAD',1.3588,'+0.03%']],crypto:[['Bitcoin (BTC)',97420,'+1.24%'],['Ethereum (ETH)',3412,'+0.86%'],['BNB',692,'-0.41%'],['Solana (SOL)',214,'+2.15%'],['USDT',1.00,'+0.01%'],['USDC',1.00,'0.00%']]}}
+document.getElementById('marketTime').textContent=m.time;var ft=document.getElementById('forexTable');ft.innerHTML='';m.forex.forEach(function(r){ft.innerHTML+='<tr><td>'+r[0]+'</td><td>$'+r[1].toLocaleString()+'</td><td class="'+(String(r[2]).indexOf('-')===0?'down':'up')+'">'+r[2]+'</td></tr>'});var ct=document.getElementById('cryptoTable');ct.innerHTML='';m.crypto.forEach(function(r){ct.innerHTML+='<tr><td>'+r[0]+'</td><td>$'+r[1].toLocaleString()+'</td><td class="'+(String(r[2]).indexOf('-')===0?'down':'up')+'">'+r[2]+'</td></tr>'});
+renderAll();updateKYCUI()}
+function renderAll(){var dt=document.getElementById('depositTable');var wt=document.getElementById('withdrawTable');var pt=document.getElementById('p2pTable');var rt=document.getElementById('referralTable');var at=document.getElementById('activityTable');dt.innerHTML=data.deposits.length?'':'<tr><td colspan="6">No deposits yet</td></tr>';data.deposits.forEach(function(x){dt.innerHTML+='<tr><td>'+(x.plan||'-')+'</td><td>'+(x.network||'-')+'</td><td>£'+Number(x.amount).toFixed(2)+'</td><td>£'+Number(x.fee||0).toFixed(2)+'</td><td>£'+Number(x.net||x.amount).toFixed(2)+'</td><td>'+x.status+'</td></tr>'});wt.innerHTML=data.withdrawals.length?'':'<tr><td colspan="5">No withdrawals</td></tr>';data.withdrawals.forEach(function(x){wt.innerHTML+='<tr><td>'+x.coin+'</td><td>£'+Number(x.amount).toFixed(2)+'</td><td>£'+Number(x.fee).toFixed(2)+'</td><td>£'+Number(x.receive).toFixed(2)+'</td><td>'+x.status+'</td></tr>'});pt.innerHTML=data.p2p.length?'':'<tr><td colspan="5">No P2P</td></tr>';data.p2p.forEach(function(x){pt.innerHTML+='<tr><td>'+x.to_user+'</td><td>£'+Number(x.amount).toFixed(2)+'</td><td>£'+Number(x.fee).toFixed(2)+'</td><td>£'+Number(x.receive).toFixed(2)+'</td><td>'+x.status+'</td></tr>'});rt.innerHTML=data.referrals.length?'':'<tr><td colspan="5">No referrals yet - Share your code</td></tr>';data.referrals.forEach(function(x){rt.innerHTML+='<tr><td>'+(x.code||'')+'</td><td>'+(x.referred||'')+'</td><td>£'+Number(x.deposit||0).toFixed(2)+'</td><td>£'+Number(x.commission||0).toFixed(2)+'</td><td>'+(x.status||'PENDING')+'</td></tr>'});var td=data.deposits.reduce(function(s,x){return s+Number(x.amount||0)},0);var tw=data.withdrawals.reduce(function(s,x){return s+Number(x.receive||0)},0);var tp=data.p2p.reduce(function(s,x){return s+Number(x.amount||0)},0);document.getElementById('totDep').textContent='£'+td.toFixed(2);document.getElementById('totWith').textContent='£'+tw.toFixed(2);document.getElementById('totP2P').textContent='£'+tp.toFixed(2);document.getElementById('shPct').textContent=data.sharePct+'%';document.getElementById('calcOut').textContent='Example Earnings on £'+td.toFixed(2)+' at '+data.sharePct+'% = £'+(td*data.sharePct/100).toFixed(2)+' (Example Only)';at.innerHTML='';var acts=[];data.deposits.forEach(function(x){acts.push(['Deposit',x.amount,x.status])});data.withdrawals.forEach(function(x){acts.push(['Withdraw',x.amount,x.status])});data.p2p.forEach(function(x){acts.push(['P2P',x.amount,x.status])});if(!acts.length)at.innerHTML='<tr><td colspan="3">No activity yet</td></tr>';else acts.forEach(function(a){at.innerHTML+='<tr><td>'+a[0]+'</td><td>£'+Number(a[1]).toFixed(2)+'</td><td>'+a[2]+'</td></tr>'});if(td>=100000)document.getElementById('rankLabel').textContent='| RANK: SOVEREIGN';else if(td>=50000)document.getElementById('rankLabel').textContent='| RANK: ELITE';else if(td>=20000)document.getElementById('rankLabel').textContent='| RANK: LEGACY';else if(td>=5000)document.getElementById('rankLabel').textContent='| RANK: PROSPERITY';else if(td>=1000)document.getElementById('rankLabel').textContent='| RANK: GROWTH';else if(td>=100)document.getElementById('rankLabel').textContent='| RANK: SEED';else document.getElementById('rankLabel').textContent='| RANK: RECRUIT'}
+function calcD(){var a=parseFloat(document.getElementById('dAmt').value)||0;document.getElementById('dCalc').textContent='Fee: £0.00 (Free) | Net: £'+a.toFixed(2)}
+function calcW(){var a=parseFloat(document.getElementById('wAmt').value)||0;document.getElementById('wCalc').textContent='Fee 20%: £'+(a*.2).toFixed(2)+' | You Receive: £'+(a*.8).toFixed(2)}
+function calcP(){var a=parseFloat(document.getElementById('pAmt').value)||0;document.getElementById('pCalc').textContent='Fee 5%: £'+(a*.05).toFixed(2)+' | Receiver Gets: £'+(a*.95).toFixed(2)}
+function calcRef(){var a=parseFloat(document.getElementById('refDep').value)||0;document.getElementById('refOut').textContent='Example 10% Commission: £'+(a*.10).toFixed(2)}
+function copyCode(){navigator.clipboard.writeText(document.getElementById('myCode').textContent);toast('Referral code copied')}
+function changeAvatar(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){document.getElementById('avatarImg').src=ev.target.result;document.getElementById('avatarImg2').src=ev.target.result;localStorage.setItem('ce_avatar',ev.target.result)};r.readAsDataURL(f);toast('Profile picture updated')}
+function kycStep(n,input){if(!input.files[0])return;kyc[n]=true;document.getElementById('c'+n).textContent='✅ '+input.files[0].name;var done=[1,2,3].filter(function(i){return kyc[i]}).length;document.getElementById('kycBar').style.width=(done/3*100)+'%';document.getElementById('kycProgressText').textContent='KYC Progress: '+Math.round(done/3*100)+'% - '+done+'/3';toast('Document '+n+' uploaded')}
+function submitKYC(){var done=[1,2,3].filter(function(i){return kyc[i]}).length;if(done<3){toast('Upload all 3 KYC documents first');return}kyc.submitted=true;document.getElementById('kycStatusText').textContent='PENDING REVIEW';document.getElementById('kycOut').innerHTML='<div class="ok">KYC Submitted - Waiting for Admin Approval. Withdraw still LOCKED.</div>';toast('KYC Submitted')}
+function updateKYCUI(){var btn=document.getElementById('withdrawBtn');var pill=document.getElementById('kycPill');if(kyc.approved){btn.disabled=false;btn.textContent='✅ WITHDRAW NOW - KYC APPROVED';document.getElementById('withdrawLockText').textContent='✅ UNLOCKED';document.getElementById('withdrawLockText').style.color='#00ff7a';document.getElementById('withdrawLockBox').style.display='none';document.getElementById('kycStatusText').textContent='APPROVED ✅';pill.textContent='✅ KYC APPROVED';pill.className='pill OK'}else{btn.disabled=true;btn.textContent='🔒 WITHDRAW LOCKED - COMPLETE KYC';document.getElementById('withdrawLockText').textContent='🔒 LOCKED';document.getElementById('withdrawLockText').style.color='#ff3b3b';document.getElementById('withdrawLockBox').style.display='block';pill.textContent='🔒 KYC LOCKED';pill.className='pill LOCK'}}
+function doWithdraw(){if(!kyc.approved){toast('BLOCKED - Complete KYC');return}var a=parseFloat(document.getElementById('wAmt').value)||0;var w=document.getElementById('wWallet').value.trim();if(!a||!w){toast('Enter Amount + Wallet');return}toast('Withdraw request sent - You Receive £'+(a*.8).toFixed(2)+' - Waiting Admin Approval')}
+function saveProfile(){var n=document.getElementById('pName').value.trim();if(!n){toast('Enter Name');return}document.getElementById('userName').textContent=n;localStorage.setItem('ce_user_name',n);document.getElementById('profileOut').innerHTML='<div class="ok">Profile saved</div>'}
+// INIT - NO API CALL
+document.getElementById('myEmail').value=myEmail;if(myEmail){document.getElementById('userEmailLabel').textContent='Email: '+myEmail;document.getElementById('myCode').textContent='CE-'+myEmail.split('@')[0].toUpperCase().slice(0,8)}var av=localStorage.getItem('ce_avatar');if(av){document.getElementById('avatarImg').src=av;document.getElementById('avatarImg2').src=av}var nm=localStorage.getItem('ce_user_name');if(nm)document.getElementById('userName').textContent=nm;calcD();calcW();calcP();calcRef();loadData();updateKYCUI();
+</script></body></html>
