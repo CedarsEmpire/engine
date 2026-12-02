@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from accounts.models import Profile
 from .models import Investment, Dividend, Announcement
@@ -22,3 +22,13 @@ def dashboard(request):
 def profile(request):
     profile, _ = Profile.objects.get_or_create(user=request.user)
     return render(request, 'shareholder_dashboard/profile.html', {'profile': profile})
+
+@login_required
+def shareholder_contract_detail(request, reference):
+    profile, _ = Profile.objects.get_or_create(user=request.user)
+    investment = get_object_or_404(Investment, user=request.user, reference=reference)
+    context = {
+        'profile': profile,
+        'investment': investment,
+    }
+    return render(request, 'shareholder_dashboard/contract_detail.html', context)
