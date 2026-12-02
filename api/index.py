@@ -1,10 +1,22 @@
 import os
 import sys
+import traceback
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
-
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'cedars_empire.settings')
 
-from django.core.wsgi import get_wsgi_application
+_django_app = None
+_django_error = None
 
-app = get_wsgi_application()
+try:
+    from django.core.wsgi import get_wsgi_application
+    _django_app = get_wsgi_application()
+except Exception:
+    _django_error = traceback.format_exc()
+    print(_django_error)
+
+def app(environ, start_response):
+    if _django_app is not None:
+        return _django_app(environ, start_response)
+    start_response('500 Internal Server Error', [('Content-Type', 'text/plain')])
+    return [f"DJANGO CRASH REASON:\n\n{_django_error}".encode()]
