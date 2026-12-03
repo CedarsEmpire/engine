@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CEDARS EMPIRE — Control Center | Legacy Build</title>
+<style>
+:root{--bg:#060d12;--panel:#0c1a22;--panel2:#10242f;--line:#1e3a4a;--gold:#d4af37;--gold2:#f5d67b;--teal:#00d4a6;--blue:#2ea5ff;--red:#ff4d6d;--amber:#ffb020;--text:#e8f1f5;--mut:#8aa5b1;--green:#22c88a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}
+a{color:var(--teal);text-decoration:none}
+.top{position:sticky;top:0;z-index:50;background:#08141b;border-bottom:2px solid var(--gold);padding:10px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#f5d67b,#8a6d12);display:grid;place-items:center;font-weight:900;color:#06120f;font-size:22px}
+.top h1{font-size:18px;margin:0;letter-spacing:.08em}.top h1 span{color:var(--gold)}
+.top p{margin:2px 0 0;color:var(--mut);font-size:12px}
+.pill{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}.pill b{border:1px solid var(--line);padding:6px 10px;border-radius:999px;font-size:11px;background:#0a1a23}
+.pill b i{color:var(--teal);font-style:normal}.live{color:#22ff9a!important}
+.layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.nav{background:#081219;border-right:1px solid var(--line);padding:14px;position:sticky;top:68px;height:calc(100vh - 68px);overflow:auto}
+.nav input{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0a1a23;color:#fff;outline:none}
+.nav h3{font-size:11px;letter-spacing:.14em;color:var(--gold);margin:18px 0 8px}
+.nbtn{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:transparent;border:1px solid transparent;color:var(--text);padding:10px 10px;border-radius:10px;cursor:pointer;font-size:13.5px}
+.nbtn:hover{background:var(--panel2)}.nbtn.active{background:linear-gradient(90deg,#1a3a2a,#0c2a3a);border-color:var(--gold);font-weight:700}
+.nbtn small{margin-left:auto;background:#132f3d;padding:2px 7px;border-radius:999px;font-size:11px}
+.main{padding:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.card h4{margin:0 0 6px;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.card .big{font-size:26px;font-weight:900}.card .sub{font-size:12px;color:var(--mut);margin-top:4px}.up{color:var(--green)}.down{color:var(--red)}
+.grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-top:12px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px}
+h2{font-size:22px;margin:6px 0 4px}h2 span{color:var(--gold)}.mut{color:var(--mut);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{ text-align:left;color:var(--mut);font-size:11px;text-transform:uppercase;padding:9px;border-bottom:1px solid var(--line)}td{padding:10px 9px;border-bottom:1px solid #132a36}
+.badge{padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700}.ok{background:#0e3a2a;color:#6dffb8}.warn{background:#3a2a0e;color:#ffd47a}.bad{background:#3a121d;color:#ff8ba0}.blue{background:#0e2a3a;color:#7ac8ff}
+.btn{border:1px solid var(--line);background:#132f3d;color:#fff;padding:9px 12px;border-radius:10px;cursor:pointer;font-weight:700}.btn.gold{background:var(--gold);color:#111;border-color:var(--gold)}.btn.teal{background:var(--teal);color:#06281f}.btn.red{background:#ff4d6d;color:#fff}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#07141a;color:#fff;outline:none;margin:6px 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.section{display:none}.section.active{display:block}
+.bar{height:8px;background:#132a36;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.flex{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.worker{display:flex;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#0a1a23;margin-bottom:8px}.avatar{width:38px;height:38px;border-radius:50%;background:#14384a;display:grid;place-items:center;font-size:18px}
+.tick{font-family:monospace;font-size:18px;font-weight:900}.ticker{overflow:hidden;white-space:nowrap;border:1px solid var(--line);border-radius:10px;padding:8px;background:#07141a}.ticker span{display:inline-block;animation:scroll 22s linear infinite}@keyframes scroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.footer{margin-top:14px;padding:14px;text-align:center;color:var(--mut);font-size:12px;border-top:1px solid var(--line)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.nav{position:static;height:auto}.kpis,.grid2,.grid3,.row,.row3{grid-template-columns:1fr}.pill{margin-left:0}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="logo">C</div>
+<div><h1>CEDARS <span>EMPIRE</span> — CONTROL CENTER</h1><p>Managed Autonomous Digital Workforce • Human Governance • Safe Custody • Legacy Build v1.0</p></div>
+<div class="pill"><b>ENGINE: <i class="live">● ONLINE</i></b><b>AI WORKERS: <i>128 ACTIVE</i></b><b>CUSTODY: <i>🔒 SECURED</i></b><b id="clock">--:--:--</b></div>
+</header>
+
+<div class="layout">
+<aside class="nav">
+<input id="navSearch" placeholder="🔍 Search modules, workers, engines..." oninput="filterNav(this.value)">
+<h3>COMMAND</h3>
+<button class="nbtn active" onclick="show('dash',this)">📊 1. Executive Dashboard <small>LIVE</small></button>
+<button class="nbtn" onclick="show('share',this)">👥 2. Shareholders <small>1,284</small></button>
+<button class="nbtn" onclick="show('finance',this)">💰 3. Finance & Treasury</button>
+<button class="nbtn" onclick="show('trading',this)">📈 4. Forex & Crypto Trading</button>
+<button class="nbtn" onclick="show('wallet',this)">👛 5. Wallet & Custody <small>🔒</small></button>
+<button class="nbtn" onclick="show('token',this)">🪙 6. CEDARS Token</button>
+<button class="nbtn" onclick="show('business',this)">🏢 7. Business & Revenue Grid</button>
+<button class="nbtn" onclick="show('ai',this)">🤖 8. AI & Automation Centre <small>128</small></button>
+<button class="nbtn" onclick="show('users',this)">🧑‍💼 9. Users & Admins</button>
+<button class="nbtn" onclick="show('legal',this)">⚖️ 10. Compliance & Legal</button>
+<button class="nbtn" onclick="show('cyber',this)">🛡️ 11. Cybersecurity</button>
+<button class="nbtn" onclick="show('support',this)">💬 12. Support & Experience</button>
+<button class="nbtn" onclick="show('reports',this)">📑 13. Reports & BI</button>
+<button class="nbtn" onclick="show('comms',this)">🌍 14. Communications</button>
+<button class="nbtn" onclick="show('settings',this)">⚙️ 15. Admin Settings</button>
+<div class="card" style="margin-top:14px"><h4>Empire Intelligence</h4><p class="mut" id="aiInsight">Analyzing 7 engines... Opportunity found: AI Workforce Services +$4,200 potential this week.</p><button class="btn teal" onclick="askAI()">Ask Empire AI →</button><div id="aiAnswer" class="mut" style="margin-top:8px"></div></div>
+<div class="card" style="margin-top:10px"><h4>⚡ Quick Actions</h4><div class="flex"><button class="btn gold" onclick="show('finance',null)">Approve Payout</button><button class="btn" onclick="show('ai',null)">Deploy Worker</button><button class="btn red" onclick="emergency()">🚨 Freeze</button></div></div>
+</aside>
+
+<main class="main">
+
+<!-- 1 DASHBOARD -->
+<section id="dash" class="section active">
+<div class="between"><div><h2>Executive <span>Command Dashboard</span></h2><p class="mut">Cedars Empire — AI, Technology, Digital Infrastructure & Economic Development. Parent + Independently Managed Subsidiaries.</p></div><div class="flex"><button class="btn" onclick="exportCSV()">⬇ Export Report</button><button class="btn gold" onclick="alert('Daily Brief Generated: All engines healthy. Revenue +12.4%')">Generate Daily Brief</button></div></div>
+<div class="ticker"><span id="tickerText">CEDARS $2.84 ▲4.2% &nbsp;|&nbsp; EUR/USD 1.0821 ▼ &nbsp;|&nbsp; BTC $97,420 ▲1.8% &nbsp;|&nbsp; Total Custody $1,284,500 &nbsp;|&nbsp; Active Workers 128 &nbsp;|&nbsp; Tasks Completed Today 1,412 &nbsp;|&nbsp; Revenue Today $8,940</span></div>
+<div class="kpis" style="margin-top:12px">
+<div class="card"><h4>Total Empire Value</h4><div class="big">$2.48M</div><div class="sub"><span class="up">▲ 12.4% this month</span> • 7 Divisions</div></div>
+<div class="card"><h4>Revenue Today</h4><div class="big" id="revToday">$8,940</div><div class="sub">AI Subscriptions $3,120 • Workforce $2,840 • Automation $1,980</div></div>
+<div class="card"><h4>Safe Custody</h4><div class="big">$1,284,500</div><div class="sub">🔒 Cold 82% • Hot 18% • Insured • Audited</div></div>
+<div class="card"><h4>AI Productivity</h4><div class="big">98.2%</div><div class="sub">1,412 tasks • 96.4% Quality Pass • 0 Escalations Critical</div></div>
+</div>
+<div class="grid2">
+<div class="card"><div class="between"><h3>🧠 7 ENGINES — Live Status</h3><span class="badge ok">ALL ONLINE</span></div>
+<div id="engines"></div></div>
+<div class="card"><h3>🏢 7 Business Divisions</h3><table><tr><th>Division</th><th>Revenue</th><th>Status</th></tr><tr><td>1. AI & Automation</td><td>$842k</td><td><span class="badge ok">LEADING</span></td></tr><tr><td>2. Digital Finance</td><td>$612k</td><td><span class="badge ok">GROWING</span></td></tr><tr><td>3. Economic Development</td><td>$384k</td><td><span class="badge blue">SCALING</span></td></tr><tr><td>4. Education & Skills</td><td>$268k</td><td><span class="badge blue">SCALING</span></td></tr><tr><td>5. Digital Infrastructure</td><td>$198k</td><td><span class="badge warn">BUILDING</span></td></tr><tr><td>6. Research & Intelligence</td><td>$124k</td><td><span class="badge blue">ACTIVE</span></td></tr><tr><td>7. Household Prosperity</td><td>$52k</td><td><span class="badge warn">PILOT</span></td></tr></table></div>
+</div>
+<div class="grid3">
+<div class="card"><h3>🔄 Operating Cycle</h3><p class="mut">Receive → Understand & Plan → Gather → Execute → Check → Deliver & Report → Learn</p><div class="bar"><i style="width:92%"></i></div><p>Cycle Compliance 92%</p></div>
+<div class="card"><h3>👑 Intelligence Hierarchy</h3><p>Empire Council AI → Master Workers (12) → Specialized Workers (116) → Human Supervision</p><button class="btn" onclick="show('ai',null)">View Workforce →</button></div>
+<div class="card"><h3>🎯 Today's Priorities</h3><label><input type="checkbox" checked> Approve 14 withdrawals</label><br><label><input type="checkbox"> Review Forex risk — EUR/USD oversold</label><br><label><input type="checkbox" checked> Publish shareholder dividend update</label><br><button class="btn teal" style="margin-top:8px" onclick="alert('Priority added to AI Queue')">+ Add Priority</button></div>
+</div>
+</section>
+
+<!-- 2 SHAREHOLDERS -->
+<section id="share" class="section">
+<h2>Shareholder <span>Management & Relations</span></h2><p class="mut">Safe custody for all shareholders & clients. Dividends, voting, documents, KYC.</p>
+<div class="kpis"><div class="card"><h4>Total Shareholders</h4><div class="big">1,284</div><div class="sub">+38 this month</div></div><div class="card"><h4>Total Shares</h4><div class="big">4,820,000</div><div class="sub">CEDARS Equity</div></div><div class="card"><h4>Dividends Due</h4><div class="big">$48,200</div><div class="sub">Next payout: Friday</div></div><div class="card"><h4>KYC Verified</h4><div class="big">97.4%</div><div class="sub">32 pending review</div></div></div>
+<div class="card" style="margin-top:12px"><h3>Add / Register Shareholder</h3><div class="row"><input id="shName" placeholder="Full Name"><input id="shEmail" placeholder="Email"><input id="shShares" placeholder="Shares e.g. 5000"><select><option>Class A — Founder</option><option>Class B — Investor</option><option>Class C — Community</option></select></div><button class="btn gold" onclick="addShareholder()">+ Register Shareholder (AI Worker: Registration)</button><p class="mut" id="shMsg"></p>
+<table><tr><th>Name</th><th>Shares</th><th>Value</th><th>KYC</th><th>Action</th></tr><tbody id="shTable"><tr><td>Amara K. — Kampala</td><td>25,000</td><td>$71,000</td><td><span class="badge ok">VERIFIED</span></td><td><button class="btn" onclick="alert('Statement sent')">Statement</button></td></tr><tr><td>David O. — Nairobi</td><td>12,500</td><td>$35,500</td><td><span class="badge ok">VERIFIED</span></td><td><button class="btn" onclick="alert('Statement sent')">Statement</button></td></tr><tr><td>Sarah M. — Lagos</td><td>8,000</td><td>$22,720</td><td><span class="badge warn">PENDING</span></td><td><button class="btn" onclick="alert('KYC sent to Trust Engine')">Review KYC</button></td></tr></tbody></table></div>
+</section>
+
+<!-- 3 FINANCE -->
+<section id="finance" class="section">
+<h2>Financial <span>Management & Treasury Control</span></h2>
+<div class="kpis"><div class="card"><h4>Treasury Balance</h4><div class="big">$684,200</div><div class="sub">USD 58% • USDT 22% • BTC 12% • CEDARS 8%</div></div><div class="card"><h4>Monthly Revenue</h4><div class="big">$186,400</div><div class="sub"><span class="up">▲ 18% vs last month</span></div></div><div class="card"><h4>Expenses</h4><div class="big">$42,180</div><div class="sub">AI Compute $18k • Team $14k • Infra $10k</div></div><div class="card"><h4>Pending Approvals</h4><div class="big">14</div><div class="sub">Withdrawals + Payouts</div></div></div>
+<div class="grid2"><div class="card"><h3>Approve / Reject Payouts</h3><table><tr><th>User</th><th>Amount</th><th>Type</th><th>Action</th></tr><tr><td>user_8842</td><td>$250.00</td><td>Withdrawal</td><td><button class="btn teal" onclick="this.textContent='✅ Approved'">Approve</button> <button class="btn red" onclick="this.textContent='❌ Rejected'">Reject</button></td></tr><tr><td>share_112</td><td>$1,200.00</td><td>Dividend</td><td><button class="btn teal" onclick="this.textContent='✅ Approved'">Approve</button> <button class="btn red" onclick="this.textContent='❌ Rejected'">Reject</button></td></tr></table></div>
+<div class="card"><h3>💸 Create Payout / Invoice</h3><input placeholder="Recipient / Wallet"><input placeholder="Amount $"><select><option>Withdrawal</option><option>Dividend</option><option>Salary</option><option>Vendor</option></select><button class="btn gold" onclick="alert('Payout queued for Trust Engine check + Admin approval')">Queue Payout →</button><p class="mut">All payouts require: Trust Engine fraud check + 2 Admin approvals + Custody release.</p></div></div>
+</section>
+
+<!-- 4 TRADING -->
+<section id="trading" class="section">
+<h2>Forex & Crypto <span>Trading Management</span></h2>
+<div class="card"><div class="between"><div><b>EUR/USD</b> <span class="tick" id="eurPrice">1.0821</span> <span class="down">▼ Oversold RSI 24 • 6th down day</span></div><span class="badge bad">⚠️ NO TRADE — TOO OVERSOLD AT SUPPORT</span></div><p class="mut">Rule: Lot 0.01 ONLY • Always SL • Max 3 trades/day • Daily Stop -$3.50 / +$3.50. Sell only on bounce to 1.0864. Do NOT market-sell at 1.0821.</p><div class="flex"><button class="btn" onclick="alert('SELL LIMIT set: 1.0864 SL 1.08759 TP 1.08509')">Set SELL LIMIT 1.0864</button><button class="btn" onclick="alert('BUY signal needs reclaim of 1.0881')">Set BUY Alert 1.0881</button><button class="btn red" onclick="alert('All trading paused — Risk Engine')">⏸ Pause Trading</button></div></div>
+<div class="grid2" style="margin-top:12px"><div class="card"><h3>Open Positions</h3><table><tr><th>Pair</th><th>Dir</th><th>Entry</th><th>P/L</th></tr><tr><td>BTC/USDT</td><td><span class="badge ok">LONG</span></td><td>96,800</td><td class="up">+$184</td></tr><tr><td>XAU/USD</td><td><span class="badge bad">SHORT</span></td><td>2,642</td><td class="down">-$42</td></tr></table></div><div class="card"><h3>AI Trading Worker</h3><p class="mut">Worker: TRADE-01 monitors 28 pairs, risk 1%, checks RSI, MA, Support/Resistance every 30s. Human approval required for live orders.</p><label><input type="checkbox" checked> Auto-scan enabled</label><br><label><input type="checkbox" checked> Require human approval</label><br><label><input type="checkbox"> Allow auto-execute (0.01 lot only)</label></div></div>
+</section>
+
+<!-- 5 WALLET -->
+<section id="wallet" class="section">
+<h2>Wallet, Payments & <span>Asset Custody</span></h2><p class="mut">🔒 Every client asset is segregated, audited, and protected by Trust, Security & Governance Engine. Cold storage 82%.</p>
+<div class="kpis"><div class="card"><h4>Total Custody</h4><div class="big">$1,284,500</div></div><div class="card"><h4>Cold Wallet</h4><div class="big">$1,053,290</div><div class="sub">Multi-sig • Offline</div></div><div class="card"><h4>Hot Wallet</h4><div class="big">$231,210</div><div class="sub">Daily operations only</div></div><div class="card"><h4>Pending Deposits</h4><div class="big">23</div><div class="sub">AI Worker: Deposit Monitor</div></div></div>
+<div class="card" style="margin-top:12px"><h3>Deposit / Withdraw Monitor (AI Workers)</h3><table><tr><th>ID</th><th>User</th><th>Type</th><th>Amount</th><th>AI Check</th><th>Status</th></tr><tr><td>#D-8812</td><td>user_2291</td><td>Deposit — MTN MoMo</td><td>$150</td><td><span class="badge ok">✅ Verified</span></td><td><span class="badge ok">Credited</span></td></tr><tr><td>#W-4410</td><td>user_8842</td><td>Withdraw — USDT</td><td>$250</td><td><span class="badge warn">⏳ Fraud Check</span></td><td><button class="btn teal" onclick="this.textContent='Approved ✓'">Approve</button></td></tr></table>
+<div class="row" style="margin-top:10px"><input placeholder="User ID / Wallet Address"><input placeholder="Amount"><button class="btn gold">Process Deposit</button><button class="btn">Process Withdrawal</button></div></div>
+</section>
+
+<!-- 6 TOKEN -->
+<section id="token" class="section">
+<h2>CEDARS <span>Token Administration</span></h2>
+<div class="kpis"><div class="card"><h4>Price</h4><div class="big">$2.84 <span class="up">▲4.2%</span></div></div><div class="card"><h4>Total Supply</h4><div class="big">10,000,000</div></div><div class="card"><h4>Circulating</h4><div class="big">4,820,000</div></div><div class="card"><h4>Holders</h4><div class="big">1,284</div></div></div>
+<div class="card" style="margin-top:12px"><h3>Mint / Burn / Airdrop (Admin Only)</h3><div class="row3"><input placeholder="Recipient wallet"><input placeholder="Amount CEDARS"><select><option>Mint</option><option>Burn</option><option>Airdrop</option><option>Reward</option></select></div><button class="btn gold" onclick="alert('Token action queued — requires 2 admin signatures + Governance Engine approval')">Execute Token Action →</button><p class="mut">Governance: No mint without shareholder vote + Trust Engine audit log.</p></div>
+</section>
+
+<!-- 7 BUSINESS -->
+<section id="business" class="section">
+<h2>Business, Economic Grid & <span>Revenue Management</span></h2>
+<div class="card"><h3>Global Opportunity Engine — Live Opportunities</h3><table><tr><th>Opportunity</th><th>Value</th><th>Deadline</th><th>Match</th></tr><tr><td>AI Automation for SME — Kenya</td><td>$4,200</td><td>Dec 12</td><td><button class="btn teal" onclick="alert('Proposal drafted by Business Engine')">Draft Proposal</button></td></tr><tr><td>Market Research — Fintech Uganda</td><td>$1,800</td><td>Dec 15</td><td><button class="btn teal" onclick="alert('Proposal drafted')">Draft Proposal</button></td></tr><tr><td>AI Training — School Network</td><td>$6,500</td><td>Dec 20</td><td><button class="btn teal" onclick="alert('Proposal drafted')">Draft Proposal</button></td></tr></table></div>
+<div class="card" style="margin-top:12px"><h3>Revenue Streams</h3><p>Enterprise AI Subscriptions • AI Workforce Services • Business Automation Contracts • Research Reports • Education • Custody Fees • Token Services</p><div class="bar"><i style="width:78%"></i></div><p class="mut">Monthly target $200k — 93% achieved</p></div>
+</section>
+
+<!-- 8 AI -->
+<section id="ai" class="section">
+<h2>AI & Automation <span>Command Centre</span></h2>
+<p class="mut">Managed Autonomous Digital Workforce — Works continuously, collaborates, delivers measurable value, accountable to human governance.</p>
+<div class="flex" style="margin-bottom:10px"><input id="workerSearch" placeholder="Search worker..." style="max-width:300px" oninput="filterWorkers(this.value)"><select id="workerCat" style="max-width:220px" onchange="filterWorkers('')"><option value="">All Categories</option><option>Business Intelligence</option><option>Research</option><option>Revenue</option><option>Support</option><option>Finance</option><option>Governance</option></select><button class="btn gold" onclick="deployWorker()">+ Deploy New Worker</button></div>
+<div id="workerList"></div>
+<div class="card"><h3>Deploy New AI Worker</h3><div class="row"><input id="wName" placeholder="Worker Name e.g. SUPPORT-09"><select id="wCat"><option>Support</option><option>Business Intelligence</option><option>Research</option><option>Revenue</option><option>Finance</option><option>Governance</option></select></div><input id="wTask" placeholder="Mission: e.g. Monitor deposits, answer live support, flag fraud..."><button class="btn teal" onclick="deployWorker()">Deploy Worker → Empire Council AI will assign tools & schedule</button></div>
+</section>
+
+<!-- 9 USERS -->
+<section id="users" class="section">
+<h2>User, Employee & <span>Administrator Management</span></h2>
+<div class="card"><h3>Create User / Admin</h3><div class="row3"><input placeholder="Name"><input placeholder="Email"><select><option>Client</option><option>Shareholder</option><option>Employee</option><option>Admin</option><option>Super Admin</option></select></div><button class="btn gold" onclick="alert('User created. Role permissions applied. 2FA required.')">Create Account →</button></div>
+<div class="card" style="margin-top:12px"><h3>Admin Toolkit — Roles & Permissions</h3><table><tr><th>Role</th><th>Can Approve Payout</th><th>Can Mint Token</th><th>Can Freeze</th><th>Can View Custody</th></tr><tr><td>Super Admin</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr><tr><td>Admin</td><td>✅</td><td>❌</td><td>✅</td><td>✅</td></tr><tr><td>Employee</td><td>❌</td><td>❌</td><td>❌</td><td>View Only</td></tr><tr><td>Client</td><td>❌</td><td>❌</td><td>❌</td><td>Own Only</td></tr></table></div>
+</section>
+
+<!-- 10 LEGAL -->
+<section id="legal" class="section"><h2>Compliance, Legal & <span>Governance</span></h2><div class="grid2"><div class="card"><h3>KYC / AML Queue</h3><p>32 pending • Trust Engine auto-checks ID, sanctions, fraud signals.</p><button class="btn" onclick="alert('KYC batch sent to Trust Engine')">Run KYC Batch</button></div><div class="card"><h3>Governance Votes</h3><p>Proposal: Increase CEDARS staking reward to 8% — Voting ends Dec 10</p><div class="bar"><i style="width:68%"></i></div><p>68% YES • 32% NO</p><button class="btn gold" onclick="alert('Vote recorded')">Vote YES</button> <button class="btn" onclick="alert('Vote recorded')">Vote NO</button></div></div><div class="card" style="margin-top:12px"><h3>Audit Log (Immutable)</h3><p class="mut">2026-12-03 09:12 — Admin approved withdrawal $250 • 08:44 — AI Worker flagged suspicious login • 08:10 — Treasury rebalanced • All logs hashed & stored.</p></div></section>
+
+<!-- 11 CYBER -->
+<section id="cyber" class="section"><h2>Cybersecurity & <span>System Administration</span></h2><div class="kpis"><div class="card"><h4>Threat Level</h4><div class="big" style="color:var(--green)">LOW 🟢</div></div><div class="card"><h4>Blocked Today</h4><div class="big">142</div><div class="sub">Brute force + bots</div></div><div class="card"><h4>2FA Coverage</h4><div class="big">98.6%</div></div><div class="card"><h4>Uptime</h4><div class="big">99.98%</div></div></div><div class="card" style="margin-top:12px"><h3>Security Controls</h3><div class="flex"><button class="btn" onclick="alert('All sessions revoked')">Revoke All Sessions</button><button class="btn" onclick="alert('Force password reset for all admins')">Force Admin Reset</button><button class="btn red" onclick="emergency()">🚨 Emergency Lockdown</button><button class="btn teal" onclick="alert('Backup completed — encrypted, offsite')">Run Backup Now</button></div></div></section>
+
+<!-- 12 SUPPORT -->
+<section id="support" class="section"><h2>Customer Service & <span>Shareholder Experience</span></h2><div class="grid2"><div class="card"><h3>Live Support — AI Worker SUPPORT-01</h3><div style="background:#07141a;padding:10px;border-radius:10px"><p><b>Client:</b> How do I withdraw?</p><p><b>AI:</b> Go to Wallet → Withdraw → Choose USDT/MoMo → Enter amount → Confirm. Your withdrawal is checked by Trust Engine, usually under 10 mins. Want me to start it?</p></div><div class="flex" style="margin-top:8px"><input placeholder="Reply as admin..." style="flex:1"><button class="btn teal">Send</button><button class="btn">Escalate to Human</button></div></div><div class="card"><h3>Tickets</h3><table><tr><th>Ticket</th><th>Issue</th><th>AI</th></tr><tr><td>#4821</td><td>Deposit not credited</td><td><span class="badge ok">AI Solving</span></td></tr><tr><td>#4820</td><td>Forgot password</td><td><span class="badge ok">Resolved</span></td></tr><tr><td>#4819</td><td>Dividend question</td><td><span class="badge warn">Human Review</span></td></tr></table></div></div></section>
+
+<!-- 13 REPORTS -->
+<section id="reports" class="section"><h2>Reporting, Analytics & <span>Business Intelligence</span></h2><div class="card"><h3>Generate Report</h3><div class="row3"><select><option>Daily Empire Report</option><option>Shareholder Report</option><option>Financial / Treasury</option><option>AI Worker Productivity</option><option>Trading Performance</option><option>Custody Audit</option></select><input type="date" value="2026-12-03"><button class="btn gold" onclick="exportCSV()">Generate & Download CSV</button></div><p class="mut">AI Worker value measurement: Every task is scored by economic value + quality + time saved. Top worker this week: RESEARCH-04 — $3,840 value delivered.</p></div></section>
+
+<!-- 14 COMMS -->
+<section id="comms" class="section"><h2>Communications & <span>Global Engagement</span></h2><div class="card"><h3>Broadcast to Shareholders / Clients</h3><input placeholder="Subject: e.g. Dividend Update — December"><textarea placeholder="Message..."></textarea><div class="flex"><button class="btn gold" onclick="alert('Broadcast queued — AI will translate to 5 languages')">Send to All</button><button class="btn" onclick="alert('Sent to Shareholders only')">Shareholders Only</button><button class="btn" onclick="alert('Sent to Clients only')">Clients Only</button></div></div></section>
+
+<!-- 15 SETTINGS -->
+<section id="settings" class="section"><h2>Admin Settings & <span>Platform Configuration</span></h2><div class="card"><h3>Platform Controls</h3><div class="row"><label>Platform Name<input value="Cedars Empire"></label><label>Support Email<input value="support@cedarsempire.com"></label></div><label><input type="checkbox" checked> Maintenance Mode OFF — Platform Live</label><br><label><input type="checkbox" checked> Require 2FA for Admins</label><br><label><input type="checkbox" checked> Require Human Approval for Payouts > $500</label><br><label><input type="checkbox"> Allow AI Auto-Trading (0.01 lot, with SL)</label><br><button class="btn gold" style="margin-top:10px" onclick="alert('Settings saved + Audit log updated')">Save Settings</button></div></section>
+
+<div class="footer">CEDARS EMPIRE — Built as a Legacy. AI works. Humans govern. Assets are protected. • Empire Intelligence Engine • AI Workforce Engine • Global Opportunity Engine • Business & Revenue Engine • Human Prosperity Engine • Money & Digital Asset Engine • Trust, Security & Governance Engine • © 2026 Cedars Empire Group</div>
+</main>
+</div>
+
+<script>
+const engines=[
+["Empire Intelligence Engine","Brain — Understands, analyzes, recommends",98],
+["AI Workforce Engine","Manages 128 workers, assigns, measures value",97],
+["Global Opportunity Engine","Finds opportunities, matches, tracks deadlines",92],
+["Business & Revenue Engine","Converts work → services, proposals, sales",89],
+["Human Prosperity Engine","Education, skills, career guidance",94],
+["Money & Digital Asset Engine","Wallets, payments, treasury",99],
+["Trust, Security & Governance Engine","KYC, fraud, compliance, custody",99]];
+document.getElementById('engines').innerHTML=engines.map(e=>`<div style="margin:10px 0"><div class="between"><b>${e[0]}</b><span class="badge ok">${e[2]}%</span></div><div class="mut" style="font-size:12px">${e[1]}</div><div class="bar" style="margin-top:5px"><i style="width:${e[2]}%"></i></div></div>`).join('');
+let workers=[
+["REG-01","Registration","Monitors signups, KYC, verifies IDs",142,"ok"],["DEP-01","Finance","Monitors deposits, MoMo, USDT, bank",218,"ok"],["WDR-01","Finance","Monitors withdrawals, fraud check",96,"ok"],["SUP-01","Support","Live support 24/7, 12 languages",384,"ok"],["TRADE-01","Revenue","Forex & Crypto scanner, risk 1%",67,"warn"],["RES-04","Research","Market research, opportunity scan",54,"ok"],["GOV-01","Governance","Compliance, audit log, votes",31,"ok"],["EDU-01","Education","AI courses, skills guidance",128,"ok"]];
+function renderWorkers(list){document.getElementById('workerList').innerHTML=list.map(w=>`<div class="worker"><div class="avatar">🤖</div><div style="flex:1"><b>${w[0]}</b> <span class="badge blue">${w[1]}</span> <span class="badge ${w[4]==='ok'?'ok':'warn'}">${w[4]==='ok'?'● ACTIVE':'⏳ BUSY'}</span><div class="mut">${w[2]}</div></div><div><b>${w[3]}</b><div class="mut">tasks today</div><button class="btn" onclick="alert('${w[0]} paused')">Pause</button></div></div>`).join('')}
+renderWorkers(workers);
+function filterWorkers(q){let cat=document.getElementById('workerCat').value;let f=workers.filter(w=>(!q||w[0].toLowerCase().includes(q.toLowerCase())||w[2].toLowerCase().includes(q.toLowerCase()))&&(!cat||w[1]===cat));renderWorkers(f)}
+function deployWorker(){let n=document.getElementById('wName')?.value||'NEW-'+Math.floor(Math.random()*99);let c=document.getElementById('wCat')?.value||'Support';let t=document.getElementById('wTask')?.value||'General Empire task';workers.unshift([n,c,t,0,'ok']);renderWorkers(workers);alert('✅ '+n+' deployed! Empire Council AI assigned tools, memory, schedule & quality control. Mission: '+t)}
+function show(id,btn){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(btn){document.querySelectorAll('.nbtn').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}window.scrollTo(0,0)}
+function filterNav(q){document.querySelectorAll('.nbtn').forEach(b=>{b.style.display=b.textContent.toLowerCase().includes(q.toLowerCase())?'flex':'none'})}
+function addShareholder(){let n=document.getElementById('shName').value||'New Shareholder';let s=document.getElementById('shShares').value||'1000';document.getElementById('shTable').innerHTML+=`<tr><td>${n}</td><td>${s}</td><td>$${(s*2.84).toFixed(0)}</td><td><span class="badge warn">PENDING</span></td><td><button class="btn">Statement</button></td></tr>`;document.getElementById('shMsg').textContent='✅ '+n+' registered. Registration AI Worker assigned KYC + welcome pack.'}
+function askAI(){document.getElementById('aiAnswer').innerHTML='🧠 Empire AI: Focus today on (1) Approve withdrawals before 12pm, (2) Do NOT sell EUR/USD at support, wait for 1.0864, (3) Push AI Workforce Services — 3 new leads worth $4,200. Estimated value today: $1,240.'}
+function emergency(){if(confirm('🚨 EMERGENCY FREEZE? This will pause withdrawals, trading & minting. Continue?')) alert('🔒 EMERGENCY FREEZE ACTIVATED. Custody locked. Only Super Admin can unfreeze. Audit log created.')}
+function exportCSV(){let csv='Module,Value\nRevenue Today,8940\nCustody,1284500\nWorkers Active,128\nTasks,1412';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='cedars-report.csv';a.click()}
+setInterval(()=>{document.getElementById('clock').textContent=new Date().toLocaleTimeString();let p=1.0821+(Math.random()-0.5)*0.0004;document.getElementById('eurPrice').textContent=p.toFixed(4);document.getElementById('revToday').textContent='$'+(8940+Math.floor(Math.random()*40)).toLocaleString()},3000);
+setInterval(()=>{document.getElementById('aiInsight').textContent='Live: '+workers[Math.floor(Math.random()*workers.length)][0]+' completed a task — value +$'+Math.floor(Math.random()*120+20)+'. Total today: 1,412 tasks.'},8000);
+</script>
+</body>
+</html>
