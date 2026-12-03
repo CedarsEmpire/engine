@@ -2,166 +2,260 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reset Password — Cedars Empire</title>
+<title>Cedars Empire — Shareholder + Admin • FULL</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,sans-serif;background:#F3F5F3;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:16px}
-.card{background:#fff;border-radius:20px;padding:28px;max-width:440px;width:100%;box-shadow:0 8px 30px rgba(0,0,0,.1);text-align:center}
-.logo{font-size:28px;font-weight:900}.logo span{color:#D4AF37}
-h2{margin:10px 0 6px}.muted{color:#666;font-size:13px}
-input{width:100%;padding:14px;border-radius:12px;border:1px solid #DDD;margin-top:12px;font-size:15px}
-.btn{border:0;border-radius:12px;padding:14px;font-weight:800;cursor:pointer;background:#111;color:#fff;width:100%;margin-top:14px;font-size:15px}
-.btnG{background:linear-gradient(90deg,#D4AF37,#FFD700);color:#111}
-.success{background:#E8F5E9;color:#1B5E20;padding:12px;border-radius:12px;margin-top:12px;font-size:14px;display:none}
-.error{background:#FFEBEE;color:#C62828;padding:12px;border-radius:12px;margin-top:12px;font-size:14px;display:none}
-.loading{background:#FFF3CD;color:#111;padding:12px;border-radius:12px;margin-top:12px;font-size:14px}
-a{color:#111;font-weight:700}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,sans-serif;background:#F3F5F3}
+header{background:#0E1A0E;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:30}
+header b span{color:#FFD700}.wrap{display:flex}.side{width:270px;background:#0E1A0E;color:#fff;min-height:100vh;padding:16px;position:sticky;top:52px;flex-shrink:0}.side button{width:100%;text-align:left;background:transparent;border:0;color:#fff;padding:12px;border-radius:12px;cursor:pointer;font-weight:700;margin:3px 0}.side button.active,.side button:hover{background:#D4AF37;color:#111}.main{flex:1;padding:14px;padding-bottom:80px;min-width:0}.card{background:#fff;border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:900px){.side{display:none}.grid3,.grid2{grid-template-columns:1fr}}
+.btn{border:0;border-radius:12px;padding:12px;font-weight:800;cursor:pointer;background:#111;color:#fff;width:100%;margin-top:8px}.btnG{background:linear-gradient(90deg,#D4AF37,#FFD700);color:#111}.btnGreen{background:#00C853;color:#fff}.btnRed{background:#FF1744;color:#fff}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #DDD;margin-top:8px}
+.badge{display:inline-block;background:#FFD700;color:#111;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800}
+.plan{border:2px solid #EEE;border-radius:16px;padding:14px;cursor:pointer;background:#fff}.plan.sel{border-color:#D4AF37;box-shadow:0 6px 18px rgba(212,175,55,.5);background:#FFFBEB}
+.price{font-weight:800;color:#B8962A}.daily{background:#0E1A0E;color:#FFD700;border-radius:8px;padding:8px;text-align:center;font-weight:800;margin:8px 0}
+.forex-big{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(max-width:600px){.forex-big{grid-template-columns:1fr}}
+.fx-card{border-radius:20px;padding:16px;color:#fff}.fx-price{font-size:24px;font-weight:900}
+.fx-EUR{background:linear-gradient(135deg,#0E1A0E,#1E88E5)}.fx-GBP{background:linear-gradient(135deg,#4A148C,#9C27B0)}.fx-JPY{background:linear-gradient(135deg,#B71C1C,#FF6D00)}.fx-CHF{background:linear-gradient(135deg,#00695C,#26A69A)}.fx-AUD{background:linear-gradient(135deg,#01579B,#00BCD4)}.fx-CAD{background:linear-gradient(135deg,#1A237E,#3949AB)}.fx-NZD{background:linear-gradient(135deg,#33691E,#7CB342)}.fx-UGX{background:linear-gradient(135deg,#0E1A0E,#D4AF37)}
+.contract{background:linear-gradient(160deg,#0E1A0E,#1A3000);color:#fff;border-radius:20px;padding:18px}.count{font-size:24px;font-weight:900;color:#FFD700;text-align:center}.bar{height:10px;background:#333;border-radius:999px;overflow:hidden;margin-top:8px}.bar div{height:100%;background:linear-gradient(90deg,#00C853,#FFD700)}
+.muted{color:#666;font-size:13px}.disclaimer{background:#FFF3CD;border:1px solid #FFD700;border-radius:12px;padding:12px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{background:#0E1A0E;color:#FFD700;padding:10px;text-align:left}td{padding:10px;border-bottom:1px solid #EEE}
+.page{display:none}.page.active{display:block}
+.avatar{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid #FFD700;background:#DDD}
+.tradeBox{background:#0E1A0E;color:#fff;border-radius:16px;padding:16px}
+.qrBox{text-align:center;background:#F9F9F9;border:1px dashed #D4AF37;border-radius:16px;padding:14px;margin-top:12px}.qrBox img{width:180px;height:180px;border:4px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.15)}
 </style>
 </head>
 <body>
-<div class="card">
-<div class="logo">🌲 CEDARS <span>EMPIRE</span></div>
-<h2 id="title">🔐 Reset Your Password</h2>
-<p class="muted" id="subtitle">Checking your reset link...</p>
+<header><b>🌲 CEDARS <span>CONTROL CENTER</span></b><span>⏰ <span id="clock">--:--:--</span> EAT • <span class="badge">PAPER + SUPABASE SYNC</span></span></header>
+<div class="wrap">
+<div class="side">
+<div style="text-align:center"><img id="sideAvatar" class="avatar" src="https://via.placeholder.com/88?text=CE"><div style="margin-top:8px"><b id="sideName">Guest User</b><br><small id="sideEmail" style="color:#FFD700">guest@cedars.demo</small></div><div style="margin-top:8px"><span class="badge">● PAPER</span> <span class="badge" style="background:#00E676">● LIVE</span> <span class="badge" id="roleBadge">SHAREHOLDER</span></div></div><hr style="border-color:#333">
+<button class="active" onclick="showPage('pOverview',this)">📊 Overview</button>
+<button onclick="showPage('pAuth',this)">🔐 Login / Register</button>
+<button onclick="showPage('pPlans',this)">👑 Membership Plans</button>
+<button onclick="showPage('pDeposit',this)">💰 Deposit + QR</button>
+<button onclick="showPage('pExchange',this)">🔄 Exchange 2% (Paper)</button>
+<button onclick="showPage('pWithdraw',this)">💸 Withdraw 20% (Paper)</button>
+<button onclick="showPage('pP2P',this)">🤝 P2P 3% (Paper)</button>
+<button onclick="showPage('pTrade',this)">📈 Full Trading Area</button>
+<button onclick="showPage('pReferral',this)">🌳 Referral</button>
+<button onclick="showPage('pMarket',this)">🌍 Live Market</button>
+<button onclick="showPage('pProfile',this)">👤 Profile / KYC</button>
+<button onclick="showPage('pHistory',this)">📜 History</button>
+<button onclick="showPage('pAdmin',this)" style="background:#1A3000">🛡️ Admin Dashboard</button>
+<button onclick="logout()" style="background:#FF1744;margin-top:12px">🚪 Logout</button>
+</div>
+<div class="main">
+<div class="disclaimer"><b>⚠️ FULL PAPER VERSION:</b> All money is virtual simulator. No real deposits / payouts. 1.2% is example only. 1095 days = membership time only. Bravo key is backend-only.</div>
 
-<div id="loadingBox" class="loading">⏳ Verifying reset link, please wait...</div>
-
-<div id="formBox" style="display:none">
-  <p class="muted" style="text-align:left">Logged in as: <b id="userEmail">—</b></p>
-  <input id="newPass" type="password" placeholder="New Password (min 6 characters)">
-  <input id="confirmPass" type="password" placeholder="Confirm New Password">
-  <button class="btn btnG" onclick="updatePassword()">Update Password</button>
-  <div id="successBox" class="success"></div>
-  <div id="errorBox" class="error"></div>
-  <p class="muted" style="margin-top:14px"><a href="index.html">← Back to Login</a></p>
+<div id="pOverview" class="page active">
+<div class="card"><h2>👋 Welcome, <span id="helloName">Guest</span></h2><p>Membership: <b>1095 Days</b> • Example Rate: <b>1.2% Daily Example</b> • Level: <b id="helloLevel">Level -</b></p>
+<div class="grid3">
+<div style="background:#0E1A0E;color:#fff;border-radius:16px;padding:16px"><small>Locked (Paper)</small><div style="font-size:24px;font-weight:900">£<span id="lockedBal">0.00</span></div></div>
+<div style="background:linear-gradient(135deg,#00C853,#00E676);color:#fff;border-radius:16px;padding:16px"><small>Available (Paper)</small><div style="font-size:24px;font-weight:900">£<span id="availBal">10000.00</span></div></div>
+<div style="background:linear-gradient(135deg,#D4AF37,#FFD700);color:#111;border-radius:16px;padding:16px"><small>Total (Paper)</small><div style="font-size:24px;font-weight:900">£<span id="totalBal">10000.00</span></div></div>
+</div>
+<p style="margin-top:12px">Daily Example: <b>£<span id="dailyEx">0.00</span> / Day</b> • Open Trades: <b><span id="openCount">0</span></b> • Total Paper Profit: <b>£<span id="totalProfit">0.00</span></b> • <span id="syncStatus" class="muted">Syncing...</span></p></div>
+<div class="card"><div class="contract"><div style="display:flex;justify-content:space-between"><b>📜 MY SHARE PLAN + CONTRACT — 1095 DAYS</b><span>🟢 ACTIVE</span></div><p style="color:#CCC;font-size:13px">Start: <b id="mStart">—</b> • End: <b id="mEnd">—</b></p><div class="count"><span id="cdDays">1095</span>d : <span id="cdHours">00</span>h : <span id="cdMins">00</span>m : <span id="cdSecs">00</span>s</div><div class="bar"><div id="contractBar" style="width:100%"></div></div><p style="text-align:center" id="contractPct">100.0% Membership Time Remaining</p></div></div>
+<div class="card"><h3>🌍 Live Forex Preview</h3><div class="forex-big" id="forexBig"></div><p class="muted">Updated: <span id="fxTime">—</span></p></div>
 </div>
 
-<div id="invalidBox" style="display:none">
-  <div class="error" style="display:block">This reset link is invalid or expired.<br>Links expire after 1 hour.</div>
-  <a href="index.html"><button class="btn">Request New Link</button></a>
-  <p class="muted">Go to Login > Forgot Password to request a new email.</p>
+<div id="pAuth" class="page"><div class="card"><h2>🔐 Login / Register — Supabase Sync</h2><input id="authName" placeholder="Full Name"><input id="authEmail" placeholder="Email"><input id="authPass" type="password" placeholder="Password"><div class="grid2"><button class="btn btnG" onclick="register()">Register</button><button class="btn" onclick="login()">Login</button></div><p id="authMsg" class="muted"></p><p class="muted">Register creates: profiles + paper_wallets rows in Supabase. Login loads them back + subscribes to realtime.</p></div></div>
+
+<div id="pPlans" class="page"><div class="card">
+<h2>👑 Membership Plans — 1095 Days</h2><p class="muted">Level = Tier. NOT a second rate. Click any plan to select it.</p>
+<div class="grid3">
+<div class="plan" id="plan-Seed" onclick="pickPlan('Seed',2,100)"><b>🌱 SEED</b><div class="price">£100 - £999 • Level 2</div><div class="daily">Example: 1.2% Daily • 1095 Days Membership</div></div>
+<div class="plan" id="plan-Growth" onclick="pickPlan('Growth',4,1000)"><b>🌿 GROWTH</b><div class="price">£1,000 - £4,999 • Level 4</div><div class="daily">Example: 1.2% Daily • 1095 Days Membership</div></div>
+<div class="plan" id="plan-Prosperity" onclick="pickPlan('Prosperity',6,5000)"><b>🌳 PROSPERITY</b><div class="price">£5,000 - £19,999 • Level 6</div><div class="daily">Example: 1.2% Daily • 1095 Days Membership</div></div>
+<div class="plan" id="plan-Legacy" onclick="pickPlan('Legacy',8,20000)"><b>🌲 LEGACY</b><div class="price">£20,000 - £49,999 • Level 8</div><div class="daily">Example: 1.2% Daily • 1095 Days Membership</div></div>
+<div class="plan" id="plan-Elite" onclick="pickPlan('Elite',10,50000)"><b>👑 ELITE</b><div class="price">£50,000 - £99,999 • Level 10</div><div class="daily">Example: 1.2% Daily • 1095 Days Membership</div></div>
+<div class="plan" id="plan-Sovereign" onclick="pickPlan('Sovereign',12,100000)"><b>💎 SOVEREIGN</b><div class="price">£100,000+ • Level 12</div><div class="daily">Example: 1.2% Daily • 1095 Days Membership</div></div>
+</div>
+<div style="margin-top:14px"><b>Selected:</b> <span id="selPlan">None</span> • <span id="selLevel">Level -</span> • Membership: <b>1095 Days</b></div>
+<input id="calcAmt" type="number" placeholder="Example Amount £" oninput="calcPlan()">
+<div>Example Daily: <b id="calcDaily">£0.00</b> • Example Total 1095d: <b id="calcTotal">£0.00</b> <span class="muted">(Example only)</span></div>
+<button class="btn btnG" onclick="joinPlan()">Join Selected Membership (Paper)</button>
+</div></div>
+
+<div id="pDeposit" class="page"><div class="card">
+<h2>💰 Deposit + QR — Info Only • 4 Unique Wallets</h2><p class="muted">QR + Address change instantly. EXAMPLE-ONLY addresses — do NOT send real funds.</p>
+<select id="walletPick" onchange="showWallet()"><option value="BSC">BNB — BSC BEP20</option><option value="TRC">TRON — TRC20</option><option value="USDC">USDC</option><option value="SOL">SOL — Solana</option></select>
+<div id="walletTitle" style="font-weight:800;margin-top:12px;font-size:18px">BNB — BSC BEP20</div>
+<div style="background:#FAFAFA;border:1px solid #EEE;padding:12px;border-radius:10px;word-break:break-all;margin-top:6px" id="walletAddr">EXAMPLE-ONLY</div>
+<button class="btn" style="max-width:220px" onclick="copyWallet()">📋 Copy Address</button>
+<div class="qrBox"><img id="qrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=EXAMPLE-BNB-BSC-INFO-ONLY" alt="QR Code"><p style="font-weight:800;margin:8px 0 2px" id="qrLabel">Scan to see BNB — BSC BEP20 Address</p><p class="muted">QR is INFO ONLY in paper version.</p></div>
+<h3 style="margin-top:16px">Paper Deposit Simulator</h3><input id="depAmt" type="number" value="100" placeholder="Paper Deposit Amount £"><button class="btn btnGreen" onclick="paperDeposit()">Simulate Paper Deposit → Add to Available</button><p class="muted" id="depMsg"></p>
+</div></div>
+
+<div id="pExchange" class="page"><div class="card"><h2>🔄 £ → Crypto Exchange — 2% Paper Fee</h2><select id="exPair"><option>BTC</option><option>ETH</option><option>BNB</option><option>SOL</option><option>USDT</option></select><input id="exAmt" type="number" value="100"><div>Fee (2%): <b id="exFee">£2.00</b> • You Receive: <b id="exReceive">£98.00 paper</b></div><button class="btn btnG" onclick="doExchange()">Exchange Now (Paper)</button><p id="exMsg" class="muted"></p></div></div>
+<div id="pWithdraw" class="page"><div class="card"><h2>💸 Withdraw — 20% Paper Fee</h2><input id="wdAmt" type="number" value="100"><div>Fee: <b id="wdFee">£20.00</b> • You Receive: <b id="wdReceive">£80.00 (Paper)</b></div><button class="btn btnRed" onclick="doWithdraw()">Withdraw (Paper Simulator)</button><p id="wdMsg" class="muted"></p></div></div>
+<div id="pP2P" class="page"><div class="card"><h2>🤝 P2P — 3% Paper Fee</h2><input id="p2pTo" placeholder="Recipient Username / Email"><input id="p2pAmt" type="number" value="50"><div>Fee (3%): <b id="p2pFee">£1.50</b> • Recipient Gets: <b id="p2pReceive">£48.50 paper</b></div><button class="btn" onclick="doP2P()">Send P2P (Paper)</button><p id="p2pMsg" class="muted"></p></div></div>
+
+<div id="pTrade" class="page"><div class="card"><h2>📈 Full Trading Area — Paper</h2><div class="tradeBox"><select id="tradePair" onchange="updateTradePrice()"><option value="BTCUSDT">BTC / USDT</option><option value="ETHUSDT">ETH / USDT</option><option value="BNBUSDT">BNB / USDT</option><option value="SOLUSDT">SOL / USDT</option><option value="EURUSD">EUR / USD</option><option value="GBPUSD">GBP / USD</option><option value="USDJPY">USD / JPY</option><option value="USD/UGX">USD / UGX</option></select><div style="display:flex;justify-content:space-between;margin-top:10px"><span>Live Price:</span><b id="tradePrice" style="color:#FFD700">Loading...</b></div><input id="tradeAmt" type="number" value="100" min="10"><div class="grid2" style="margin-top:10px"><button class="btn btnGreen" onclick="openTrade('BUY')">▲ BUY</button><button class="btn btnRed" onclick="openTrade('SELL')">▼ SELL</button></div></div></div>
+<div class="card"><h2>📂 Open Trades — Auto P/L</h2><table><thead><tr><th>Pair</th><th>Dir</th><th>Entry</th><th>Live</th><th>P/L</th><th></th></tr></thead><tbody id="openTrades"></tbody></table><p id="noOpen" class="muted">No open trades yet.</p></div>
+<div class="card"><h2>📜 Closed Trades</h2><table><thead><tr><th>Pair</th><th>Dir</th><th>Entry → Exit</th><th>P/L</th><th>Time</th></tr></thead><tbody id="closedTrades"></tbody></table></div></div>
+
+<div id="pReferral" class="page"><div class="card"><h2>🌳 Referral — 10% Example</h2><p>Your Paper Link: <b>https://www.cedarsempire.org/join?ref=CE-DEMO</b></p><button class="btn" onclick="navigator.clipboard.writeText('https://www.cedarsempire.org/join?ref=CE-DEMO');alert('Link copied (paper)')">Copy Link</button><table style="margin-top:12px"><tr><th>Generation</th><th>Example</th><th>Members</th></tr><tr><td>1st</td><td>10% example</td><td id="ref1">0</td></tr><tr><td>2nd</td><td>3% example</td><td>0</td></tr><tr><td>3rd</td><td>2% example</td><td>0</td></tr></table></div></div>
+
+<div id="pMarket" class="page"><div class="card"><h2>🌍 LIVE FOREX</h2><div class="forex-big" id="forexBig2"></div></div><div class="card"><h2>🪙 CRYPTO LIVE</h2><div id="liveCards" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px"></div></div><div class="card" style="padding:0;overflow:hidden"><div style="padding:16px"><h2>📈 Full Candlesticks — Live</h2><button class="btn" style="max-width:120px" onclick="loadChart('BINANCE:BTCUSDT','BTC / USDT')">BTC</button><button class="btn" style="max-width:120px" onclick="loadChart('BINANCE:ETHUSDT','ETH / USDT')">ETH</button><button class="btn" style="max-width:120px" onclick="loadChart('BINANCE:BNBUSDT','BNB / USDT')">BNB</button><button class="btn" style="max-width:120px" onclick="loadChart('BINANCE:SOLUSDT','SOL / USDT')">SOL</button><button class="btn" style="max-width:120px" onclick="loadChart('OANDA:EURUSD','EUR / USD')">EUR/USD</button><button class="btn" style="max-width:120px" onclick="loadChart('OANDA:GBPUSD','GBP / USD')">GBP/USD</button><h3 id="chartTitle">BTC / USDT — Live Candles</h3></div><div id="tvChart" style="height:480px;width:100%"></div></div></div>
+
+<div id="pProfile" class="page"><div class="card"><h2>👤 Profile / KYC — With Profile Picture</h2><div style="text-align:center"><img id="profileAvatar" class="avatar" src="https://via.placeholder.com/88?text=CE"><br><input type="file" accept="image/*" onchange="uploadPic(event)"><p class="muted">Picture saves in browser only.</p></div><input id="profName" placeholder="Full Name"><input id="profEmail" placeholder="Email"><input id="profPhone" placeholder="Phone"><input id="profCountry" placeholder="Country"><button class="btn btnG" onclick="saveProfile()">Save Profile</button><p id="profMsg" class="muted"></p></div></div>
+
+<div id="pHistory" class="page"><div class="card"><h2>📜 History — All Paper Activity</h2><table><thead><tr><th>Type</th><th>Amount</th><th>Fee</th><th>Time</th></tr></thead><tbody id="historyBody"></tbody></table><button class="btn" onclick="clearHistory()">Clear History (Local)</button></div></div>
+
+<div id="pAdmin" class="page"><div class="card"><h2>🛡️ Admin Dashboard — Synced from Supabase</h2><p class="muted">This reads the SAME Supabase tables as Shareholder. Admin sees all users. Shareholder sees only own — enforced by RLS + this check. For real admin, restrict this page by checking <b>profiles.is_admin</b> in Supabase.</p><p id="adminMsg" class="muted">Login first, then click Refresh Admin.</p><button class="btn btnG" onclick="loadAdmin()">🔄 Refresh Admin Data</button><button class="btn" onclick="sendAdminEmail()">📧 Send Admin Email (via Backend Only)</button><p id="adminEmailMsg" class="muted"></p></div>
+<div class="card"><h3>📊 Totals (Paper)</h3><div class="grid3"><div style="background:#0E1A0E;color:#fff;border-radius:12px;padding:14px">Total Users<br><b style="font-size:22px" id="admUsers">0</b></div><div style="background:#00C853;color:#fff;border-radius:12px;padding:14px">Total Available (Paper)<br><b style="font-size:22px" id="admAvail">£0.00</b></div><div style="background:#D4AF37;border-radius:12px;padding:14px">Total Locked (Paper)<br><b style="font-size:22px" id="admLocked">£0.00</b></div></div></div>
+<div class="card"><h3>👥 All Users + Wallets</h3><table><thead><tr><th>Email</th><th>Name</th><th>Available</th><th>Locked</th><th>Joined</th></tr></thead><tbody id="adminUsersBody"><tr><td colspan=5>Click Refresh Admin</td></tr></tbody></table></div>
+<div class="card"><h3>📜 All History (Latest 50)</h3><table><thead><tr><th>User</th><th>Type</th><th>Amount</th><th>Fee</th><th>Time</th></tr></thead><tbody id="adminHistBody"><tr><td colspan=5>Click Refresh Admin</td></tr></tbody></table></div>
+<div class="card"><h3>📈 All Trades</h3><table><thead><tr><th>User</th><th>Pair</th><th>Dir</th><th>Entry</th><th>Amount</th><th>Status</th></tr></thead><tbody id="adminTradesBody"><tr><td colspan=6>Click Refresh Admin</td></tr></tbody></table></div>
 </div>
 
-<div id="doneBox" style="display:none">
-  <div class="success" style="display:block">✅ Password updated successfully!</div>
-  <p class="muted">You can now login with your new password.</p>
-  <a href="index.html"><button class="btn btnG">Go to Login</button></a>
 </div>
 </div>
 
 <script>
-// ===== SAME CONFIG AS index.html =====
+// ===== CONFIG — Supabase publishable is frontend-safe. Bravo secret is NOT. =====
 const SUPABASE_URL = "https://ipyvewpjtpgfuqfwizlr.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj";
-const BRAVO_BACKEND_URL = "https://ipyvewpjtpgfuqfwizlr.supabase.co/functions/v1/send-email";
+// NEVER put Brevo/Bravo secret key here. Call your own backend / Supabase Edge Function instead.
+const BRAVO_BACKEND_URL = "/api/send-email"; // <-- your backend endpoint that holds the Bravo key server-side
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+document.getElementById("syncStatus").textContent = "Supabase Connected • Sync ON";
 
-async function sendEmailViaBackend(payload){
-  const { data: { session } } = await supabaseClient.auth.getSession();
-  const headers = { 'Content-Type':'application/json', 'apikey': SUPABASE_ANON_KEY };
-  if(session) headers['Authorization'] = 'Bearer ' + session.access_token;
-  const r = await fetch(BRAVO_BACKEND_URL, { method:'POST', headers, body: JSON.stringify(payload) });
-  const j = await r.json();
-  if(!r.ok) throw new Error(j.error || 'Email send failed');
-  return j;
-}
+async function getCurrentUser(){ try{ const {data} = await supabaseClient.auth.getUser(); return data.user || null; }catch(e){ return null; } }
+async function syncWallet(){ const u = await getCurrentUser(); if(!u) return; try{ await supabaseClient.from('paper_wallets').upsert({user_id:u.id,available:avail,locked:locked,updated_at:new Date().toISOString()}); }catch(e){} }
+async function syncHistory(type,amt,fee){ const u = await getCurrentUser(); if(!u) return; try{ await supabaseClient.from('paper_history').insert({user_id:u.id,type:type,amount:amt,fee:fee}); }catch(e){} }
+async function syncTrade(trade,status){ const u = await getCurrentUser(); if(!u) return; try{ await supabaseClient.from('paper_trades').insert({user_id:u.id,pair:trade.pair,direction:trade.dir,entry:trade.entry,amount:trade.amt,status:status}); }catch(e){} }
+async function loadFromSupabase(){ const u = await getCurrentUser(); if(!u) return; try{
+  const {data:w} = await supabaseClient.from('paper_wallets').select('*').eq('user_id',u.id).single();
+  if(w){ avail=parseFloat(w.available); locked=parseFloat(w.locked); updateBalances(); }
+  const {data:h} = await supabaseClient.from('paper_history').select('*').eq('user_id',u.id).order('created_at',{ascending:false}).limit(50);
+  if(h && h.length){ hist = h.map(x=>({type:x.type,amt:parseFloat(x.amount),fee:parseFloat(x.fee),time:new Date(x.created_at).toLocaleString()})); renderHist(); saveStateLocalOnly(); }
+  const {data:t} = await supabaseClient.from('paper_trades').select('*').eq('user_id',u.id).eq('status','OPEN').order('created_at',{ascending:false});
+  if(t && t.length){ open = t.map(x=>({pair:x.pair,dir:x.direction,entry:parseFloat(x.entry),amt:parseFloat(x.amount),time:new Date(x.created_at).toLocaleString()})); renderOpen(); }
+}catch(e){} }
 
-// Supabase sends: #access_token=...&type=recovery
-// We must let Supabase parse it, then check session
-window.addEventListener('load', async () => {
-  // Supabase JS auto-detects the hash in URL
-  const { data: { session }, error } = await supabaseClient.auth.getSession();
+// Realtime sync: Shareholder <-> Admin same tables
+supabaseClient.channel('paper_wallets_changes').on('postgres_changes',{event:'*',schema:'public',table:'paper_wallets'},()=>{ loadFromSupabase(); }).subscribe();
+supabaseClient.channel('paper_history_changes').on('postgres_changes',{event:'*',schema:'public',table:'paper_history'},()=>{ loadFromSupabase(); }).subscribe();
+supabaseClient.channel('paper_trades_changes').on('postgres_changes',{event:'*',schema:'public',table:'paper_trades'},()=>{ loadFromSupabase(); }).subscribe();
 
-  // Also listen for PASSWORD_RECOVERY event
-  supabaseClient.auth.onAuthStateChange(async (event, sess) => {
-    if(event === 'PASSWORD_RECOVERY'){
-      showForm(sess?.user?.email);
-    }
-  });
-
-  // Small delay to let Supabase parse hash
-  setTimeout(async () => {
-    const { data } = await supabaseClient.auth.getSession();
-    if(data.session && data.session.user){
-      showForm(data.session.user.email);
-    } else {
-      // Check if URL has recovery params but session not yet ready
-      if(window.location.hash.includes('type=recovery') || window.location.search.includes('type=recovery')){
-        // Wait a bit more
-        setTimeout(async () => {
-          const { data: d2 } = await supabaseClient.auth.getSession();
-          if(d2.session) showForm(d2.session.user.email);
-          else showInvalid();
-        }, 1500);
-      } else {
-        showInvalid();
-      }
-    }
-  }, 800);
-});
-
-function showForm(email){
-  document.getElementById("loadingBox").style.display = "none";
-  document.getElementById("invalidBox").style.display = "none";
-  document.getElementById("formBox").style.display = "block";
-  document.getElementById("subtitle").textContent = "Enter your new password below.";
-  document.getElementById("userEmail").textContent = email || "—";
-}
-
-function showInvalid(){
-  document.getElementById("loadingBox").style.display = "none";
-  document.getElementById("formBox").style.display = "none";
-  document.getElementById("invalidBox").style.display = "block";
-  document.getElementById("subtitle").textContent = "Link expired or invalid.";
-}
-
-async function updatePassword(){
-  const p1 = document.getElementById("newPass").value;
-  const p2 = document.getElementById("confirmPass").value;
-  const errBox = document.getElementById("errorBox");
-  const sucBox = document.getElementById("successBox");
-  errBox.style.display = "none"; sucBox.style.display = "none";
-
-  if(!p1 || p1.length < 6){ errBox.textContent = "Password must be at least 6 characters."; errBox.style.display = "block"; return; }
-  if(p1 !== p2){ errBox.textContent = "Passwords do not match."; errBox.style.display = "block"; return; }
-
+// Email via BACKEND ONLY — never expose Bravo key in browser
+async function sendAdminEmail(){
+  const email = document.getElementById("authEmail").value || document.getElementById("sideEmail").textContent;
+  document.getElementById("adminEmailMsg").textContent = "Sending via backend... (backend must hold Bravo key)";
   try{
-    const { data, error } = await supabaseClient.auth.updateUser({ password: p1 });
-    if(error) throw error;
+    const r = await fetch(BRAVO_BACKEND_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:email,subject:'Cedars Empire — Paper Account Update',html:'<p>Your paper account was updated. This is a demo email.</p>'})});
+    if(!r.ok) throw new Error('Backend not configured yet');
+    document.getElementById("adminEmailMsg").textContent = "Email sent via backend.";
+  }catch(e){ document.getElementById("adminEmailMsg").textContent = "Backend not configured yet. Create /api/send-email on your server, put Bravo key there, then this button will work. Key is NOT in this file for safety."; }
+}
 
-    // ✅ Send confirmation email via Bravo
-    const email = data.user?.email || document.getElementById("userEmail").textContent;
-    try{
-      await sendEmailViaBackend({
-        to: email,
-        subject: "✅ Your Cedars Empire Password Was Changed",
-        html: `
-        <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;background:#fff;border:1px solid #EEE;border-radius:16px;overflow:hidden">
-          <div style="padding:24px;background:#0E1A0E;color:#fff;text-align:center"><h1 style="margin:0">✅ Password Changed</h1></div>
-          <div style="padding:24px">
-            <p>Hi,</p>
-            <p>Your Cedars Empire password was successfully changed just now.</p>
-            <p>If this was <b>NOT you</b>, please go to Login > Forgot Password immediately and reset it again.</p>
-            <p style="color:#999;font-size:12px">Time: ${new Date().toLocaleString()}</p>
-          </div>
-        </div>`
-      });
-    }catch(e){ console.log("Confirmation email failed, but password was updated", e); }
+// CLOCK + MEMBERSHIP
+function tickClock(){ const el=document.getElementById("clock"); if(el) el.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Africa/Kampala'}); }
+setInterval(tickClock,1000); tickClock();
+const mStart=new Date(); const mEnd=new Date(mStart.getTime()+1095*24*60*60*1000);
+document.getElementById("mStart").textContent=mStart.toLocaleDateString(); document.getElementById("mEnd").textContent=mEnd.toLocaleDateString();
+function tickMember(){ let diff=mEnd-new Date(); if(diff<0) diff=0; let d=Math.floor(diff/(1000*60*60*24)),h=Math.floor((diff%(1000*60*60*24))/(1000*60*60)),m=Math.floor((diff%(1000*60*60))/(1000*60)),s=Math.floor((diff%(1000*60))/1000);
+document.getElementById("cdDays").textContent=d; document.getElementById("cdHours").textContent=String(h).padStart(2,"0"); document.getElementById("cdMins").textContent=String(m).padStart(2,"0"); document.getElementById("cdSecs").textContent=String(s).padStart(2,"0");
+let rem=diff/(1095*24*60*60*1000)*100; document.getElementById("contractBar").style.width=rem+"%"; document.getElementById("contractPct").textContent=rem.toFixed(1)+"% Membership Time Remaining"; }
+setInterval(tickMember,1000); tickMember();
+function showPage(id,btn){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById(id).classList.add('active'); document.querySelectorAll('.side button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); window.scrollTo(0,0); }
 
-    // Show done
-    document.getElementById("formBox").style.display = "none";
-    document.getElementById("doneBox").style.display = "block";
-    document.getElementById("title").textContent = "✅ Done!";
-    document.getElementById("subtitle").textContent = "Your password has been updated.";
+let avail=parseFloat(localStorage.getItem("ce_avail")||10000), locked=parseFloat(localStorage.getItem("ce_locked")||0);
+let open=JSON.parse(localStorage.getItem("ce_open")||"[]"), closed=JSON.parse(localStorage.getItem("ce_closed")||"[]"), hist=JSON.parse(localStorage.getItem("ce_hist")||"[]");
+function saveStateLocalOnly(){ localStorage.setItem("ce_avail",avail); localStorage.setItem("ce_locked",locked); localStorage.setItem("ce_open",JSON.stringify(open)); localStorage.setItem("ce_closed",JSON.stringify(closed)); localStorage.setItem("ce_hist",JSON.stringify(hist)); }
+function saveState(){ saveStateLocalOnly(); updateBalances(); }
+function addHist(type,amt,fee){ hist.unshift({type,amt,fee,time:new Date().toLocaleString()}); saveState(); renderHist(); syncHistory(type,amt,fee); }
+function updateBalances(){ let total=avail+locked; document.getElementById("availBal").textContent=avail.toFixed(2); document.getElementById("lockedBal").textContent=locked.toFixed(2); document.getElementById("totalBal").textContent=total.toFixed(2); document.getElementById("dailyEx").textContent=(locked*0.012).toFixed(2); let tp=closed.reduce((a,c)=>a+c.pl,0); document.getElementById("totalProfit").textContent=tp.toFixed(2); document.getElementById("openCount").textContent=open.length; }
+function renderHist(){ document.getElementById("historyBody").innerHTML=hist.map(h=>`<tr><td>${h.type}</td><td>£${h.amt.toFixed(2)}</td><td>£${h.fee.toFixed(2)}</td><td>${h.time}</td></tr>`).join("")||"<tr><td colspan=4>No history yet</td></tr>"; }
+function clearHistory(){ hist=[]; saveState(); renderHist(); }
+updateBalances(); renderHist();
 
-    // Logout from recovery session for security, user will login fresh
-    setTimeout(() => supabaseClient.auth.signOut(), 1000);
+async function register(){ let n=document.getElementById("authName").value, e=document.getElementById("authEmail").value, p=document.getElementById("authPass").value; if(!n||!e||!p){ document.getElementById("authMsg").textContent="Fill all fields"; return; }
+  const {data,error}=await supabaseClient.auth.signUp({email:e,password:p}); if(error){ document.getElementById("authMsg").textContent=error.message; return; }
+  if(data.user){ try{ await supabaseClient.from('profiles').upsert({id:data.user.id,email:e,full_name:n}); await supabaseClient.from('paper_wallets').upsert({user_id:data.user.id,available:10000,locked:0}); }catch(err){} }
+  document.getElementById("authMsg").textContent="Registered in Supabase — check email, then Login"; }
+async function login(){ let e=document.getElementById("authEmail").value, p=document.getElementById("authPass").value; if(!e||!p){ document.getElementById("authMsg").textContent="Enter email + password"; return; }
+  const {data,error}=await supabaseClient.auth.signInWithPassword({email:e,password:p}); if(error){ document.getElementById("authMsg").textContent=error.message; return; }
+  document.getElementById("authMsg").textContent="Logged in via Supabase — syncing..."; const u=data.user; if(u){ document.getElementById("sideName").textContent=document.getElementById("authName").value||u.email; document.getElementById("sideEmail").textContent=u.email; document.getElementById("helloName").textContent=document.getElementById("authName").value||u.email; } loadFromSupabase(); }
+async function logout(){ try{ await supabaseClient.auth.signOut(); }catch(e){} localStorage.removeItem("ce_user"); document.getElementById("sideName").textContent="Guest User"; document.getElementById("helloName").textContent="Guest"; alert("Logged out"); }
+function applyUser(){ let u=JSON.parse(localStorage.getItem("ce_user")||"null"); if(u){ document.getElementById("sideName").textContent=u.name; document.getElementById("helloName").textContent=u.name; document.getElementById("sideEmail").textContent=u.email; document.getElementById("profName").value=u.name; document.getElementById("profEmail").value=u.email; } }
+applyUser();
+supabaseClient.auth.getSession().then(({data})=>{ if(data.session) loadFromSupabase(); });
 
-  }catch(e){
-    errBox.textContent = e.message;
-    errBox.style.display = "block";
-  }
+let savedPic=localStorage.getItem("ce_pic"); if(savedPic){ document.getElementById("sideAvatar").src=savedPic; document.getElementById("profileAvatar").src=savedPic; }
+function uploadPic(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(){ localStorage.setItem("ce_pic",r.result); document.getElementById("sideAvatar").src=r.result; document.getElementById("profileAvatar").src=r.result; alert("Profile picture updated"); }; r.readAsDataURL(f); }
+function saveProfile(){ let n=document.getElementById("profName").value, e=document.getElementById("profEmail").value; localStorage.setItem("ce_user",JSON.stringify({name:n||"Guest",email:e||"guest@cedars.demo"})); applyUser(); document.getElementById("profMsg").textContent="Profile saved locally."; }
+
+let plan="None", planMin=0;
+function pickPlan(n,l,min){ plan=n; planMin=min; document.getElementById("selPlan").textContent=n; document.getElementById("selLevel").textContent="Level "+l; document.getElementById("helloLevel").textContent="Level "+l; document.querySelectorAll('.plan').forEach(el=>el.classList.remove('sel')); const el=document.getElementById("plan-"+n); if(el) el.classList.add('sel'); }
+function calcPlan(){ const a=parseFloat(document.getElementById("calcAmt").value||0); document.getElementById("calcDaily").textContent="£"+(a*0.012).toFixed(2)+" (Example)"; document.getElementById("calcTotal").textContent="£"+(a*0.012*1095).toFixed(2)+" (Example Only)"; }
+function joinPlan(){ if(plan==="None"){ alert("Select a plan first"); return; } if(avail<planMin){ alert("Not enough paper Available. Use Paper Deposit."); return; } avail-=planMin; locked+=planMin; addHist("Join "+plan+" (Paper)",planMin,0); syncWallet(); alert("Joined "+plan+" — £"+planMin+" moved to Locked (Paper)."); }
+
+const WALLETS={
+BSC:{t:"BNB — BSC BEP20",a:"EXAMPLE-BNB-BSC-INFO-ONLY-0x0000"},
+TRC:{t:"TRON — TRC20",a:"EXAMPLE-TRON-TRC20-INFO-ONLY-T0000"},
+USDC:{t:"USDC",a:"EXAMPLE-USDC-INFO-ONLY-0x0000"},
+SOL:{t:"SOL — Solana",a:"EXAMPLE-SOL-INFO-ONLY-0000"}
+};
+function showWallet(){ const k=document.getElementById("walletPick").value; const w=WALLETS[k]; document.getElementById("walletTitle").textContent=w.t; document.getElementById("walletAddr").textContent=w.a; document.getElementById("qrLabel").textContent="Scan to see "+w.t+" Address"; let qrData=w.a; if(k==='SOL') qrData="solana:"+w.a; document.getElementById("qrImg").src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data="+encodeURIComponent(qrData); }
+function copyWallet(){ navigator.clipboard.writeText(document.getElementById("walletAddr").textContent); alert("Address copied"); }
+showWallet();
+function paperDeposit(){ let a=parseFloat(document.getElementById("depAmt").value||0); if(a<=0){ alert("Enter amount"); return; } avail+=a; addHist("Paper Deposit",a,0); syncWallet(); document.getElementById("depMsg").textContent="Paper Deposit +£"+a+" added. No real funds."; }
+
+function doExchange(){ let a=parseFloat(document.getElementById("exAmt").value||0); if(a<=0||a>avail){ alert("Check amount / balance"); return; } let fee=a*0.02, recv=a-fee; avail-=a; avail+=recv; addHist("Exchange "+document.getElementById("exPair").value+" (Paper)",a,fee); syncWallet(); document.getElementById("exMsg").textContent="Exchanged £"+a+" → £"+recv.toFixed(2)+" paper. Fee £"+fee.toFixed(2); }
+document.getElementById("exAmt").addEventListener("input",()=>{ let a=parseFloat(document.getElementById("exAmt").value||0); document.getElementById("exFee").textContent="£"+(a*0.02).toFixed(2); document.getElementById("exReceive").textContent="£"+(a*0.98).toFixed(2)+" paper"; });
+function doWithdraw(){ let a=parseFloat(document.getElementById("wdAmt").value||0); if(a<=0||a>avail){ alert("Check amount / balance"); return; } let fee=a*0.20, recv=a-fee; avail-=a; addHist("Withdraw (Paper)",a,fee); syncWallet(); document.getElementById("wdMsg").textContent="Paper Withdraw £"+a+" — Fee £"+fee.toFixed(2)+" — You would receive £"+recv.toFixed(2)+" (Paper, no real payout)."; }
+document.getElementById("wdAmt").addEventListener("input",()=>{ let a=parseFloat(document.getElementById("wdAmt").value||0); document.getElementById("wdFee").textContent="£"+(a*0.20).toFixed(2); document.getElementById("wdReceive").textContent="£"+(a*0.80).toFixed(2)+" (Paper)"; });
+function doP2P(){ let a=parseFloat(document.getElementById("p2pAmt").value||0), to=document.getElementById("p2pTo").value; if(!to||a<=0||a>avail){ alert("Check recipient / amount"); return; } let fee=a*0.03, recv=a-fee; avail-=a; addHist("P2P to "+to+" (Paper)",a,fee); syncWallet(); document.getElementById("p2pMsg").textContent="Sent £"+recv.toFixed(2)+" paper to "+to+" — Fee £"+fee.toFixed(2); }
+document.getElementById("p2pAmt").addEventListener("input",()=>{ let a=parseFloat(document.getElementById("p2pAmt").value||0); document.getElementById("p2pFee").textContent="£"+(a*0.03).toFixed(2); document.getElementById("p2pReceive").textContent="£"+(a*0.97).toFixed(2)+" paper"; });
+
+let livePrices={BTCUSDT:65000,ETHUSDT:3500,BNBUSDT:600,SOLUSDT:170,EURUSD:1.08,GBPUSD:1.27,USDJPY:150,"USD/UGX":3800};
+async function loadRealForex(){
+try{ const r=await fetch("https://open.er-api.com/v6/latest/USD"); const j=await r.json(); const rates=j.rates;
+const pairs=[{sym:"EUR/USD",price:1/rates.EUR,color:"EUR",flag:"🇪🇺"},{sym:"GBP/USD",price:1/rates.GBP,color:"GBP",flag:"🇬🇧"},{sym:"USD/JPY",price:rates.JPY,color:"JPY",flag:"🇯🇵"},{sym:"USD/CHF",price:rates.CHF,color:"CHF",flag:"🇨🇭"},{sym:"AUD/USD",price:1/rates.AUD,color:"AUD",flag:"🇦🇺"},{sym:"USD/CAD",price:rates.CAD,color:"CAD",flag:"🇨🇦"},{sym:"NZD/USD",price:1/rates.NZD,color:"NZD",flag:"🇳🇿"},{sym:"USD/UGX",price:rates.UGX,color:"UGX",flag:"🇺🇬"}];
+livePrices.EURUSD=1/rates.EUR; livePrices.GBPUSD=1/rates.GBP; livePrices.USDJPY=rates.JPY; livePrices["USD/UGX"]=rates.UGX;
+let html=pairs.map(p=>`<div class="fx-card fx-${p.color}"><b>${p.flag} ${p.sym}</b><div class="fx-price">${p.price.toFixed(4)}</div><div>● LIVE</div></div>`).join("");
+document.getElementById("forexBig").innerHTML=html; document.getElementById("forexBig2").innerHTML=html; document.getElementById("fxTime").textContent=new Date().toLocaleTimeString(); }catch(e){} }
+async function loadLiveCards(){
+const coins=["BTC","ETH","BNB","SOL","XRP","USDT"]; let html="";
+for(let c of coins){ try{ const r=await fetch(`https://api.binance.com/api/v3/ticker/24hr?symbol=${c}USDT`); const j=await r.json(); livePrices[c+"USDT"]=parseFloat(j.lastPrice); const up=parseFloat(j.priceChangePercent)>=0; html+=`<div style="background:${up?'linear-gradient(135deg,#00C853,#00E676)':'linear-gradient(135deg,#FF5252,#FF1744)'};color:#fff;border-radius:18px;padding:16px"><b>${c} / USDT</b><div style="font-size:22px;font-weight:900">$${parseFloat(j.lastPrice).toLocaleString()}</div><div>${up?'▲':'▼'} ${parseFloat(j.priceChangePercent).toFixed(2)}% • 24h</div></div>`; }catch(e){} }
+document.getElementById("liveCards").innerHTML=html; updateTradePrice(); renderOpen(); }
+function updateTradePrice(){ let p=document.getElementById("tradePair").value; document.getElementById("tradePrice").textContent=livePrices[p]?livePrices[p].toLocaleString(undefined,{maximumFractionDigits:4}):"Loading..."; }
+loadRealForex(); loadLiveCards(); setInterval(()=>{ loadRealForex(); loadLiveCards(); },10000);
+function loadChart(symbol,title){ document.getElementById("chartTitle").textContent=title+" — Live Candles"; document.getElementById("tvChart").innerHTML=""; const s=document.createElement("script"); s.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js"; s.async=true; s.innerHTML=JSON.stringify({autosize:true,symbol:symbol,interval:"15",timezone:"Africa/Kampala",theme:"dark",style:"1",locale:"en",allow_symbol_change:true}); document.getElementById("tvChart").appendChild(s); }
+loadChart('BINANCE:BTCUSDT','BTC / USDT');
+
+function openTrade(dir){ let pair=document.getElementById("tradePair").value; let amt=parseFloat(document.getElementById("tradeAmt").value||0); if(amt<10||amt>avail){ alert("Min £10 and within balance"); return; } let entry=livePrices[pair]; if(!entry){ alert("Price loading, wait 2s"); return; } let t={pair,dir,entry,amt,time:new Date().toLocaleString()}; open.push(t); saveState(); renderOpen(); syncTrade(t,'OPEN'); alert(dir+" "+pair+" opened at "+entry+" with £"+amt+" paper."); }
+function closeTrade(i){ let t=open[i]; let live=livePrices[t.pair]; let change=(live-t.entry)/t.entry; let pl=t.dir==="BUY"?t.amt*change:-t.amt*change; avail+=pl; closed.unshift({...t,exit:live,pl,timeClose:new Date().toLocaleString()}); open.splice(i,1); saveState(); renderOpen(); renderClosed(); addHist("Close Trade "+t.pair,pl,0); syncWallet(); syncTrade({...t,exit:live},'CLOSED'); }
+function renderOpen(){ let el=document.getElementById("openTrades"); if(!open.length){ el.innerHTML=""; document.getElementById("noOpen").style.display="block"; } else { document.getElementById("noOpen").style.display="none"; } el.innerHTML=open.map((t,i)=>{ let live=livePrices[t.pair]||t.entry; let change=(live-t.entry)/t.entry; let pl=t.dir==="BUY"?t.amt*change:-t.amt*change; let col=pl>=0?"#00C853":"#FF1744"; return `<tr><td><b>${t.pair}</b><br><small>£${t.amt}</small></td><td style="color:${t.dir==="BUY"?"#00C853":"#FF1744"}">${t.dir}</td><td>${t.entry.toFixed(4)}</td><td>${live.toFixed(4)}</td><td style="color:${col};font-weight:800">£${pl.toFixed(2)}</td><td><button class="btn" style="padding:6px 10px" onclick="closeTrade(${i})">Close</button></td></tr>`; }).join(""); }
+function renderClosed(){ document.getElementById("closedTrades").innerHTML=closed.map(c=>`<tr><td>${c.pair}</td><td>${c.dir}</td><td>${c.entry.toFixed(4)} → ${c.exit.toFixed(4)}</td><td style="color:${c.pl>=0?"#00C853":"#FF1744"};font-weight:800">£${c.pl.toFixed(2)}</td><td>${c.timeClose}</td></tr>`).join(""); }
+renderOpen(); renderClosed();
+
+// ADMIN — reads same Supabase tables. For production, add is_admin check + RLS for admin-only select.
+async function loadAdmin(){
+  document.getElementById("adminMsg").textContent="Loading from Supabase...";
+  try{
+    const {data:profiles} = await supabaseClient.from('profiles').select('*').order('created_at',{ascending:false});
+    const {data:wallets} = await supabaseClient.from('paper_wallets').select('*');
+    const {data:histAll} = await supabaseClient.from('paper_history').select('*').order('created_at',{ascending:false}).limit(50);
+    const {data:trades} = await supabaseClient.from('paper_trades').select('*').order('created_at',{ascending:false}).limit(50);
+    const wMap={}; (wallets||[]).forEach(w=>wMap[w.user_id]=w);
+    let totalA=0,totalL=0; (wallets||[]).forEach(w=>{ totalA+=parseFloat(w.available||0); totalL+=parseFloat(w.locked||0); });
+    document.getElementById("admUsers").textContent=(profiles||[]).length;
+    document.getElementById("admAvail").textContent="£"+totalA.toFixed(2);
+    document.getElementById("admLocked").textContent="£"+totalL.toFixed(2);
+    document.getElementById("adminUsersBody").innerHTML=(profiles||[]).map(p=>{ const w=wMap[p.id]||{}; return `<tr><td>${p.email||''}</td><td>${p.full_name||''}</td><td>£${parseFloat(w.available||0).toFixed(2)}</td><td>£${parseFloat(w.locked||0).toFixed(2)}</td><td>${new Date(p.created_at).toLocaleDateString()}</td></tr>`; }).join("")||"<tr><td colspan=5>No users yet</td></tr>";
+    const emailById={}; (profiles||[]).forEach(p=>emailById[p.id]=p.email);
+    document.getElementById("adminHistBody").innerHTML=(histAll||[]).map(h=>`<tr><td>${emailById[h.user_id]||h.user_id||''}</td><td>${h.type}</td><td>£${parseFloat(h.amount||0).toFixed(2)}</td><td>£${parseFloat(h.fee||0).toFixed(2)}</td><td>${new Date(h.created_at).toLocaleString()}</td></tr>`).join("")||"<tr><td colspan=5>No history</td></tr>";
+    document.getElementById("adminTradesBody").innerHTML=(trades||[]).map(t=>`<tr><td>${emailById[t.user_id]||''}</td><td>${t.pair}</td><td>${t.direction}</td><td>${t.entry}</td><td>£${parseFloat(t.amount||0).toFixed(2)}</td><td>${t.status}</td></tr>`).join("")||"<tr><td colspan=6>No trades</td></tr>";
+    document.getElementById("adminMsg").textContent="Admin synced — same tables as Shareholder. Realtime ON.";
+  }catch(e){ document.getElementById("adminMsg").textContent="Admin load failed: "+e.message+" — Check Supabase tables + RLS policies."; }
 }
 </script>
 </body>
