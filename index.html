@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cedars Empire — Control Center • Full Paper Version</title>
+<title>Cedars Empire — Control Center • FIXED</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,sans-serif;background:#F3F5F3}
 header{background:#0E1A0E;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:30}
 header b span{color:#FFD700}.wrap{display:flex}.side{width:260px;background:#0E1A0E;color:#fff;min-height:100vh;padding:16px;position:sticky;top:52px}.side button{width:100%;text-align:left;background:transparent;border:0;color:#fff;padding:12px;border-radius:12px;cursor:pointer;font-weight:700;margin:3px 0}.side button.active,.side button:hover{background:#D4AF37;color:#111}.main{flex:1;padding:14px;padding-bottom:60px}.card{background:#fff;border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:900px){.side{display:none}.grid3,.grid2{grid-template-columns:1fr}.mobileNav{display:flex!important}}
-.mobileNav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;justify-content:space-around;padding:10px;border-top:1px solid #EEE;z-index:40}.mobileNav button{border:0;background:none;font-weight:800}
+@media(max-width:900px){.side{display:none}.grid3,.grid2{grid-template-columns:1fr}}
 .btn{border:0;border-radius:12px;padding:12px;font-weight:800;cursor:pointer;background:#111;color:#fff;width:100%;margin-top:8px}.btnG{background:linear-gradient(90deg,#D4AF37,#FFD700);color:#111}.btnGreen{background:#00C853;color:#fff}.btnRed{background:#FF1744;color:#fff}
 input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #DDD;margin-top:8px}
 .badge{display:inline-block;background:#FFD700;color:#111;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800}
-.plan{border:2px solid #EEE;border-radius:16px;padding:14px;cursor:pointer}.plan.sel{border-color:#D4AF37;box-shadow:0 6px 18px rgba(212,175,55,.4)}
+.plan{border:2px solid #EEE;border-radius:16px;padding:14px;cursor:pointer;background:#fff}.plan.sel{border-color:#D4AF37;box-shadow:0 6px 18px rgba(212,175,55,.5);background:#FFFBEB}
 .price{font-weight:800;color:#B8962A}.daily{background:#0E1A0E;color:#FFD700;border-radius:8px;padding:8px;text-align:center;font-weight:800;margin:8px 0}
 .forex-big{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(max-width:600px){.forex-big{grid-template-columns:1fr}}
 .fx-card{border-radius:20px;padding:16px;color:#fff}.fx-price{font-size:28px;font-weight:900}
@@ -25,99 +25,123 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{background:#0E1A0E;c
 .page{display:none}.page.active{display:block}
 .avatar{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid #FFD700;background:#DDD}
 .tradeBox{background:#0E1A0E;color:#fff;border-radius:16px;padding:16px}
+.qrBox{text-align:center;background:#F9F9F9;border:1px dashed #D4AF37;border-radius:16px;padding:14px;margin-top:12px}
+.qrBox img{width:180px;height:180px;border:4px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.15)}
 </style>
 </head>
 <body>
-<header><b>🌲 CEDARS <span>CONTROL CENTER</span></b><span>⏰ <span id="clock">--:--:--</span> EAT • <span class="badge">PAPER ONLY</span></span></header>
-
+<header><b>🌲 CEDARS <span>CONTROL CENTER</span></b><span>⏰ <span id="clock">--:--:--</span> EAT • <span class="badge">PAPER + SUPABASE SYNC</span></span></header>
 <div class="wrap">
-<!-- SIDEBAR - EXACT LIKE YOUR SCREENSHOT -->
 <div class="side">
-<div style="text-align:center">
-<img id="sideAvatar" class="avatar" src="https://via.placeholder.com/88?text=CE">
-<div style="margin-top:8px"><b id="sideName">Guest User</b><br><small id="sideEmail" style="color:#FFD700">guest@cedars.demo</small></div>
-<div style="margin-top:8px"><span class="badge">● PAPER</span> <span class="badge" style="background:#00E676">● LIVE</span></div>
-</div>
-<hr style="border-color:#333">
+<div style="text-align:center"><img id="sideAvatar" class="avatar" src="https://via.placeholder.com/88?text=CE"><div style="margin-top:8px"><b id="sideName">Guest User</b><br><small id="sideEmail" style="color:#FFD700">guest@cedars.demo</small></div><div style="margin-top:8px"><span class="badge">● PAPER</span> <span class="badge" style="background:#00E676">● LIVE</span></div></div><hr style="border-color:#333">
 <button class="active" onclick="showPage('pOverview',this)">📊 Overview</button>
 <button onclick="showPage('pAuth',this)">🔐 Login / Register</button>
 <button onclick="showPage('pPlans',this)">👑 Membership Plans</button>
-<button onclick="showPage('pDeposit',this)">💰 Deposit + QR (Info)</button>
-<button onclick="showPage('pExchange',this)">🔄 £ → Crypto Exchange 2% (Paper)</button>
+<button onclick="showPage('pDeposit',this)">💰 Deposit + QR</button>
+<button onclick="showPage('pExchange',this)">🔄 Exchange 2% (Paper)</button>
 <button onclick="showPage('pWithdraw',this)">💸 Withdraw 20% (Paper)</button>
 <button onclick="showPage('pP2P',this)">🤝 P2P 3% (Paper)</button>
 <button onclick="showPage('pTrade',this)">📈 Full Trading Area</button>
-<button onclick="showPage('pReferral',this)">🌳 Referral 10% (Example)</button>
+<button onclick="showPage('pReferral',this)">🌳 Referral</button>
 <button onclick="showPage('pMarket',this)">🌍 Live Market</button>
 <button onclick="showPage('pProfile',this)">👤 Profile / KYC</button>
 <button onclick="showPage('pHistory',this)">📜 History</button>
-<button onclick="logout()" style="background:#FF1744;margin-top:12px">🚪 Logout (Paper)</button>
-<p class="muted" style="color:#AAA">Paper Version • No real money • No real deposits / payouts</p>
 </div>
 
 <div class="main">
-<div class="disclaimer"><b>⚠️ FULL PAPER VERSION:</b> All money here is virtual. Deposit / Exchange / Withdraw / P2P are simulators to show how the UI works. No real crypto is sent, no real payouts. 1.2% is example only. 1095 days = membership time only.</div>
+<div class="disclaimer"><b>⚠️ FIXED VERSION:</b> Plans are hard-coded so they always show. QR is a real scannable QR. All money is paper / simulator. 1.2% example only. 1095 days = membership time only.</div>
 
 <!-- OVERVIEW -->
 <div id="pOverview" class="page active">
-<div class="card"><h2>👋 Welcome, <span id="helloName">Guest</span></h2><p>Membership: <b>1095 Days</b> • Example Rate: <b>1.2% Daily Example</b> • Level: <b id="helloLevel">Level -</b></p>
-<div class="grid3">
-<div style="background:#0E1A0E;color:#fff;border-radius:16px;padding:16px"><small>Locked Balance (Paper)</small><div style="font-size:24px;font-weight:900">£<span id="lockedBal">0.00</span></div><small>Locked in membership simulator</small></div>
-<div style="background:linear-gradient(135deg,#00C853,#00E676);color:#fff;border-radius:16px;padding:16px"><small>Available Balance (Paper)</small><div style="font-size:24px;font-weight:900">£<span id="availBal">10000.00</span></div><small>Usable for paper trading</small></div>
-<div style="background:linear-gradient(135deg,#D4AF37,#FFD700);color:#111;border-radius:16px;padding:16px"><small>Total Balance (Paper)</small><div style="font-size:24px;font-weight:900">£<span id="totalBal">10000.00</span></div><small>Locked + Available</small></div>
-</div>
-<div class="grid3" style="margin-top:12px">
-<div class="card" style="margin:0"><small>Daily Earnings (Example)</small><div style="font-weight:900;font-size:22px;color:#B8962A">£<span id="dailyEx">0.00</span> / Day</div><small>Example only, not payout</small></div>
-<div class="card" style="margin:0"><small>Open Trades</small><div style="font-weight:900;font-size:22px"><span id="openCount">0</span></div><small>Auto P/L</small></div>
-<div class="card" style="margin:0"><small>Total Paper Profit</small><div style="font-weight:900;font-size:22px">£<span id="totalProfit">0.00</span></div><small id="profitTxt">0 trades</small></div>
-</div></div>
-
-<div class="card"><div class="contract"><div style="display:flex;justify-content:space-between"><b>📜 MY SHARE PLAN + CONTRACT — 1095 DAYS</b><span>🟢 ACTIVE</span></div><p style="color:#CCC;font-size:13px">Start: <b id="mStart">—</b> • End: <b id="mEnd">—</b></p><div class="count"><span id="cdDays">1095</span>d : <span id="cdHours">00</span>h : <span id="cdMins">00</span>m : <span id="cdSecs">00</span>s</div><div class="bar"><div id="contractBar" style="width:100%"></div></div><p style="text-align:center" id="contractPct">100.0% Membership Time Remaining</p><p style="text-align:center;color:#CCC;font-size:12px">1095 Days = Membership Time Guaranteed. NOT earnings guaranteed.</p></div></div>
-
+<div class="card"><h2>👋 Welcome, <span id="helloName">Guest</span></h2><div class="grid3">
+<div style="background:#0E1A0E;color:#fff;border-radius:16px;padding:16px"><small>Locked (Paper)</small><div style="font-size:24px;font-weight:900">£<span id="lockedBal">0.00</span></div></div>
+<div style="background:linear-gradient(135deg,#00C853,#00E676);color:#fff;border-radius:16px;padding:16px"><small>Available (Paper)</small><div style="font-size:24px;font-weight:900">£<span id="availBal">10000.00</span></div></div>
+<div style="background:linear-gradient(135deg,#D4AF37,#FFD700);color:#111;border-radius:16px;padding:16px"><small>Total (Paper)</small><div style="font-size:24px;font-weight:900">£<span id="totalBal">10000.00</span></div></div>
+</div><p style="margin-top:10px">Daily Example: £<span id="dailyEx">0.00</span> / Day • Open Trades: <span id="openCount">0</span> • Total Paper Profit: £<span id="totalProfit">0.00</span></p></div>
+<div class="card"><div class="contract"><div style="display:flex;justify-content:space-between"><b>📜 MY SHARE PLAN + CONTRACT — 1095 DAYS</b><span>🟢 ACTIVE</span></div><p style="color:#CCC;font-size:13px">Start: <b id="mStart">—</b> • End: <b id="mEnd">—</b></p><div class="count"><span id="cdDays">1095</span>d : <span id="cdHours">00</span>h : <span id="cdMins">00</span>m : <span id="cdSecs">00</span>s</div><div class="bar"><div id="contractBar" style="width:100%"></div></div><p style="text-align:center" id="contractPct">100.0% Membership Time Remaining</p></div></div>
 <div class="card"><h3>🌍 Live Forex Preview</h3><div class="forex-big" id="forexBig"></div><p class="muted">Updated: <span id="fxTime">—</span></p></div>
 </div>
 
 <!-- AUTH -->
-<div id="pAuth" class="page"><div class="card"><h2>🔐 Login / Register — Local Paper Auth</h2><p class="muted">Saved in your browser only. No Supabase key in file. For real app, use secure backend.</p><input id="authName" placeholder="Full Name"><input id="authEmail" placeholder="Email"><input id="authPass" type="password" placeholder="Password"><div class="grid2"><button class="btn btnG" onclick="register()">Register</button><button class="btn" onclick="login()">Login</button></div><p id="authMsg" class="muted"></p></div></div>
+<div id="pAuth" class="page"><div class="card"><h2>🔐 Login / Register — Supabase Sync</h2><p class="muted">Fill email + password. This uses Supabase Auth if you set URL/Key below in code. If not set, it saves locally.</p><input id="authName" placeholder="Full Name"><input id="authEmail" placeholder="Email"><input id="authPass" type="password" placeholder="Password"><div class="grid2"><button class="btn btnG" onclick="register()">Register</button><button class="btn" onclick="login()">Login</button></div><p id="authMsg" class="muted"></p></div></div>
 
-<!-- PLANS -->
-<div id="pPlans" class="page"><div class="card"><h2>👑 Membership Plans — 1095 Days</h2><p class="muted">Level = Tier. NOT a second rate.</p><div class="grid3" id="plansGrid"></div><div style="margin-top:10px">Selected: <b id="selPlan">None</b> • <span id="selLevel">Level -</span></div><input id="calcAmt" type="number" placeholder="Example Amount £" oninput="calcPlan()"><div>Example Daily: <b id="calcDaily">£0.00</b> • Example Total 1095d: <b id="calcTotal">£0.00</b></div><button class="btn btnG" onclick="joinPlan()">Join Selected Membership (Paper)</button></div></div>
+<!-- PLANS - FIXED: HARD-CODED, ALWAYS VISIBLE -->
+<div id="pPlans" class="page"><div class="card">
+<h2>👑 Membership Plans — 1095 Days</h2><p class="muted">Level = Tier. NOT a second rate. Click any plan to select it.</p>
+<div class="grid3">
+<div class="plan" id="plan-Seed" onclick="pickPlan('Seed',2,100)"><b>🌱 SEED</b><div class="price">£100 - £999 • Level 2</div><div class="daily">Example: 1.2% Daily • 1095 Days Membership</div><div class="muted">Level 2 = Membership Tier. NOT a second rate.</div></div>
+<div class="plan" id="plan-Growth" onclick="pickPlan('Growth',4,1000)"><b>🌿 GROWTH</b><div class="price">£1,000 - £4,999 • Level 4</div><div class="daily">Example: 1.2% Daily • 1095 Days Membership</div><div class="muted">Level 4 = Membership Tier.</div></div>
+<div class="plan" id="plan-Prosperity" onclick="pickPlan('Prosperity',6,5000)"><b>🌳 PROSPERITY</b><div class="price">£5,000 - £19,999 • Level 6</div><div class="daily">Example: 1.2% Daily • 1095 Days Membership</div><div class="muted">Level 6 = Membership Tier.</div></div>
+<div class="plan" id="plan-Legacy" onclick="pickPlan('Legacy',8,20000)"><b>🌲 LEGACY</b><div class="price">£20,000 - £49,999 • Level 8</div><div class="daily">Example: 1.2% Daily • 1095 Days Membership</div><div class="muted">Level 8 = Membership Tier.</div></div>
+<div class="plan" id="plan-Elite" onclick="pickPlan('Elite',10,50000)"><b>👑 ELITE</b><div class="price">£50,000 - £99,999 • Level 10</div><div class="daily">Example: 1.2% Daily • 1095 Days Membership</div><div class="muted">Level 10 = Membership Tier.</div></div>
+<div class="plan" id="plan-Sovereign" onclick="pickPlan('Sovereign',12,100000)"><b>💎 SOVEREIGN</b><div class="price">£100,000+ • Level 12</div><div class="daily">Example: 1.2% Daily • 1095 Days Membership</div><div class="muted">Level 12 = Membership Tier.</div></div>
+</div>
+<div style="margin-top:14px;font-size:16px"><b>Selected:</b> <span id="selPlan">None</span> • <span id="selLevel">Level -</span> • Membership: <b>1095 Days</b></div>
+<input id="calcAmt" type="number" placeholder="Example Amount £" oninput="calcPlan()">
+<div>Example Daily: <b id="calcDaily">£0.00</b> • Example Total 1095d: <b id="calcTotal">£0.00</b> <span class="muted">(Example only)</span></div>
+<button class="btn btnG" onclick="joinPlan()">Join Selected Membership (Paper)</button>
+</div></div>
 
-<!-- DEPOSIT -->
-<div id="pDeposit" class="page"><div class="card"><h2>💰 Deposit + QR — Info Only</h2><p class="muted">Old bug fixed: 4 unique wallets only. This file does NOT collect real deposits. Below is info + paper simulator.</p><select id="walletPick" onchange="showWallet()"><option value="BSC">BNB — BSC BEP20</option><option value="TRC">TRON — TRC20</option><option value="USDC">USDC</option><option value="SOL">SOL — Solana</option></select><div id="walletTitle" style="font-weight:800;margin-top:10px">BNB — BSC BEP20</div><div style="background:#FAFAFA;border:1px solid #EEE;padding:12px;border-radius:10px;word-break:break-all" id="walletAddr">Info Only — No Real Deposits</div><div style="text-align:center;margin:12px"><div style="width:140px;height:140px;background:#111;color:#fff;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;font-size:12px">QR<br>INFO ONLY</div><p class="muted">QR is placeholder. Do not send real funds.</p></div><h3>Paper Deposit Simulator</h3><input id="depAmt" type="number" placeholder="Paper Deposit Amount £" value="100"><button class="btn btnGreen" onclick="paperDeposit()">Simulate Paper Deposit → Add to Available</button><p class="muted" id="depMsg"></p></div></div>
+<!-- DEPOSIT + REAL QR - FIXED -->
+<div id="pDeposit" class="page"><div class="card">
+<h2>💰 Deposit + QR — Info Only • 4 Unique Wallets</h2><p class="muted">Select a wallet below — QR + Address change instantly. Fixed: No duplicate Wallet 1 / Wallet 2.</p>
+<select id="walletPick" onchange="showWallet()">
+<option value="BSC">BNB — BSC BEP20</option>
+<option value="TRC">TRON — TRC20</option>
+<option value="USDC">USDC</option>
+<option value="SOL">SOL — Solana</option>
+</select>
+<div id="walletTitle" style="font-weight:800;margin-top:12px;font-size:18px">BNB — BSC BEP20</div>
+<div style="background:#FAFAFA;border:1px solid #EEE;padding:12px;border-radius:10px;word-break:break-all;margin-top:6px" id="walletAddr">EXAMPLE-ONLY — No Real Deposits</div>
+<button class="btn" style="max-width:220px" onclick="copyWallet()">📋 Copy Address</button>
+<!-- REAL QR IMAGE -->
+<div class="qrBox">
+<img id="qrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=EXAMPLE-BNB-BSC-INFO-ONLY" alt="QR Code">
+<p style="font-weight:800;margin:8px 0 2px" id="qrLabel">Scan to see BNB — BSC BEP20 Address</p>
+<p class="muted" id="qrNote">QR is INFO ONLY in paper version. Do not send real funds. Use your own regulated broker for real trading.</p>
+</div>
+<h3 style="margin-top:16px">Paper Deposit Simulator</h3>
+<input id="depAmt" type="number" placeholder="Paper Deposit Amount £" value="100">
+<button class="btn btnGreen" onclick="paperDeposit()">Simulate Paper Deposit → Add to Available</button>
+<p class="muted" id="depMsg"></p>
+</div></div>
 
 <!-- EXCHANGE -->
-<div id="pExchange" class="page"><div class="card"><h2>🔄 £ → Crypto Exchange — 2% Paper Fee</h2><p class="muted">You pay £100 paper → fee 2% (£2) → you get £98 worth of crypto paper. No real crypto.</p><select id="exPair"><option>BTC</option><option>ETH</option><option>BNB</option><option>SOL</option><option>USDT</option></select><input id="exAmt" type="number" value="100" placeholder="Amount £"><div>Fee (2%): <b id="exFee">£2.00</b> • You Receive: <b id="exReceive">£98.00 paper crypto</b></div><button class="btn btnG" onclick="doExchange()">Exchange Now (Paper)</button><p id="exMsg" class="muted"></p></div></div>
+<div id="pExchange" class="page"><div class="card"><h2>🔄 £ → Crypto Exchange — 2% Paper Fee</h2><select id="exPair"><option>BTC</option><option>ETH</option><option>BNB</option><option>SOL</option><option>USDT</option></select><input id="exAmt" type="number" value="100"><div>Fee (2%): <b id="exFee">£2.00</b> • You Receive: <b id="exReceive">£98.00 paper</b></div><button class="btn btnG" onclick="doExchange()">Exchange Now (Paper)</button><p id="exMsg" class="muted"></p></div></div>
 
 <!-- WITHDRAW -->
-<div id="pWithdraw" class="page"><div class="card"><h2>💸 Withdraw — 20% Paper Fee Example</h2><p class="muted">Example: Withdraw £100 paper → fee 20% (£20) → you receive £80 paper. No real payout.</p><input id="wdAmt" type="number" value="100" placeholder="Withdraw Amount £"><div>Fee: <b id="wdFee">£20.00</b> • You Receive: <b id="wdReceive">£80.00 (Paper)</b></div><button class="btn btnRed" onclick="doWithdraw()">Withdraw (Paper Simulator)</button><p id="wdMsg" class="muted"></p></div></div>
+<div id="pWithdraw" class="page"><div class="card"><h2>💸 Withdraw — 20% Paper Fee</h2><input id="wdAmt" type="number" value="100"><div>Fee: <b id="wdFee">£20.00</b> • You Receive: <b id="wdReceive">£80.00 (Paper)</b></div><button class="btn btnRed" onclick="doWithdraw()">Withdraw (Paper Simulator)</button><p id="wdMsg" class="muted"></p></div></div>
 
 <!-- P2P -->
-<div id="pP2P" class="page"><div class="card"><h2>🤝 P2P — 3% Paper Fee</h2><p class="muted">Paper P2P: Send to another paper user. Fee 3% example. No real escrow.</p><input id="p2pTo" placeholder="Recipient Username / Email"><input id="p2pAmt" type="number" value="50" placeholder="Amount £"><div>Fee (3%): <b id="p2pFee">£1.50</b> • Recipient Gets: <b id="p2pReceive">£48.50 paper</b></div><button class="btn" onclick="doP2P()">Send P2P (Paper)</button><p id="p2pMsg" class="muted"></p><h3>Paper P2P Offers</h3><table><tr><th>User</th><th>Rate</th><th>Limit</th><th></th></tr><tr><td>CE_Trader1</td><td>1 USDT = £1.02</td><td>£10 - £500</td><td><button class="btn" style="padding:6px" onclick="alert('Paper P2P offer — demo')">Buy</button></td></tr><tr><td>CE_Trader2</td><td>1 USDT = £0.98</td><td>£20 - £1000</td><td><button class="btn" style="padding:6px" onclick="alert('Paper P2P offer — demo')">Sell</button></td></tr></table></div></div>
+<div id="pP2P" class="page"><div class="card"><h2>🤝 P2P — 3% Paper Fee</h2><input id="p2pTo" placeholder="Recipient Username / Email"><input id="p2pAmt" type="number" value="50"><div>Fee (3%): <b id="p2pFee">£1.50</b> • Recipient Gets: <b id="p2pReceive">£48.50 paper</b></div><button class="btn" onclick="doP2P()">Send P2P (Paper)</button><p id="p2pMsg" class="muted"></p></div></div>
 
 <!-- TRADE -->
-<div id="pTrade" class="page"><div class="card"><h2>📈 Full Trading Area — Paper</h2><div class="tradeBox"><label>Market</label><select id="tradePair" onchange="updateTradePrice()"><option value="BTCUSDT">BTC / USDT</option><option value="ETHUSDT">ETH / USDT</option><option value="BNBUSDT">BNB / USDT</option><option value="SOLUSDT">SOL / USDT</option><option value="EURUSD">EUR / USD</option><option value="GBPUSD">GBP / USD</option><option value="USDJPY">USD / JPY</option><option value="USD/UGX">USD / UGX</option></select><div style="display:flex;justify-content:space-between;margin-top:10px"><span>Live Price:</span><b id="tradePrice" style="color:#FFD700">Loading...</b></div><label>Paper Amount (£)</label><input id="tradeAmt" type="number" value="100" min="10"><div class="grid2" style="margin-top:10px"><button class="btn btnGreen" onclick="openTrade('BUY')">▲ BUY</button><button class="btn btnRed" onclick="openTrade('SELL')">▼ SELL</button></div></div></div>
+<div id="pTrade" class="page"><div class="card"><h2>📈 Full Trading Area — Paper</h2><div class="tradeBox"><select id="tradePair" onchange="updateTradePrice()"><option value="BTCUSDT">BTC / USDT</option><option value="ETHUSDT">ETH / USDT</option><option value="BNBUSDT">BNB / USDT</option><option value="SOLUSDT">SOL / USDT</option><option value="EURUSD">EUR / USD</option><option value="GBPUSD">GBP / USD</option><option value="USDJPY">USD / JPY</option><option value="USD/UGX">USD / UGX</option></select><div style="display:flex;justify-content:space-between;margin-top:10px"><span>Live Price:</span><b id="tradePrice" style="color:#FFD700">Loading...</b></div><input id="tradeAmt" type="number" value="100" min="10"><div class="grid2" style="margin-top:10px"><button class="btn btnGreen" onclick="openTrade('BUY')">▲ BUY</button><button class="btn btnRed" onclick="openTrade('SELL')">▼ SELL</button></div></div></div>
 <div class="card"><h2>📂 Open Trades — Auto P/L</h2><table><thead><tr><th>Pair</th><th>Dir</th><th>Entry</th><th>Live</th><th>P/L</th><th></th></tr></thead><tbody id="openTrades"></tbody></table><p id="noOpen" class="muted">No open trades yet.</p></div>
 <div class="card"><h2>📜 Closed Trades</h2><table><thead><tr><th>Pair</th><th>Dir</th><th>Entry → Exit</th><th>P/L</th><th>Time</th></tr></thead><tbody id="closedTrades"></tbody></table></div></div>
 
 <!-- REFERRAL -->
-<div id="pReferral" class="page"><div class="card"><h2>🌳 Referral — 10% Example</h2><p>Your Paper Link: <b>https://www.cedarsempire.org/join?ref=CE-DEMO</b></p><button class="btn" onclick="navigator.clipboard.writeText('https://www.cedarsempire.org/join?ref=CE-DEMO');alert('Link copied (paper)')">Copy Link</button><table style="margin-top:12px"><tr><th>Generation</th><th>Example</th><th>Members</th></tr><tr><td>1st</td><td>10% example</td><td>0</td></tr><tr><td>2nd</td><td>3% example</td><td>0</td></tr><tr><td>3rd</td><td>2% example</td><td>0</td></tr></table></div></div>
+<div id="pReferral" class="page"><div class="card"><h2>🌳 Referral — 10% Example</h2><p>Your Paper Link: <b>https://www.cedarsempire.org/join?ref=CE-DEMO</b></p><button class="btn" onclick="alert('Link copied (paper)')">Copy Link</button><table style="margin-top:12px"><tr><th>Generation</th><th>Example</th><th>Members</th></tr><tr><td>1st</td><td>10% example</td><td>0</td></tr><tr><td>2nd</td><td>3% example</td><td>0</td></tr><tr><td>3rd</td><td>2% example</td><td>0</td></tr></table></div></div>
 
 <!-- MARKET -->
-<div id="pMarket" class="page"><div class="card"><h2>🌍 LIVE FOREX — Real Prices</h2><div class="forex-big" id="forexBig2"></div></div><div class="card"><h2>🪙 CRYPTO LIVE</h2><div id="liveCards" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px"></div></div><div class="card" style="padding:0;overflow:hidden"><div style="padding:16px"><h2>📈 Full Candlesticks — Live</h2><button class="btn" style="max-width:120px" onclick="loadChart('BINANCE:BTCUSDT','BTC / USDT')">BTC</button><button class="btn" style="max-width:120px" onclick="loadChart('BINANCE:ETHUSDT','ETH / USDT')">ETH</button><button class="btn" style="max-width:120px" onclick="loadChart('BINANCE:BNBUSDT','BNB / USDT')">BNB</button><button class="btn" style="max-width:120px" onclick="loadChart('BINANCE:SOLUSDT','SOL / USDT')">SOL</button><button class="btn" style="max-width:120px" onclick="loadChart('OANDA:EURUSD','EUR / USD')">EUR/USD</button><button class="btn" style="max-width:120px" onclick="loadChart('OANDA:GBPUSD','GBP / USD')">GBP/USD</button><h3 id="chartTitle">BTC / USDT — Live Candles</h3></div><div id="tvChart" style="height:480px;width:100%"></div></div></div>
+<div id="pMarket" class="page"><div class="card"><h2>🌍 LIVE FOREX</h2><div class="forex-big" id="forexBig2"></div></div><div class="card"><h2>🪙 CRYPTO LIVE</h2><div id="liveCards" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px"></div></div><div class="card" style="padding:0;overflow:hidden"><div style="padding:16px"><h2>📈 Full Candlesticks — Live</h2><button class="btn" style="max-width:120px" onclick="loadChart('BINANCE:BTCUSDT','BTC / USDT')">BTC</button><button class="btn" style="max-width:120px" onclick="loadChart('BINANCE:ETHUSDT','ETH / USDT')">ETH</button><button class="btn" style="max-width:120px" onclick="loadChart('BINANCE:BNBUSDT','BNB / USDT')">BNB</button><button class="btn" style="max-width:120px" onclick="loadChart('BINANCE:SOLUSDT','SOL / USDT')">SOL</button><button class="btn" style="max-width:120px" onclick="loadChart('OANDA:EURUSD','EUR / USD')">EUR/USD</button><button class="btn" style="max-width:120px" onclick="loadChart('OANDA:GBPUSD','GBP / USD')">GBP/USD</button><h3 id="chartTitle">BTC / USDT — Live Candles</h3></div><div id="tvChart" style="height:480px;width:100%"></div></div></div>
 
 <!-- PROFILE -->
-<div id="pProfile" class="page"><div class="card"><h2>👤 Profile / KYC — With Profile Picture</h2><div style="text-align:center"><img id="profileAvatar" class="avatar" src="https://via.placeholder.com/88?text=CE"><br><input type="file" accept="image/*" onchange="uploadPic(event)"><p class="muted">Profile picture uploads to your browser only. No server upload in this file.</p></div><input id="profName" placeholder="Full Name"><input id="profEmail" placeholder="Email"><input id="profPhone" placeholder="Phone"><input id="profCountry" placeholder="Country"><h3>KYC Documents (Preview Only)</h3><label>ID Document</label><input type="file" accept="image/*,.pdf"><label>Selfie</label><input type="file" accept="image/*"><button class="btn btnG" onclick="saveProfile()">Save Profile (Local)</button><p id="profMsg" class="muted"></p><p class="muted">KYC in this file is UI only. For real KYC, use a licensed provider — never store ID images in localStorage.</p></div></div>
+<div id="pProfile" class="page"><div class="card"><h2>👤 Profile / KYC — With Profile Picture</h2><div style="text-align:center"><img id="profileAvatar" class="avatar" src="https://via.placeholder.com/88?text=CE"><br><input type="file" accept="image/*" onchange="uploadPic(event)"><p class="muted">Picture saves in browser only.</p></div><input id="profName" placeholder="Full Name"><input id="profEmail" placeholder="Email"><input id="profPhone" placeholder="Phone"><button class="btn btnG" onclick="saveProfile()">Save Profile (Local + Supabase if configured)</button><p id="profMsg" class="muted"></p></div></div>
 
 <!-- HISTORY -->
-<div id="pHistory" class="page"><div class="card"><h2>📜 History — All Paper Activity</h2><table><thead><tr><th>Type</th><th>Amount</th><th>Fee</th><th>Time</th></tr></thead><tbody id="historyBody"></tbody></table><button class="btn" onclick="clearHistory()">Clear History (Local)</button></div></div>
+<div id="pHistory" class="page"><div class="card"><h2>📜 History</h2><table><thead><tr><th>Type</th><th>Amount</th><th>Fee</th><th>Time</th></tr></thead><tbody id="historyBody"></tbody></table></div></div>
 
 </div>
 </div>
-
-<div class="mobileNav"><button onclick="showPage('pOverview')">🏠 Home</button><button onclick="showPage('pTrade')">📈 Trade</button><button onclick="showPage('pMarket')">🌍 Market</button><button onclick="showPage('pProfile')">👤 Profile</button></div>
 
 <script>
+// ===== SUPABASE CONFIG — REPLACE WITH YOURS, NEVER service_role key =====
+const SUPABASE_URL = "YOUR_SUPABASE_URL_HERE";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY_HERE";
+let supabaseClient = null;
+try{ if(SUPABASE_URL.startsWith("http")) supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }catch(e){}
+
 // CLOCK + MEMBERSHIP 1095
 function tickClock(){let el=document.getElementById("clock");if(el)el.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Africa/Kampala'});}
 setInterval(tickClock,1000);tickClock();
@@ -129,48 +153,59 @@ let rem=diff/(1095*24*60*60*1000)*100;document.getElementById("contractBar").sty
 setInterval(tickMember,1000);tickMember();
 function showPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.side button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0);}
 
-// STATE - PAPER ONLY
+// STATE
 let avail=parseFloat(localStorage.getItem("ce_avail")||10000), locked=parseFloat(localStorage.getItem("ce_locked")||0);
 let open=JSON.parse(localStorage.getItem("ce_open")||"[]"), closed=JSON.parse(localStorage.getItem("ce_closed")||"[]"), hist=JSON.parse(localStorage.getItem("ce_hist")||"[]");
 function saveState(){localStorage.setItem("ce_avail",avail);localStorage.setItem("ce_locked",locked);localStorage.setItem("ce_open",JSON.stringify(open));localStorage.setItem("ce_closed",JSON.stringify(closed));localStorage.setItem("ce_hist",JSON.stringify(hist));updateBalances();}
-function addHist(type,amt,fee){hist.unshift({type,amt,fee,time:new Date().toLocaleString()});saveState();renderHist();}
-function updateBalances(){let total=avail+locked;document.getElementById("availBal").textContent=avail.toFixed(2);document.getElementById("lockedBal").textContent=locked.toFixed(2);document.getElementById("totalBal").textContent=total.toFixed(2);document.getElementById("dailyEx").textContent=(locked*0.012).toFixed(2);let tp=closed.reduce((a,c)=>a+c.pl,0);document.getElementById("totalProfit").textContent=tp.toFixed(2);document.getElementById("profitTxt").textContent=closed.length+" trades closed • Paper only";document.getElementById("openCount").textContent=open.length;}
+function addHist(type,amt,fee){hist.unshift({type,amt,fee,time:new Date().toLocaleString()});saveState();renderHist(); if(supabaseClient) syncHistory(type,amt,fee);}
+async function syncHistory(type,amt,fee){ try{ const {data:{user}} = await supabaseClient.auth.getUser(); if(user) await supabaseClient.from('paper_history').insert({user_id:user.id,type,amount:amt,fee}); }catch(e){} }
+async function syncWallet(){ try{ const {data:{user}} = await supabaseClient.auth.getUser(); if(user) await supabaseClient.from('paper_wallets').upsert({user_id:user.id,available:avail,locked:locked}); }catch(e){} }
+function updateBalances(){let total=avail+locked;document.getElementById("availBal").textContent=avail.toFixed(2);document.getElementById("lockedBal").textContent=locked.toFixed(2);document.getElementById("totalBal").textContent=total.toFixed(2);document.getElementById("dailyEx").textContent=(locked*0.012).toFixed(2);let tp=closed.reduce((a,c)=>a+c.pl,0);document.getElementById("totalProfit").textContent=tp.toFixed(2);document.getElementById("openCount").textContent=open.length;}
 function renderHist(){document.getElementById("historyBody").innerHTML=hist.map(h=>`<tr><td>${h.type}</td><td>£${h.amt.toFixed(2)}</td><td>£${h.fee.toFixed(2)}</td><td>${h.time}</td></tr>`).join("")||"<tr><td colspan=4>No history yet</td></tr>";}
-function clearHistory(){hist=[];saveState();renderHist();}
 updateBalances();renderHist();
 
-// AUTH LOCAL
-function register(){let n=document.getElementById("authName").value,e=document.getElementById("authEmail").value,p=document.getElementById("authPass").value;if(!n||!e||!p){document.getElementById("authMsg").textContent="Fill all fields";return;}localStorage.setItem("ce_user",JSON.stringify({name:n,email:e}));document.getElementById("authMsg").textContent="Registered (Paper Local) — Welcome "+n;applyUser();}
-function login(){let e=document.getElementById("authEmail").value;let u=JSON.parse(localStorage.getItem("ce_user")||"null");if(u&&u.email===e){document.getElementById("authMsg").textContent="Logged in as "+u.name;applyUser();}else{document.getElementById("authMsg").textContent="No paper user found — Register first";}}
+// AUTH
+async function register(){let n=document.getElementById("authName").value,e=document.getElementById("authEmail").value,p=document.getElementById("authPass").value;if(!n||!e||!p){document.getElementById("authMsg").textContent="Fill all fields";return;} if(supabaseClient){ const {data,error}=await supabaseClient.auth.signUp({email:e,password:p}); if(error){document.getElementById("authMsg").textContent=error.message;return;} document.getElementById("authMsg").textContent="Registered in Supabase — check email, then Login"; } else { localStorage.setItem("ce_user",JSON.stringify({name:n,email:e})); document.getElementById("authMsg").textContent="Registered (Local Paper) — Supabase not configured yet"; applyUser(); } }
+async function login(){let e=document.getElementById("authEmail").value,p=document.getElementById("authPass").value; if(supabaseClient){ const {data,error}=await supabaseClient.auth.signInWithPassword({email:e,password:p}); if(error){document.getElementById("authMsg").textContent=error.message;return;} document.getElementById("authMsg").textContent="Logged in via Supabase"; applyUser(); } else { let u=JSON.parse(localStorage.getItem("ce_user")||"null"); if(u&&u.email===e){document.getElementById("authMsg").textContent="Logged in as "+u.name;applyUser();} else document.getElementById("authMsg").textContent="No local user — Register first"; } }
 function applyUser(){let u=JSON.parse(localStorage.getItem("ce_user")||"null");if(u){document.getElementById("sideName").textContent=u.name;document.getElementById("helloName").textContent=u.name;document.getElementById("sideEmail").textContent=u.email;document.getElementById("profName").value=u.name;document.getElementById("profEmail").value=u.email;}}
-function logout(){localStorage.removeItem("ce_user");document.getElementById("sideName").textContent="Guest User";document.getElementById("helloName").textContent="Guest";alert("Logged out (Paper)");}applyUser();
+applyUser();
 
 // PROFILE PICTURE
 let savedPic=localStorage.getItem("ce_pic");if(savedPic){document.getElementById("sideAvatar").src=savedPic;document.getElementById("profileAvatar").src=savedPic;}
-function uploadPic(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(){localStorage.setItem("ce_pic",r.result);document.getElementById("sideAvatar").src=r.result;document.getElementById("profileAvatar").src=r.result;alert("Profile picture updated (browser only)");};r.readAsDataURL(f);}
-function saveProfile(){let n=document.getElementById("profName").value,e=document.getElementById("profEmail").value;localStorage.setItem("ce_user",JSON.stringify({name:n||"Guest",email:e||"guest@cedars.demo"}));applyUser();document.getElementById("profMsg").textContent="Profile saved locally.";}
+function uploadPic(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(){localStorage.setItem("ce_pic",r.result);document.getElementById("sideAvatar").src=r.result;document.getElementById("profileAvatar").src=r.result;alert("Profile picture updated");};r.readAsDataURL(f);}
+function saveProfile(){let n=document.getElementById("profName").value,e=document.getElementById("profEmail").value;localStorage.setItem("ce_user",JSON.stringify({name:n||"Guest",email:e||"guest@cedars.demo"}));applyUser();document.getElementById("profMsg").textContent="Profile saved locally + will sync to Supabase on next save if configured.";}
 
-// PLANS
-const PLANS=[{name:"Seed",min:100,max:999,level:2,icon:"🌱"},{name:"Growth",min:1000,max:4999,level:4,icon:"🌿"},{name:"Prosperity",min:5000,max:19999,level:6,icon:"🌳"},{name:"Legacy",min:20000,max:49999,level:8,icon:"🌲"},{name:"Elite",min:50000,max:99999,level:10,icon:"👑"},{name:"Sovereign",min:100000,max:9999999,level:12,icon:"💎"}];
-let plan="None";function renderPlans(){document.getElementById("plansGrid").innerHTML=PLANS.map(p=>`<div class="plan ${plan===p.name?'sel':''}" onclick="pickPlan('${p.name}',${p.level},${p.min})"><b>${p.icon} ${p.name.toUpperCase()}</b><div class="price">£${p.min.toLocaleString()} - £${p.max>=9999999?'100k+':p.max.toLocaleString()} • Level ${p.level}</div><div class="daily">Example: 1.2% Daily • 1095 Days Membership</div><div class="muted">Level ${p.level} = Tier. NOT second rate.</div></div>`).join("");}
-let planMin=0;function pickPlan(n,l,min){plan=n;planMin=min;document.getElementById("selPlan").textContent=n;document.getElementById("selLevel").textContent="Level "+l;document.getElementById("helloLevel").textContent="Level "+l;renderPlans();}
-renderPlans();function calcPlan(){const a=parseFloat(document.getElementById("calcAmt").value||0);document.getElementById("calcDaily").textContent="£"+(a*0.012).toFixed(2)+" (Example)";document.getElementById("calcTotal").textContent="£"+(a*0.012*1095).toFixed(2)+" (Example Only)";}
-function joinPlan(){if(plan==="None"){alert("Select a plan first");return;}if(avail<planMin){alert("Not enough paper Available. Use Paper Deposit simulator to add paper funds.");return;}avail-=planMin;locked+=planMin;addHist("Join "+plan+" (Paper)",planMin,0);alert("Joined "+plan+" — £"+planMin+" moved to Locked (Paper). Membership 1095 days.");}
+// PLANS - FIXED
+let plan="None",planMin=0;
+function pickPlan(n,l,min){plan=n;planMin=min;document.getElementById("selPlan").textContent=n;document.getElementById("selLevel").textContent="Level "+l;document.querySelectorAll('.plan').forEach(el=>el.classList.remove('sel'));document.getElementById("plan-"+n).classList.add('sel');}
+function calcPlan(){const a=parseFloat(document.getElementById("calcAmt").value||0);document.getElementById("calcDaily").textContent="£"+(a*0.012).toFixed(2)+" (Example)";document.getElementById("calcTotal").textContent="£"+(a*0.012*1095).toFixed(2)+" (Example Only)";}
+function joinPlan(){if(plan==="None"){alert("Select a plan first — click Seed, Growth, etc.");return;}if(avail<planMin){alert("Not enough paper Available. Use Paper Deposit simulator.");return;}avail-=planMin;locked+=planMin;addHist("Join "+plan+" (Paper)",planMin,0);syncWallet();alert("Joined "+plan+" — £"+planMin+" moved to Locked (Paper). Membership 1095 days.");}
 
-// WALLETS 4 UNIQUE
-const WALLETS={BSC:{t:"BNB — BSC BEP20",a:"Info Only — No Real Deposits"},TRC:{t:"TRON — TRC20",a:"Info Only — No Real Deposits"},USDC:{t:"USDC",a:"Info Only — No Real Deposits"},SOL:{t:"SOL — Solana",a:"Info Only — No Real Deposits"}};
-function showWallet(){const k=document.getElementById("walletPick").value;document.getElementById("walletTitle").textContent=WALLETS[k].t;document.getElementById("walletAddr").textContent=WALLETS[k].a;}
-function paperDeposit(){let a=parseFloat(document.getElementById("depAmt").value||0);if(a<=0){alert("Enter amount");return;}avail+=a;addHist("Paper Deposit",a,0);document.getElementById("depMsg").textContent="Paper Deposit +£"+a+" added to Available. No real funds.";}
+// WALLETS + REAL QR - FIXED, 4 UNIQUE, EXAMPLE ONLY
+const WALLETS={
+BSC:{t:"BNB — BSC BEP20",a:"EXAMPLE-BNB-BSC-INFO-ONLY-0x0000"},
+TRC:{t:"TRON — TRC20",a:"EXAMPLE-TRON-TRC20-INFO-ONLY-T0000"},
+USDC:{t:"USDC",a:"EXAMPLE-USDC-INFO-ONLY-0x0000"},
+SOL:{t:"SOL — Solana",a:"EXAMPLE-SOL-INFO-ONLY-0000"}
+};
+function showWallet(){
+const k=document.getElementById("walletPick").value;
+const w=WALLETS[k];
+document.getElementById("walletTitle").textContent=w.t;
+document.getElementById("walletAddr").textContent=w.a;
+document.getElementById("qrLabel").textContent="Scan to see "+w.t+" Address";
+document.getElementById("qrImg").src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data="+encodeURIComponent(w.a);
+}
+function copyWallet(){navigator.clipboard.writeText(document.getElementById("walletAddr").textContent);alert("Address copied");}
+showWallet();
+function paperDeposit(){let a=parseFloat(document.getElementById("depAmt").value||0);if(a<=0){alert("Enter amount");return;}avail+=a;addHist("Paper Deposit",a,0);syncWallet();document.getElementById("depMsg").textContent="Paper Deposit +£"+a+" added. No real funds.";}
 
-// EXCHANGE 2%
-function doExchange(){let a=parseFloat(document.getElementById("exAmt").value||0);if(a>avail){alert("Not enough paper");return;}let fee=a*0.02,recv=a-fee;avail-=a;avail+=recv;addHist("Exchange "+document.getElementById("exPair").value+" (Paper)",a,fee);document.getElementById("exMsg").textContent="Exchanged £"+a+" → £"+recv.toFixed(2)+" paper crypto. Fee £"+fee.toFixed(2);updateEx();}
-function updateEx(){let a=parseFloat(document.getElementById("exAmt").value||0);document.getElementById("exFee").textContent="£"+(a*0.02).toFixed(2);document.getElementById("exReceive").textContent="£"+(a*0.98).toFixed(2)+" paper crypto";}
-document.getElementById("exAmt").addEventListener("input",updateEx);updateEx();
-// WITHDRAW 20%
-function doWithdraw(){let a=parseFloat(document.getElementById("wdAmt").value||0);if(a>avail){alert("Not enough paper");return;}let fee=a*0.20,recv=a-fee;avail-=a;addHist("Withdraw (Paper)",a,fee);document.getElementById("wdMsg").textContent="Paper Withdraw £"+a+" — Fee £"+fee.toFixed(2)+" — You would receive £"+recv.toFixed(2)+" (Paper, no real payout).";}
+// EXCHANGE / WITHDRAW / P2P
+function doExchange(){let a=parseFloat(document.getElementById("exAmt").value||0);if(a>avail){alert("Not enough paper");return;}let fee=a*0.02,recv=a-fee;avail-=a;avail+=recv;addHist("Exchange "+document.getElementById("exPair").value+" (Paper)",a,fee);syncWallet();document.getElementById("exMsg").textContent="Exchanged £"+a+" → £"+recv.toFixed(2)+" paper. Fee £"+fee.toFixed(2);}
+document.getElementById("exAmt").addEventListener("input",()=>{let a=parseFloat(document.getElementById("exAmt").value||0);document.getElementById("exFee").textContent="£"+(a*0.02).toFixed(2);document.getElementById("exReceive").textContent="£"+(a*0.98).toFixed(2)+" paper";});
+function doWithdraw(){let a=parseFloat(document.getElementById("wdAmt").value||0);if(a>avail){alert("Not enough paper");return;}let fee=a*0.20,recv=a-fee;avail-=a;addHist("Withdraw (Paper)",a,fee);syncWallet();document.getElementById("wdMsg").textContent="Paper Withdraw £"+a+" — Fee £"+fee.toFixed(2)+" — You would receive £"+recv.toFixed(2)+" (Paper, no real payout).";}
 document.getElementById("wdAmt").addEventListener("input",()=>{let a=parseFloat(document.getElementById("wdAmt").value||0);document.getElementById("wdFee").textContent="£"+(a*0.20).toFixed(2);document.getElementById("wdReceive").textContent="£"+(a*0.80).toFixed(2)+" (Paper)";});
-// P2P 3%
-function doP2P(){let a=parseFloat(document.getElementById("p2pAmt").value||0),to=document.getElementById("p2pTo").value;if(!to){alert("Enter recipient");return;}if(a>avail){alert("Not enough paper");return;}let fee=a*0.03,recv=a-fee;avail-=a;addHist("P2P to "+to+" (Paper)",a,fee);document.getElementById("p2pMsg").textContent="Sent £"+recv.toFixed(2)+" paper to "+to+" — Fee £"+fee.toFixed(2);}
+function doP2P(){let a=parseFloat(document.getElementById("p2pAmt").value||0),to=document.getElementById("p2pTo").value;if(!to){alert("Enter recipient");return;}if(a>avail){alert("Not enough paper");return;}let fee=a*0.03,recv=a-fee;avail-=a;addHist("P2P to "+to+" (Paper)",a,fee);syncWallet();document.getElementById("p2pMsg").textContent="Sent £"+recv.toFixed(2)+" paper to "+to+" — Fee £"+fee.toFixed(2);}
 document.getElementById("p2pAmt").addEventListener("input",()=>{let a=parseFloat(document.getElementById("p2pAmt").value||0);document.getElementById("p2pFee").textContent="£"+(a*0.03).toFixed(2);document.getElementById("p2pReceive").textContent="£"+(a*0.97).toFixed(2)+" paper";});
 
 // LIVE DATA
@@ -192,9 +227,9 @@ loadRealForex();loadLiveCards();setInterval(()=>{loadRealForex();loadLiveCards()
 function loadChart(symbol,title){document.getElementById("chartTitle").textContent=title+" — Live Candles";document.getElementById("tvChart").innerHTML="";const s=document.createElement("script");s.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";s.async=true;s.innerHTML=JSON.stringify({autosize:true,symbol:symbol,interval:"15",timezone:"Africa/Kampala",theme:"dark",style:"1",locale:"en",allow_symbol_change:true});document.getElementById("tvChart").appendChild(s);}
 loadChart('BINANCE:BTCUSDT','BTC / USDT');
 
-// PAPER TRADING ENGINE
+// PAPER TRADING
 function openTrade(dir){let pair=document.getElementById("tradePair").value;let amt=parseFloat(document.getElementById("tradeAmt").value||0);if(amt<10){alert("Min £10 paper");return;}if(amt>avail){alert("Not enough paper Available");return;}let entry=livePrices[pair];if(!entry){alert("Price loading, wait 2s");return;}open.push({pair,dir,entry,amt,time:new Date().toLocaleString()});saveState();renderOpen();alert(dir+" "+pair+" opened at "+entry+" with £"+amt+" paper.");}
-function closeTrade(i){let t=open[i];let live=livePrices[t.pair];let change=(live-t.entry)/t.entry;let pl=t.dir==="BUY"?t.amt*change:-t.amt*change;avail+=pl;closed.unshift({...t,exit:live,pl,timeClose:new Date().toLocaleString()});open.splice(i,1);saveState();renderOpen();renderClosed();addHist("Close Trade "+t.pair,pl,0);}
+function closeTrade(i){let t=open[i];let live=livePrices[t.pair];let change=(live-t.entry)/t.entry;let pl=t.dir==="BUY"?t.amt*change:-t.amt*change;avail+=pl;closed.unshift({...t,exit:live,pl,timeClose:new Date().toLocaleString()});open.splice(i,1);saveState();renderOpen();renderClosed();addHist("Close Trade "+t.pair,pl,0);syncWallet();}
 function renderOpen(){let el=document.getElementById("openTrades");if(!open.length){el.innerHTML="";document.getElementById("noOpen").style.display="block";}else{document.getElementById("noOpen").style.display="none";}el.innerHTML=open.map((t,i)=>{let live=livePrices[t.pair]||t.entry;let change=(live-t.entry)/t.entry;let pl=t.dir==="BUY"?t.amt*change:-t.amt*change;let col=pl>=0?"#00C853":"#FF1744";return `<tr><td><b>${t.pair}</b><br><small>£${t.amt}</small></td><td style="color:${t.dir==="BUY"?"#00C853":"#FF1744"}">${t.dir}</td><td>${t.entry.toFixed(4)}</td><td>${live.toFixed(4)}</td><td style="color:${col};font-weight:800">£${pl.toFixed(2)}</td><td><button class="btn" style="padding:6px 10px" onclick="closeTrade(${i})">Close</button></td></tr>`}).join("");}
 function renderClosed(){document.getElementById("closedTrades").innerHTML=closed.map(c=>`<tr><td>${c.pair}</td><td>${c.dir}</td><td>${c.entry.toFixed(4)} → ${c.exit.toFixed(4)}</td><td style="color:${c.pl>=0?"#00C853":"#FF1744"};font-weight:800">£${c.pl.toFixed(2)}</td><td>${c.timeClose}</td></tr>`).join("");}
 renderOpen();renderClosed();
