@@ -2,361 +2,430 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cedars Empire — Unified Master Plan</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cedars Empire - Command Center - GLOBAL 190 Countries - Supabase</title>
 <style>
-  :root{ --bg:#0b1220; --card:#13203a; --line:#24365c; --text:#eaf0ff; --muted:#9fb0d0; --green:#22c07a; --gold:#f5c518; --red:#ff5a5a; }
-  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-  header{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-  h1{font-size:20px;margin:0} h2{font-size:16px;margin:18px 0 8px} h3{font-size:14px;margin:12px 0 6px}
-  .muted{color:var(--muted);font-size:13px} .pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#1e2f52;border:1px solid var(--line);font-size:12px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;padding:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-  label{font-size:12px;color:var(--muted);display:block;margin:10px 0 4px}
-  input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0b1220;color:var(--text)}
-  button{padding:10px 14px;border-radius:10px;border:0;background:var(--gold);color:#111;font-weight:700;cursor:pointer;margin-top:10px}
-  button.secondary{background:#24365c;color:#fff} button.danger{background:var(--red);color:#fff}
-  table{width:100%;border-collapse:collapse;font-size:13px} th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
-  .mono{font-family:ui-monospace,Menlo,monospace;word-break:break-all}
-  .ok{color:var(--green)} .warn{color:var(--gold)} .bad{color:var(--red)}
-  .kpi{font-size:28px;font-weight:800} .row{display:flex;gap:10px;flex-wrap:wrap}
-  .hidden{display:none}
+*{box-sizing:border-box}body{margin:0;background:#050f14;color:#eaf6f8;font-family:Inter,system-ui,Arial,sans-serif}
+.top{position:sticky;top:0;z-index:20;background:#071a21;border-bottom:1px solid #1e3a47;padding:10px 12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:20px}.logo span{color:#e8b64c}.live{font-size:12px;background:#072e2a;border:1px solid #14532d;padding:6px 10px;border-radius:20px}
+.wrap{display:flex}.side{width:268px;flex-shrink:0;background:#071a21;border-right:1px solid #1e3a47;padding:12px;position:sticky;top:57px;height:calc(100vh - 57px);overflow:auto}
+.nbtn{display:flex;justify-content:space-between;width:100%;text-align:left;background:transparent;border:1px solid transparent;color:#fff;padding:11px;border-radius:10px;cursor:pointer;margin-bottom:5px;font-size:14px}.nbtn.active{background:#123344;border-color:#e8b64c;color:#e8b64c}.nbtn small{background:#123344;padding:2px 7px;border-radius:10px;font-size:11px}
+.main{flex:1;padding:14px;min-width:0}h2 span{color:#e8b64c}.mut{color:#8aa8b3;font-size:13px;line-height:1.5}
+.stack{display:flex;flex-direction:column;gap:12px}.card{background:#0b1e26;border:1px solid #1e3a47;border-radius:14px;padding:14px}.big{font-size:26px;font-weight:900;word-break:break-word}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:#8aa8b3;border-bottom:1px solid #1e3a47;padding:8px}td{padding:8px;border-bottom:1px solid #122e38;vertical-align:top;word-break:break-word}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #1e3a47;background:#07141a;color:#fff;margin-bottom:8px;font-size:14px}textarea{min-height:70px}label{font-size:12px;color:#8aa8b3;display:block;margin-bottom:2px}
+.btn{border:1px solid #1e3a47;background:#122e38;color:#fff;padding:11px 14px;border-radius:10px;cursor:pointer;font-weight:700;min-height:42px}.btn:active{transform:scale(.97)}.btn.gold{background:#e8b64c;color:#111}.btn.teal{background:#2dd4bf;color:#04211d}.btn.red{background:#3f1212}
+.badge{font-size:11px;padding:4px 8px;border-radius:20px;background:#123344;display:inline-block}.badge.ok{background:#14532d}.badge.warn{background:#4a2c00}.badge.bad{background:#4c1212}.badge.blue{background:#1e3a8a}.badge.goldbg{background:#5a3d00;color:#ffe9a8}
+.flex{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.between{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.section{display:none}.section.active{display:block}.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#e8b64c;color:#111;padding:12px 16px;border-radius:12px;font-weight:800;z-index:99;display:none;max-width:92%;text-align:center}
+.bar{height:8px;background:#122e38;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2dd4bf,#e8b64c)}
+@media(max-width:900px){.wrap{flex-direction:column}.side{width:100%;position:static;height:auto;border-right:none}}
 </style>
 </head>
 <body>
+<div id="toast" class="toast"></div>
+<div class="top"><div class="logo">CEDARS <span>EMPIRE</span> <small style="font-weight:400;color:#8aa8b3">Command Center - GLOBAL 190 Countries - £ - Supabase</small></div><div class="flex"><span class="live" id="syncBadge">SUPABASE: NOT CONNECTED</span><span class="live"><span id="clock">--:--:--</span></span><button class="btn gold" onclick="loadAdminDashboard()">Sync Now</button><button class="btn" onclick="exportCSV()">Export £ Report</button></div></div>
+<div class="wrap">
+<aside class="side">
+<input placeholder="Search menu..." oninput="filterNav(this.value)">
+<button class="nbtn active" data-nav="dash" onclick="show('dash',this)">Dashboard <small>Live</small></button>
+<button class="nbtn" data-nav="inbox" onclick="show('inbox',this)">LIVE INBOX - New Signups <small id="cInbox">0 New</small></button>
+<button class="nbtn" data-nav="hr" onclick="show('hr',this)">HR + All Shareholders <small id="cHR">0</small></button>
+<button class="nbtn" data-nav="adminmgmt" onclick="show('adminmgmt',this)">1. Admin Management <small>Team</small></button>
+<button class="nbtn" data-nav="autocredit" onclick="show('autocredit',this)">2. Auto-Credit <small style="background:#4c1212">GATED</small></button>
+<button class="nbtn" data-nav="supportcenter" onclick="show('supportcenter',this)">3. Shareholder Support <small id="cSupportNav">0 Open</small></button>
+<button class="nbtn" data-nav="config" onclick="show('config',this)">4. Control Center Config <small>Global</small></button>
+<button class="nbtn" data-nav="deposits" onclick="show('deposits',this)">Deposits - Approve / Credit <small id="cDep">0 Pending</small></button>
+<button class="nbtn" data-nav="withdraw" onclick="show('withdraw',this)">Withdrawals - Unlock <small>Live</small></button>
+<button class="nbtn" data-nav="referrals" onclick="show('referrals',this)">Referrals + Links <small>Global</small></button>
+<button class="nbtn" data-nav="plans" onclick="show('plans',this)">Plans <small>6 Tiers</small></button>
+<button class="nbtn" data-nav="subs" onclick="show('subs',this)">Subscriptions <small>Active</small></button>
+<button class="nbtn" data-nav="redeem" onclick="show('redeem',this)">Redemption Codes <small>Codes</small></button>
+<button class="nbtn" data-nav="finance" onclick="show('finance',this)">Finance + Treasury <small id="cFin">0 Pending</small></button>
+<button class="nbtn" data-nav="trading" onclick="show('trading',this)">Forex + Crypto <small>Signals</small></button>
+<button class="nbtn" data-nav="wallet" onclick="show('wallet',this)">Wallet + Custody <small>VERIFY</small></button>
+<button class="nbtn" data-nav="token" onclick="show('token',this)">CEDARS Token <small>VERIFY</small></button>
+<button class="nbtn" data-nav="business" onclick="show('business',this)">Business + Tasks <small>Global</small></button>
+<button class="nbtn" data-nav="ai" onclick="show('ai',this)">AI Workers <small>128</small></button>
+<button class="nbtn" data-nav="legal" onclick="show('legal',this)">Compliance <small>KYC</small></button>
+<button class="nbtn" data-nav="activity" onclick="show('activity',this)">All Activity Log <small>Live</small></button>
+<button class="nbtn" data-nav="api" onclick="show('api',this)">Supabase Setup <small>IMPORTANT</small></button>
+<div class="card"><b>Safe Balance — VERIFIED ONLY</b><p class="mut">Empire Value: <b id="sideEmpire">£0.00 — Not Verified</b><br>Custody: <b id="sideCustody">£0.00 — Not Verified</b><br><span style="color:#22c55e">Protected - Never auto-spent</span></p><button class="btn red" onclick="emergency()">Lockdown</button></div>
+<div class="card"><b>Global Coverage</b><p class="mut" id="globalBox">Loading countries...</p></div>
+</aside>
 
-<header>
-  <div>
-    <h1>CEDARS EMPIRE — CEDARS HUMANITY GRID™</h1>
-    <div class="muted">Internet of Human Progress™ • Humans own, govern, invest, innovate and benefit. AI executes authorized operational tasks.</div>
-  </div>
-  <div>
-    <span class="pill">Clock: <span id="clock">--:--:--</span></span>
-    <span class="pill">Next Credit Cycle: <span id="nextCredit">--:--:--</span></span>
-    <span class="pill" id="envPill">ENV: NOT CONFIGURED</span>
-  </div>
-</header>
-
-<div class="grid">
-
-  <!-- ============ 1. SETTINGS / SUPABASE CONFIG ============ -->
-  <section class="card" id="settingsCard">
-    <h2>1. Settings — Paste Here Before Committing</h2>
-    <p class="muted">These are stored only in your browser (localStorage). Never commit real keys to git. Use ANON key in frontend, never SERVICE_ROLE.</p>
-    <label>Supabase URL (SB_URL_EFF)</label>
-    <input id="sbUrl" placeholder="https://YOUR-PROJECT.supabase.co">
-    <label>Supabase Anon Key (SB_KEY_EFF)</label>
-    <input id="sbKey" placeholder="eyJhbG... anon key only" type="password">
-    <label>TRON Treasury Address (verify ownership before activation)</label>
-    <input id="tronTreasury" placeholder="T... — VERIFY ONLY, DO NOT AUTO-ACTIVATE">
-    <label>BNB Smart Chain Treasury Address (verify ownership before activation)</label>
-    <input id="bnbTreasury" placeholder="0x... — VERIFY ONLY">
-    <div class="row">
-      <button onclick="saveSettings()">Save Settings</button>
-      <button class="secondary" onclick="testConnection()">Test Connection</button>
-    </div>
-    <p id="connStatus" class="muted"></p>
-    <hr>
-    <h3>Governance Gate — Financial Rules</h3>
-    <p class="muted">Planning inputs preserved, NOT activated as guaranteed. Requires human approval + funding model + legal review.</p>
-    <table>
-      <tr><th>Rule</th><th>Planning Input</th><th>Status</th></tr>
-      <tr><td>Deposit Reward</td><td>1% every 27h for 1095 days</td><td><span class="bad">DISABLED — UNSUSTAINABLE IF COMPOUNDED</span></td></tr>
-      <tr><td>Withdrawal Fee</td><td>20%</td><td><span class="warn">REQUIRES LEGAL BASIS + DISCLOSURE</span></td></tr>
-      <tr><td>P2P Fee</td><td>20%</td><td><span class="warn">REQUIRES EXACT FEE BASIS</span></td></tr>
-      <tr><td>Staking</td><td>Complete mechanism</td><td><span class="warn">REQUIRES CUSTODY + RISK + REWARD SOURCE</span></td></tr>
-      <tr><td>Power Booster</td><td>Deposit verification + crediting</td><td><span class="warn">REQUIRES ELIGIBILITY RULES</span></td></tr>
-    </table>
-    <label><input type="checkbox" id="enableRewardsGate"> I confirm funding model + legal review completed (Human Oversight Only)</label>
-  </section>
-
-  <!-- ============ 2. SIX ENGINES OVERVIEW ============ -->
-  <section class="card">
-    <h2>2. Six Engines — 25 Departments</h2>
-    <p class="muted">Instead of 25 separate apps, departments share these 6 engines with role-based permissions.</p>
-    <table>
-      <tr><th>Engine</th><th>Covers</th></tr>
-      <tr><td><b>1. Intelligence</b></td><td>AI Brain, AI IQ Grid™, Opportunity Discovery, Forecasting, Collective Intelligence, Research</td></tr>
-      <tr><td><b>2. Autonomous Workforce</b></td><td>Autonomous Agent Factory™, Worker Registry, Task Allocation, Execution, QA, Performance</td></tr>
-      <tr><td><b>3. Financial</b></td><td>Money Grid™, Treasury, Real-Time Wallet™, Civilization Ledger™, Deposits, Withdrawals, P2P, Rewards, Staking</td></tr>
-      <tr><td><b>4. Economic Production</b></td><td>Customers, Sales, Contracts, Marketplace, Partnerships, Service Delivery, Invoicing, Verified Revenue</td></tr>
-      <tr><td><b>5. Innovation & Human Progress</b></td><td>Innovation Dome™, Healthcare, Education, Collective Memory, AI Twins, Synthetic Reality, Augmented Humanity, Environment Grids</td></tr>
-      <tr><td><b>6. Governance & Trust</b></td><td>Identity, KYC, Permissions, Audit, Security, Compliance, Human Oversight, Reporting, Deployment</td></tr>
-    </table>
-    <p class="muted">Proof Chain (P0): AI IQ Grid → Sales AI → Real Customer → Contract → Service Delivery → Invoice → Verified Revenue → Ledger</p>
-  </section>
-
-  <!-- ============ 3. WALLET ============ -->
-  <section class="card">
-    <h2>3. Real-Time Wallet™ — Financial Engine</h2>
-    <div>Balance (Customer-Owned, NOT Company Revenue): <div class="kpi" id="walletBalance">$0.00</div></div>
-    <p class="muted">Customer deposits are liabilities, never auto-classified as revenue/profit.</p>
-    <label>Wallet Address / User ID</label><input id="walletUser" placeholder="user id or wallet address">
-    <label>Amount</label><input id="walletAmount" type="number" step="0.01" placeholder="0.00">
-    <div class="row">
-      <button onclick="walletAction('deposit')">Record Deposit (Verify First)</button>
-      <button class="secondary" onclick="walletAction('withdraw')">Request Withdrawal (Approval Required)</button>
-      <button class="secondary" onclick="walletAction('p2p')">P2P Transfer</button>
-    </div>
-    <p id="walletMsg" class="muted"></p>
-    <h3>Separation of Funds</h3>
-    <table>
-      <tr><th>Bucket</th><th>Amount</th></tr>
-      <tr><td>Customer-Owned Balances</td><td id="b_customer">$0.00</td></tr>
-      <tr><td>Company Operating Revenue</td><td id="b_revenue">$0.00</td></tr>
-      <tr><td>Treasury Assets</td><td id="b_treasury">$0.00</td></tr>
-      <tr><td>Reward Liabilities</td><td id="b_rewardLiab">$0.00</td></tr>
-      <tr><td>Staking Obligations</td><td id="b_staking">$0.00</td></tr>
-      <tr><td>Reserves</td><td id="b_reserves">$0.00</td></tr>
-      <tr><td>Fees Earned</td><td id="b_fees">$0.00</td></tr>
-    </table>
-  </section>
-
-  <!-- ============ 4. LEDGER ============ -->
-  <section class="card">
-    <h2>4. Civilization Ledger™ — Double-Entry</h2>
-    <p class="muted">Every financial move must be double-entry: debit = credit, with reference, actor, and audit trail.</p>
-    <label>Ledger Entry — Description</label><input id="ledgerDesc" placeholder="e.g. Invoice #102 paid — verified revenue">
-    <label>Amount</label><input id="ledgerAmount" type="number" step="0.01">
-    <div class="row"><button onclick="addLedgerEntry()">Add Ledger Entry (Local Demo)</button><button class="secondary" onclick="loadAdminDashboard()">Refresh Dashboard</button></div>
-    <table><thead><tr><th>Time</th><th>Description</th><th>Debit</th><th>Credit</th></tr></thead><tbody id="ledgerBody"></tbody></table>
-  </section>
-
-  <!-- ============ 5. AI IQ GRID + SALES AI ============ -->
-  <section class="card">
-    <h2>5. AI IQ Grid™ + Sales AI — Intelligence + Production</h2>
-    <label>Opportunity / Lead</label><input id="oppTitle" placeholder="e.g. Clinic needs appointment follow-up AI">
-    <label>Score (0-100)</label><input id="oppScore" type="number" min="0" max="100" value="75">
-    <label>AI Worker Type</label>
-    <select id="oppWorker"><option>Sales AI</option><option>Finance AI</option><option>Healthcare AI</option><option>Education AI</option><option>Research AI</option><option>Innovation AI</option><option>Support AI</option><option>Opportunity AI</option><option>Agriculture AI</option></select>
-    <button onclick="addOpportunity()">Score Opportunity</button>
-    <table><thead><tr><th>Opportunity</th><th>Worker</th><th>Score</th><th>Status</th></tr></thead><tbody id="oppBody"></tbody></table>
-  </section>
-
-  <!-- ============ 6. AGENT FACTORY ============ -->
-  <section class="card">
-    <h2>6. Autonomous Agent Factory™ — Workforce Engine</h2>
-    <p class="muted">AI workers run in a separate controlled worker environment, via authenticated API, with narrow permissions. No direct DB access.</p>
-    <label>Task for AI Worker</label><input id="taskTitle" placeholder="e.g. Follow up lead, draft invoice, QA check">
-    <label>Assign To</label><select id="taskWorker"><option>Sales AI</option><option>Finance AI</option><option>Support AI</option><option>Opportunity AI</option></select>
-    <button onclick="createTask()">Create Task (Requires Human Approval)</button>
-    <table><thead><tr><th>Task</th><th>Worker</th><th>Status</th><th>QA</th></tr></thead><tbody id="taskBody"></tbody></table>
-  </section>
-
-  <!-- ============ 7. ADMIN DASHBOARD ============ -->
-  <section class="card">
-    <h2>7. Executive Command Center + Admin Dashboard</h2>
-    <p>Next Credit (Dashboard): <b id="nextCreditDash">--:--:--</b></p>
-    <p>Users: <b id="statUsers">0</b> • Opportunities: <b id="statOpps">0</b> • Tasks: <b id="statTasks">0</b> • Ledger Entries: <b id="statLedger">0</b></p>
-    <p class="muted" id="adminStatus">Admin dashboard syncs every 8s when Supabase is configured. Otherwise runs in local demo mode.</p>
-    <div id="adminLog" class="mono muted" style="max-height:180px;overflow:auto"></div>
-  </section>
-
-  <!-- ============ 8. INNOVATION DOME ============ -->
-  <section class="card">
-    <h2>8. Innovation Dome™ + Human Progress</h2>
-    <label>Problem / Innovation</label><input id="innovTitle" placeholder="e.g. Low-cost solar cold storage for farmers">
-    <button onclick="addInnovation()">Submit to Innovation Dome</button>
-    <ul id="innovList"></ul>
-    <p class="muted">Healthcare, Education, Collective Memory, AI Twins, Synthetic Reality, Augmented Humanity, Animal / Nature / Earth / Energy Grids connect here via shared identity, data, intelligence, governance and finance.</p>
-  </section>
-
+<main class="main">
+<!-- DASH -->
+<section id="dash" class="section active">
+<h2>Executive <span>Command Dashboard - GLOBAL 190 Countries</span></h2><p class="mut">Cedars Empire operates globally. All earnings in £. All data in Supabase. No totals are shown until verified in Supabase / audit.</p>
+<div class="stack">
+<div class="card" style="border-color:#e8b64c"><h4>Total Empire Value - Verified Only</h4><div class="big" id="empireValue">£0.00</div><div class="sub" id="empireNote">No verified value loaded. Set in Config with audit reason.</div></div>
+<div class="card"><h4>Safe Custody - VERIFY BEFORE DISPLAY</h4><div class="big" id="custodyValue">£0.00</div><div class="sub">LOCKED VAULT - Cold / Hot - Multi-sig + timelock — requires on-chain proof</div></div>
+<div class="card"><h4>Live From Supabase - All Shareholders</h4><div class="big" id="dashStats">Connecting to Supabase...</div><p class="mut" id="dashDetail"></p><div class="flex"><button class="btn gold" onclick="show('inbox',null)">Review New Signups</button><button class="btn teal" onclick="loadAdminDashboard()">Refresh From Supabase</button></div></div>
+<div class="card"><h3>By Region - Live</h3><div id="regionBox" class="mut">Loading...</div></div>
+<div class="card"><h3>By Country - Top 10 - Live</h3><div id="countryBox" class="mut">Loading...</div></div>
+<div class="card"><h3>Today - What Needs You First</h3><div class="stack">
+<div style="background:#07141a;padding:12px;border-radius:10px"><b>1. New Signups</b><p class="mut">Approve KYC, fix plan if needed, confirm deposit.</p><button class="btn teal" onclick="show('inbox',null)">Open LIVE INBOX</button></div>
+<div style="background:#07141a;padding:12px;border-radius:10px"><b>2. Auto-Credit — GATED</b><p class="mut">Next in <b id="nextCreditDash">--:--:--</b>. <span style="color:#f5c518">DISABLED — requires funding model + legal review + human approval.</span></p><button class="btn gold" onclick="show('autocredit',null)">View Auto-Credit</button></div>
+<div style="background:#07141a;padding:12px;border-radius:10px"><b>3. Deposits Delayed?</b><p class="mut">If Mobile Money / Bank / Crypto delayed, verify proof then credit directly. Do not make shareholder wait.</p><button class="btn" onclick="show('deposits',null)">Credit Directly</button></div>
+<div style="background:#07141a;padding:12px;border-radius:10px"><b>4. Support</b><p class="mut">Tickets from all 190 countries in one inbox.</p><button class="btn teal" onclick="show('supportcenter',null)">Open Support</button></div>
+</div></div>
+<div class="card"><h3>6 ENGINES — Unified Master Plan</h3><div id="engines"></div><div class="flex"><button class="btn teal" onclick="allEngines(true)">Turn ALL ON</button><button class="btn red" onclick="allEngines(false)">Pause ALL</button></div></div>
 </div>
+</section>
+
+<!-- INBOX -->
+<section id="inbox" class="section"><h2>LIVE INBOX - <span>New Signups From 190 Countries</span></h2><p class="mut">Every Sign Up, Sign In, Deposit, Withdraw from Shareholder Dashboard lands here via Supabase.</p>
+<div class="card"><div class="flex"><input id="inboxSearch" placeholder="Search email, name, country..." oninput="renderInbox(this.value)" style="max-width:340px"><select id="inboxRegion" onchange="renderInbox('')" style="max-width:200px"><option value="">All Regions</option><option>Africa</option><option>Americas</option><option>Asia</option><option>Europe</option><option>Oceania</option></select><select id="inboxPlan" onchange="renderInbox('')" style="max-width:200px"><option value="">All Plans</option><option>Seed</option><option>Growth</option><option>Prosperity</option><option>Legacy</option><option>Elite</option><option>Sovereign</option></select></div><div id="inboxList" style="margin-top:12px">Loading from Supabase...</div></div></section>
+
+<!-- HR -->
+<section id="hr" class="section"><h2>HR + <span>All Shareholders - Global - Full Record</span></h2>
+<div class="stack">
+<div class="card"><h3>Create HR Record - Global - Full Form</h3>
+<label>Full Name *</label><input id="hrName" placeholder="e.g. Amara K.">
+<label>Email *</label><input id="hrEmail" placeholder="name@email.com">
+<label>Phone / WhatsApp *</label><input id="hrPhone" placeholder="+256 700 000 000 - include country code">
+<label>Country * - 190 Countries</label><select id="hrCountry" onchange="autoRegion('hrCountry','hrRegion')"></select>
+<label>Region - Auto</label><select id="hrRegion"><option>Africa</option><option>Americas</option><option>Asia</option><option>Europe</option><option>Oceania</option></select>
+<label>City</label><input id="hrCity" placeholder="City">
+<label>Wallet Type</label><select id="hrWalletType"><option>TRON (TRC20)</option><option>BNB / BSC</option><option>USDC</option><option>SOL</option><option>Mobile Money</option><option>Bank</option></select>
+<label>Wallet Address *</label><input id="hrWallet" placeholder="Wallet address">
+<label>Referred By - Name / Code</label><input id="hrRefBy" placeholder="e.g. CRYPTO2030">
+<label>Membership Plan *</label><select id="hrPlan"><option>Seed</option><option>Growth</option><option>Prosperity</option><option>Legacy</option><option>Elite</option><option>Sovereign</option></select>
+<label>Amount Invested £ *</label><input id="hrAmount" placeholder="e.g. 100000">
+<label>KYC Status</label><select id="hrKyc"><option>NOT STARTED</option><option>Pending</option><option>Verified</option><option>Rejected</option></select>
+<label>HR Notes</label><textarea id="hrNotes" placeholder="e.g. VIP, prefers WhatsApp, language"></textarea>
+<div class="flex"><button class="btn gold" onclick="saveHRToSupabase()">Save HR - To Supabase</button><button class="btn" onclick="clearHRForm()">Clear</button></div><p class="mut" id="hrMsg"></p></div>
+<div class="card"><h3>HR Database - Search</h3><input id="hrSearch" placeholder="Search name, email, country, wallet..." oninput="renderHR(this.value)"><div id="hrList" style="margin-top:10px"></div><p class="mut" id="hrActionMsg"></p></div>
+</div></section>
+
+<!-- ADMIN MGMT -->
+<section id="adminmgmt" class="section"><h2>1. Admin <span>Management - Full Control</span></h2><div class="stack">
+<div class="card"><h3>Create New Admin - Full Form - Global</h3>
+<label>Full Name *</label><input id="admName" placeholder="e.g. Amina K.">
+<label>Email *</label><input id="admEmail" placeholder="admin@cedars.com">
+<label>Phone / WhatsApp *</label><input id="admPhone" placeholder="+256 700 000 000">
+<label>Country</label><select id="admCountry"></select>
+<label>Role *</label><select id="admRole"><option>Super Admin - Full Control</option><option>Support Lead - Owns all tickets</option><option>Support Agent - Assigned tickets only</option><option>Finance Admin - Payouts, treasury</option><option>Compliance Admin - KYC, legal</option><option>Shareholder Relations - Plans, dividends</option><option>Employee - View Only</option></select>
+<label>Region Access</label><select id="admRegion"><option>All Global - 190 Countries</option><option>Africa</option><option>Americas</option><option>Asia</option><option>Europe</option><option>Oceania</option></select>
+<label>Temporary Password *</label><input id="admPass" type="password" placeholder="Min 8 chars - DO NOT store plain text in production, use Supabase Auth">
+<label>Permissions</label><div class="flex"><label><input type="checkbox" id="permReply" checked> Reply Tickets</label><label><input type="checkbox" id="permApprove"> Approve Payouts</label><label><input type="checkbox" id="permKYC"> Approve KYC</label><label><input type="checkbox" id="permHR"> Edit HR</label><label><input type="checkbox" id="permPlans"> Edit Plans</label></div>
+<div class="flex"><button class="btn gold" onclick="createAdminSupabase()">+ Create Admin - To Supabase</button></div><p class="mut" id="adminFullMsg"></p></div>
+<div class="card"><h3>Admin Team - From Supabase</h3><div id="adminList"></div><p class="mut" id="adminLogMsg"></p></div>
+</div></section>
+
+<!-- AUTO CREDIT - GATED -->
+<section id="autocredit" class="section"><h2>2. Automated <span>Credit System - GATED — NOT AUTO-PAYING</span></h2>
+<p class="mut" style="background:#4c1212;padding:10px;border-radius:10px">⚠️ GOVERNANCE GATE: No automatic daily % is paid. 1% / 1.2% daily compounded is unsustainable and must NOT be presented as guaranteed. Use only Manual Credit with verified funding + human approval + audit log. Enable only after funding model + legal review.</p>
+<div class="stack">
+<div class="card" style="border-color:#ff5a5a"><div class="between"><div><b>Status</b><div class="big" id="autoStatus">OFF - GATED</div><p class="mut">Next Run: <b id="nextCredit">--:--:--</b> - Last Run: <span id="lastRun">Never — Gated</span></p></div><label class="flex"><input type="checkbox" id="autoToggle" onchange="toggleAutoCredit(this.checked)"> Auto ON (requires gate checkbox in Config)</label></div>
+<div class="flex"><button class="btn gold" onclick="runAutoCreditNow()">Run Auto-Credit Now — BLOCKED unless gated</button><button class="btn red" onclick="pauseAuto()">Pause</button></div><p class="mut" id="autoMsg"></p></div>
+<div class="card"><h3>Configure Auto-Credit (Planning Only)</h3><label>Daily Rate % *</label><input id="autoRate" value="1.2"><label>Total Days</label><input id="autoDays" value="1095"><label>Run Time Daily</label><input id="autoTime" type="time" value="00:00"><label>Eligible Regions</label><select id="autoRegions"><option>All Global - 190 Countries</option><option>Africa Only</option><option>Americas Only</option><option>Asia Only</option><option>Europe Only</option><option>Oceania Only</option></select><label>Require 2nd Approval If Total Over £</label><input id="autoApprovalLimit" value="20000"><button class="btn gold" onclick="saveAutoSettings()">Save Settings - To Supabase</button><p class="mut" id="autoSettingsMsg"></p></div>
+<div class="card"><h3>Manual Credit - One Shareholder (Human Approval Required)</h3><label>Shareholder Email *</label><input id="manualUser" placeholder="e.g. user@email.com"><label>Amount £ *</label><input id="manualAmt" placeholder="e.g. 1200"><label>Type</label><select id="manualType"><option>Daily Credit — Verified Funding Only</option><option>Missed Daily Credit - Back Pay</option><option>Dividend — From Verified Profit Only</option><option>Referral Bonus</option></select><label>Reason *</label><input id="manualReason" placeholder="Reason + funding source"><button class="btn gold" onclick="manualCreditSupabase()">Credit Now - To Supabase</button><p class="mut" id="manualCreditMsg"></p></div>
+<div class="card"><h3>Calculator — Shows why compounding is dangerous</h3><input id="calcAmt" placeholder="Amount £ e.g. 100000" oninput="calcPlan()"><input id="calcOut" readonly placeholder="Result"><p class="mut" id="calcMsg"></p></div>
+</div></section>
+
+<!-- SUPPORT -->
+<section id="supportcenter" class="section"><h2>3. Shareholder <span>Support Center - Global</span></h2><p class="mut">Tickets from all 190 countries land here. Every fix needs Reason and saves to Supabase.</p><div class="stack">
+<div class="card"><h3>Reset Password</h3><label>Shareholder Email *</label><input id="rpUser" placeholder="Email"><label>New Temporary Password *</label><input id="rpNew" type="password" placeholder="Min 8 chars"><label>Reason *</label><input id="rpReason" placeholder="e.g. Forgot password"><button class="btn gold" onclick="doReset('Password')">Send Reset - Log To Supabase</button><p class="mut" id="rpMsg"></p></div>
+<div class="card"><h3>Reset Wallet</h3><label>Shareholder Email *</label><input id="rwUser" placeholder="Email"><label>Wallet Type</label><select id="rwType"><option>TRON (TRC20)</option><option>BNB / BSC</option><option>USDC</option><option>SOL</option><option>Mobile Money</option><option>Bank</option></select><label>New Wallet *</label><input id="rwNew" placeholder="New wallet"><label>Confirm New Wallet *</label><input id="rwConfirm" placeholder="Paste again"><label>Reason *</label><input id="rwReason" placeholder="e.g. Lost wallet"><button class="btn gold" onclick="doReset('Wallet')">Update Wallet - To Supabase</button><p class="mut" id="rwMsg"></p></div>
+<div class="card"><h3>Reset Email</h3><label>Shareholder Email (Old) *</label><input id="reUser" placeholder="Old email"><label>New Email *</label><input id="reNew" placeholder="New email"><label>Reason</label><input id="reReason" placeholder="Reason"><button class="btn gold" onclick="doReset('Email')">Update Email - To Supabase</button><p class="mut" id="reMsg"></p></div>
+<div class="card"><h3>Missing Deposit</h3><label>Shareholder Email *</label><input id="mdUser" placeholder="Email"><label>Missing Amount £ *</label><input id="mdAmt" placeholder="e.g. 116"><label>Method</label><select id="mdMethod"><option>Mobile Money</option><option>Bank</option><option>USDT / TRON</option><option>BNB</option><option>USDC</option><option>SOL</option></select><label>Transaction Ref *</label><input id="mdRef" placeholder="e.g. MM-9921"><button class="btn gold" onclick="fixMissing('Deposit')">Investigate + Credit If Verified</button><p class="mut" id="mdMsg"></p></div>
+<div class="card"><h3>Missing Withdrawal</h3><label>Shareholder Email *</label><input id="mwUser" placeholder="Email"><label>Amount £ *</label><input id="mwAmt" placeholder="e.g. 80"><label>Action</label><select id="mwAction"><option>Re-send Withdrawal</option><option>Approve - Release Now</option><option>Refund to Balance</option></select><button class="btn gold" onclick="fixMissing('Withdrawal')">Fix Withdrawal</button><p class="mut" id="mwMsg"></p></div>
+<div class="card"><h3>Missing Bonus / Dividend</h3><label>Shareholder Email *</label><input id="mbUser" placeholder="Email"><label>Type</label><select id="mbType"><option>Referral Bonus</option><option>Daily Credit — Verified Only</option><option>Dividend — Verified Profit Only</option><option>Redemption Code Bonus</option></select><label>Amount £ *</label><input id="mbAmt" placeholder="e.g. 240"><button class="btn gold" onclick="fixMissing('Bonus')">Credit Bonus</button><p class="mut" id="mbMsg"></p></div>
+<div class="card"><h3>Create Ticket</h3><label>Shareholder Email *</label><input id="tName" placeholder="Email"><label>Category</label><select id="tCat"><option>Withdrawal</option><option>Deposit</option><option>Dividend / Plan</option><option>Membership Plan</option><option>KYC / Verification</option><option>Token</option><option>Referral</option><option>Account / Login</option><option>Password Reset</option><option>Wallet Reset</option><option>General</option></select><label>Priority</label><select id="tPriority"><option>Normal</option><option>High</option><option>Urgent - VIP / Founder</option></select><label>Issue *</label><textarea id="tMsg" placeholder="Issue..."></textarea><label>Assign To</label><select id="tAssign"><option>Auto: Support Lead</option><option>Finance Admin - James O.</option><option>Compliance Admin - Grace N.</option><option>Shareholder Relations</option><option>Super Admin</option></select><button class="btn gold" onclick="createTicket()">+ Create Ticket - To Supabase</button><p class="mut" id="ticketMsg"></p></div>
+<div class="card"><h3>Live Ticket Detail + Reply</h3><div id="ticketDetail" style="background:#07141a;padding:12px;border-radius:10px">Select a ticket below to open it.</div><label>Reply As</label><select id="replyAs"><option>Support Lead - Amina K.</option><option>Finance Admin - James O.</option><option>Super Admin - You</option></select><label>Admin Reply *</label><textarea id="adminReply" placeholder="Type reply..."></textarea><div class="flex"><button class="btn teal" onclick="sendReply()">Send Reply - To Supabase</button><button class="btn gold" onclick="closeTicket()">Close - Resolved</button></div><p class="mut" id="replyMsg"></p></div>
+<div class="card"><h3>Ticket List - From Supabase</h3><div id="ticketList"></div></div>
+</div></section>
+
+<!-- CONFIG -->
+<section id="config" class="section"><h2>4. Cedars Control Center <span>Configuration - Global</span></h2><div class="stack">
+<div class="card" style="border-color:#e8b64c"><h3>A. Empire Value + Treasury - SAFE — VERIFIED ONLY</h3><div style="border:1px dashed #e8b64c;padding:10px;border-radius:10px;background:#171203">Current: <b id="cfgCurrent">£0.00 — Not Verified</b> — NEVER show unverified totals as real.</div><label>New Empire Value £ *</label><input id="setTreasury" placeholder="e.g. 100000"><label>Reason * + Audit Proof</label><input id="treasuryReason" placeholder="e.g. Monthly audit + proof link"><label><input type="checkbox" id="gateFunding"> I confirm funding model + legal review completed for any reward/dividend</label><button class="btn gold" onclick="setTreasury()">Save - Needs 2nd Approval - To Supabase</button><p class="mut" id="treasuryMsg"></p></div>
+<div class="card"><h3>B. Membership Plans</h3><label>Select Plan</label><select id="editPlanSelect"><option>Seed</option><option>Growth</option><option>Prosperity</option><option>Legacy</option><option>Elite</option><option>Sovereign</option></select><label>New Min £ *</label><input id="editPlanPrice" placeholder="e.g. 100"><label>New Share %</label><input id="editPlanDividend" placeholder="e.g. 2"><button class="btn teal" onclick="savePlanEdit()">Save Plan</button><p class="mut" id="planEditMsg"></p></div>
+<div class="card"><h3>C. Global Settings</h3><label>Platform Name</label><input id="cfgPlatform" value="Cedars Empire"><label>Currency - LOCKED</label><input value="GBP £ - All Earnings in £" readonly><label>Global Coverage</label><input value="190 Countries - All Regions" readonly><label>Payout Approval Limit £</label><input id="cfgPayoutLimit" value="390"><label>SLA Reply Within Mins</label><input id="slaMins" value="15"><label>Max Lot - Forex</label><input id="cfgLot" value="0.01"><label>Daily Stop Loss £</label><input id="cfgSL" value="-2.70"><label>Daily Profit Stop £</label><input id="cfgTP" value="+2.70"><div class="flex"><button class="btn gold" onclick="saveSettings()">Save All Settings - To Supabase</button><button class="btn teal" onclick="testConfig()">Test Config</button></div><p class="mut" id="settingsMsg"></p></div>
+</div></section>
+
+<!-- DEPOSITS -->
+<section id="deposits" class="section"><h2>Deposits - <span>Admin Can Credit Directly When Confirmed</span></h2><p class="mut">If deposit delayed, verify proof then credit here. Customer deposits are liabilities, never company revenue.</p><div class="stack">
+<div class="card"><h3>Manual Credit - Direct Credit Form - To Supabase</h3><label>Shareholder Email *</label><input id="crEmail" placeholder="e.g. user@email.com"><label>Amount £ *</label><input id="crAmt" placeholder="e.g. 100000"><label>Type</label><select id="crType"><option>Deposit - Confirmed Manually</option><option>Missed Deposit - Back Pay</option><option>Daily Credit — Verified Only</option><option>Referral Bonus</option><option>Dividend — Verified Profit Only</option></select><label>Proof / Ref *</label><input id="crRef" placeholder="e.g. MM-9921 / TX Hash / Bank Slip"><label>Reason *</label><input id="crReason" placeholder="Reason"><button class="btn gold" onclick="manualCreditSupabase()">Credit Now - Shareholder Sees Instantly</button><p class="mut" id="crMsg"></p></div>
+<div class="card"><h3>Pending Deposits - From Supabase</h3><div id="depList"></div></div>
+</div></section>
+
+<!-- WITHDRAW -->
+<section id="withdraw" class="section"><h2>Withdrawals - <span>Unlock + Approve - Global</span></h2><p class="mut">Withdraw LOCKED until: 1) KYC Approved, 2) Deposit Confirmed, 3) Admin Unlocks.</p><div class="stack"><div class="card"><h3>Unlock Withdraw</h3><label>Shareholder Email *</label><input id="wEmail" placeholder="Email"><label>Action</label><select id="wAction"><option>Unlock Withdraw - Allow</option><option>Approve Withdrawal - Release Now</option><option>Keep Locked - Need More KYC</option></select><button class="btn gold" onclick="unlockWithdrawSupabase()">Apply - To Supabase</button><p class="mut" id="wMsg"></p></div><div class="card"><div id="wdList"></div></div></div></section>
+
+<!-- REFERRALS -->
+<section id="referrals" class="section"><h2>Referrals + <span>Links - Global</span></h2><div class="stack"><div class="card"><h3>Generate / Fix Referral Link</h3><label>Shareholder Email *</label><input id="refEmail" placeholder="Email"><label>Code</label><input id="refCode" placeholder="e.g. CRYPTO2030"><button class="btn gold" onclick="saveReferralSupabase()">Save Referral Link - To Supabase</button><p class="mut" id="refMsg"></p></div><div class="card"><h3>Fix Missing Referral</h3><label>Shareholder Email *</label><input id="missRefUser" placeholder="Email"><label>Missing Referred Person Email *</label><input id="missRefName" placeholder="Email of referred person"><label>Referral Code</label><input id="missRefCode" placeholder="REF-..."><button class="btn gold" onclick="fixMissingReferral()">Fix Missing Referral - To Supabase</button><p class="mut" id="refFixMsg"></p></div><div class="card"><h3>Referral Tree - From Supabase</h3><div id="refTree"></div></div></div></section>
+
+<!-- PLANS -->
+<section id="plans" class="section"><h2>Membership <span>Plans - 6 Tiers - Global</span></h2><p class="mut">Plan % shown here are planning inputs only, not guaranteed returns. Dividends only from verified profit.</p><div class="stack" id="planGrid"></div><div class="card"><h3>Create New Plan</h3><label>Plan Name *</label><input id="newPlanName" placeholder="e.g. Diamond"><label>Min £ *</label><input id="newPlanPrice" placeholder="e.g. 100"><label>Share %</label><input id="newPlanShares" placeholder="e.g. 2"><button class="btn teal" onclick="addPlan()">+ Save Plan</button><p class="mut" id="planMsg"></p></div></section>
+
+<!-- SUBS -->
+<section id="subs" class="section"><h2>Membership <span>Subscriptions</span></h2><div class="stack"><div class="card"><h3>Manage Subscription</h3><label>Shareholder Email *</label><input id="subUser" placeholder="Email"><label>Action</label><select id="subAction"><option>Renew - Extend 1095 Days</option><option>Upgrade Plan</option><option>Downgrade Plan</option><option>Cancel Subscription</option><option>Pause Subscription</option></select><label>New Plan</label><select id="subNewPlan"><option>Seed</option><option>Growth</option><option>Prosperity</option><option>Legacy</option><option>Elite</option><option>Sovereign</option></select><label>Reason *</label><input id="subReason" placeholder="Reason"><button class="btn gold" onclick="manageSub()">Apply - To Supabase</button><p class="mut" id="subManageMsg"></p></div><div id="subList"></div></div></section>
+
+<!-- REDEEM -->
+<section id="redeem" class="section"><h2>Redemption <span>Codes - Global</span></h2><div class="stack"><div class="card"><h3>Create Code</h3><label>Code *</label><input id="codeName" placeholder="e.g. CEDARS-WELCOME-100"><label>Value £ *</label><input id="codeValue" placeholder="e.g. 50"><label>Max Uses *</label><input id="codeUses" placeholder="e.g. 100"><label>Expiry</label><input id="codeExpiry" type="date"><label>Eligible Plan</label><select id="codePlan"><option>All Plans</option><option>Seed</option><option>Growth</option><option>Prosperity</option><option>Legacy</option><option>Elite</option><option>Sovereign</option></select><button class="btn gold" onclick="createCode()">Create Code - To Supabase</button><p class="mut" id="codeMsg"></p></div><div class="card"><h3>Active Codes - From Supabase</h3><div id="codeList"></div></div><div class="card"><h3>Test Redeem</h3><label>Shareholder Email</label><input id="redeemUser" placeholder="Email"><label>Code</label><input id="redeemCode" placeholder="Code"><button class="btn teal" onclick="testRedeem()">Redeem Now</button><p class="mut" id="redeemMsg"></p></div></div></section>
+
+<!-- FINANCE -->
+<section id="finance" class="section"><h2>Finance + <span>Treasury - All £ - Global</span></h2><div class="stack"><div class="card"><h4>Total Empire Value — Verified Only</h4><div class="big" id="finEmpire">£0.00</div></div><div class="card"><h3>Approve / Reject Payouts - From Supabase Transactions</h3><div id="payoutList"></div><p class="mut" id="payoutMsg"></p></div><div class="card"><h3>Create Payout</h3><label>Recipient Email / Wallet *</label><input id="payTo" placeholder="Email / Wallet"><label>Amount £ *</label><input id="payAmt" placeholder="Amount £"><label>Type</label><select id="payType"><option>Withdrawal</option><option>Dividend — Verified Profit Only</option><option>Salary</option><option>Vendor</option><option>Referral Bonus</option></select><button class="btn gold" onclick="queuePayout()">Queue Payout - To Supabase</button><p class="mut" id="queueMsg"></p></div></div></section>
+
+<!-- TRADING -->
+<section id="trading" class="section"><h2>Forex + Crypto - <span>Signals Only - No Fake Profit</span></h2><div class="card"><p class="mut">Honest note: No HTML file alone can guarantee real profit. Real trading needs regulated broker + secure server + Stop Loss always. This file shows signals only, you approve every trade. It never auto-spends custody.</p><div class="flex"><button class="btn teal" onclick="scanMarkets()">Scan Markets Now</button><button class="btn" onclick="approveTrade('EUR/USD')">Approve EUR/USD - 0.01 Lot - SL Required</button></div><p class="mut" id="tradeMsg"></p><div id="marketList"></div><div id="gridList" style="margin-top:10px"></div></div></section>
+
+<!-- WALLET -->
+<section id="wallet" class="section"><h2>Wallet + <span>Custody - VERIFY BEFORE USE</span></h2><div class="stack"><div class="card" style="border-color:#e8b64c"><h4>SAFE CUSTODY — VERIFIED ONLY</h4><div class="big">£0.00 — Not Verified</div><p class="mut">Do NOT publish wallet addresses until you prove ownership + control. LOCKED VAULT - 3 signatures + 24h timelock.</p><div class="flex"><button class="btn" onclick="viewVault()">View Vault Proof</button><button class="btn red" onclick="requestUnlock()">Request Unlock (3 Sig)</button></div><p class="mut" id="vaultMsg"></p></div><div class="card"><h3>Receive-Only Deposit Wallets — SET IN CONFIG AFTER VERIFICATION</h3><table><tr><th>Asset</th><th>Address</th><th>Action</th></tr><tr><td>TRON</td><td id="addrTRON">NOT SET — Verify first</td><td><button class="btn" onclick="copyAddr('TRON')">Copy</button></td></tr><tr><td>BNB</td><td id="addrBNB">NOT SET — Verify first</td><td><button class="btn" onclick="copyAddr('BNB')">Copy</button></td></tr><tr><td>USDC</td><td id="addrUSDC">NOT SET — Verify first</td><td><button class="btn" onclick="copyAddr('USDC')">Copy</button></td></tr><tr><td>SOL</td><td id="addrSOL">NOT SET — Verify first</td><td><button class="btn" onclick="copyAddr('SOL')">Copy</button></td></tr></table><p class="mut" id="copyMsg"></p></div></div></section>
+
+<!-- TOKEN -->
+<section id="token" class="section"><h2>CEDARS <span>Token</span></h2><div class="stack"><div class="card"><h4>Price £ — Verified Only</h4><div class="big" id="tokenPrice">£0.00 — Not Verified</div><p class="mut">Do not display a price as real until it comes from a verified market / audit.</p></div><div class="card"><h3>Mint / Burn / Airdrop - Needs 2 Signatures</h3><label>Recipient Wallet *</label><input id="tokTo" placeholder="Wallet"><label>Amount CEDARS *</label><input id="tokAmt" placeholder="Amount"><label>Action</label><select id="tokAction"><option>Mint</option><option>Burn</option><option>Airdrop</option></select><button class="btn gold" onclick="queueToken()">Execute - Queued</button><p class="mut" id="tokMsg"></p></div></div></section>
+
+<!-- BUSINESS -->
+<section id="business" class="section"><h2>Business + <span>Revenue - Global £ - 190 Countries</span></h2><div class="stack"><div class="card"><h3>Global Opportunity Engine — AI IQ Grid™</h3><p class="mut">Proof chain: AI IQ Grid → Sales AI → Real Customer → Contract → Service → Invoice → Verified Revenue → Ledger</p><table><tr><th>Opportunity</th><th>Region</th><th>Value £</th><th>Action</th></tr><tr><td>AI Automation - SME</td><td>Africa</td><td>£3,250</td><td><button class="btn teal" onclick="draftProposal(this)">Draft Proposal</button></td></tr><tr><td>Market Research - Fintech</td><td>Americas</td><td>£1,390</td><td><button class="btn teal" onclick="draftProposal(this)">Draft Proposal</button></td></tr><tr><td>AI Training - School</td><td>Asia</td><td>£5,030</td><td><button class="btn teal" onclick="draftProposal(this)">Draft Proposal</button></td></tr></table></div><div class="card"><h3>Task Verification - Global</h3><label>Task Title *</label><input id="taskTitle" placeholder="e.g. Verify 100 listings"><label>Region</label><select id="taskRegion"><option>Africa</option><option>Americas</option><option>Asia</option><option>Europe</option><option>Oceania</option></select><label>Country</label><select id="taskCountry"></select><label>Value £</label><input id="taskValue" placeholder="Value £"><button class="btn gold" onclick="createTask()">+ Create Task</button><p class="mut" id="taskMsg"></p></div><div class="card"><h3>Tasks — From Local / Supabase</h3><div id="taskList"></div></div></div></section>
+
+<!-- AI -->
+<section id="ai" class="section"><h2>AI + <span>Automation - Workers - Global</span></h2><div class="stack"><div class="card"><label>Search Worker</label><input id="workerSearch" placeholder="Search..." oninput="filterWorkers(this.value)"><div id="workerList"></div></div><div class="card"><h3>Deploy New Worker</h3><label>Worker Name *</label><input id="wName" placeholder="e.g. SUP-02"><label>Category</label><select id="wCat"><option>Support</option><option>Finance</option><option>Research</option><option>Revenue</option><option>Governance</option></select><label>Mission *</label><input id="wTask" placeholder="Mission..."><button class="btn teal" onclick="deployWorker()">Deploy Worker</button><p class="mut" id="workerMsg"></p></div></div></section>
+
+<!-- LEGAL -->
+<section id="legal" class="section"><h2>Compliance + <span>Governance - Global - 190 Countries</span></h2><div class="stack"><div class="card"><h3>KYC Queue - From Supabase</h3><div id="kycList"></div><label>Shareholder Email</label><input id="kycUser" placeholder="Email"><label>Decision + Reason</label><input id="kycReason" placeholder="Reason"><button class="btn gold" onclick="decideKYC()">Submit KYC Decision - To Supabase</button><p class="mut" id="kycMsg"></p></div></div></section>
+
+<!-- ACTIVITY -->
+<section id="activity" class="section"><h2>All Activity - <span>From Supabase</span></h2><div class="card"><div id="activityList" class="mut">Loading...</div></div><div class="card"><h3>Audit Log - From Supabase</h3><div id="auditLog" class="mut">Loading...</div></div></section>
+
+<!-- API -->
+<section id="api" class="section"><h2>Supabase Setup - <span>Paste Keys Once — Browser Vault Only</span></h2><div class="stack"><div class="card"><h3>Connect Supabase - Same Keys In BOTH Files</h3><p class="mut">Paste SAME URL + Anon Key in cedars.html AND Shareholder Dashboard. Never use Service Role key in HTML.</p><label>Supabase URL *</label><input id="sbUrl" placeholder="https://YOUR-PROJECT.supabase.co"><label>Supabase Anon / Publishable Key *</label><input id="sbKey" type="password" placeholder="Paste Anon Key — never Service Role"><div class="flex"><button class="btn teal" onclick="connectSupabase()">Connect + Save To Browser Vault</button><button class="btn gold" onclick="testSupabase()">Test Connection</button><button class="btn" onclick="loadAdminDashboard()">Sync Now</button></div><p class="mut" id="sbMsg">Keys are saved to localStorage only, never to git.</p></div><div class="card"><h3>Tables Required</h3><pre style="background:#07141a;padding:10px;border-radius:10px;overflow:auto;font-size:11px">shareholders, transactions, referrals, tickets, auto_credits, redemption_codes, redemptions, admins, activity_log, audit_log, settings
+Storage buckets (private): kyc-docs, receipts, shareholder-docs
+
+-- SQL (paste in Supabase SQL Editor):
+create table if not exists shareholders(id uuid primary key default gen_random_uuid(), full_name text, email text unique, phone text, country text, region text, plan text, amount numeric default 0, wallet_address text, referral_code text, referred_by text, kyc_status text default 'NOT STARTED', withdraw_status text default 'LOCKED', daily_amount numeric default 0, created_at timestamptz default now());
+create table if not exists transactions(id uuid primary key default gen_random_uuid(), email text, type text, amount numeric default 0, status text default 'PENDING', reference text, created_at timestamptz default now());
+create table if not exists tickets(id uuid primary key default gen_random_uuid(), email text, category text, priority text, message text, status text default 'Open', assigned_to text, created_at timestamptz default now());
+create table if not exists activity_log(id uuid primary key default gen_random_uuid(), email text, actor text, action text, details text, created_at timestamptz default now());
+create table if not exists audit_log(id uuid primary key default gen_random_uuid(), admin_email text, action text, target_email text, amount numeric default 0, details text, created_at timestamptz default now());
+</pre></div></div></section>
+
+<div class="mut" style="padding:12px">CEDARS EMPIRE — Unified Master Plan — Humans own, govern, invest, innovate and benefit. AI executes authorized tasks. Revenue only from verified real activity. © 2026 Cedars Empire Group</div>
+</main></div>
 
 <script>
-// ============================================================
-// CEDARS EMPIRE — UNIFIED MASTER FILE
-// PART 1+2+3+4 MERGED + MASTER PLAN
-// RULE: Preserve what works. Repair what is defective. Build what is missing.
-// Test every connection. Do not mark proposed feature as operational until acceptance tests pass.
-// ============================================================
-
-let SB_URL_EFF = localStorage.getItem('cedars_sb_url') || '';
-let SB_KEY_EFF = localStorage.getItem('cedars_sb_key') || '';
+// ===== CONFIG — NO HARDCODED KEYS / NO HARDCODED TOTALS =====
+const SB_URL = ""; // PASTE IN UI, NOT IN FILE
+const SB_KEY = "";
+let SB_URL_EFF = localStorage.getItem('cedars_sb_url') || SB_URL;
+let SB_KEY_EFF = localStorage.getItem('cedars_sb_key') || SB_KEY;
+let gateEnabled = localStorage.getItem('cedars_gate') === '1';
+let autoOn = false;
 let secs = 24*3600;
+let allData = { shareholders:[], transactions:[], tickets:[], admins:[], activity:[], audit:[] };
+let workers = [
+ {name:'SUP-01',cat:'Support',mission:'Reply tickets in 15 min',on:true},
+ {name:'FIN-01',cat:'Finance',mission:'Reconcile deposits + ledger',on:true},
+ {name:'RES-01',cat:'Research',mission:'Opportunity discovery',on:true},
+ {name:'REV-01',cat:'Revenue',mission:'Sales follow-up',on:true},
+ {name:'GOV-01',cat:'Governance',mission:'Audit + KYC queue',on:true},
+];
+let localTasks = JSON.parse(localStorage.getItem('cedars_tasks')||'[]');
+let localPlans = JSON.parse(localStorage.getItem('cedars_plans')||'null') || [
+ {name:'Seed',min:100,share:1},{name:'Growth',min:1000,share:1.5},{name:'Prosperity',min:5000,share:2},{name:'Legacy',min:20000,share:2.5},{name:'Elite',min:50000,share:3},{name:'Sovereign',min:100000,share:3.5}
+];
+let selectedTicket = null;
 
-// --- Local demo stores (replace with Supabase when configured) ---
-let ledgerEntries = JSON.parse(localStorage.getItem('cedars_ledger')||'[]');
-let opportunities = JSON.parse(localStorage.getItem('cedars_opps')||'[]');
-let tasks = JSON.parse(localStorage.getItem('cedars_tasks')||'[]');
-let innovations = JSON.parse(localStorage.getItem('cedars_innov')||'[]');
-let walletBal = parseFloat(localStorage.getItem('cedars_wallet')||'0');
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; setTimeout(()=>t.style.display='none',3500); }
+function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmtGBP(n){ return '£'+Number(n||0).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function isReady(){ return SB_URL_EFF && SB_KEY_EFF && SB_URL_EFF.startsWith('http'); }
+function sbH(){ return {'apikey':SB_KEY_EFF,'Authorization':'Bearer '+SB_KEY_EFF,'Content-Type':'application/json','Prefer':'return=representation'}; }
+async function supaGet(table,q=''){ if(!isReady()) return null; try{ const r=await fetch(SB_URL_EFF+'/rest/v1/'+table+q,{headers:sbH()}); if(!r.ok){ console.log('GET fail',table,await r.text()); return null; } return await r.json(); }catch(e){ console.log(e); return null; } }
+async function supaInsert(table,row){ if(!isReady()){ toast('Connect Supabase first in API section'); return null; } try{ const r=await fetch(SB_URL_EFF+'/rest/v1/'+table,{method:'POST',headers:sbH(),body:JSON.stringify(row)}); if(!r.ok){ toast('Supabase save failed: '+(await r.text()).slice(0,200)); return null; } return await r.json(); }catch(e){ toast('Supabase error '+e); return null; } }
+async function supaUpdate(table,filter,patch){ if(!isReady()) return false; try{ const r=await fetch(SB_URL_EFF+'/rest/v1/'+table+'?'+filter,{method:'PATCH',headers:sbH(),body:JSON.stringify(patch)}); return r.ok; }catch(e){ return false; } }
+async function supaActivity(email,actor,action,details){ if(!isReady()) return; await supaInsert('activity_log',{email:email||'',actor:actor||'System',action:action||'',details:details||''}); }
+async function supaAudit(admin_email,action,target_email,amount,details){ if(!isReady()) return; await supaInsert('audit_log',{admin_email:admin_email||'admin@cedars.com',action:action||'',target_email:target_email||'',amount:amount||0,details:details||''}); }
 
-function persist(){ localStorage.setItem('cedars_ledger',JSON.stringify(ledgerEntries)); localStorage.setItem('cedars_opps',JSON.stringify(opportunities)); localStorage.setItem('cedars_tasks',JSON.stringify(tasks)); localStorage.setItem('cedars_innov',JSON.stringify(innovations)); localStorage.setItem('cedars_wallet',String(walletBal)); }
+// ===== 190 COUNTRIES =====
+const COUNTRIES = ["Afghanistan","Albania","Algeria","Andorra","Angola","Antigua and Barbuda","Argentina","Armenia","Australia","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bhutan","Bolivia","Bosnia and Herzegovina","Botswana","Brazil","Brunei","Bulgaria","Burkina Faso","Burundi","Cambodia","Cameroon","Canada","Cape Verde","Central African Republic","Chad","Chile","China","Colombia","Comoros","Congo","Costa Rica","Croatia","Cuba","Cyprus","Czech Republic","Denmark","Djibouti","Dominica","Dominican Republic","Ecuador","Egypt","El Salvador","Equatorial Guinea","Eritrea","Estonia","Eswatini","Ethiopia","Fiji","Finland","France","Gabon","Gambia","Georgia","Germany","Ghana","Greece","Grenada","Guatemala","Guinea","Guinea-Bissau","Guyana","Haiti","Honduras","Hungary","Iceland","India","Indonesia","Iran","Iraq","Ireland","Israel","Italy","Jamaica","Japan","Jordan","Kazakhstan","Kenya","Kiribati","Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon","Lesotho","Liberia","Libya","Liechtenstein","Lithuania","Luxembourg","Madagascar","Malawi","Malaysia","Maldives","Mali","Malta","Marshall Islands","Mauritania","Mauritius","Mexico","Micronesia","Moldova","Monaco","Mongolia","Montenegro","Morocco","Mozambique","Myanmar","Namibia","Nauru","Nepal","Netherlands","New Zealand","Nicaragua","Niger","Nigeria","North Korea","North Macedonia","Norway","Oman","Pakistan","Palau","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Poland","Portugal","Qatar","Romania","Russia","Rwanda","Saint Kitts and Nevis","Saint Lucia","Saint Vincent and the Grenadines","Samoa","San Marino","Sao Tome and Principe","Saudi Arabia","Senegal","Serbia","Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia","Solomon Islands","Somalia","South Africa","South Korea","South Sudan","Spain","Sri Lanka","Sudan","Suriname","Sweden","Switzerland","Syria","Taiwan","Tajikistan","Tanzania","Thailand","Togo","Tonga","Trinidad and Tobago","Tunisia","Turkey","Turkmenistan","Tuvalu","Uganda","Ukraine","United Arab Emirates","United Kingdom","United States","Uruguay","Uzbekistan","Vanuatu","Vatican City","Venezuela","Vietnam","Yemen","Zambia","Zimbabwe"];
+function regionForCountry(c){ const africa=["Algeria","Angola","Benin","Botswana","Burkina Faso","Burundi","Cameroon","Cape Verde","Central African Republic","Chad","Comoros","Congo","Djibouti","Egypt","Equatorial Guinea","Eritrea","Eswatini","Ethiopia","Gabon","Gambia","Ghana","Guinea","Guinea-Bissau","Kenya","Lesotho","Liberia","Libya","Madagascar","Malawi","Mali","Mauritania","Mauritius","Morocco","Mozambique","Namibia","Niger","Nigeria","Rwanda","Sao Tome and Principe","Senegal","Seychelles","Sierra Leone","Somalia","South Africa","South Sudan","Sudan","Tanzania","Togo","Tunisia","Uganda","Zambia","Zimbabwe"]; const americas=["Antigua and Barbuda","Argentina","Bahamas","Barbados","Belize","Bolivia","Brazil","Canada","Chile","Colombia","Costa Rica","Cuba","Dominica","Dominican Republic","Ecuador","El Salvador","Grenada","Guatemala","Guyana","Haiti","Honduras","Jamaica","Mexico","Nicaragua","Panama","Paraguay","Peru","Saint Kitts and Nevis","Saint Lucia","Saint Vincent and the Grenadines","Suriname","Trinidad and Tobago","United States","Uruguay","Venezuela"]; const asia=["Afghanistan","Bahrain","Bangladesh","Bhutan","Brunei","Cambodia","China","India","Indonesia","Iran","Iraq","Israel","Japan","Jordan","Kazakhstan","Kuwait","Kyrgyzstan","Laos","Lebanon","Malaysia","Maldives","Mongolia","Myanmar","Nepal","North Korea","Oman","Pakistan","Palau","Philippines","Qatar","Saudi Arabia","Singapore","South Korea","Sri Lanka","Syria","Taiwan","Tajikistan","Thailand","Turkey","Turkmenistan","United Arab Emirates","Uzbekistan","Vietnam","Yemen"]; const oceania=["Australia","Fiji","Kiribati","Marshall Islands","Micronesia","Nauru","New Zealand","Palau","Papua New Guinea","Samoa","Solomon Islands","Tonga","Tuvalu","Vanuatu"]; if(africa.includes(c)) return "Africa"; if(americas.includes(c)) return "Americas"; if(asia.includes(c)) return "Asia"; if(oceania.includes(c)) return "Oceania"; return "Europe"; }
+function fillCountries(){ ['hrCountry','admCountry','taskCountry'].forEach(id=>{ const el=document.getElementById(id); if(!el) return; el.innerHTML=COUNTRIES.map(c=>'<option '+(c==='Uganda'?'selected':'')+'>'+c+'</option>').join(''); }); const g=document.getElementById('globalBox'); if(g) g.textContent=COUNTRIES.length+' Countries Loaded - Africa, Americas, Asia, Europe, Oceania - All Earnings £'; }
+function autoRegion(countryId,regionId){ const c=document.getElementById(countryId).value; document.getElementById(regionId).value=regionForCountry(c); }
 
-function saveSettings(){
-  SB_URL_EFF = document.getElementById('sbUrl').value.trim();
-  SB_KEY_EFF = document.getElementById('sbKey').value.trim();
-  localStorage.setItem('cedars_sb_url', SB_URL_EFF);
-  localStorage.setItem('cedars_sb_key', SB_KEY_EFF);
-  localStorage.setItem('cedars_tron', document.getElementById('tronTreasury').value.trim());
-  localStorage.setItem('cedars_bnb', document.getElementById('bnbTreasury').value.trim());
-  document.getElementById('connStatus').textContent = 'Saved locally. Now click Test Connection.';
-  updateEnvPill();
-}
-function updateEnvPill(){
-  const el=document.getElementById('envPill');
-  if(SB_URL_EFF && SB_KEY_EFF){ el.textContent='ENV: CONFIGURED (ANON)'; el.style.color='#22c07a'; } else { el.textContent='ENV: NOT CONFIGURED — DEMO MODE'; }
-}
-async function testConnection(){
-  const st=document.getElementById('connStatus');
-  if(!SB_URL_EFF || !SB_KEY_EFF){ st.textContent='Missing URL or Key. Fill Settings first.'; return; }
-  st.textContent='Testing... (frontend uses REST, no service_role key allowed)';
-  try{
-    const r=await fetch(SB_URL_EFF+'/rest/v1/',{headers:{apikey:SB_KEY_EFF,Authorization:'Bearer '+SB_KEY_EFF}});
-    st.textContent = r.ok ? 'Connected to Supabase REST. Now create tables via SQL below.' : 'HTTP '+r.status+' — Check URL/Key and RLS.';
-  }catch(e){ st.textContent='Connection failed: '+e.message; }
-}
+// ===== NAV / UI =====
+function show(id,btn){ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active')); const el=document.getElementById(id); if(el) el.classList.add('active'); document.querySelectorAll('.nbtn').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); else { const b=document.querySelector('[data-nav="'+id+'"]'); if(b) b.classList.add('active'); } window.scrollTo({top:0,behavior:'smooth'}); }
+function filterNav(q){ q=(q||'').toLowerCase(); document.querySelectorAll('.nbtn').forEach(b=>{ b.style.display = b.textContent.toLowerCase().includes(q) ? 'flex' : 'none'; }); }
 
-// --- Wallet (Financial Engine) ---
-function walletAction(type){
-  const amt=parseFloat(document.getElementById('walletAmount').value||'0');
-  const user=document.getElementById('walletUser').value.trim()||'demo-user';
-  const msg=document.getElementById('walletMsg');
-  if(!amt || amt<=0){ msg.textContent='Enter amount > 0'; return; }
-  if(type==='deposit'){
-    // REQUIRE verification before crediting — Power Booster rule
-    if(!confirm('Confirm deposit VERIFIED on-chain / via provider for '+user+' amount '+amt+'?')){ msg.textContent='Deposit NOT credited — verification required.'; return; }
-    walletBal+=amt;
-    addLedger('Deposit verified — customer liability +'+amt, 0, amt);
-    msg.textContent='Deposit recorded as CUSTOMER-OWNED liability, not revenue.';
-  }
-  if(type==='withdraw'){
-    if(amt>walletBal){ msg.textContent='Insufficient customer balance.'; return; }
-    if(!confirm('Withdrawal requires HUMAN APPROVAL + fee disclosure. Fee rule is NOT auto-activated. Approve?')) return;
-    walletBal-=amt;
-    addLedger('Withdrawal requested — approval workflow — '+amt, amt, 0);
-    msg.textContent='Withdrawal queued for human approval.';
-  }
-  if(type==='p2p'){
-    if(amt>walletBal){ msg.textContent='Insufficient balance.'; return; }
-    walletBal-=amt;
-    addLedger('P2P transfer — '+amt, amt, amt);
-    msg.textContent='P2P recorded. Fee basis must be defined + disclosed before any fee is taken.';
-  }
-  persist(); renderAll();
+// ===== DASHBOARD =====
+async function loadAdminDashboard(){
+  const badge=document.getElementById('syncBadge');
+  if(!isReady()){ badge.textContent='SUPABASE: NOT CONNECTED — DEMO MODE'; document.getElementById('dashStats').textContent='Demo mode — Connect Supabase in API section'; renderAllLocal(); return; }
+  badge.textContent='SUPABASE: CONNECTED';
+  const [sh,tx,tk,ad,ac,au] = await Promise.all([ supaGet('shareholders','?select=*&order=created_at.desc&limit=500'), supaGet('transactions','?select=*&order=created_at.desc&limit=500'), supaGet('tickets','?select=*&order=created_at.desc&limit=200'), supaGet('admins','?select=*&limit=100'), supaGet('activity_log','?select=*&order=created_at.desc&limit=200'), supaGet('audit_log','?select=*&order=created_at.desc&limit=200') ]);
+  allData.shareholders=sh||[]; allData.transactions=tx||[]; allData.tickets=tk||[]; allData.admins=ad||[]; allData.activity=ac||[]; allData.audit=au||[];
+  const totalUsers=allData.shareholders.length;
+  const pendingDep=(allData.transactions||[]).filter(t=>t.status==='PENDING').length;
+  const openTk=(allData.tickets||[]).filter(t=>t.status!=='Closed' && t.status!=='Resolved').length;
+  document.getElementById('dashStats').textContent = totalUsers+' Shareholders • '+pendingDep+' Pending Tx • '+openTk+' Open Tickets';
+  document.getElementById('dashDetail').textContent='Last sync: '+new Date().toLocaleString();
+  document.getElementById('cInbox').textContent=totalUsers+' New';
+  document.getElementById('cHR').textContent=totalUsers;
+  document.getElementById('cDep').textContent=pendingDep+' Pending';
+  document.getElementById('cSupportNav').textContent=openTk+' Open';
+  document.getElementById('cFin').textContent=pendingDep+' Pending';
+  // Region / Country
+  const byRegion={}, byCountry={};
+  allData.shareholders.forEach(s=>{ byRegion[s.region||'Unknown']=(byRegion[s.region||'Unknown']||0)+1; byCountry[s.country||'Unknown']=(byCountry[s.country||'Unknown']||0)+1; });
+  document.getElementById('regionBox').innerHTML=Object.entries(byRegion).map(([k,v])=>k+': <b>'+v+'</b>').join(' • ')||'No data';
+  document.getElementById('countryBox').innerHTML=Object.entries(byCountry).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([k,v])=>k+': <b>'+v+'</b>').join('<br>')||'No data';
+  renderInbox(''); renderHR(''); renderTickets(); renderActivity(); renderPlans(); renderWorkers(''); renderTasksList(); renderPayouts(); renderKYC(); renderDeposits(); renderWithdrawals(); renderReferrals(); renderCodes(); renderAdmins(); renderSubs();
 }
+function renderAllLocal(){ renderInbox(''); renderHR(''); renderTickets(); renderActivity(); renderPlans(); renderWorkers(''); renderTasksList(); renderPayouts(); renderKYC(); renderDeposits(); renderWithdrawals(); renderReferrals(); renderCodes(); renderAdmins(); renderSubs(); }
 
-// --- Ledger (Civilization Ledger) ---
-function addLedger(desc, debit, credit){
-  ledgerEntries.unshift({t:new Date().toLocaleString(), desc, debit, credit});
-  persist(); renderLedger();
+// ===== INBOX / HR =====
+function renderInbox(q=''){
+  const list=document.getElementById('inboxList'); if(!list) return;
+  const region=document.getElementById('inboxRegion')?.value||''; const plan=document.getElementById('inboxPlan')?.value||'';
+  const search=(q||document.getElementById('inboxSearch')?.value||'').toLowerCase();
+  let rows=allData.shareholders;
+  if(!isReady() && rows.length===0){ list.innerHTML='<div class="mut">Demo mode — no Supabase data. Add a shareholder in HR, or connect Supabase.</div>'; return; }
+  rows=rows.filter(s=> (!region||s.region===region) && (!plan||s.plan===plan) && (!search || (s.email+' '+s.full_name+' '+s.country).toLowerCase().includes(search)) );
+  if(!rows.length){ list.innerHTML='<div class="mut">No shareholders found.</div>'; return; }
+  list.innerHTML='<table><tr><th>Name</th><th>Email</th><th>Country</th><th>Plan</th><th>Amount £</th><th>KYC</th><th>Action</th></tr>'+rows.map(s=>'<tr><td>'+esc(s.full_name)+'</td><td>'+esc(s.email)+'</td><td>'+esc(s.country)+' / '+esc(s.region)+'</td><td>'+esc(s.plan)+'</td><td>'+fmtGBP(s.amount)+'</td><td><span class="badge '+(s.kyc_status==='Verified'?'ok':s.kyc_status==='Pending'?'warn':'')+'">'+esc(s.kyc_status)+'</span></td><td><button class="btn teal" onclick="quickView(\''+esc(s.email)+'\')">View</button></td></tr>').join('')+'</table>';
 }
-function addLedgerEntry(){
-  const d=document.getElementById('ledgerDesc').value.trim();
-  const a=parseFloat(document.getElementById('ledgerAmount').value||'0');
-  if(!d||!a) return alert('Enter description + amount');
-  // Double-entry demo: verified revenue example
-  addLedger(d, a, a);
-  document.getElementById('ledgerDesc').value=''; document.getElementById('ledgerAmount').value='';
+function quickView(email){ const s=allData.shareholders.find(x=>x.email===email); if(s) toast(s.full_name+' — '+s.email+' — '+s.plan+' — '+fmtGBP(s.amount)+' — KYC '+s.kyc_status); }
+function renderHR(q=''){
+  const list=document.getElementById('hrList'); if(!list) return;
+  const search=(q||document.getElementById('hrSearch')?.value||'').toLowerCase();
+  let rows=allData.shareholders.filter(s=>!search||(s.email+' '+s.full_name+' '+s.country+' '+s.wallet_address).toLowerCase().includes(search));
+  list.innerHTML = rows.length ? '<table><tr><th>Name</th><th>Email</th><th>Wallet</th><th>Plan</th><th>Withdraw</th></tr>'+rows.slice(0,100).map(s=>'<tr><td>'+esc(s.full_name)+'</td><td>'+esc(s.email)+'</td><td>'+esc(s.wallet_address||'')+'</td><td>'+esc(s.plan)+'</td><td>'+esc(s.withdraw_status||'LOCKED')+'</td></tr>').join('')+'</table>' : '<div class="mut">No HR records.</div>';
 }
-function renderLedger(){
-  document.getElementById('ledgerBody').innerHTML = ledgerEntries.slice(0,20).map(e=>`<tr><td>${e.t}</td><td>${e.desc}</td><td>$${e.debit.toFixed(2)}</td><td>$${e.credit.toFixed(2)}</td></tr>`).join('') || '<tr><td colspan="4">No entries yet</td></tr>';
+async function saveHRToSupabase(){
+  const name=document.getElementById('hrName').value.trim(), email=document.getElementById('hrEmail').value.trim(), phone=document.getElementById('hrPhone').value.trim(), country=document.getElementById('hrCountry').value, region=document.getElementById('hrRegion').value, city=document.getElementById('hrCity').value.trim(), walletType=document.getElementById('hrWalletType').value, wallet=document.getElementById('hrWallet').value.trim(), refBy=document.getElementById('hrRefBy').value.trim(), plan=document.getElementById('hrPlan').value, amount=parseFloat(document.getElementById('hrAmount').value||'0'), kyc=document.getElementById('hrKyc').value, notes=document.getElementById('hrNotes').value.trim();
+  if(!name||!email||!wallet){ document.getElementById('hrMsg').textContent='Fill Name, Email, Wallet.'; return; }
+  if(!email.includes('@')){ document.getElementById('hrMsg').textContent='Invalid email.'; return; }
+  const row={full_name:name,email,phone,country,region,plan,amount,wallet_address:wallet,referral_code:'',referred_by:refBy,kyc_status:kyc,withdraw_status:'LOCKED',daily_amount:0};
+  const res=await supaInsert('shareholders',row);
+  if(res){ document.getElementById('hrMsg').textContent='Saved to Supabase.'; await supaActivity(email,'Admin','HR_CREATE','HR record created: '+name); await loadAdminDashboard(); toast('HR saved'); } else { document.getElementById('hrMsg').textContent='Save failed — check Supabase tables + RLS.'; }
 }
+function clearHRForm(){ ['hrName','hrEmail','hrPhone','hrCity','hrWallet','hrRefBy','hrAmount','hrNotes'].forEach(id=>document.getElementById(id).value=''); }
 
-// --- AI IQ Grid + Sales AI ---
-function addOpportunity(){
-  const title=document.getElementById('oppTitle').value.trim();
-  const score=parseInt(document.getElementById('oppScore').value||'0');
-  const worker=document.getElementById('oppWorker').value;
-  if(!title) return alert('Enter opportunity');
-  opportunities.unshift({title, score, worker, status:'Scored — Awaiting Sales AI'});
-  persist(); renderOpps();
-  document.getElementById('oppTitle').value='';
+// ===== ADMINS =====
+async function createAdminSupabase(){
+  const name=document.getElementById('admName').value.trim(), email=document.getElementById('admEmail').value.trim(), phone=document.getElementById('admPhone').value.trim(), role=document.getElementById('admRole').value, region=document.getElementById('admRegion').value, pass=document.getElementById('admPass').value;
+  if(!name||!email||pass.length<8){ document.getElementById('adminFullMsg').textContent='Fill name, email, password min 8 chars.'; return; }
+  // NEVER store plain password — create via Supabase Auth in production. Here we store admin record only, no password.
+  const res=await supaInsert('admins',{full_name:name,email,phone,role,region,permissions:{reply:document.getElementById('permReply').checked,approve:document.getElementById('permApprove').checked,kyc:document.getElementById('permKYC').checked,hr:document.getElementById('permHR').checked,plans:document.getElementById('permPlans').checked}});
+  if(res){ document.getElementById('adminFullMsg').textContent='Admin record created. Create login via Supabase Auth > Users (do not store password in table).'; await loadAdminDashboard(); } else document.getElementById('adminFullMsg').textContent='Failed — check admins table exists.';
 }
-function renderOpps(){
-  document.getElementById('oppBody').innerHTML = opportunities.map(o=>`<tr><td>${o.title}</td><td>${o.worker}</td><td>${o.score}</td><td>${o.status}</td></tr>`).join('') || '<tr><td colspan="4">No opportunities</td></tr>';
-}
+function renderAdmins(){ const el=document.getElementById('adminList'); if(!el) return; el.innerHTML=allData.admins.length?'<table><tr><th>Name</th><th>Email</th><th>Role</th><th>Region</th></tr>'+allData.admins.map(a=>'<tr><td>'+esc(a.full_name)+'</td><td>'+esc(a.email)+'</td><td>'+esc(a.role)+'</td><td>'+esc(a.region)+'</td></tr>').join('')+'</table>':'<div class="mut">No admins yet.</div>'; }
 
-// --- Agent Factory ---
-function createTask(){
-  const title=document.getElementById('taskTitle').value.trim();
-  const worker=document.getElementById('taskWorker').value;
-  if(!title) return alert('Enter task');
-  if(!confirm('Human approval required: authorize '+worker+' to execute: '+title+' ?')) return;
-  tasks.unshift({title, worker, status:'Approved — Queued', qa:'Pending QA'});
-  persist(); renderTasks();
-  document.getElementById('taskTitle').value='';
+// ===== AUTO-CREDIT — GATED =====
+function toggleAutoCredit(on){ if(on && !gateEnabled){ document.getElementById('autoToggle').checked=false; toast('GATE BLOCKED: Enable funding + legal gate in Config first.'); return; } autoOn=on; document.getElementById('autoStatus').textContent=on?'ON — MANUAL APPROVAL STILL REQUIRED':'OFF - GATED'; }
+function pauseAuto(){ autoOn=false; const t=document.getElementById('autoToggle'); if(t) t.checked=false; document.getElementById('autoStatus').textContent='OFF - GATED'; toast('Auto-Credit paused'); }
+async function runAutoCreditNow(){ if(!gateEnabled){ toast('BLOCKED: Funding model + legal review gate not enabled. Use Manual Credit with approval.'); document.getElementById('autoMsg').textContent='Blocked by governance gate.'; return; } if(!confirm('This will NOT auto-pay all users. It will queue manual credits for human approval only. Continue?')) return; document.getElementById('autoMsg').textContent='Queued for human approval — no automatic payment made. Check audit log.'; await supaAudit('admin@cedars.com','AUTO_CREDIT_QUEUED','',0,'Auto-credit queued, gated, no auto-pay'); }
+async function saveAutoSettings(){ const r=await supaInsert('settings',{key:'auto_credit',value:{rate:document.getElementById('autoRate').value,days:document.getElementById('autoDays').value,time:document.getElementById('autoTime').value,regions:document.getElementById('autoRegions').value,limit:document.getElementById('autoApprovalLimit').value}}); document.getElementById('autoSettingsMsg').textContent=r?'Saved (planning only, not activated).':'Save failed — check settings table.'; }
+async function manualCreditSupabase(){
+  // Unified manual credit used by Auto-Credit + Deposits sections
+  const email=(document.getElementById('manualUser')?.value||document.getElementById('crEmail')?.value||'').trim();
+  const amt=parseFloat(document.getElementById('manualAmt')?.value||document.getElementById('crAmt')?.value||'0');
+  const type=document.getElementById('manualType')?.value||document.getElementById('crType')?.value||'Manual Credit';
+  const reason=(document.getElementById('manualReason')?.value||document.getElementById('crReason')?.value||'').trim();
+  const ref=document.getElementById('crRef')?.value||'';
+  const msgEl=document.getElementById('manualCreditMsg')||document.getElementById('crMsg');
+  if(!email||!amt||!reason){ if(msgEl) msgEl.textContent='Fill email, amount, reason.'; toast('Fill email, amount, reason'); return; }
+  if(!confirm('Human approval: credit '+fmtGBP(amt)+' to '+email+' as '+type+'? Funding source: '+reason)){ return; }
+  const res=await supaInsert('transactions',{email,type,amount:amt,status:'APPROVED_MANUAL',reference:ref||reason});
+  if(res){ if(msgEl) msgEl.textContent='Credited + logged to Supabase transactions.'; await supaActivity(email,'Admin','MANUAL_CREDIT',type+' '+fmtGBP(amt)+' — '+reason); await supaAudit('admin@cedars.com','MANUAL_CREDIT',email,amt,reason); await loadAdminDashboard(); toast('Credited'); } else if(msgEl) msgEl.textContent='Failed — check transactions table.';
 }
-function renderTasks(){
-  document.getElementById('taskBody').innerHTML = tasks.map(t=>`<tr><td>${t.title}</td><td>${t.worker}</td><td>${t.status}</td><td>${t.qa}</td></tr>`).join('') || '<tr><td colspan="4">No tasks</td></tr>';
-}
+function calcPlan(){ const amt=parseFloat(document.getElementById('calcAmt').value||'0'); const rate=parseFloat(document.getElementById('autoRate').value||'1.2'); const daily=amt*rate/100; const d30=daily*30; document.getElementById('calcOut').value='Daily '+fmtGBP(daily)+' • 30 days (simple, NOT compounded) '+fmtGBP(d30); document.getElementById('calcMsg').textContent='WARNING: If compounded daily at '+rate+'%, £'+amt.toLocaleString()+' becomes astronomically larger than any real business profit in 1095 days. Never promise compounding.'; }
 
-// --- Innovation Dome ---
-function addInnovation(){
-  const t=document.getElementById('innovTitle').value.trim();
-  if(!t) return;
-  innovations.unshift(t); persist(); renderInnov();
-  document.getElementById('innovTitle').value='';
+// ===== SUPPORT =====
+async function doReset(kind){
+  let email,reason,msgId;
+  if(kind==='Password'){ email=document.getElementById('rpUser').value.trim(); reason=document.getElementById('rpReason').value.trim(); msgId='rpMsg'; if(document.getElementById('rpNew').value.length<8){ document.getElementById(msgId).textContent='Password min 8 chars.'; return; } }
+  if(kind==='Wallet'){ email=document.getElementById('rwUser').value.trim(); const nw=document.getElementById('rwNew').value.trim(), cf=document.getElementById('rwConfirm').value.trim(); reason=document.getElementById('rwReason').value.trim(); msgId='rwMsg'; if(!nw||nw!==cf){ document.getElementById(msgId).textContent='Wallets do not match.'; return; } const ok=await supaUpdate('shareholders','email=eq.'+encodeURIComponent(email),{wallet_address:nw}); document.getElementById(msgId).textContent=ok?'Wallet updated in Supabase.':'Update failed.'; if(ok){ await supaActivity(email,'Admin','WALLET_RESET',reason); } return; }
+  if(kind==='Email'){ email=document.getElementById('reUser').value.trim(); const ne=document.getElementById('reNew').value.trim(); reason=document.getElementById('reReason').value.trim(); msgId='reMsg'; if(!ne.includes('@')){ document.getElementById(msgId).textContent='Invalid new email.'; return; } const ok=await supaUpdate('shareholders','email=eq.'+encodeURIComponent(email),{email:ne}); document.getElementById(msgId).textContent=ok?'Email updated.':'Update failed.'; return; }
+  if(!email||!reason){ document.getElementById(msgId).textContent='Fill email + reason.'; return; }
+  document.getElementById(msgId).textContent=kind+' reset logged — in production use Supabase Auth password reset email, do not set passwords manually.';
+  await supaActivity(email,'Admin','RESET_'+kind.toUpperCase(),reason); await supaAudit('admin@cedars.com','RESET_'+kind.toUpperCase(),email,0,reason);
 }
-function renderInnov(){
-  document.getElementById('innovList').innerHTML = innovations.map(i=>`<li>${i} — <span class="muted">Provenance + Human Review Required</span></li>`).join('') || '<li class="muted">No innovations yet</li>';
+async function fixMissing(kind){
+  let email,amt,msgId;
+  if(kind==='Deposit'){ email=document.getElementById('mdUser').value.trim(); amt=parseFloat(document.getElementById('mdAmt').value||'0'); msgId='mdMsg'; const ref=document.getElementById('mdRef').value.trim(); if(!email||!amt||!ref){ document.getElementById(msgId).textContent='Fill email, amount, ref.'; return; } if(!confirm('Confirm deposit VERIFIED with proof '+ref+' before crediting?')){ document.getElementById(msgId).textContent='Not credited — verification required.'; return; } await supaInsert('transactions',{email,type:'Deposit - Verified Manual',amount:amt,status:'APPROVED_MANUAL',reference:ref}); document.getElementById(msgId).textContent='Deposit credited after verification.'; }
+  if(kind==='Withdrawal'){ email=document.getElementById('mwUser').value.trim(); amt=parseFloat(document.getElementById('mwAmt').value||'0'); msgId='mwMsg'; const act=document.getElementById('mwAction').value; await supaInsert('transactions',{email,type:'Withdrawal Fix - '+act,amount:amt,status:'PENDING_APPROVAL',reference:act}); document.getElementById(msgId).textContent='Withdrawal fix queued for approval: '+act; }
+  if(kind==='Bonus'){ email=document.getElementById('mbUser').value.trim(); amt=parseFloat(document.getElementById('mbAmt').value||'0'); msgId='mbMsg'; const ty=document.getElementById('mbType').value; if(!confirm('Credit bonus '+fmtGBP(amt)+' to '+email+' as '+ty+' with verified funding?')) return; await supaInsert('transactions',{email,type:ty,amount:amt,status:'APPROVED_MANUAL',reference:'Bonus fix'}); document.getElementById(msgId).textContent='Bonus credited + logged.'; }
+  await supaActivity(email,'Admin','FIX_'+kind.toUpperCase(),'Fix '+kind+' '+fmtGBP(amt||0)); await loadAdminDashboard();
 }
-
-function renderAll(){
-  document.getElementById('walletBalance').textContent = '$'+walletBal.toFixed(2);
-  document.getElementById('b_customer').textContent = '$'+walletBal.toFixed(2);
-  // Other buckets are derived from ledger in production — demo shows 0 until real accounting wired
-  renderLedger(); renderOpps(); renderTasks(); renderInnov();
-  document.getElementById('statOpps').textContent = opportunities.length;
-  document.getElementById('statTasks').textContent = tasks.length;
-  document.getElementById('statLedger').textContent = ledgerEntries.length;
+async function createTicket(){
+  const email=document.getElementById('tName').value.trim(), cat=document.getElementById('tCat').value, pri=document.getElementById('tPriority').value, msg=document.getElementById('tMsg').value.trim(), assign=document.getElementById('tAssign').value;
+  if(!email||!msg){ document.getElementById('ticketMsg').textContent='Fill email + issue.'; return; }
+  const res=await supaInsert('tickets',{email,category:cat,priority:pri,message:msg,status:'Open',assigned_to:assign});
+  if(res){ document.getElementById('ticketMsg').textContent='Ticket created.'; await loadAdminDashboard(); } else document.getElementById('ticketMsg').textContent='Failed — check tickets table.';
 }
-
-// --- Admin Dashboard (Part 4 preserved) ---
-function loadAdminDashboard(){
-  const log=document.getElementById('adminLog');
-  const line = new Date().toLocaleTimeString()+' — Dashboard sync | Wallet $'+walletBal.toFixed(2)+' | Opps '+opportunities.length+' | Tasks '+tasks.length+' | Ledger '+ledgerEntries.length;
-  log.innerHTML = line + '<br>' + log.innerHTML;
-  document.getElementById('adminStatus').textContent = SB_URL_EFF ? 'Supabase configured — dashboard polling every 8s (local demo + REST test).' : 'Demo mode — configure Supabase in Settings to enable live sync.';
-  renderAll();
+function renderTickets(){
+  const el=document.getElementById('ticketList'); if(!el) return;
+  el.innerHTML=allData.tickets.length?'<table><tr><th>Email</th><th>Category</th><th>Priority</th><th>Status</th><th>Action</th></tr>'+allData.tickets.slice(0,100).map((t,i)=>'<tr><td>'+esc(t.email)+'</td><td>'+esc(t.category)+'</td><td>'+esc(t.priority)+'</td><td>'+esc(t.status)+'</td><td><button class="btn" onclick="openTicket('+i+')">Open</button></td></tr>').join('')+'</table>':'<div class="mut">No tickets.</div>';
 }
+function openTicket(i){ selectedTicket=allData.tickets[i]; if(!selectedTicket) return; document.getElementById('ticketDetail').innerHTML='<b>'+esc(selectedTicket.email)+'</b> — '+esc(selectedTicket.category)+' — '+esc(selectedTicket.priority)+'<br>'+esc(selectedTicket.message)+'<br><span class="badge">'+esc(selectedTicket.status)+'</span>'; show('supportcenter',null); }
+async function sendReply(){ if(!selectedTicket){ document.getElementById('replyMsg').textContent='Select a ticket first.'; return; } const reply=document.getElementById('adminReply').value.trim(), as=document.getElementById('replyAs').value; if(!reply){ document.getElementById('replyMsg').textContent='Type reply.'; return; } await supaActivity(selectedTicket.email,'Admin','TICKET_REPLY',as+': '+reply); document.getElementById('replyMsg').textContent='Reply logged to activity_log (wire to email/WhatsApp in production).'; document.getElementById('adminReply').value=''; }
+async function closeTicket(){ if(!selectedTicket){ document.getElementById('replyMsg').textContent='Select a ticket first.'; return; } const ok=await supaUpdate('tickets','id=eq.'+selectedTicket.id,{status:'Closed'}); document.getElementById('replyMsg').textContent=ok?'Ticket closed.':'Close failed.'; if(ok) await loadAdminDashboard(); }
 
-// --- Clock + Countdown (Part 4 preserved, fixed) ---
-setInterval(function(){
-  document.getElementById('clock').textContent = new Date().toLocaleTimeString();
-  secs--; if(secs<0) secs=24*3600;
-  const h=String(Math.floor(secs/3600)).padStart(2,'0');
-  const m=String(Math.floor((secs%3600)/60)).padStart(2,'0');
-  const s=String(secs%60).padStart(2,'0');
-  const cd=h+':'+m+':'+s;
-  document.getElementById('nextCredit').textContent=cd;
-  document.getElementById('nextCreditDash').textContent=cd;
-},1000);
+// ===== CONFIG =====
+async function setTreasury(){ const val=parseFloat(document.getElementById('setTreasury').value||'0'), reason=document.getElementById('treasuryReason').value.trim(); const gate=document.getElementById('gateFunding').checked; if(!val||!reason){ document.getElementById('treasuryMsg').textContent='Fill value + reason.'; return; } gateEnabled=gate; localStorage.setItem('cedars_gate',gate?'1':'0'); const res=await supaInsert('settings',{key:'empire_value',value:{amount:val,reason,gate}}); document.getElementById('treasuryMsg').textContent=res?'Saved — requires 2nd approval in production. Gate: '+(gate?'ENABLED':'OFF'):'Save failed — check settings table.'; document.getElementById('empireValue').textContent=fmtGBP(val); document.getElementById('finEmpire').textContent=fmtGBP(val); document.getElementById('sideEmpire').textContent=fmtGBP(val)+' — Pending 2nd Approval'; }
+function savePlanEdit(){ const plan=document.getElementById('editPlanSelect').value, price=parseFloat(document.getElementById('editPlanPrice').value||'0'), div=parseFloat(document.getElementById('editPlanDividend').value||'0'); const p=localPlans.find(x=>x.name===plan); if(p){ p.min=price; p.share=div; } localStorage.setItem('cedars_plans',JSON.stringify(localPlans)); document.getElementById('planEditMsg').textContent='Plan updated locally: '+plan+' min '+fmtGBP(price)+' share '+div+'% (planning only)'; renderPlans(); }
+async function saveSettings(){ const v={platform:document.getElementById('cfgPlatform').value,payoutLimit:document.getElementById('cfgPayoutLimit').value,sla:document.getElementById('slaMins').value,lot:document.getElementById('cfgLot').value,sl:document.getElementById('cfgSL').value,tp:document.getElementById('cfgTP').value}; const res=await supaInsert('settings',{key:'global',value:v}); document.getElementById('settingsMsg').textContent=res?'Settings saved.':'Save failed — check settings table.'; }
+function testConfig(){ document.getElementById('settingsMsg').textContent='Config test: Platform='+document.getElementById('cfgPlatform').value+' • Payout Limit £'+document.getElementById('cfgPayoutLimit').value+' • SLA '+document.getElementById('slaMins').value+' min — OK'; toast('Config OK'); }
 
+// ===== DEPOSITS / WITHDRAW / REFERRALS / PLANS / SUBS / REDEEM / FINANCE =====
+function renderDeposits(){ const el=document.getElementById('depList'); if(!el) return; const rows=(allData.transactions||[]).filter(t=>t.status==='PENDING'); el.innerHTML=rows.length?'<table><tr><th>Email</th><th>Type</th><th>Amount</th><th>Ref</th></tr>'+rows.map(t=>'<tr><td>'+esc(t.email)+'</td><td>'+esc(t.type)+'</td><td>'+fmtGBP(t.amount)+'</td><td>'+esc(t.reference||'')+'</td></tr>').join('')+'</table>':'<div class="mut">No pending deposits.</div>'; }
+function renderWithdrawals(){ const el=document.getElementById('wdList'); if(!el) return; const rows=(allData.transactions||[]).filter(t=>t.type&&t.type.toLowerCase().includes('withdraw')); el.innerHTML=rows.length?'<table><tr><th>Email</th><th>Type</th><th>Amount</th><th>Status</th></tr>'+rows.map(t=>'<tr><td>'+esc(t.email)+'</td><td>'+esc(t.type)+'</td><td>'+fmtGBP(t.amount)+'</td><td>'+esc(t.status)+'</td></tr>').join('')+'</table>':'<div class="mut">No withdrawals.</div>'; }
+async function unlockWithdrawSupabase(){ const email=document.getElementById('wEmail').value.trim(), act=document.getElementById('wAction').value; if(!email){ document.getElementById('wMsg').textContent='Fill email.'; return; } const status=act.includes('Keep Locked')?'LOCKED':'UNLOCKED'; const ok=await supaUpdate('shareholders','email=eq.'+encodeURIComponent(email),{withdraw_status:status}); document.getElementById('wMsg').textContent=ok?act+' applied: '+status:'Failed.'; if(ok){ await supaActivity(email,'Admin','WITHDRAW_'+status,act); await loadAdminDashboard(); } }
+async function saveReferralSupabase(){ const email=document.getElementById('refEmail').value.trim(), code=document.getElementById('refCode').value.trim(); if(!email||!code){ document.getElementById('refMsg').textContent='Fill email + code.'; return; } const ok=await supaUpdate('shareholders','email=eq.'+encodeURIComponent(email),{referral_code:code}); document.getElementById('refMsg').textContent=ok?'Referral link saved.':'Failed.'; if(ok) await loadAdminDashboard(); }
+async function fixMissingReferral(){ const email=document.getElementById('missRefUser').value.trim(), referred=document.getElementById('missRefName').value.trim(), code=document.getElementById('missRefCode').value.trim(); if(!email||!referred){ document.getElementById('refFixMsg').textContent='Fill both emails.'; return; } const res=await supaInsert('referrals',{referrer_email:email,referred_email:referred,code}); document.getElementById('refFixMsg').textContent=res?'Missing referral fixed.':'Failed — check referrals table.'; }
+function renderReferrals(){ const el=document.getElementById('refTree'); if(!el) return; el.innerHTML=allData.shareholders.length?allData.shareholders.slice(0,50).map(s=>esc(s.full_name)+' ('+esc(s.email)+') — Code: '+(esc(s.referral_code)||'—')+' — Referred by: '+(esc(s.referred_by)||'—')).join('<br>'):'<div class="mut">No referrals.</div>'; }
+function renderPlans(){ const el=document.getElementById('planGrid'); if(!el) return; el.innerHTML=localPlans.map(p=>'<div class="card"><h3>'+p.name+'</h3><p class="mut">Min '+fmtGBP(p.min)+' • Share '+p.share+'% (planning only, not guaranteed)</p><button class="btn gold" onclick="toast(\'Plan '+p.name+' selected — assign in HR\')">Select '+p.name+'</button></div>').join(''); }
+function addPlan(){ const n=document.getElementById('newPlanName').value.trim(), price=parseFloat(document.getElementById('newPlanPrice').value||'0'), sh=parseFloat(document.getElementById('newPlanShares').value||'0'); if(!n||!price){ document.getElementById('planMsg').textContent='Fill name + min.'; return; } localPlans.push({name:n,min:price,share:sh}); localStorage.setItem('cedars_plans',JSON.stringify(localPlans)); document.getElementById('planMsg').textContent='Plan added.'; renderPlans(); }
+function renderSubs(){ const el=document.getElementById('subList'); if(!el) return; el.innerHTML=allData.shareholders.length?'<table><tr><th>Email</th><th>Plan</th><th>Amount</th></tr>'+allData.shareholders.slice(0,50).map(s=>'<tr><td>'+esc(s.email)+'</td><td>'+esc(s.plan)+'</td><td>'+fmtGBP(s.amount)+'</td></tr>').join('')+'</table>':'<div class="mut">No subscriptions.</div>'; }
+async function manageSub(){ const email=document.getElementById('subUser').value.trim(), act=document.getElementById('subAction').value, plan=document.getElementById('subNewPlan').value, reason=document.getElementById('subReason').value.trim(); if(!email||!reason){ document.getElementById('subManageMsg').textContent='Fill email + reason.'; return; } const patch={}; if(act.includes('Upgrade')||act.includes('Downgrade')) patch.plan=plan; const ok=await supaUpdate('shareholders','email=eq.'+encodeURIComponent(email),patch); document.getElementById('subManageMsg').textContent=ok?act+' applied.':'Failed.'; if(ok){ await supaActivity(email,'Admin','SUB_'+act,reason+' Plan:'+plan); await loadAdminDashboard(); } }
+async function createCode(){ const code=document.getElementById('codeName').value.trim(), val=parseFloat(document.getElementById('codeValue').value||'0'), uses=parseInt(document.getElementById('codeUses').value||'0'), exp=document.getElementById('codeExpiry').value, plan=document.getElementById('codePlan').value; if(!code||!val){ document.getElementById('codeMsg').textContent='Fill code + value.'; return; } const res=await supaInsert('redemption_codes',{code,value:val,max_uses:uses,expiry:exp||null,plan}); document.getElementById('codeMsg').textContent=res?'Code created.':'Failed — check redemption_codes table.'; if(res) renderCodes(); }
+async function renderCodes(){ const el=document.getElementById('codeList'); if(!el) return; const rows=await supaGet('redemption_codes','?select=*&limit=100'); el.innerHTML=(rows&&rows.length)?'<table><tr><th>Code</th><th>Value</th><th>Max Uses</th></tr>'+rows.map(c=>'<tr><td>'+esc(c.code)+'</td><td>'+fmtGBP(c.value)+'</td><td>'+esc(c.max_uses)+'</td></tr>').join('')+'</table>':'<div class="mut">No codes — or connect Supabase.</div>'; }
+async function testRedeem(){ const email=document.getElementById('redeemUser').value.trim(), code=document.getElementById('redeemCode').value.trim(); if(!email||!code){ document.getElementById('redeemMsg').textContent='Fill email + code.'; return; } const rows=await supaGet('redemption_codes','?code=eq.'+encodeURIComponent(code)); if(!rows||!rows.length){ document.getElementById('redeemMsg').textContent='Code not found.'; return; } await supaInsert('redemptions',{email,code,amount:rows[0].value,status:'REDEEMED'}); await supaInsert('transactions',{email,type:'Redemption Code',amount:rows[0].value,status:'APPROVED_MANUAL',reference:code}); document.getElementById('redeemMsg').textContent='Redeemed '+fmtGBP(rows[0].value)+' for '+email; }
+function renderPayouts(){ const el=document.getElementById('payoutList'); if(!el) return; const rows=(allData.transactions||[]).filter(t=>t.status==='PENDING'); el.innerHTML=rows.length?'<table><tr><th>Email</th><th>Type</th><th>Amount</th><th>Action</th></tr>'+rows.map((t,i)=>'<tr><td>'+esc(t.email)+'</td><td>'+esc(t.type)+'</td><td>'+fmtGBP(t.amount)+'</td><td><button class="btn teal" onclick="approvePayout(\''+t.id+'\')">Approve</button> <button class="btn red" onclick="rejectPayout(\''+t.id+'\')">Reject</button></td></tr>').join('')+'</table>':'<div class="mut">No pending payouts.</div>'; }
+async function approvePayout(id){ if(!confirm('Approve payout '+id+'? Requires 2nd approval over limit in production.')) return; await supaUpdate('transactions','id=eq.'+id,{status:'APPROVED'}); await supaAudit('admin@cedars.com','PAYOUT_APPROVE','',0,'Tx '+id); toast('Payout approved'); await loadAdminDashboard(); }
+async function rejectPayout(id){ await supaUpdate('transactions','id=eq.'+id,{status:'REJECTED'}); toast('Payout rejected'); await loadAdminDashboard(); }
+async function queuePayout(){ const to=document.getElementById('payTo').value.trim(), amt=parseFloat(document.getElementById('payAmt').value||'0'), ty=document.getElementById('payType').value; if(!to||!amt){ document.getElementById('queueMsg').textContent='Fill recipient + amount.'; return; } const res=await supaInsert('transactions',{email:to,type:ty,amount:amt,status:'PENDING_APPROVAL',reference:'Queued payout'}); document.getElementById('queueMsg').textContent=res?'Payout queued for approval.':'Failed.'; if(res) await loadAdminDashboard(); }
+
+// ===== TRADING / WALLET / TOKEN / BUSINESS / AI / LEGAL / ACTIVITY =====
+function scanMarkets(){ document.getElementById('marketList').innerHTML='<table><tr><th>Pair</th><th>Signal</th><th>Note</th></tr><tr><td>EUR/USD</td><td>WAIT</td><td>Demo signal only — no live broker</td></tr><tr><td>BTC/USDT</td><td>WAIT</td><td>Demo signal only</td></tr><tr><td>GBP/USD</td><td>WAIT</td><td>Demo signal only</td></tr></table>'; document.getElementById('tradeMsg').textContent='Signals are demo only. Connect a regulated broker + secure server for real trading.'; }
+function approveTrade(pair){ if(!confirm('Approve '+pair+' 0.01 lot with Stop Loss? This is a demo — no real trade will be placed without broker integration.')) return; document.getElementById('tradeMsg').textContent=pair+' approved in demo log — no real trade placed. Wire to broker API in production with SL/TP enforced server-side.'; }
+function copyAddr(asset){ const map={TRON:document.getElementById('addrTRON').textContent,BNB:document.getElementById('addrBNB').textContent,USDC:document.getElementById('addrUSDC').textContent,SOL:document.getElementById('addrSOL').textContent}; const v=map[asset]||''; if(v.includes('NOT SET')){ document.getElementById('copyMsg').textContent='Address not set — verify ownership first, then set in Config.'; return; } navigator.clipboard?.writeText(v); document.getElementById('copyMsg').textContent='Copied '+asset; }
+function viewVault(){ document.getElementById('vaultMsg').textContent='Vault proof required: provide on-chain addresses + multi-sig proof + audit. No proof = no verified custody value shown.'; }
+function requestUnlock(){ if(!confirm('Request vault unlock requires 3 signatures + 24h timelock. Continue to log request?')) return; document.getElementById('vaultMsg').textContent='Unlock request logged — awaiting 3 signatures + 24h timelock. No funds moved.'; }
+async function queueToken(){ const to=document.getElementById('tokTo').value.trim(), amt=parseFloat(document.getElementById('tokAmt').value||'0'), act=document.getElementById('tokAction').value; if(!to||!amt){ document.getElementById('tokMsg').textContent='Fill wallet + amount.'; return; } document.getElementById('tokMsg').textContent=act+' of '+amt+' CEDARS queued — needs 2 signatures. No on-chain mint executed from browser.'; await supaAudit('admin@cedars.com','TOKEN_'+act.toUpperCase(),to,amt,'Token queued'); }
+function draftProposal(btn){ const row=btn.closest('tr'); const opp=row?row.cells[0].textContent:'Opportunity'; toast('Draft proposal for '+opp+' — saved to Business log (demo)'); }
+function createTask(){ const title=document.getElementById('taskTitle').value.trim(), region=document.getElementById('taskRegion').value, country=document.getElementById('taskCountry').value, val=parseFloat(document.getElementById('taskValue').value||'0'); if(!title){ document.getElementById('taskMsg').textContent='Fill task title.'; return; } localTasks.unshift({title,region,country,value:val,status:'Created — Awaiting Verification'}); localStorage.setItem('cedars_tasks',JSON.stringify(localTasks)); document.getElementById('taskMsg').textContent='Task created.'; renderTasksList(); document.getElementById('taskTitle').value=''; }
+function renderTasksList(){ const el=document.getElementById('taskList'); if(!el) return; el.innerHTML=localTasks.length?'<table><tr><th>Task</th><th>Region</th><th>Value</th><th>Status</th></tr>'+localTasks.map(t=>'<tr><td>'+esc(t.title)+'</td><td>'+esc(t.region)+' / '+esc(t.country)+'</td><td>'+fmtGBP(t.value)+'</td><td>'+esc(t.status)+'</td></tr>').join('')+'</table>':'<div class="mut">No tasks.</div>'; }
+function renderWorkers(q=''){ const el=document.getElementById('workerList'); if(!el) return; const search=(q||'').toLowerCase(); const rows=workers.filter(w=>!search||(w.name+' '+w.cat+' '+w.mission).toLowerCase().includes(search)); el.innerHTML=rows.map(w=>'<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #122e38"><span><b>'+w.name+'</b> — '+w.cat+' — '+w.mission+'</span><span class="badge '+(w.on?'ok':'')+'">'+(w.on?'ON':'OFF')+'</span></div>').join('')||'<div class="mut">No workers.</div>'; }
+function filterWorkers(q){ renderWorkers(q); }
+function deployWorker(){ const n=document.getElementById('wName').value.trim(), cat=document.getElementById('wCat').value, miss=document.getElementById('wTask').value.trim(); if(!n||!miss){ document.getElementById('workerMsg').textContent='Fill name + mission.'; return; } workers.push({name:n,cat,mission:miss,on:true}); document.getElementById('workerMsg').textContent='Worker '+n+' deployed (demo — wire to worker runtime with narrow permissions in production).'; renderWorkers(''); }
+function renderKYC(){ const el=document.getElementById('kycList'); if(!el) return; const rows=allData.shareholders.filter(s=>s.kyc_status!=='Verified'); el.innerHTML=rows.length?'<table><tr><th>Email</th><th>Name</th><th>KYC</th></tr>'+rows.slice(0,100).map(s=>'<tr><td>'+esc(s.email)+'</td><td>'+esc(s.full_name)+'</td><td>'+esc(s.kyc_status)+'</td></tr>').join('')+'</table>':'<div class="mut">No pending KYC.</div>'; }
+async function decideKYC(){ const email=document.getElementById('kycUser').value.trim(), reason=document.getElementById('kycReason').value.trim(); if(!email||!reason){ document.getElementById('kycMsg').textContent='Fill email + reason.'; return; } if(!confirm('Set KYC Verified for '+email+'? Reason: '+reason)) return; const ok=await supaUpdate('shareholders','email=eq.'+encodeURIComponent(email),{kyc_status:'Verified'}); document.getElementById('kycMsg').textContent=ok?'KYC Verified.':'Failed.'; if(ok){ await supaActivity(email,'Admin','KYC_VERIFIED',reason); await loadAdminDashboard(); } }
+function renderActivity(){ const el=document.getElementById('activityList'); if(el) el.innerHTML=allData.activity.length?allData.activity.slice(0,100).map(a=>'<div>'+esc(a.created_at||'')+' — '+esc(a.actor)+' — '+esc(a.action)+' — '+esc(a.email)+' — '+esc(a.details)+'</div>').join(''):'<div class="mut">No activity — or connect Supabase.</div>'; const au=document.getElementById('auditLog'); if(au) au.innerHTML=allData.audit.length?allData.audit.slice(0,100).map(a=>'<div>'+esc(a.created_at||'')+' — '+esc(a.admin_email)+' — '+esc(a.action)+' — '+esc(a.target_email)+' — '+fmtGBP(a.amount)+' — '+esc(a.details)+'</div>').join(''):'<div class="mut">No audit log.</div>'; }
+function renderEngines(){ const el=document.getElementById('engines'); if(!el) return; const engines=[['1. Intelligence','AI Brain, AI IQ Grid, Opportunity'],['2. Autonomous Workforce','Agent Factory, Tasks, QA'],['3. Financial','Money Grid, Wallet, Ledger'],['4. Economic Production','Sales, Contracts, Invoicing'],['5. Innovation & Human Progress','Innovation Dome, Health, Education'],['6. Governance & Trust','KYC, Audit, Security, Compliance']]; el.innerHTML=engines.map(e=>'<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #122e38"><span><b>'+e[0]+'</b> — '+e[1]+'</span><span class="badge ok" data-engine>ON</span></div>').join(''); }
+function allEngines(on){ document.querySelectorAll('[data-engine]').forEach(b=>{ b.textContent=on?'ON':'PAUSED'; b.className='badge '+(on?'ok':'bad'); }); toast(on?'All engines ON':'All engines PAUSED'); }
+function emergency(){ if(!confirm('LOCKDOWN: Pause all engines + payouts? This is reversible by Super Admin only.')) return; allEngines(false); pauseAuto(); toast('LOCKDOWN ACTIVATED'); }
+function exportCSV(){ const rows=[['Email','Name','Country','Region','Plan','Amount','KYC'],...allData.shareholders.map(s=>[s.email,s.full_name,s.country,s.region,s.plan,s.amount,s.kyc_status])]; const csv=rows.map(r=>r.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(',')).join('\n'); const blob=new Blob([csv],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='cedars-report.csv'; a.click(); toast('CSV exported'); }
+
+// ===== SUPABASE CONNECT =====
+function connectSupabase(){ const u=document.getElementById('sbUrl').value.trim(), k=document.getElementById('sbKey').value.trim(); if(!u||!k){ document.getElementById('sbMsg').textContent='Fill URL + Anon Key.'; return; } if(k.includes('service_role')||k.startsWith('sb_secret')){ document.getElementById('sbMsg').textContent='BLOCKED: Never use Service Role / Secret key in browser.'; return; } SB_URL_EFF=u; SB_KEY_EFF=k; localStorage.setItem('cedars_sb_url',u); localStorage.setItem('cedars_sb_key',k); document.getElementById('sbMsg').textContent='Saved to browser vault. Now click Test Connection.'; }
+async function testSupabase(){ if(!isReady()){ document.getElementById('sbMsg').textContent='Missing URL/Key.'; return; } document.getElementById('sbMsg').textContent='Testing...'; try{ const r=await fetch(SB_URL_EFF+'/rest/v1/',{headers:sbH()}); document.getElementById('sbMsg').textContent=r.ok?'Connected to Supabase REST. Now create tables from API section SQL.':'HTTP '+r.status+' — Check URL/Key + RLS.'; if(r.ok) await loadAdminDashboard(); }catch(e){ document.getElementById('sbMsg').textContent='Connection failed: '+e.message; } }
+
+// ===== CLOCK =====
+setInterval(()=>{ const now=new Date(); document.getElementById('clock').textContent=now.toLocaleTimeString(); secs--; if(secs<0) secs=24*3600; const h=String(Math.floor(secs/3600)).padStart(2,'0'), m=String(Math.floor((secs%3600)/60)).padStart(2,'0'), s=String(secs%60).padStart(2,'0'); const cd=h+':'+m+':'+s; const nc=document.getElementById('nextCredit'); if(nc) nc.textContent=cd; const nd=document.getElementById('nextCreditDash'); if(nd) nd.textContent=cd; },1000);
+
+// ===== INIT =====
 window.onload=function(){
+  fillCountries(); renderEngines(); renderPlans(); renderWorkers(''); renderTasksList();
   if(SB_URL_EFF) document.getElementById('sbUrl').value=SB_URL_EFF;
   if(SB_KEY_EFF) document.getElementById('sbKey').value=SB_KEY_EFF;
-  document.getElementById('tronTreasury').value = localStorage.getItem('cedars_tron')||'';
-  document.getElementById('bnbTreasury').value = localStorage.getItem('cedars_bnb')||'';
-  updateEnvPill();
+  if(gateEnabled){ const g=document.getElementById('gateFunding'); if(g) g.checked=true; }
   loadAdminDashboard();
-  setInterval(loadAdminDashboard, 8000);
+  setInterval(loadAdminDashboard, 30000);
 };
 </script>
-
-<!--
-==================== SUPABASE SQL — PASTE IN SUPABASE SQL EDITOR ====================
-Run this AFTER you test connection. This is schema-only, no customer data.
-
--- Enable RLS on all tables, create policies per role in production.
--- Do NOT enable rewards without funding model.
-
-create table if not exists profiles (id uuid primary key references auth.users(id), email text, role text default 'member', kyc_status text default 'pending', created_at timestamptz default now());
-create table if not exists wallets (id uuid primary key default gen_random_uuid(), user_id uuid references profiles(id), balance numeric(18,2) default 0, currency text default 'USD', updated_at timestamptz default now());
-create table if not exists ledger_entries (id uuid primary key default gen_random_uuid(), user_id uuid references profiles(id), description text, debit numeric(18,2) default 0, credit numeric(18,2) default 0, bucket text default 'customer', reference text, created_at timestamptz default now());
-create table if not exists opportunities (id uuid primary key default gen_random_uuid(), title text, score int, worker text, status text, created_at timestamptz default now());
-create table if not exists agent_tasks (id uuid primary key default gen_random_uuid(), title text, worker text, status text, qa text, approved_by uuid, created_at timestamptz default now());
-create table if not exists innovations (id uuid primary key default gen_random_uuid(), title text, created_at timestamptz default now());
-
-alter table profiles enable row level security;
-alter table wallets enable row level security;
-alter table ledger_entries enable row level security;
-alter table opportunities enable row level security;
-alter table agent_tasks enable row level security;
-alter table innovations enable row level security;
-==================== END SQL ====================
--->
-
 </body>
 </html>
