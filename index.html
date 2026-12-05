@@ -1,118 +1,110 @@
-<!-- Dashboard Structure -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cedars Empire - Member Dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f1;color:#111;font-family:Arial;padding-bottom:60px}
+header{position:sticky;top:0;z-index:40;background:#0e1a0e;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header b span{color:#d4af37}header button{border:0;border-radius:20px;padding:8px 13px;font-weight:800;cursor:pointer}
+.layout{display:grid;grid-template-columns:290px 1fr;gap:0;align-items:start;max-width:1400px;margin:auto}
+aside{position:sticky;top:62px;height:calc(100vh - 62px);overflow-y:auto;background:#0e1a0e;color:#fff;padding:14px;border-right:3px solid #d4af37}
+aside .navbtn{width:100%;text-align:left;border:1px solid #444;border-radius:10px;background:#1e2e1e;color:#fff;padding:11px;margin-bottom:7px;font-weight:800;cursor:pointer}
+aside .navbtn.active{background:#fff;color:#111}
+.main{padding:14px;min-width:0}.card{background:#fff;border:1px solid #e0e0e0;border-radius:14px;padding:16px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:#666;font-size:13px}.big{font-size:26px;font-weight:900}.gold{color:#b8962a}
+input,select{width:100%;margin-top:8px;padding:11px;border:1px solid #ddd;border-radius:10px;background:#fafafa}
+.btn{margin-top:10px;border:0;border-radius:10px;padding:12px;background:#111;color:#fff;font-weight:900;cursor:pointer;width:100%}.btnG{background:#d4af37;color:#111}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plan{border:2px solid #eee;border-radius:14px;padding:16px;cursor:pointer;background:linear-gradient(180deg,#fff,#fff8dc)}
+.plan.sel{border-color:#d4af37;box-shadow:0 4px 14px rgba(212,175,55,.4)}.plan .price{font-size:20px;font-weight:900;color:#b8962a}.plan ul{padding-left:16px;font-size:13px}
+.section{display:none}.section.active{display:block}
+.disclaimer{background:#fff3cd;border:1px solid #f0d48a;border-radius:10px;padding:12px;font-size:13px;margin-top:12px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{position:static;height:auto}.grid3,.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><b>CEDARS EMPIRE <span>MEMBER</span></b><div><span id="headUser">Guest</span> <button onclick="openSec('login')" style="background:#fff">Login</button> <button onclick="openSec('register')" style="background:#d4af37">Register</button> <button onclick="logout()" style="background:#ff5252;color:#fff">Sign Out</button></div></header>
+<div class="layout">
+<aside>
+<h3 id="sideName">Guest</h3><div class="muted" style="color:#aaa" id="sideEmail">Not logged in</div>
+<div style="margin:12px 0"><div class="muted" style="color:#aaa">Selected Plan</div><b id="planLabelSide" style="color:#ffd700">None</b></div>
+<button class="navbtn" onclick="openSec('overview')">1. Wealth Management - Overview</button>
+<button class="navbtn" onclick="openSec('plans')">1. Wealth Management - Membership Plans</button>
+<button class="navbtn" onclick="openSec('market')">1. Wealth Management - Live Market</button>
+<button class="navbtn" onclick="openSec('redeem')">2. Redemption Code</button>
+<button class="navbtn" onclick="openSec('team')">3. Team Report</button>
+<button class="navbtn" onclick="openSec('teamsize')">4. Team Size</button>
+<button class="navbtn" onclick="openSec('profit')">5. Activity Details</button>
+<button class="navbtn" onclick="openSec('withdraw')">6. Payout Settings</button>
+<button class="navbtn" onclick="openSec('setup')">7. Set Up</button>
+<button class="navbtn" onclick="openSec('app')">8. Download App</button>
+<button class="navbtn" onclick="openSec('coupon')">9. My Coupon</button>
+<button class="navbtn" onclick="openSec('logoutSec')">10. Log Out</button>
+<button class="navbtn" onclick="clearCache()">11. Clear Cache</button>
+</aside>
+<div class="main">
+<div id="msg"></div>
 
-<!-- Before Dashboard -->
-<div id="before-dashboard">
-  <!-- Registration -->
-  <div id="registration">
-    <h2>Sign up</h2>
-    <form id="sign-up-form">
-      <!-- Sign up form fields -->
-    </form>
-    <button id="email-verification">Verify Email</button>
-  </div>
+<section id="overview" class="section active"><div class="card"><h2>Overview Balance</h2><p class="muted">This is a community dashboard. No investment balance is held here.</p><div class="row"><span>Selected Plan</span><b id="planLabel">None</b></div><div class="row"><span>Member Since</span><b id="memberSince">-</b></div></div>
+<div class="card"><h3>Activity</h3><div id="activityList" class="muted">No activity yet</div></div></section>
 
-  <!-- Sign In -->
-  <div id="sign-in">
-    <h2>Login</h2>
-    <form id="login-form">
-      <!-- Login form fields -->
-    </form>
-    <button id="forgot-password">Forgot Password</button>
-  </div>
+<section id="login" class="section"><div class="card"><h2>Sign In</h2><input id="logEmail" placeholder="Email"><input id="logPass" type="password" placeholder="Password"><button class="btn" onclick="login()">Login</button><button class="btn" onclick="toast('Password reset link would be sent by your email provider')">Forgot Password</button></div></section>
+
+<section id="register" class="section"><div class="card"><h2>Registration</h2><input id="regName" placeholder="Full Name"><input id="regEmail" placeholder="Email"><input id="regPhone" placeholder="Phone"><select id="regCountry"><option>United Kingdom</option><option>Uganda</option><option>Kenya</option><option>Nigeria</option><option>United States</option><option>India</option><option>United Arab Emirates</option></select><input id="regPass" type="password" placeholder="Password"><input id="regRef" placeholder="Referral Code (optional)"><button class="btn btnG" onclick="register()">Create Account</button><div class="muted">Email verification must be completed via your email provider before login.</div></div></section>
+
+<section id="plans" class="section"><div class="card"><h2>👑 Membership Plans</h2><p class="muted">Community membership tiers. These provide access and perks only. They do NOT guarantee earnings, returns, or payouts.</p>
+<div class="grid3">
+<div class="plan" onclick="pickPlan('SEED',this)"><b>🌱 SEED</b><div class="price">£100 - £999</div><ul><li>Entry to Empire</li><li>Basic dashboard</li><li>Community access</li></ul></div>
+<div class="plan" onclick="pickPlan('GROWTH',this)"><b>🌿 GROWTH</b><div class="price">£1k - £4,999</div><ul><li>Priority support</li><li>Weekly insights</li><li>Community access</li></ul></div>
+<div class="plan" onclick="pickPlan('PROSPERITY',this)"><b>🌳 PROSPERITY</b><div class="price">£5k - £19,999</div><ul><li>Prosperity Circle</li><li>Monthly call</li><li>VIP support</li></ul></div>
+<div class="plan" onclick="pickPlan('LEGACY',this)"><b>🌲 LEGACY</b><div class="price">£20k - £49,999</div><ul><li>Legacy portfolio workshops</li><li>Private manager</li><li>Legacy events</li></ul></div>
+<div class="plan" onclick="pickPlan('ELITE',this)"><b>👑 ELITE</b><div class="price">£50k - £99,999</div><ul><li>Elite lounge</li><li>1:1 strategy</li><li>Global meetups</li></ul></div>
+<div class="plan" onclick="pickPlan('SOVEREIGN',this)"><b>💎 SOVEREIGN</b><div class="price">£100k+</div><ul><li>Sovereign board</li><li>Private deals info</li><li>Dedicated desk</li></ul></div>
 </div>
+<div class="row" style="margin-top:12px"><span>Selected:</span><b id="selPlan">None</b></div>
+<div class="disclaimer"><b>Important:</b> No plan guarantees income. If anyone promises you 1.2% daily, treat it as a scam warning. Investments can go down as well as up.</div>
+</div></section>
 
-<!-- Dashboard Buttons -->
-<div id="dashboard-buttons">
-  <!-- Wealth Management -->
-  <div id="wealth-management">
-    <h2>Wealth Management</h2>
-    <button id="membership-plans">Membership Plans (1.2% daily, 1095-day contract)</button>
-    <button id="overview-balance">Overview Balance</button>
-    <button id="deposit">Deposit</button>
-    <button id="qr">QR</button>
-    <button id="crypto-exchange">£ → Crypto Exchange 2%</button>
-    <button id="live-market">Live Market</button>
-  </div>
+<section id="market" class="section"><div class="card"><h2>Live Market</h2><div id="marketGrid" class="grid2"></div><p class="muted">View-only market data. No trading or exchange in this dashboard.</p></div></section>
 
-  <!-- Redemption Code -->
-  <div id="redemption-code">
-    <h2>Redemption Code</h2>
-    <input id="referral-code-entry" type="text" placeholder="Enter Referral Code">
-    <button id="redeem-code">Redeem Code</button>
-  </div>
+<section id="redeem" class="section"><div class="card"><h2>Redemption Code</h2><input id="redeemInput" placeholder="Enter Coupon / Code"><button class="btn btnG" onclick="redeem()">Redeem Code</button><div id="redeemOut"></div><p class="muted">Codes give discounts / access only, not cash.</p></div></section>
 
-  <!-- Team Report -->
-  <div id="team-report">
-    <h2>Team Report</h2>
-    <button id="referral-list">Referral List</button>
-    <button id="p2p-history">P2P History</button>
-    <button id="activity-list">Activity List</button>
-    <button id="deposits-history">Deposits History</button>
-  </div>
+<section id="team" class="section"><div class="card"><h2>Team Report</h2><div>Referral List: <b id="teamList">No referrals yet</b></div><div>Activity List: <span id="teamActivity">No activity</span></div><div>History: <span>No deposits history in this safe version</span></div></div></section>
 
-  <!-- Team Size -->
-  <div id="team-size">
-    <h2>Team Size</h2>
-    <button id="total-referrals-count">Total Referrals Count</button>
-    <button id="rank">Rank (RECRUIT → SOVEREIGN)</button>
-    <button id="team-members">Your Team Members</button>
-  </div>
+<section id="teamsize" class="section"><div class="card"><h2>Team Size</h2><div class="row"><span>Total Referrals</span><b id="totalRef">0</b></div><div class="row"><span>Rank</span><b>RECRUIT → SOVEREIGN (community badge)</b></div><div>Your Team Members: <span class="muted">List appears when someone uses your code</span></div></div></section>
 
-  <!-- Profit Details -->
-  <div id="profit-details">
-    <h2>Profit Details</h2>
-    <button id="daily-earning-records">Daily Earning Records</button>
-    <button id="total-earnings-balance">Total Earnings Balance</button>
-    <button id="profit-history">Profit History</button>
-  </div>
+<section id="profit" class="section"><div class="card"><h2>Activity Details</h2><p>Daily Earning Records: <b>Not applicable - no guaranteed earnings</b></p><p>Total Earnings Balance: <b>£0.00</b></p><p>History: <b>No record - starts empty</b></p></div></section>
 
-  <!-- Withdrawal -->
-  <div id="withdrawal">
-    <h2>Withdrawal</h2>
-    <button id="withdraw-20%">Withdraw 20%</button>
-    <input id="p2p-receiver-id" type="text" placeholder="P2P Receiver ID">
-    <button id="exchange-to-crypto">Exchange to Crypto</button>
-    <button id="kyc-status">KYC Status</button>
-    <button id="withdrawal-history">Withdrawal History</button>
-  </div>
+<section id="withdraw" class="section"><div class="card"><h2>Payout Settings</h2><p class="muted">No withdrawals in this version. If you run a real business, payouts must go through a licensed payment provider.</p><p>KYC Status: <b id="kycStatus">NOT STARTED</b></p><p>Withdrawal History: <b>None</b></p></div></section>
 
-  <!-- Set Up -->
-  <div id="set-up">
-    <h2>Set Up</h2>
-    <button id="profile">Profile</button>
-    <button id="avatar">Avatar</button>
-    <input id="name-phone" type="text" placeholder="Name / Phone">
-    <input id="country" type="text" placeholder="Country">
-    <button id="kyc-upload">KYC Upload (Gov ID, Selfie, Proof of Address)</button>
-    <button id="password">Password</button>
-  </div>
+<section id="setup" class="section"><div class="card"><h2>Set Up - Profile</h2><input id="pName" placeholder="Full Name"><input id="pPhone" placeholder="Phone"><input id="pCountry" placeholder="Country"><input type="file" accept="image/*" onchange="changeAvatar(event)"><p class="muted">KYC Upload: Gov ID, Selfie, Proof of Address - store only with a compliant provider, never in localStorage.</p><button class="btn btnG" onclick="saveProfile()">Save Profile</button></div></section>
 
-  <!-- Download App -->
-  <div id="download-app">
-    <h2>Download App</h2>
-    <button id="install-pwa">Install PWA</button>
-    <button id="download-apk">Download APK link</button>
-    <button id="share-app-link">Share App Link</button>
-  </div>
+<section id="app" class="section"><div class="card"><h2>Download App</h2><button class="btn" onclick="toast('Add your PWA manifest / APK link here')">Install PWA / Download APK</button><button class="btn" onclick="navigator.clipboard.writeText(location.href);toast('App link copied')">Share App Link</button></div></section>
 
-  <!-- My Coupon -->
-  <div id="my-coupon">
-    <h2>My Coupon</h2>
-    <button id="referral-code">Your Referral Code `CE-XXXX`</button>
-    <button id="your-coupons">Your Coupons</button>
-    <button id="referral-calculator">Referral 10% Calculator</button>
-  </div>
+<section id="coupon" class="section"><div class="card"><h2>My Coupon</h2><div class="row"><span>Your Referral Code</span><b id="myCode">CE-GUEST</b></div><button class="btn" onclick="copyCode()">Copy My Code</button><input id="refDep" type="number" placeholder="Example purchase £" oninput="calcRef()"><div class="row"><span>Example Discount (10%)</span><b id="refOut">£0.00</b></div><p class="muted">Referral gives discount, not cash commission.</p></div></section>
 
-  <!-- Log Out -->
-  <div id="log-out">
-    <button id="sign-out">Sign Out</button>
-    <button id="lock-dashboard">Lock Dashboard Again</button>
-  </div>
+<section id="logoutSec" class="section"><div class="card"><h2>Log Out</h2><button class="btn" onclick="logout()">Sign Out - Lock Dashboard Again</button></div></section>
 
-  <!-- Clear Cache -->
-  <div id="clear-cache">
-    <button id="clear-local-storage">Clear localStorage</button>
-    <button id="reset-dashboard-data">Reset Dashboard Data</button>
-    <button id="refresh">Refresh</button>
-  </div>
-</div>
+</div></div>
+<script>
+let myEmail=localStorage.getItem('ce_user')||'';let myName=localStorage.getItem('ce_user_name')||'Guest';let plan=localStorage.getItem('ce_plan')||'None';
+function toast(m){let d=document.getElementById('msg');d.innerHTML='<div style="background:#d4edda;padding:10px;border-radius:10px;margin-bottom:10px">'+m+'</div>';setTimeout(()=>d.innerHTML='',3000)}
+function openSec(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='market')loadMarket()}
+function login(){let e=document.getElementById('logEmail').value.trim();if(!e)return toast('Enter Email');myEmail=e;localStorage.setItem('ce_user',e);syncUser();toast('Logged in');openSec('overview')}
+function register(){let n=document.getElementById('regName').value.trim();let e=document.getElementById('regEmail').value.trim();if(!n||!e)return toast('Enter Name + Email');myName=n;myEmail=e;localStorage.setItem('ce_user',e);localStorage.setItem('ce_user_name',n);localStorage.setItem('ce_member_since',new Date().toLocaleDateString());syncUser();toast('Account created - verify email to continue');openSec('plans')}
+function logout(){localStorage.removeItem('ce_user');myEmail='';myName='Guest';syncUser();toast('Signed out');openSec('login')}
+function syncUser(){document.getElementById('headUser').textContent=myEmail||'Guest';document.getElementById('sideName').textContent=myName||'Guest';document.getElementById('sideEmail').textContent=myEmail||'Not logged in';document.getElementById('planLabel').textContent=plan;document.getElementById('planLabelSide').textContent=plan;document.getElementById('selPlan').textContent=plan;document.getElementById('myCode').textContent='CE-'+(myEmail?myEmail.split('@')[0].toUpperCase().slice(0,8):'GUEST');document.getElementById('memberSince').textContent=localStorage.getItem('ce_member_since')||'-'}
+function pickPlan(p,el){plan=p;localStorage.setItem('ce_plan',p);document.querySelectorAll('.plan').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');syncUser();toast('Plan selected: '+p+' (access only)')}
+function redeem(){let v=document.getElementById('redeemInput').value.trim();if(!v)return toast('Enter a code');document.getElementById('redeemOut').innerHTML='<div style="background:#fff3cd;padding:10px;border-radius:8px">Code checked: '+v+' - discount / access only</div>'}
+function copyCode(){navigator.clipboard.writeText(document.getElementById('myCode').textContent);toast('Code copied')}
+function calcRef(){let a=parseFloat(document.getElementById('refDep').value)||0;document.getElementById('refOut').textContent='£'+(a*0.10).toFixed(2)}
+function saveProfile(){let n=document.getElementById('pName').value.trim();if(!n)return toast('Enter Name');myName=n;localStorage.setItem('ce_user_name',n);syncUser();toast('Profile saved')}
+function changeAvatar(e){toast('Avatar updated (preview only)')}
+function clearCache(){localStorage.clear();location.reload()}
+async function loadMarket(){try{let r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,binancecoin,solana&vs_currencies=usd');let j=await r.json();let g=document.getElementById('marketGrid');g.innerHTML='';for(let k in j){g.innerHTML+='<div style="background:#fafafa;border:1px solid #eee;border-radius:10px;padding:10px"><b>'+k.toUpperCase()+'</b><div>$'+j[k].usd.toLocaleString()+'</div></div>'}}catch(e){document.getElementById('marketGrid').innerHTML='Market unavailable - check connection'}}
+syncUser();
+</script>
+</body>
+</html>
