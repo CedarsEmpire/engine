@@ -1,71 +1,301 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CEDARS EMPIRE — Member Portal</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cedars Empire — User App</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,Arial,sans-serif}
-body{background:#07130d;color:#eaf5ee;line-height:1.5}
-a{color:inherit;text-decoration:none}
-.top{background:#0a1f12;border-bottom:1px solid #1e3a28;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;position:sticky;top:0;z-index:10}
-.logo{font-weight:900;letter-spacing:.08em}.logo span{color:#2ecc71}
-.nav{display:flex;gap:8px;flex-wrap:wrap}
-.nav a{background:#122b1c;border:1px solid #234a32;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:600}
-.nav a:hover{background:#2ecc71;color:#07130d}
-.wrap{max-width:1150px;margin:0 auto;padding:26px 20px 40px}
-.badge{display:inline-block;background:#2ecc71;color:#07130d;font-weight:800;font-size:12px;padding:6px 10px;border-radius:999px;letter-spacing:.06em}
-h1{font-size:38px;line-height:1.05;margin:12px 0 8px}h1 em{color:#2ecc71;font-style:normal}
-.sub{color:#b9cdbf;max-width:750px}
-.notice{margin-top:16px;background:#fff8d6;color:#4a3a00;border:1px solid #e6c200;padding:12px 14px;border-radius:12px;font-size:13px}
-.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
-.stat{background:#0f2719;border:1px solid #234a32;padding:14px 16px;border-radius:14px;min-width:150px}.stat b{font-size:24px;display:block}.stat span{font-size:12px;color:#9db8a8;text-transform:uppercase;letter-spacing:.06em}
-.search{margin-top:18px}.search input{width:100%;padding:14px;border-radius:12px;border:1px solid #234a32;background:#0f2719;color:#fff;font-size:16px;outline:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:20px}
-.card{background:#0f2719;border:1px solid #234a32;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
-.card:hover{border-color:#2ecc71}.card small{color:#2ecc71;font-weight:800;font-size:11px;letter-spacing:.08em}.card h3{font-size:17px}.card p{color:#b9cdbf;font-size:13.5px;flex:1}.card a{margin-top:6px;background:#fff;color:#07130d;text-align:center;padding:10px;border-radius:10px;font-weight:800;font-size:14px}.card a:hover{background:#2ecc71}
-.foot{margin-top:26px;padding-top:16px;border-top:1px solid #234a32;color:#9db8a8;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-@media(max-width:640px){h1{font-size:30px}}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#F6F7F9;color:#111827}
+.top{background:#111827;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center}
+.top b{color:#FACC15;font-size:18px}.top small{color:#9CA3AF;display:block;font-size:11px}
+.ticker{background:#fff;border-bottom:1px solid #E5E7EB;padding:8px 14px;font-size:12px;white-space:nowrap;overflow:hidden}.ticker span{margin-right:18px}.up{color:#16A34A}.down{color:#DC2626}
+.wrap{max-width:760px;margin:0 auto;padding:14px;padding-bottom:96px}
+.card{background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:16px;margin-top:12px}.card.dark{background:#111827;color:#fff}.card.dark small{color:#9CA3AF}.card.dark b{color:#FACC15}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card small{color:#6B7280}.card b{font-size:19px;display:block;margin:4px 0}
+label{font-size:12px;font-weight:700;color:#6B7280}input,select,textarea{width:100%;padding:11px;border:1px solid #D1D5DB;border-radius:11px;margin:5px 0 10px;font-size:14px}
+.btn{background:#111827;color:#fff;border:0;padding:11px 16px;border-radius:11px;cursor:pointer;font-weight:700;font-size:14px;width:100%}.btn.y{background:#FACC15;color:#000}.btn.g{background:#16A34A}.btn.r{background:#DC2626}.btn.grey{background:#E5E7EB;color:#111827}
+.badge{padding:4px 9px;border-radius:20px;font-size:11px;font-weight:700}.ok{background:#DCFCE7;color:#166534}.warn{background:#FEF9C3;color:#854D0E}.bad{background:#FEE2E2;color:#991B1B}.info{background:#DBEAFE;color:#1E40AF}.purple{background:#EDE9FE;color:#5B21B6}
+.calc{background:#F9FAFB;border:1px solid #E5E7EB;border-radius:12px;padding:12px;font-size:13px;line-height:1.9;margin-top:6px}.calc b{font-size:15px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #E5E7EB;display:flex;z-index:30;max-width:760px;margin:0 auto}
+.nav button{flex:1;background:transparent;border:0;padding:9px 2px;font-size:10px;cursor:pointer;color:#6B7280}.nav button.active{color:#111827;font-weight:800}.nav button span{display:block;font-size:20px}
+.switch{width:46px;height:26px;background:#16A34A;border-radius:20px;display:inline-block;position:relative;cursor:pointer;vertical-align:middle}.switch:after{content:'';width:22px;height:22px;background:#fff;border-radius:50%;position:absolute;top:2px;left:22px}.switch.off{background:#D1D5DB}.switch.off:after{left:2px}
+.flex{display:flex;justify-content:space-between;align-items:center;gap:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{background:#F9FAFB;text-align:left;padding:9px;color:#6B7280}td{padding:9px;border-bottom:1px solid #F3F4F6}
+.plan{border:2px solid #E5E7EB;border-radius:14px;padding:12px;cursor:pointer;margin-top:8px}.plan.sel{border-color:#111827;background:#FFFBEB}.plan b{font-size:15px}
+.avatar{width:72px;height:72px;border-radius:50%;background:#FACC15;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800}
 </style>
 </head>
 <body>
-<header class="top">
-<div class="logo">CEDARS <span>EMPIRE</span> — MEMBER PORTAL</div>
-<nav class="nav"><a href="index.html">Member Portal</a><a href="cedars.html">Control Center →</a><a href="login.html">Login</a><a href="register.html">Register</a><a href="live-support.html">Support</a></nav>
-</header>
-<main class="wrap">
-<span class="badge">MEMBER PORTAL · PAGES 01-20 · 20 PAGES</span>
-<h1>Welcome to your <em>Member Portal</em></h1>
-<p class="sub">Your money, work, contracts, and support — all in one place. Click any card to open that page. Every page has a link back here.</p>
-<div class="notice"><b>Prototype only.</b> No real money, KYC, or payments are executed here. Balances are illustrative until verified by admin.</div>
-<div class="stats"><div class="stat"><b>20</b><span>Member Pages</span></div><div class="stat"><b>$0.00</b><span>Verified Balance</span></div><div class="stat"><b>0</b><span>Active Contracts</span></div><div class="stat"><b>Not Submitted</b><span>KYC Status</span></div></div>
-<div class="search"><input id="q" onkeyup="f()" placeholder="Search member pages... try: wallet, KYC, staking, tasks..."></div>
-<div class="grid" id="grid">
-<div class="card"><small>PAGE 01</small><h3>Member Dashboard</h3><p>Overview of account, work, and verified balances.</p><a href="page-01-member-dashboard.html">Open →</a></div>
-<div class="card"><small>PAGE 02</small><h3>Wealth Overview</h3><p>Wealth products, contract status, and disclosures.</p><a href="page-02-wealth-overview.html">Open →</a></div>
-<div class="card"><small>PAGE 03</small><h3>Wallet</h3><p>Balances and ledger — reconciled only.</p><a href="page-03-wallet.html">Open →</a></div>
-<div class="card"><small>PAGE 04</small><h3>Transfers</h3><p>Internal transfer request with reference.</p><a href="page-04-transfers.html">Open →</a></div>
-<div class="card"><small>PAGE 05</small><h3>Deposit & Packages</h3><p>Package terms + create deposit request.</p><a href="page-05-deposit-packages.html">Open →</a></div>
-<div class="card"><small>PAGE 06</small><h3>Deposit Instructions</h3><p>Approved network / receiving instructions.</p><a href="page-06-deposit-instructions.html">Open →</a></div>
-<div class="card"><small>PAGE 07</small><h3>Deposit History</h3><p>Track deposit references & verification.</p><a href="page-07-deposit-history.html">Open →</a></div>
-<div class="card"><small>PAGE 08</small><h3>Withdrawals</h3><p>Withdrawal request — KYC + admin review.</p><a href="page-08-withdrawals.html">Open →</a></div>
-<div class="card"><small>PAGE 09</small><h3>Full KYC</h3><p>Identity verification — secure process.</p><a href="kyc.html">Open →</a></div>
-<div class="card"><small>PAGE 10</small><h3>Staking & Compounding</h3><p>Terms, lock periods, risks, positions.</p><a href="page-10-staking-compounding.html">Open →</a></div>
-<div class="card"><small>PAGE 11</small><h3>Earnings & Wallet</h3><p>Earnings entries + evidence for each amount.</p><a href="page-11-earnings-wallet.html">Open →</a></div>
-<div class="card"><small>PAGE 12</small><h3>My Contracts</h3><p>Contracts, milestones, dates, documents.</p><a href="page-12-my-contracts.html">Open →</a></div>
-<div class="card"><small>PAGE 13</small><h3>My Work & Wallet</h3><p>Assigned work + related payment status.</p><a href="page-13-my-work-wallet.html">Open →</a></div>
-<div class="card"><small>PAGE 14</small><h3>My Tasks</h3><p>Tasks, due dates, evidence, approval.</p><a href="page-14-my-tasks.html">Open →</a></div>
-<div class="card"><small>PAGE 15</small><h3>Referral Program</h3><p>Referral links + qualified activity.</p><a href="page-15-referral-program.html">Open →</a></div>
-<div class="card"><small>PAGE 16</small><h3>My Reports</h3><p>Statements, exports, contract reports.</p><a href="page-16-my-reports.html">Open →</a></div>
-<div class="card"><small>PAGE 17</small><h3>Notifications</h3><p>Account, task, contract, security alerts.</p><a href="page-17-notifications.html">Open →</a></div>
-<div class="card"><small>PAGE 18</small><h3>Support Center</h3><p>Create ticket + track responses.</p><a href="live-support.html">Open →</a></div>
-<div class="card"><small>PAGE 19</small><h3>Live Studio</h3><p>Meetings, training, team check-ins.</p><a href="page-19-live-studio.html">Open →</a></div>
-<div class="card"><small>PAGE 20</small><h3>Calendar & Events</h3><p>Meetings, milestones, scheduled activities.</p><a href="page-20-calendar-events.html">Open →</a></div>
+<div class="top"><div><b>🌲 CEDARS EMPIRE</b><small>User App • Synced with Admin • £ Earnings • KYC Gate ON</small></div><div style="text-align:right"><span id="connBadge" style="font-size:11px">🟡 Demo Mode</span><br><span style="font-size:11px;color:#4ADE80">● LIVE</span></div></div>
+<div class="ticker" id="ticker">Loading live prices...</div>
+<div class="wrap">
+
+<!-- 1 REGISTER -->
+<div id="view-register">
+<div class="card dark"><small>Welcome to Cedars Empire</small><b id="helloName">Hello, Guest 👋</b><span style="font-size:12px;color:#9CA3AF" id="helloSub">Create account to start earning in £ GBP</span></div>
+<div class="cards"><div class="card"><small>Your Balance</small><b id="userBal">£0.00</b><span style="font-size:12px" id="userKycBadge"><span class="badge warn">KYC: Not Verified</span></span></div><div class="card"><small>Referral Earned</small><b id="userRefEarn">£0.00</b><span style="font-size:12px;color:#16A34A">15% • 7% + 5% + 3%</span></div></div>
+<div class="card"><h3 style="margin:0 0 10px">1️⃣ Register Form</h3><p style="font-size:12px;color:#6B7280;margin-top:-6px">This creates your Cedars account. Same account Admin sees in cedars.html → Users.</p>
+<label>Full Name *</label><input id="regName" placeholder="e.g. John Kamau">
+<div class="row"><div><label>Email *</label><input id="regEmail" placeholder="you@email.com"></div><div><label>Phone *</label><input id="regPhone" placeholder="+254..."></div></div>
+<div class="row"><div><label>Password *</label><input id="regPass" type="password" placeholder="Create password"></div><div><label>Referral Code (optional)</label><input id="regRefCode" placeholder="e.g. CEDARS123"></div></div>
+<label>KYC Document Type</label><select id="regKycType"><option>National ID</option><option>Passport</option><option>Driver License</option></select>
+<label>KYC Document Number</label><input id="regKycNum" placeholder="ID / Passport number">
+<label>Upload KYC Photo Link / File Name</label><input id="regKycProof" placeholder="e.g. my-id.jpg or paste link">
+<button class="btn y" onclick="doRegister()">Create My Account ✅</button><p id="regRes" style="font-size:13px;color:#16A34A"></p>
+<p style="font-size:12px;color:#6B7280">After Register → Your KYC goes to Admin Queue in cedars.html. Until Admin approves, Withdraw stays BLOCKED.</p></div>
+<div class="card"><h3 style="margin:0 0 8px">🔑 Already have account? Login</h3><label>Email</label><input id="loginEmail" placeholder="you@email.com"><label>Password</label><input id="loginPass" type="password" placeholder="Password"><button class="btn" onclick="doLogin()">Login</button><p id="loginRes" style="font-size:13px"></p></div>
 </div>
-<div class="foot"><div>© 2026 CEDARS EMPIRE — Member Portal · Prototype only</div><div><a href="cedars.html">Go to Control Center →</a></div></div>
-</main>
+
+<!-- 2 MEMBERSHIP -->
+<div id="view-membership" style="display:none">
+<div class="card"><h3 style="margin:0 0 8px">2️⃣ Membership Application + Automated Calculator</h3><p style="font-size:12px;color:#6B7280">Pick a plan. Calculator updates instantly. Fee goes to Treasury (same as Admin sees).</p>
+<label>Select Membership Plan</label>
+<div class="plan sel" data-plan="Starter" data-price="50" data-apy="8" data-days="30" onclick="pickPlan(this)"><b>🌱 Starter — £50</b><br><small>8% APY • 30 days • Daily tasks unlocked</small></div>
+<div class="plan" data-plan="Standard" data-price="200" data-apy="12" data-days="90" onclick="pickPlan(this)"><b>⭐ Standard — £200</b><br><small>12% APY • 90 days • Tasks + Staking + Copy</small></div>
+<div class="plan" data-plan="Premium" data-price="500" data-apy="18" data-days="180" onclick="pickPlan(this)"><b>💎 Premium — £500</b><br><small>18% APY • 180 days • All features + Priority Support</small></div>
+<div class="plan" data-plan="Whale" data-price="1000" data-apy="25" data-days="365" onclick="pickPlan(this)"><b>🐋 Whale — £1,000</b><br><small>25% APY • 365 days • VIP + Highest Limits</small></div>
+<label style="margin-top:12px">Amount You Want To Pay £ (or use plan price)</label><input id="memAmt" type="number" value="50" oninput="calcMembership()">
+<label>Months</label><select id="memMonths" onchange="calcMembership()"><option value="1">1 Month</option><option value="3">3 Months</option><option value="6">6 Months</option><option value="12">12 Months</option></select>
+<div class="calc" id="memCalc"></div>
+<button class="btn y" onclick="applyMembership()">Apply For Membership ✅</button><p id="memRes" style="font-size:13px;color:#16A34A"></p>
+<div id="memHistory" style="font-size:13px"></div></div>
+</div>
+
+<!-- 3 WITHDRAW -->
+<div id="view-withdraw" style="display:none">
+<div class="card"><h3 style="margin:0 0 8px">3️⃣ Withdraw Form + Automated Calculator</h3><p style="font-size:12px;color:#DC2626">🔒 KYC Gate: Only KYC Verified can withdraw. Fee is <b id="wdFeeLabel">20%</b> — same as Admin.</p>
+<label>Withdraw Amount £</label><input id="wdAmt" type="number" value="100" oninput="calcWithdraw()">
+<label>Withdraw Method</label><select id="wdMethod"><option>M-Pesa</option><option>Bank Transfer</option><option>Bravo Pay</option><option>USDT (Crypto)</option></select>
+<label>Account / Wallet Number *</label><input id="wdAccount" placeholder="e.g. +254... or bank account / wallet">
+<div class="calc" id="wdCalc"></div>
+<button class="btn g" id="wdBtn" onclick="doWithdraw()">Request Withdrawal ✅</button><p id="wdRes" style="font-size:13px"></p>
+<div id="wdHistory" style="font-size:13px"></div></div>
+</div>
+
+<!-- 4 REFERRAL P2P -->
+<div id="view-referral" style="display:none">
+<div class="card"><h3 style="margin:0 0 8px">4️⃣ Referral + P2P Form + Automated Calculator</h3>
+<label>Your Referral Link</label><input id="myRefLink" readonly value="https://cedars.app/r/CEDARS123">
+<button class="btn grey" onclick="copyRef()">📋 Copy Referral Link</button><p id="copyRes" style="font-size:12px;color:#16A34A"></p>
+<hr>
+<h4 style="margin:8px 0">🤝 P2P Send To Friend</h4>
+<label>Friend Username / Phone / User ID</label><input id="p2pTo" placeholder="e.g. @amina or +254...">
+<label>P2P Amount £</label><input id="p2pAmt" type="number" value="100" oninput="calcReferral()">
+<label>Referral Generation</label><select id="p2pGen" onchange="calcReferral()"><option value="1">Gen 1 — Direct (7%)</option><option value="2">Gen 2 (5%)</option><option value="3">Gen 3 (3%)</option></select>
+<div class="calc" id="refCalc"></div>
+<button class="btn y" onclick="doP2P()">Send P2P + Claim Referral ✅</button><p id="p2pRes" style="font-size:13px;color:#16A34A"></p>
+<table><tr><th>Gen</th><th>Rate</th><th>On £100</th></tr><tr><td>Gen 1 Direct</td><td>7%</td><td>£7.00</td></tr><tr><td>Gen 2</td><td>5%</td><td>£5.00</td></tr><tr><td>Gen 3</td><td>3%</td><td>£3.00</td></tr></table>
+<div id="refHistory" style="font-size:13px;margin-top:10px"></div></div>
+</div>
+
+<!-- 5 PROFILE -->
+<div id="view-profile" style="display:none">
+<div class="card"><h3 style="margin:0 0 10px">5️⃣ Profile Customization</h3><div class="flex"><div class="avatar" id="profileAvatar">👤</div><div style="flex:1"><label>Display Name</label><input id="profName" placeholder="Your display name" oninput="updateAvatar()"></div></div>
+<label>Bio</label><textarea id="profBio" rows="2" placeholder="Tell others about you..."></textarea>
+<div class="row"><div><label>Country</label><input id="profCountry" placeholder="e.g. Kenya"></div><div><label>City</label><input id="profCity" placeholder="e.g. Nairobi"></div></div>
+<label>Profile Photo (Emoji / Initial)</label><select id="profEmoji" onchange="updateAvatar()"><option>👤</option><option>🌲</option><option>👑</option><option>💎</option><option>🦁</option><option>⭐</option></select>
+<label>Language</label><select id="profLang"><option>English</option><option>Swahili</option><option>French</option><option>Arabic</option></select>
+<label>Currency Display</label><select id="profCurr"><option>£ GBP — Pound</option><option>$ USD — Dollar</option><option>KSh — Kenya Shilling</option></select>
+<button class="btn y" onclick="saveProfile()">Save Profile ✅</button><p id="profRes" style="font-size:13px;color:#16A34A"></p></div>
+<div class="card"><h3 style="margin:0 0 8px">🪪 My KYC Status</h3><div id="myKycBox" style="font-size:13px"></div><label>Update KYC Document Number</label><input id="kycUpdateNum" placeholder="New ID number"><button class="btn grey" onclick="updateKYC()">Update KYC / Re-submit</button><p id="kycRes" style="font-size:13px;color:#16A34A"></p></div>
+</div>
+
+<!-- 6 NOTIFICATIONS -->
+<div id="view-notifications" style="display:none">
+<div class="card"><h3 style="margin:0 0 10px">6️⃣ Notification Settings</h3><p style="font-size:12px;color:#6B7280">Control what Cedars sends you. Saved in this device + synced to your account.</p>
+<div id="notifList"></div>
+<button class="btn y" onclick="saveNotifs()">Save Notification Settings ✅</button><p id="notifRes" style="font-size:13px;color:#16A34A"></p></div>
+<div class="card"><h3 style="margin:0 0 8px">🔔 Recent Notifications</h3><div id="notifFeed" style="font-size:13px;line-height:1.8"></div><button class="btn grey" onclick="markAllRead()">Mark All As Read</button></div>
+</div>
+
+<!-- 7 FEEDBACK -->
+<div id="view-feedback" style="display:none">
+<div class="card"><h3 style="margin:0 0 8px">7️⃣ Feedback Mechanism</h3><p style="font-size:12px;color:#6B7280">Your feedback goes to Admin Support in cedars.html. Admin can reply.</p>
+<label>Category</label><select id="fbCat"><option>💼 Wallet / Money</option><option>🔐 Account / KYC</option><option>📈 Trading</option><option>🌍 Tasks</option><option>💡 Suggestion</option><option>🐛 Bug Report</option><option>⭐ Praise</option></select>
+<label>Rate Cedars</label><select id="fbRate"><option>⭐⭐⭐⭐⭐ — Excellent (5)</option><option>⭐⭐⭐⭐ — Good (4)</option><option>⭐⭐⭐ — Okay (3)</option><option>⭐⭐ — Bad (2)</option><option>⭐ — Very Bad (1)</option></select>
+<label>Your Feedback *</label><textarea id="fbMsg" rows="4" placeholder="Tell us what happened, what you liked, or what to fix..."></textarea>
+<label>Attach Screenshot Link (optional)</label><input id="fbImg" placeholder="Paste image link">
+<button class="btn y" onclick="sendFeedback()">Send Feedback ✅</button><p id="fbRes" style="font-size:13px;color:#16A34A"></p>
+<div id="fbHistory" style="font-size:13px;margin-top:10px"></div></div>
+</div>
+
+</div>
+<div class="nav">
+<button class="active" data-v="register" onclick="show('register')"> <span>📝</span>Register</button>
+<button data-v="membership" onclick="show('membership')"> <span>👑</span>Membership</button>
+<button data-v="withdraw" onclick="show('withdraw')"> <span>💰</span>Withdraw</button>
+<button data-v="referral" onclick="show('referral')"> <span>🔗</span>Referral</button>
+<button data-v="profile" onclick="show('profile')"> <span>👤</span>Profile</button>
+<button data-v="notifications" onclick="show('notifications')"> <span>🔔</span>Alerts</button>
+<button data-v="feedback" onclick="show('feedback')"> <span>💬</span>Feedback</button>
+</div>
 <script>
-function f(){var q=document.getElementById('q').value.toLowerCase();document.querySelectorAll('.card').forEach(function(c){c.style.display=c.innerText.toLowerCase().includes(q)?'flex':'none';});}
+// ===== SYNC WITH cedars.html — SAME KEYS, SAME CONFIG =====
+const CONFIG = {
+  SUPABASE_URL: "https://ipyvewpjtpgfuqfwizlr.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj",
+  SUPABASE_SERVICE_ROLE_KEY: "",
+  BRAVO_API_KEY: "xsmtpsib-7863d35af4a332eb505242e76ed79f2dad1d580ab4401068f5f576dd6dde7a71-ghUNr0nfQr0XnyRK",
+  BRAVO_SECRET_KEY: "", BRAVO_MERCHANT_ID: "", BRAVO_ENV: "test", BRAVO_WEBHOOK_SECRET: "",
+  FOREX_API_KEY: "", FOREX_API_URL: "", SMS_API_KEY: "", EMAIL_API_KEY: "",
+};
+try{const s=JSON.parse(localStorage.getItem('cedars_integrations')||'{}');for(let k in s){if(s[k])CONFIG[k]=s[k];}}catch(e){}
+function getSettings(){try{return JSON.parse(localStorage.getItem('cedars_settings')||'{}');}catch(e){return {};}}
+function getFee(name,def){const s=getSettings();if(name=='withdraw')return s.withdrawFee!=null?parseFloat(s.withdrawFee):(s.withdraw!=null?parseFloat(s.withdraw):def);if(name=='exchange')return s.exchangeFee!=null?parseFloat(s.exchangeFee):def;return def;}
+function fmt(n){return '£'+Number(n||0).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtP(p,v){return p.includes('JPY')?'£'+v.toFixed(2):p.includes('USDT')||p.includes('XAU')?'£'+v.toFixed(2):'£'+v.toFixed(4);}
+function isSupa(){return CONFIG.SUPABASE_URL&&CONFIG.SUPABASE_URL.startsWith('http')&&CONFIG.SUPABASE_ANON_KEY&&CONFIG.SUPABASE_ANON_KEY.length>20;}
+function isBravo(){return CONFIG.BRAVO_API_KEY&&CONFIG.BRAVO_API_KEY.length>5;}
+function updateConn(){document.getElementById('connBadge').innerText=(isSupa()&&isBravo())?'🟢 Live — Supabase + Bravo':(isSupa()||isBravo())?'🟡 Partial Connected':'🟡 Demo Mode';document.getElementById('wdFeeLabel').innerText=getFee('withdraw',20)+'%';}
+async function supaInsert(table,row){if(!isSupa())return{demo:true};try{const r=await fetch(CONFIG.SUPABASE_URL+'/rest/v1/'+table,{method:'POST',headers:{apikey:CONFIG.SUPABASE_ANON_KEY,Authorization:'Bearer '+CONFIG.SUPABASE_ANON_KEY,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify(row)});return{ok:r.ok,status:r.status};}catch(e){return{ok:false,error:e.message};}}
+function addAudit(a,reason=''){let audit=[];try{audit=JSON.parse(localStorage.getItem('cedars_audit')||'[]');}catch(e){}audit.unshift({time:new Date().toLocaleTimeString(),date:new Date().toLocaleDateString(),admin:'User: '+(currentUser?.name||'Guest'),action:a,reason:reason||'-',ip:'User App'});audit=audit.slice(0,200);localStorage.setItem('cedars_audit',JSON.stringify(audit));}
+// ===== STATE — SYNCED =====
+let users=[];try{users=JSON.parse(localStorage.getItem('cedars_users')||'[]');}catch(e){users=[];}
+if(!users.length){users=[{id:'u1',name:'John Kamau',email:'john@email.com',phone:'+254700000000',kyc:'verified',status:'active',bal:342.50,refEarn:84.20,plan:'Standard'}];localStorage.setItem('cedars_users',JSON.stringify(users));}
+let currentUser=null;try{currentUser=JSON.parse(localStorage.getItem('cedars_current_user')||'null');}catch(e){}
+if(!currentUser){currentUser=users[0];}
+let notifs={};try{notifs=JSON.parse(localStorage.getItem('cedars_notifs_'+currentUser.id)||'null');}catch(e){}
+if(!notifs){notifs={earnings:true,withdraw:true,tasks:true,referral:true,trading:true,announcement:true,sms:false,email:true,push:true};}
+let memberships=[];try{memberships=JSON.parse(localStorage.getItem('cedars_memberships')||'[]');}catch(e){}
+let withdrawals=[];try{withdrawals=JSON.parse(localStorage.getItem('cedars_withdrawals')||'[]');}catch(e){}
+let p2ps=[];try{p2ps=JSON.parse(localStorage.getItem('cedars_p2p')||'[]');}catch(e){}
+let feedbacks=[];try{feedbacks=JSON.parse(localStorage.getItem('cedars_feedback')||'[]');}catch(e){}
+let notifFeed=[];try{notifFeed=JSON.parse(localStorage.getItem('cedars_notif_feed')||'[]');}catch(e){}
+if(!notifFeed.length){notifFeed=[{t:'Today 10:00',msg:'🎉 Welcome to Cedars Empire! Complete KYC to unlock Withdraw.',read:false},{t:'Today 09:30',msg:'💰 Referral +£7.00 from Gen 1 — John invited Amina',read:false},{t:'Yesterday',msg:'📈 AI Trade closed: EUR/USD +£12.40',read:true}];}
+function saveUsers(){localStorage.setItem('cedars_users',JSON.stringify(users));localStorage.setItem('cedars_current_user',JSON.stringify(currentUser));}
+function saveNotifs(){localStorage.setItem('cedars_notifs_'+currentUser.id,JSON.stringify(notifs));}
+function refreshUserUI(){
+  document.getElementById('helloName').innerText='Hello, '+(currentUser.name||'Guest')+' 👋';
+  document.getElementById('helloSub').innerText=(currentUser.plan||'No Plan')+' Member • '+(currentUser.email||'');
+  document.getElementById('userBal').innerText=fmt(currentUser.bal||0);
+  document.getElementById('userRefEarn').innerText=fmt(currentUser.refEarn||0);
+  document.getElementById('userKycBadge').innerHTML=currentUser.kyc=='verified'?'<span class="badge ok">KYC: Verified ✅</span>':currentUser.kyc=='under_review'?'<span class="badge warn">KYC: Under Review ⏳</span>':'<span class="badge bad">KYC: Not Verified — Withdraw BLOCKED</span>';
+  document.getElementById('myRefLink').value='https://cedars.app/r/'+(currentUser.name||'CEDARS').replace(/\s/g,'').toUpperCase()+(currentUser.id||'123');
+  document.getElementById('profName').value=currentUser.name||'';document.getElementById('profBio').value=currentUser.bio||'';document.getElementById('profCountry').value=currentUser.country||'';document.getElementById('profCity').value=currentUser.city||'';
+  document.getElementById('profEmoji').value=currentUser.emoji||'👤';updateAvatar();
+  document.getElementById('myKycBox').innerHTML=`<b>KYC:</b> ${currentUser.kyc||'not_verified'} • <b>Doc:</b> ${currentUser.kycType||'-'} • <b>No:</b> ${currentUser.kycNum||'-'}<br>${currentUser.kyc=='verified'?'✅ Withdraw ALLOWED':'⛔ Withdraw BLOCKED — Wait for Admin Approval in cedars.html'}`;
+  renderNotifList();renderNotifFeed();renderHistories();
+}
+function show(v){['register','membership','withdraw','referral','profile','notifications','feedback'].forEach(x=>{document.getElementById('view-'+x).style.display=x==v?'block':'none';});document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.v==v));if(v=='membership')calcMembership();if(v=='withdraw')calcWithdraw();if(v=='referral')calcReferral();window.scrollTo(0,0);}
+// ===== 1 REGISTER =====
+async function doRegister(){
+  const name=document.getElementById('regName').value.trim(),email=document.getElementById('regEmail').value.trim(),phone=document.getElementById('regPhone').value.trim(),pass=document.getElementById('regPass').value;
+  if(!name||!email||!pass){document.getElementById('regRes').innerText='⚠️ Fill Name, Email and Password';document.getElementById('regRes').style.color='#DC2626';return;}
+  if(users.find(u=>u.email==email)){document.getElementById('regRes').innerText='⚠️ Email already exists — try Login below';return;}
+  const id='u'+(Date.now()%100000);
+  const nu={id,name,email,phone,pass,kyc:'under_review',kycType:document.getElementById('regKycType').value,kycNum:document.getElementById('regKycNum').value,proof:document.getElementById('regKycProof').value,refCode:document.getElementById('regRefCode').value,status:'active',bal:0,refEarn:0,plan:'Starter',bio:'',country:'',city:'',emoji:'👤'};
+  users.push(nu);currentUser=nu;saveUsers();
+  await supaInsert('users',{name,email,phone,kyc:'under_review',status:'active'});
+  await supaInsert('kyc_queue',{user:name,doc:nu.kycType+' '+nu.kycNum,proof:nu.proof});
+  document.getElementById('regRes').innerText='✅ Account Created! KYC sent to Admin for approval. You can now use all 7 features. Withdraw unlocks after KYC Verified.';
+  addAudit('User Registered: '+name,'KYC under_review — sent to Admin');
+  pushNotif('🎉 Account created! KYC sent to Admin for approval.');
+  refreshUserUI();
+}
+function doLogin(){const e=document.getElementById('loginEmail').value.trim(),p=document.getElementById('loginPass').value;const u=users.find(x=>x.email==e);if(!u){document.getElementById('loginRes').innerText='❌ No account with that email — Register above';document.getElementById('loginRes').style.color='#DC2626';return;}if(u.pass&&u.pass!=p){document.getElementById('loginRes').innerText='❌ Wrong password';document.getElementById('loginRes').style.color='#DC2626';return;}currentUser=u;saveUsers();document.getElementById('loginRes').innerText='✅ Welcome back, '+u.name;document.getElementById('loginRes').style.color='#16A34A';refreshUserUI();}
+// ===== 2 MEMBERSHIP =====
+let selPlan={name:'Starter',price:50,apy:8,days:30};
+function pickPlan(el){document.querySelectorAll('.plan').forEach(p=>p.classList.remove('sel'));el.classList.add('sel');selPlan={name:el.dataset.plan,price:parseFloat(el.dataset.price),apy:parseFloat(el.dataset.apy),days:parseInt(el.dataset.days)};document.getElementById('memAmt').value=selPlan.price;calcMembership();}
+function calcMembership(){
+  const amt=parseFloat(document.getElementById('memAmt').value||0);const months=parseInt(document.getElementById('memMonths').value||1);
+  const apy=selPlan.apy;const profit=amt*(apy/100)*(months/12);const total=amt+profit;const daily=profit/(months*30||1);const refBonus=amt*0.07;
+  document.getElementById('memCalc').innerHTML=`<b>${selPlan.name} Plan • ${apy}% APY • ${selPlan.days} days</b><br>💰 You Pay: <b>${fmt(amt)}</b> &nbsp; 📅 Duration: <b>${months} Month(s)</b><br>📈 Expected Profit: <b style="color:#16A34A">${fmt(profit)}</b> &nbsp; 💵 Total Return: <b>${fmt(total)}</b><br>📆 Daily Earning: <b>${fmt(daily)}</b> &nbsp; 🔗 If Referred: Referrer gets <b>${fmt(refBonus)}</b> (7%)`;
+  return {amt,months,profit,total,daily,refBonus};
+}
+async function applyMembership(){
+  const c=calcMembership();if(c.amt<=0){document.getElementById('memRes').innerText='⚠️ Enter amount';return;}
+  if(!currentUser){document.getElementById('memRes').innerText='⚠️ Register / Login first';return;}
+  const rec={id:Date.now(),user:currentUser.name,userId:currentUser.id,plan:selPlan.name,amt:c.amt,months:c.months,profit:c.profit,total:c.total,time:new Date().toLocaleString(),status:'Pending Approval'};
+  memberships.unshift(rec);localStorage.setItem('cedars_memberships',JSON.stringify(memberships));
+  currentUser.plan=selPlan.name;saveUsers();
+  await supaInsert('memberships',{user:currentUser.name,plan:selPlan.name,amount:c.amt,profit:c.profit});
+  document.getElementById('memRes').innerText=`✅ Membership Applied: ${selPlan.name} — Pay ${fmt(c.amt)} → Expected Return ${fmt(c.total)} (Profit ${fmt(c.profit)})`;
+  addAudit(`Membership Applied: ${selPlan.name} ${fmt(c.amt)}`,'User: '+currentUser.name+' Expected profit '+fmt(c.profit));
+  pushNotif(`👑 Membership Applied: ${selPlan.name} — ${fmt(c.amt)}`);
+  renderHistories();refreshUserUI();
+}
+// ===== 3 WITHDRAW =====
+function calcWithdraw(){
+  const amt=parseFloat(document.getElementById('wdAmt').value||0);const feePct=getFee('withdraw',20);const fee=amt*feePct/100;const rec=amt-fee;const exPct=getFee('exchange',2);const kycOk=currentUser.kyc=='verified';
+  document.getElementById('wdCalc').innerHTML=`💰 Withdraw Amount: <b>${fmt(amt)}</b><br>🧾 Withdraw Fee (${feePct}%): <b style="color:#DC2626">- ${fmt(fee)}</b><br>✅ You Will Receive: <b style="color:#16A34A;font-size:16px">${fmt(rec)}</b><br>💱 Exchange Fee if converting: ${exPct}% &nbsp; | &nbsp; 🪪 KYC: <b style="color:${kycOk?'#16A34A':'#DC2626'}">${kycOk?'Verified ✅ — ALLOWED':'Not Verified ⛔ — BLOCKED'}</b><br>💳 Your Balance: <b>${fmt(currentUser.bal||0)}</b> ${amt>(currentUser.bal||0)?'<span style="color:#DC2626">— Insufficient Balance</span>':''}`;
+  return {amt,fee,rec,kycOk};
+}
+async function doWithdraw(){
+  const c=calcWithdraw();const acct=document.getElementById('wdAccount').value.trim();
+  if(!c.kycOk){document.getElementById('wdRes').innerText='⛔ BLOCKED: KYC Not Verified. Admin must approve your KYC in cedars.html first.';document.getElementById('wdRes').style.color='#DC2626';addAudit('Withdraw BLOCKED — KYC '+currentUser.kyc,'User: '+currentUser.name);return;}
+  if(c.amt<=0||!acct){document.getElementById('wdRes').innerText='⚠️ Enter amount + account number';document.getElementById('wdRes').style.color='#DC2626';return;}
+  if(c.amt>(currentUser.bal||0)){document.getElementById('wdRes').innerText='⚠️ Insufficient Balance — Your balance is '+fmt(currentUser.bal);document.getElementById('wdRes').style.color='#DC2626';return;}
+  currentUser.bal-=c.amt;saveUsers();
+  const rec={id:Date.now(),user:currentUser.name,userId:currentUser.id,amt:c.amt,fee:c.fee,rec:c.rec,method:document.getElementById('wdMethod').value,account:acct,time:new Date().toLocaleString(),status:'Pending'};
+  withdrawals.unshift(rec);localStorage.setItem('cedars_withdrawals',JSON.stringify(withdrawals));
+  await supaInsert('withdrawals',{user:currentUser.name,amount:c.amt,fee:c.fee,receive:c.rec,method:rec.method,status:'Pending'});
+  document.getElementById('wdRes').innerText=`✅ Withdraw Request Sent: ${fmt(c.amt)} → Fee ${fmt(c.fee)} → You Receive ${fmt(c.rec)} via ${rec.method}. Admin will approve in cedars.html.`;
+  document.getElementById('wdRes').style.color='#16A34A';
+  addAudit(`Withdraw Request ${fmt(c.amt)} → Receive ${fmt(c.rec)}`,'Fee '+fmt(c.fee)+' Method '+rec.method);
+  pushNotif(`💰 Withdraw Request: ${fmt(c.amt)} → You receive ${fmt(c.rec)}`);
+  refreshUserUI();renderHistories();
+}
+// ===== 4 REFERRAL P2P =====
+function copyRef(){const el=document.getElementById('myRefLink');el.select();try{navigator.clipboard.writeText(el.value);}catch(e){}document.getElementById('copyRes').innerText='✅ Link copied! Share it — you earn 7% / 5% / 3%';}
+function calcReferral(){
+  const amt=parseFloat(document.getElementById('p2pAmt').value||0);const gen=parseInt(document.getElementById('p2pGen').value||1);const rate=gen==1?7:gen==2?5:3;const reward=amt*rate/100;const exPct=getFee('exchange',2);const exFee=amt*exPct/100;const friendGets=amt-exFee;const totalGain=reward;
+  document.getElementById('refCalc').innerHTML=`👥 P2P Amount: <b>${fmt(amt)}</b> &nbsp; Gen ${gen} — Rate: <b>${rate}%</b><br>💱 P2P Exchange Fee (${exPct}%): <b style="color:#DC2626">- ${fmt(exFee)}</b> &nbsp; Friend Receives: <b>${fmt(friendGets)}</b><br>🎁 Your Referral Reward: <b style="color:#16A34A;font-size:16px">+ ${fmt(reward)}</b><br>📊 Total: You send ${fmt(amt)} → Friend gets ${fmt(friendGets)} → You earn ${fmt(totalGain)}`;
+  return {amt,gen,rate,reward,exFee,friendGets};
+}
+async function doP2P(){
+  const c=calcReferral();const to=document.getElementById('p2pTo').value.trim();
+  if(!to||c.amt<=0){document.getElementById('p2pRes').innerText='⚠️ Enter friend + amount';return;}
+  if(c.amt>(currentUser.bal||0)){document.getElementById('p2pRes').innerText='⚠️ Insufficient Balance — '+fmt(currentUser.bal);return;}
+  currentUser.bal-=c.amt;currentUser.bal+=c.reward;currentUser.refEarn=(currentUser.refEarn||0)+c.reward;saveUsers();
+  const rec={id:Date.now(),from:currentUser.name,to,amt:c.amt,gen:c.gen,reward:c.reward,friendGets:c.friendGets,time:new Date().toLocaleString()};
+  p2ps.unshift(rec);localStorage.setItem('cedars_p2p',JSON.stringify(p2ps));
+  await supaInsert('p2p',{from_user:currentUser.name,to_user:to,amount:c.amt,reward:c.reward,gen:c.gen});
+  document.getElementById('p2pRes').innerText=`✅ P2P Sent: ${fmt(c.amt)} to ${to} → They get ${fmt(c.friendGets)} → You earned Referral ${fmt(c.reward)} (Gen ${c.gen})`;
+  addAudit(`P2P ${fmt(c.amt)} to ${to} — Referral ${fmt(c.reward)}`,'Gen '+c.gen);
+  pushNotif(`🔗 P2P Sent + Referral Earned ${fmt(c.reward)}`);
+  refreshUserUI();renderHistories();
+}
+// ===== 5 PROFILE =====
+function updateAvatar(){document.getElementById('profileAvatar').innerText=document.getElementById('profEmoji').value||'👤';}
+function saveProfile(){
+  currentUser.name=document.getElementById('profName').value||currentUser.name;currentUser.bio=document.getElementById('profBio').value;currentUser.country=document.getElementById('profCountry').value;currentUser.city=document.getElementById('profCity').value;currentUser.emoji=document.getElementById('profEmoji').value;currentUser.lang=document.getElementById('profLang').value;currentUser.currency=document.getElementById('profCurr').value;
+  saveUsers();document.getElementById('profRes').innerText='✅ Profile Saved! Synced to Admin Users list.';addAudit('Profile Updated','User: '+currentUser.name);pushNotif('👤 Profile updated');refreshUserUI();
+}
+function updateKYC(){const n=document.getElementById('kycUpdateNum').value.trim();if(!n){document.getElementById('kycRes').innerText='⚠️ Enter ID number';return;}currentUser.kycNum=n;currentUser.kyc='under_review';saveUsers();document.getElementById('kycRes').innerText='✅ KYC Re-submitted — Admin will review in cedars.html. Withdraw BLOCKED until Verified.';addAudit('KYC Re-submitted','User: '+currentUser.name);pushNotif('🪪 KYC re-submitted for review');refreshUserUI();}
+// ===== 6 NOTIFICATIONS =====
+function renderNotifList(){
+  const items=[['earnings','💰 Earnings Alerts','When you earn from Trading / Tasks / Staking'],['withdraw','💳 Withdraw Alerts','When withdraw is approved / rejected'],['tasks','🌍 Task Alerts','New tasks near you + verification result'],['referral','🔗 Referral Alerts','When someone joins with your link'],['trading','📈 Trading Alerts','AI signals + trade closed'],['announcement','📣 Announcements','Admin announcements'],['sms','📱 SMS Alerts','Also send by SMS'],['email','📧 Email Alerts','Also send by Email'],['push','🔔 Push Notifications','Show push on device']];
+  document.getElementById('notifList').innerHTML=items.map(([k,t,d])=>`<div class="flex" style="padding:10px 0;border-bottom:1px solid #F3F4F6"><div><b style="font-size:13px">${t}</b><br><small style="color:#6B7280">${d}</small></div><span class="switch ${notifs[k]?'':'off'}" onclick="toggleNotif('${k}',this)"></span></div>`).join('');
+}
+function toggleNotif(k,el){notifs[k]=!notifs[k];el.classList.toggle('off',!notifs[k]);saveNotifs();}
+function saveNotifs(){localStorage.setItem('cedars_notifs_'+currentUser.id,JSON.stringify(notifs));document.getElementById('notifRes').innerText='✅ Notification Settings Saved!';addAudit('Notification Settings Updated','User: '+currentUser.name);}
+function pushNotif(msg){if(!notifs.push&&!notifs.announcement)return;notifFeed.unshift({t:new Date().toLocaleTimeString(),msg,read:false});notifFeed=notifFeed.slice(0,20);localStorage.setItem('cedars_notif_feed',JSON.stringify(notifFeed));renderNotifFeed();}
+function renderNotifFeed(){document.getElementById('notifFeed').innerHTML=notifFeed.map(n=>`<div style="padding:8px 0;border-bottom:1px solid #F3F4F6">${n.read?'⚪':'🔵'} <b>${n.t}</b> — ${n.msg}</div>`).join('')||'No notifications yet';}
+function markAllRead(){notifFeed.forEach(n=>n.read=true);localStorage.setItem('cedars_notif_feed',JSON.stringify(notifFeed));renderNotifFeed();}
+// ===== 7 FEEDBACK =====
+async function sendFeedback(){
+  const msg=document.getElementById('fbMsg').value.trim();if(!msg){document.getElementById('fbRes').innerText='⚠️ Write your feedback first';document.getElementById('fbRes').style.color='#DC2626';return;}
+  const rec={id:Date.now(),user:currentUser.name,userId:currentUser.id,cat:document.getElementById('fbCat').value,rate:document.getElementById('fbRate').value,msg,img:document.getElementById('fbImg').value,time:new Date().toLocaleString(),status:'Open'};
+  feedbacks.unshift(rec);localStorage.setItem('cedars_feedback',JSON.stringify(feedbacks));
+  await supaInsert('feedback',{user:currentUser.name,category:rec.cat,rating:rec.rate,message:msg});
+  document.getElementById('fbRes').innerText='✅ Feedback Sent! Admin will see it in cedars.html → Support. Thank you 🙏';document.getElementById('fbRes').style.color='#16A34A';document.getElementById('fbMsg').value='';
+  addAudit('Feedback Sent: '+rec.cat,'Rating: '+rec.rate+' — '+msg.slice(0,80));
+  pushNotif('💬 Feedback sent — Thank you!');
+  renderHistories();
+}
+function renderHistories(){
+  document.getElementById('memHistory').innerHTML=memberships.filter(m=>m.userId==currentUser.id).slice(0,3).map(m=>`<div style="padding:6px 0;border-bottom:1px solid #F3F4F6">👑 ${m.plan} — ${fmt(m.amt)} → Return ${fmt(m.total)} • ${m.status} • ${m.time}</div>`).join('')||'';
+  document.getElementById('wdHistory').innerHTML=withdrawals.filter(m=>m.userId==currentUser.id).slice(0,3).map(m=>`<div style="padding:6px 0;border-bottom:1px solid #F3F4F6">💰 Withdraw ${fmt(m.amt)} → Receive ${fmt(m.rec)} • ${m.status} • ${m.time}</div>`).join('')||'';
+  document.getElementById('refHistory').innerHTML=p2ps.filter(m=>m.from==currentUser.name).slice(0,3).map(m=>`<div style="padding:6px 0;border-bottom:1px solid #F3F4F6">🔗 P2P ${fmt(m.amt)} to ${m.to} → Reward ${fmt(m.reward)} • Gen ${m.gen}</div>`).join('')||'';
+  document.getElementById('fbHistory').innerHTML=feedbacks.filter(m=>m.userId==currentUser.id).slice(0,3).map(m=>`<div style="padding:6px 0;border-bottom:1px solid #F3F4F6">${m.cat} — ${m.msg.slice(0,80)} • ${m.status}</div>`).join('')||'';
+}
+// ===== LIVE TICKER (same pairs as Admin) =====
+let fx={'EUR/USD':1.1450,'GBP/USD':1.2720,'USD/JPY':149.20,'BTC/USDT':65000,'ETH/USDT':3500,'XAU/USD':2320};
+function updateTicker(){for(let k in fx){fx[k]+= (Math.random()-0.49)*(k.includes('BTC')?90:k.includes('ETH')?8:k.includes('XAU')?2:k.includes('JPY')?0.12:0.0008);}document.getElementById('ticker').innerHTML=Object.entries(fx).map(([k,v])=>`<span>${k} <b class="up">${fmtP(k,v)}</b></span>`).join('')+'<span style="color:#F59E0B">● LIVE</span>';}
+setInterval(updateTicker,3000);updateTicker();
+// ===== INIT =====
+updateConn();calcMembership();calcWithdraw();calcReferral();refreshUserUI();show('register');
 </script>
 </body>
 </html>
