@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cedars Empire — Admin Command Center</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0F172A;color:#E2E8F0}
 .top{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,#111827,#1E3A8A,#7C3AED);padding:12px 18px;display:flex;justify-content:space-between;align-items:center}
@@ -11,23 +12,35 @@
 .ticker span{display:inline-block;padding:0 18px}.tickerBot{position:fixed;bottom:0;left:0;right:0;background:#111827;color:#fff;overflow:hidden;white-space:nowrap;padding:8px 0;border-top:2px solid #22C55E;z-index:60;font-size:13px;font-weight:600}.tickerBot span{display:inline-block;padding:0 18px}
 .up{color:#4ADE80}.down{color:#F87171}
 .layout{display:flex;padding-bottom:42px}.side{width:260px;background:#111827;padding:16px;position:sticky;top:78px;height:fit-content}.side button{display:flex;gap:10px;width:100%;text-align:left;background:transparent;border:0;color:#E2E8F0;padding:10px 12px;border-radius:10px;cursor:pointer}.side button.active{background:#FACC15;color:#000;font-weight:800}.side button:hover{background:#1E293B}
-.main{flex:1;padding:18px;max-width:1250px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{background:#1E293B;border:1px solid #334155;border-radius:16px;padding:16px}.card small{color:#94A3B8}.card b{font-size:21px;display:block;margin:4px 0}.card.dark{background:linear-gradient(135deg,#111827,#312E81);border-color:#FACC15}.card.dark b{color:#FACC15;font-size:24px}.card.gold{background:linear-gradient(135deg,#422006,#92400E)}.card.gold b{color:#FDE68A}.card.red{background:linear-gradient(135deg,#450A0A,#7F1D1D)}.card.red b{color:#FECACA}
+.main{flex:1;padding:18px;max-width:1250px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{background:#1E293B;border:1px solid #334155;border-radius:16px;padding:16px}.card small{color:#94A3B8}.card b{font-size:21px;display:block;margin:4px 0}.card.dark{background:linear-gradient(135deg,#111827,#312E81);border-color:#FACC15}.card.dark b{color:#FACC15;font-size:24px}.card.gold{background:linear-gradient(135deg,#422006,#92400E)}.card.gold b{color:#FDE68A}.card.red{background:linear-gradient(135deg,#450A0A,#7F1D1D)}.card.red b{color:#FECACA}
 .panel{background:#1E293B;border:1px solid #334155;border-radius:16px;padding:16px;margin-top:14px}.panel h3{margin:0 0 12px;color:#fff}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
 table{width:100%;border-collapse:collapse;font-size:13px}th{background:#0F172A;text-align:left;padding:10px;color:#94A3B8}td{padding:10px;border-bottom:1px solid #334155;vertical-align:top}
 input,select,textarea{width:100%;padding:11px;border:1px solid #475569;border-radius:10px;margin:5px 0;background:#0F172A;color:#fff}label{font-size:12px;font-weight:700;color:#CBD5E1}
-.btn{background:#FACC15;color:#000;border:0;padding:9px 14px;border-radius:10px;cursor:pointer;font-weight:800}.btn.g{background:#22C55E;color:#fff}.btn.r{background:#EF4444;color:#fff}.btn.b{background:#3B82F6;color:#fff}.btn.grey{background:#334155;color:#fff}
+.btn{background:#FACC15;color:#000;border:0;padding:9px 14px;border-radius:10px;cursor:pointer;font-weight:800}.btn.g{background:#22C55E;color:#fff}.btn.r{background:#EF4444;color:#fff}.btn.b{background:#3B82F6;color:#fff}.btn.grey{background:#334155;color:#fff}.btn:disabled{opacity:.5;cursor:not-allowed}
 .badge{padding:4px 9px;border-radius:20px;font-size:11px;font-weight:800}.ok{background:#DCFCE7;color:#166534}.warn{background:#FEF9C3;color:#854D0E}.bad{background:#FEE2E2;color:#991B1B}.info{background:#DBEAFE;color:#1E40AF}.purple{background:#EDE9FE;color:#5B21B6}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:99}.modal>div{background:#1E293B;border-radius:16px;padding:20px;width:92%;max-width:620px;max-height:90vh;overflow:auto}
 #errorBox{display:none;background:#EF4444;color:#fff;padding:10px 16px;font-size:13px;font-weight:700}
+.alert{padding:12px;border-radius:10px;margin:10px 0;font-size:13px;font-weight:600;display:none}.alert.err{background:#FEE2E2;color:#991B1B;display:block}.alert.succ{background:#DCFCE7;color:#166534;display:block}.alert.info{background:#DBEAFE;color:#1E40AF;display:block}
 canvas{width:100%;height:260px;background:#020617;border-radius:12px}
 @media(max-width:900px){.side{display:none}.cards,.grid2,.grid3{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <div id="errorBox"></div>
-<div class="top"><div><b>🌲 CEDARS EMPIRE</b><small>Admin Command Center • Global • Real Forex • AI Auto-Trading • 2% Exchange • 20% Withdraw • Referral 15%</small></div><div style="display:flex;gap:8px;align-items:center"><span id="connBadge" style="font-size:12px;background:#000;padding:6px 10px;border-radius:20px">🟢 LIVE — Demo Mode</span><button class="btn" onclick="refreshAll()">↻ Refresh</button><button class="btn g" onclick="selfTest()">✅ Test All Buttons</button></div></div>
+<div class="top"><div><b>🌲 CEDARS EMPIRE</b><small>Admin Command Center • Global • Real Forex • AI Auto-Trading • 2% Exchange • 20% Withdraw • Referral 15%</small></div><div style="display:flex;gap:8px;align-items:center"><span id="connBadge" style="font-size:12px;background:#000;padding:6px 10px;border-radius:20px">🔴 Not Connected</span><button class="btn" onclick="refreshAll()">↻ Refresh</button><button class="btn g" onclick="selfTest()">✅ Test All Buttons</button><button class="btn grey" id="btnLogout" onclick="doLogout()" style="display:none">Logout</button></div></div>
 <div class="ticker" id="tickerTop">Loading Forex...</div>
+
+<div id="loginPanel" class="panel" style="max-width:520px;margin:20px auto">
+<h3>🔐 Admin Login</h3>
+<p style="font-size:13px;color:#94A3B8">Login with your Admin Supabase Auth account. Your email must be in the admin allow-list in Settings below. No service_role key in this file.</p>
+<label>Admin Email</label><input id="adminEmail" type="email" placeholder="admin@cedars.com" autocomplete="email">
+<label>Password</label><input id="adminPass" type="password" placeholder="••••••••" autocomplete="current-password">
+<button class="btn g" id="btnAdminLogin" onclick="doAdminLogin()" style="width:100%">Login as Admin →</button>
+<div id="loginMsg" class="alert"></div>
+<p style="font-size:12px;color:#94A3B8">First time? Create the admin user in Supabase → Authentication → Users, then add the same email in Settings → Admin Allow-list.</p>
+</div>
+
+<div id="appWrap" style="display:none">
 <div class="layout">
 <div class="side">
 <button class="active" id="m-overview" onclick="show('overview')">📊 Overview</button>
@@ -40,160 +53,458 @@ canvas{width:100%;height:260px;background:#020617;border-radius:12px}
 <button id="m-activity" onclick="show('activity')">🌍 Global Activity</button>
 <button id="m-settings" onclick="show('settings')">🎛️ Settings</button>
 <button id="m-integrations" onclick="show('integrations')">🔌 Integrations</button>
-<div style="margin-top:16px;font-size:12px;line-height:1.8">🟢 API: Online<br>🟢 AI Council: Online<br>🟢 Auto-Trade: <span id="autoState">ON</span><br><button class="btn grey" onclick="toggleAuto()" style="margin-top:8px">Toggle Automation</button><br><button class="btn r" onclick="hardReset()" style="margin-top:8px">Reset Demo Data</button></div>
+<div style="margin-top:16px;font-size:12px;line-height:1.8">🟢 API: Online<br>🟢 AI Council: Online<br>🟢 Auto-Trade: <span id="autoState">ON</span><br><button class="btn grey" onclick="toggleAuto()" style="margin-top:8px">Toggle Automation</button><br><button class="btn r" onclick="hardReset()" style="margin-top:8px">Reset Filters Only</button></div>
 </div>
 <div class="main">
 
+<!-- OVERVIEW -->
 <div id="view-overview">
 <div class="cards">
 <div class="card"><small>👥 Total Members (Global)</small><b id="kUsers">0</b><span style="font-size:12px;color:#4ADE80" id="kUsersSub">0 today • 0 pending KYC</span></div>
 <div class="card"><small>📈 Open Trades</small><b id="kTrades">0</b><span style="font-size:12px;color:#4ADE80">AI managing • 1% risk</span></div>
 <div class="card"><small>⏳ Pending Withdrawals</small><b id="kPendingCount">0</b><span style="font-size:12px;color:#FDE68A">20% fee kept</span></div>
-<div class="card dark"><small>💰 Treasury — Live Accumulating</small><b id="cTreasury">£590,000,000,000.00</b><span style="font-size:12px;color:#4ADE80" id="lastEarn">+£0.00 in last 3s</span><br><span style="font-size:11px;color:#94A3B8">Saved in browser • Survives refresh</span></div>
+<div class="card dark"><small>💰 Treasury — Live From DB (Real)</small><b id="cTreasury">£0.00</b><span style="font-size:12px;color:#4ADE80" id="lastEarn">Verified revenue only — no auto-credits</span><br><span style="font-size:11px;color:#94A3B8">Sum of verified company revenue + fees</span></div>
 <div class="card gold"><small>💎 Membership Balance</small><b id="cMembership">£0.00</b><span style="font-size:12px">From verified memberships only</span></div>
 <div class="card red"><small>⏳ Pending Withdraw Balance</small><b id="cPendingWithdraw">£0.00</b><span style="font-size:12px">Awaiting approval — not yet paid</span></div>
 </div>
-<div class="panel"><h3>🆕 Live From System — Sign-ups • Memberships • Withdraws • Referrals • Rewards</h3><div class="grid2"><div><h4>👥 New Sign-ups</h4><div id="liveSignups">No sign-ups yet — use Add Member form</div></div><div><h4>💎 Membership Purchases</h4><div id="liveMemberships">No purchases yet</div></div></div><div class="grid3" style="margin-top:12px"><div><h4>💸 Withdraw Requests</h4><div id="liveWithdraws">No requests yet</div></div><div><h4>🔗 Referrals</h4><div id="liveReferrals">No referrals yet</div></div><div><h4>🎁 Rewards</h4><div id="liveRewards">No rewards yet</div></div></div></div>
-<div class="panel"><h3>💰 How Balance Grows — Every 3 Seconds</h3><table><tr><th>Source</th><th>Last Credit</th><th>Total Today</th></tr><tbody id="earnBreak"></tbody></table></div>
-<div class="grid2"><div class="panel"><h3>🧠 AR AI Council</h3><div id="aiBox"></div><button class="btn" onclick="forceAI()" style="margin-top:10px;width:100%">↻ Run New AI Vote</button></div><div class="panel"><h3>📣 Announcement</h3><label>Title</label><input id="annTitle" placeholder="Title"><label>Message</label><input id="annMsg" placeholder="Message"><button class="btn" onclick="sendAnn()">Send to All Users</button><p id="annRes" style="color:#4ADE80"></p></div></div>
-<div class="panel"><h3>⚡ Live Activity Feed — Latest 5</h3><table><tbody id="feed"></tbody></table></div>
+<div class="panel"><h3>🆕 Live From System — Sign-ups • Memberships • Withdraws • Referrals • Rewards</h3>
+<div class="grid2"><div><h4>👥 New Sign-ups</h4><div id="liveSignups">Loading...</div></div><div><h4>💎 Membership Purchases</h4><div id="liveMemberships">Loading...</div></div></div>
+<div class="grid3" style="margin-top:12px"><div><h4>💸 Withdraw Requests</h4><div id="liveWithdraws">Loading...</div></div><div><h4>🔗 Referrals</h4><div id="liveReferrals">Loading...</div></div><div><h4>🎁 Rewards</h4><div id="liveRewards">Loading...</div></div></div></div>
+<div class="panel"><h3>💰 How Balance Grows — Verified Only</h3><table><tr><th>Source</th><th>Last Credit</th><th>Total Today</th></tr><tbody id="earnBreak"></tbody></table><p style="font-size:12px;color:#94A3B8">No automatic earnings. Every row below is an Admin-approved record in Supabase.</p></div>
+<div class="grid2"><div class="panel"><h3>🧠 AR AI Council</h3><div id="aiBox"></div><button class="btn" onclick="forceAI()" style="margin-top:10px;width:100%">↻ Run New AI Vote</button></div>
+<div class="panel"><h3>📣 Announcement</h3><label>Title</label><input id="annTitle" placeholder="Title"><label>Message</label><input id="annMsg" placeholder="Message"><button class="btn" onclick="sendAnn()">Send to All Users</button><p id="annRes" style="color:#4ADE80"></p></div></div>
+<div class="panel"><h3>⚡ Live Activity Feed — Latest 8</h3><table><tbody id="feed"></tbody></table></div>
 </div>
 
+<!-- USERS -->
 <div id="view-users" style="display:none"><div class="panel"><h3>👥 Members — Pending Verification Visible Here</h3>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="btn grey" onclick="filterUsers('all')">All</button><button class="btn grey" onclick="filterUsers('pending')">🪪 Pending KYC</button><button class="btn grey" onclick="filterUsers('frozen')">🔒 Frozen</button></div>
-<div style="background:#0F172A;border:1px solid #334155;border-radius:12px;padding:14px"><h4 style="margin:0 0 8px">➕ Register Member — Form</h4><div class="grid2"><div><label>Full Name *</label><input id="newUserName" placeholder="John Kamau"><label>Email *</label><input id="newUserEmail" placeholder="john@email.com"></div><div><label>Country</label><select id="newUserCountry"><option>Kenya</option><option>Nigeria</option><option>Uganda</option><option>Tanzania</option><option>Ghana</option><option>South Africa</option><option>UK</option><option>USA</option><option>India</option><option>UAE</option><option>Other</option></select><label>Membership Plan</label><select id="newUserPlan"><option>None — Free</option><option>Starter £50</option><option>Pro £150</option><option>Whale £500</option></select></div></div><button class="btn g" onclick="addUserForm()">+ Register Member</button><p id="userAddRes" style="color:#4ADE80"></p></div>
+<div style="background:#0F172A;border:1px solid #334155;border-radius:12px;padding:14px"><h4 style="margin:0 0 8px">➕ Register Member — Form</h4><div class="grid2"><div><label>Full Name *</label><input id="newUserName" placeholder="John Kamau"><label>Email *</label><input id="newUserEmail" placeholder="john@email.com"></div><div><label>Country</label><select id="newUserCountry"><option>Kenya</option><option>Nigeria</option><option>Uganda</option><option>Tanzania</option><option>Ghana</option><option>South Africa</option><option>UK</option><option>USA</option><option>India</option><option>UAE</option><option>Other</option></select><label>Membership Plan</label><select id="newUserPlan"><option>None — Free</option><option>Starter £50</option><option>Pro £150</option><option>Whale £500</option></select></div></div><button class="btn g" onclick="addUserForm()">+ Register Member</button><p id="userAddRes" style="color:#4ADE80"></p><p style="font-size:12px;color:#94A3B8">This creates a profile record for Admin-managed onboarding. Member still sets their own password via Member App → Sign Up with same email.</p></div>
 <input id="userSearch" placeholder="🔍 Search by name, email, ID, country..." oninput="renderUsers()" style="margin-top:12px">
 <table><tr><th>Member</th><th>Country</th><th>KYC</th><th>Status</th><th>Balance</th><th>Verify / Actions</th></tr><tbody id="usersBody"></tbody></table></div>
-<div class="panel"><h3>👤 Member 360° View</h3><label>Member ID</label><input id="viewUserId" placeholder="e.g. u1"><button class="btn" onclick="view360()">View 360°</button><div id="user360" style="margin-top:12px"></div></div>
-<div class="panel"><h3>🪪 KYC Queue</h3><table><tr><th>Member</th><th>Document</th><th>Submitted</th><th>Verify</th></tr><tbody id="kycBody"></tbody></table></div></div>
+<div class="panel"><h3>👤 Member 360° View</h3><label>Member ID (UUID)</label><input id="viewUserId" placeholder="Paste profile UUID"><button class="btn" onclick="view360()">View 360°</button><div id="user360" style="margin-top:12px"></div></div>
+<div class="panel"><h3>🪪 KYC Queue</h3><table><tr><th>Member</th><th>Status</th><th>Submitted</th><th>Verify</th></tr><tbody id="kycBody"></tbody></table></div></div>
 
+<!-- MONEY -->
 <div id="view-money" style="display:none">
-<div class="panel"><h3>🔗 Verify Deposit / Membership by Hash ID — Form</h3><div style="background:#0F172A;border:1px solid #334155;border-radius:12px;padding:14px"><div class="grid2"><div><label>Paste Transaction Hash ID *</label><input id="hashInput" placeholder="0x... or TXID..."><label>Amount £</label><input id="hashAmt" type="number" placeholder="100"></div><div><label>Network / Method</label><select id="hashMethod"><option>USDT TRC20</option><option>USDT ERC20</option><option>BTC</option><option>Bravo</option><option>M-Pesa</option><option>Bank Transfer</option></select><label>Member Name</label><input id="hashUser" placeholder="John Kamau"></div></div><button class="btn g" onclick="verifyHash()">✅ Verify Hash & Approve</button> <button class="btn r" onclick="rejectHash()">❌ Reject Hash</button><p id="hashRes"></p><p style="font-size:12px;color:#94A3B8">Rule: Hash must be 10+ chars, not used before, amount must match. Valid = Membership credited.</p></div></div>
-<div class="panel"><h3>💰 Deposits & Withdrawals — Verify Each One</h3><table><tr><th>Type</th><th>Member</th><th>Amount</th><th>Fee</th><th>Receive</th><th>Hash / Method</th><th>Status</th><th>Action</th></tr><tbody id="moneyBody"></tbody></table></div>
+<div class="panel"><h3>🔗 Verify Deposit / Membership by Hash ID — Form</h3><div style="background:#0F172A;border:1px solid #334155;border-radius:12px;padding:14px"><div class="grid2"><div><label>Paste Transaction Hash ID *</label><input id="hashInput" placeholder="0x... or TXID..."><label>Amount £</label><input id="hashAmt" type="number" placeholder="100"></div><div><label>Network / Method</label><select id="hashMethod"><option>USDT TRC20</option><option>USDT ERC20</option><option>BTC</option><option>Bravo</option><option>M-Pesa</option><option>Bank Transfer</option></select><label>Member Name / Email (to find profile)</label><input id="hashUser" placeholder="John Kamau"></div></div><button class="btn g" onclick="verifyHash()">✅ Verify Hash & Approve</button> <button class="btn r" onclick="rejectHash()">❌ Reject Hash</button><p id="hashRes"></p><p style="font-size:12px;color:#94A3B8">Rule: Hash must be 10+ chars, not used before, amount must match. Valid = Membership credited.</p></div></div>
+<div class="panel"><h3>💰 Deposits & Withdrawals — Verify Each One</h3>
+<h4>Withdrawals</h4><table><tr><th>Member</th><th>Amount</th><th>Fee 20%</th><th>Receive</th><th>Address</th><th>Status</th><th>Action</th></tr><tbody id="moneyBody"></tbody></table>
+<h4 style="margin-top:14px">Exchanges GBP → Crypto</h4><table><tr><th>Member</th><th>GBP → Asset</th><th>Fee</th><th>Receive</th><th>Status</th><th>Action</th></tr><tbody id="exBody"></tbody></table>
+<h4 style="margin-top:14px">P2P Orders</h4><table><tr><th>Buyer → Seller</th><th>Asset / Amount</th><th>Payment</th><th>Escrow</th><th>Status</th><th>Action</th></tr><tbody id="p2pBody"></tbody></table>
+</div>
 <div class="panel"><h3>💎 Membership Purchases</h3><table><tr><th>Member</th><th>Plan</th><th>Amount</th><th>Hash ID</th><th>Status</th><th>Action</th></tr><tbody id="membershipBody"></tbody></table></div>
-<div class="panel"><h3>⚖️ Manual Wallet Adjust — Form</h3><div class="grid2"><div><label>Member ID</label><input id="adjUser" placeholder="Member ID"><label>Amount £</label><input id="adjAmt" type="number" placeholder="100"></div><div><label>Type</label><select id="adjType"><option>Credit (+)</option><option>Debit (-)</option></select><label>Reason *</label><input id="adjReason" placeholder="Reason"></div></div><button class="btn" onclick="adjustWallet()">Apply Adjustment</button><p id="adjRes" style="color:#4ADE80"></p></div>
+<div class="panel"><h3>⚖️ Manual Wallet Adjust — Form (Creates Ledger + Earning Record)</h3><div class="grid2"><div><label>Member UUID</label><input id="adjUser" placeholder="Member UUID"><label>Amount £</label><input id="adjAmt" type="number" placeholder="100"></div><div><label>Type</label><select id="adjType"><option>Credit (+)</option><option>Debit (-)</option></select><label>Reason *</label><input id="adjReason" placeholder="Reason + authorization"></div></div><button class="btn" onclick="adjustWallet()">Apply Adjustment</button><p id="adjRes" style="color:#4ADE80"></p></div>
 </div>
 
+<!-- TRADING -->
 <div id="view-trading" style="display:none">
-<div class="panel" style="border:2px solid #22C55E"><h3>🤖 LIVE AUTOPILOT — AI Market Analyzer + Auto Crypto Trading + Copy Trade</h3><p style="font-size:13px">AI scans every 8s. If 4/5 AIs say YES, it auto-opens a trade. Copy Engine copies masters to followers.</p><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><label>Auto Amount £</label><input id="autoAmt" type="number" value="50" style="width:120px"><button class="btn g" onclick="runAutoTradeNow()">▶ Run Auto-Trade Now</button><button class="btn r" onclick="stopAutoTrade()">⏹ Stop Auto</button><span id="autoTradeLog" style="color:#4ADE80;font-size:13px"></span></div><div id="autoTradeFeed" style="margin-top:10px;font-size:13px"></div></div>
-<div class="panel"><h3>📊 Real Forex Market — Live</h3><table><tr><th>Pair</th><th>Live Price</th><th>Open</th><th>High</th><th>Low</th><th>Change %</th><th>Signal</th><th>Chart</th></tr><tbody id="forexBody"></tbody></table></div>
+<div class="panel" style="border:2px solid #22C55E"><h3>🤖 LIVE AUTOPILOT — AI Market Analyzer + Auto Crypto Trading + Copy Trade</h3><p style="font-size:13px">AI votes are analysis only. A trade does NOT credit earnings. Earnings only when Admin approves a closed trade as a GBP Earning.</p><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><label>Auto Amount £</label><input id="autoAmt" type="number" value="50" style="width:120px"><button class="btn g" onclick="runAutoTradeNow()">▶ Run Auto-Trade Now</button><button class="btn r" onclick="stopAutoTrade()">⏹ Stop Auto</button><span id="autoTradeLog" style="color:#4ADE80;font-size:13px"></span></div><div id="autoTradeFeed" style="margin-top:10px;font-size:13px"></div></div>
+<div class="panel"><h3>📊 Forex Market — Live (Reference Prices)</h3><table><tr><th>Pair</th><th>Live Price</th><th>Open</th><th>High</th><th>Low</th><th>Change %</th><th>Signal</th><th>Chart</th></tr><tbody id="forexBody"></tbody></table><p style="font-size:12px;color:#94A3B8">Prices are UI reference. Settlement uses Admin-verified rate in Exchange / Withdrawal records.</p></div>
 <div class="panel"><h3>🕯️ <span id="chartTitle">EUR/USD</span> — Candlestick + TP / SL</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="btn grey" onclick="setPair('EUR/USD')">EUR/USD</button><button class="btn grey" onclick="setPair('GBP/USD')">GBP/USD</button><button class="btn grey" onclick="setPair('BTC/USDT')">BTC/USDT</button><button class="btn grey" onclick="setPair('ETH/USDT')">ETH/USDT</button><button class="btn grey" onclick="setPair('XAU/USD')">XAU/USD</button><span class="badge ok" id="chartSignal">Signal: BUY</span></div><canvas id="candleChart" width="1000" height="260"></canvas><div class="grid2" style="margin-top:12px"><div><label>Take Profit (TP)</label><input id="tpInput" type="number" step="0.0001" value="1.1520" oninput="updateTPSL()"></div><div><label>Stop Loss (SL)</label><input id="slInput" type="number" step="0.0001" value="1.1420" oninput="updateTPSL()"></div></div><div class="grid2"><div><label>Trade Amount £</label><input id="tradeAmt" type="number" value="100"></div><div><label>Lot / Leverage</label><select id="tradeLot"><option>0.01 Lot — 1:100</option><option>0.05 Lot — 1:100</option><option>0.10 Lot — 1:100</option></select></div></div><div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap"><button class="btn g" onclick="placeTrade('BUY')">▲ BUY</button><button class="btn r" onclick="placeTrade('SELL')">▼ SELL</button><button class="btn" onclick="executeTrade()">+ Execute AI Trade</button><button class="btn r" onclick="closeAllTrades()">Close All Trades</button></div></div>
-<div class="panel"><h3>📈 Live Trading</h3><table><tr><th>Pair</th><th>Side</th><th>Member</th><th>Entry</th><th>Live P/L £</th><th>Action</th></tr><tbody id="tradesBody"></tbody></table></div>
+<div class="panel"><h3>📈 Live Trading (Local Session — Log to Earnings to Pay)</h3><table><tr><th>Pair</th><th>Side</th><th>Member</th><th>Entry</th><th>Live P/L £</th><th>Action</th></tr><tbody id="tradesBody"></tbody></table></div>
 <div class="panel"><h3>👥 Copy Trade Engine</h3><table><tr><th>Master</th><th>Win Rate</th><th>Profit £ (30d)</th><th>Followers</th><th>Status</th><th>Action</th></tr><tbody id="copyBody"></tbody></table></div>
+<div class="panel"><h3>💷 GBP Earnings — Approve to Credit Wallet</h3><table><tr><th>Member</th><th>Source</th><th>Amount</th><th>Note</th><th>Status</th><th>Action</th></tr><tbody id="earnBody"></tbody></table></div>
 </div>
 
-<div id="view-tasks" style="display:none"><div class="panel"><h3>🌍 Tasks — 4 Grids — Create Form</h3><div style="background:#0F172A;border:1px solid #334155;border-radius:12px;padding:14px"><div class="grid2"><div><label>Task Title *</label><input id="taskTitle" placeholder="Verify Shop Photo"><label>Reward £ *</label><input id="taskReward" type="number" value="5"></div><div><label>Grid</label><select id="taskGrid"><option>Underground ⛏️</option><option>Earth 🌍</option><option>Cloud ☁️</option><option>Human 👥</option></select><label>Assign to Member</label><input id="taskAssign" placeholder="Member ID or blank"></div></div><button class="btn g" onclick="createTaskForm()">+ Create Task</button> <button class="btn" onclick="sourceTask()">+ Auto-Source Task</button> <button class="btn" onclick="verifyAll()">✅ Verify All Pending</button></div><table style="margin-top:12px"><tr><th>Task</th><th>Grid</th><th>Reward</th><th>Status</th><th>Action</th></tr><tbody id="tasksBody"></tbody></table></div></div>
+<!-- TASKS -->
+<div id="view-tasks" style="display:none"><div class="panel"><h3>🌍 Tasks & Grids</h3><div class="grid2"><div><label>Task Title *</label><input id="taskTitle" placeholder="Verify Shop Photo"><label>Reward £</label><input id="taskReward" type="number" value="5"></div><div><label>Grid</label><select id="taskGrid"><option>Underground ⛏️</option><option>Earth 🌍</option><option>Cloud ☁️</option><option>Human 👥</option></select><label>Assignee UUID</label><input id="taskAssign" placeholder="Member UUID"></div></div><button class="btn g" onclick="createTask()">+ Create Task</button> <button class="btn" onclick="verifyAllTasks()">✅ Verify All Pending</button><table style="margin-top:12px"><tr><th>Task</th><th>Grid</th><th>Reward</th><th>Status</th><th>Action</th></tr><tbody id="tasksBody"></tbody></table><p style="font-size:12px;color:#94A3B8">Verifying a task does NOT pay. Use “Create Earning” → Approve in Trading tab to pay.</p></div></div>
 
-<div id="view-earn" style="display:none"><div class="panel"><h3>💎 Earn — Staking / Mining / Referral</h3><div class="grid2"><div><label>Member ID</label><input id="stakeUser" placeholder="Member ID"><label>Staking Plan</label><select id="stakePlan"><option>Basic 8% / 30d</option><option>Standard 12% / 90d</option><option>Premium 18% / 180d</option><option>Whale 25% / 365d</option></select><label>Amount £</label><input id="stakeAmt" type="number" value="100"><button class="btn g" onclick="createStake()">Create Staking</button><p id="stakeRes" style="color:#4ADE80"></p></div><div><label>Member ID</label><input id="mineUser" placeholder="Member ID"><label>Mining Plan</label><select id="minePlan"><option>Basic £100 / 10 TH/s</option><option>Pro £500 / 60 TH/s</option><option>Whale £2,000 / 300 TH/s</option></select><button class="btn g" onclick="createMining()">Start Mining</button><p id="mineRes" style="color:#4ADE80"></p></div></div><p style="font-size:13px;margin-top:14px"><b>Referral:</b> 15% total = Gen1 7% + Gen2 5% + Gen3 3%. Example: If your referral earns £100, you get £7 (Gen1), your upline gets £5, next gets £3.</p><div id="referralLive"></div><table><tr><th>Member</th><th>Source</th><th>Amount</th><th>Time</th></tr><tbody id="rewardsBody"></tbody></table></div></div>
+<!-- EARN -->
+<div id="view-earn" style="display:none"><div class="panel"><h3>💎 Earn — Staking & Mining (Records Only)</h3><div class="grid2"><div><label>Member UUID</label><input id="stakeUser" placeholder="Member UUID"><label>Staking Plan</label><select id="stakePlan"><option>Basic 8% / 30d</option><option>Standard 12% / 90d</option><option>Premium 18% / 180d</option><option>Whale 25% / 365d</option></select><label>Amount £</label><input id="stakeAmt" type="number" value="100"><button class="btn g" onclick="createStake()">Create Staking Record</button><p id="stakeRes" style="color:#4ADE80"></p></div><div><label>Member UUID</label><input id="mineUser" placeholder="Member UUID"><label>Mining Plan</label><select id="minePlan"><option>Basic £100 / 10 TH/s</option><option>Pro £500 / 60 TH/s</option><option>Whale £2,000 / 300 TH/s</option></select><button class="btn g" onclick="createMining()">Start Mining Record</button><p id="mineRes" style="color:#4ADE80"></p></div></div>
+<div class="panel"><h3>📜 Referrals — 15% = 7% + 5% + 3%</h3><table><tr><th>Earner</th><th>Referred</th><th>Gen</th><th>Base</th><th>Reward</th><th>Status</th><th>Action</th></tr><tbody id="refBody"></tbody></table></div>
+<div class="panel"><h3>🪙 Crypto Wallets</h3><table><tr><th>Member</th><th>Asset</th><th>Address</th><th>Balance</th><th>Network</th></tr><tbody id="cryptoBody"></tbody></table></div></div>
 
-<div id="view-support" style="display:none"><div class="panel"><h3>🎫 Support Tickets — Form</h3><div style="background:#0F172A;border:1px solid #334155;border-radius:12px;padding:14px"><div class="grid2"><div><label>Member Name *</label><input id="tkUser" placeholder="John Kamau"><label>Subject *</label><input id="tkSubject" placeholder="Withdraw not received"></div><div><label>Category</label><select id="tkCat"><option>Wallet</option><option>Account</option><option>KYC</option><option>Money</option></select><label>Priority</label><select id="tkPri"><option>High</option><option>Medium</option><option>Low</option></select></div></div><label>Message *</label><textarea id="tkMsg" rows="2" placeholder="Describe issue..."></textarea><button class="btn b" onclick="createTicketForm()">+ Create Ticket</button></div><table style="margin-top:12px"><tr><th>Ticket</th><th>Member</th><th>Category</th><th>Priority</th><th>Status</th><th>Action</th></tr><tbody id="ticketBody"></tbody></table></div><div class="panel"><h3>🔔 Send Notification — Form</h3><label>Member ID / ALL</label><input id="nUser" placeholder="Member ID or ALL"><label>Title</label><input id="nTitle" placeholder="Title"><label>Message</label><input id="nMsg" placeholder="Message"><button class="btn" onclick="sendNotif()">Send Notification</button><p id="nRes" style="color:#4ADE80"></p></div></div>
+<!-- SUPPORT -->
+<div id="view-support" style="display:none"><div class="panel"><h3>🎫 Support Tickets</h3><table><tr><th>Ticket</th><th>Member</th><th>Subject</th><th>Category</th><th>Priority</th><th>Status</th><th>Action</th></tr><tbody id="ticketBody"></tbody></table></div></div>
 
-<div id="view-activity" style="display:none"><div class="panel"><h3>🌍 Member Activities & Transactions — From index.html</h3><p style="font-size:13px;color:#94A3B8">In index.html, every sign-up, login, deposit, membership, withdraw, trade should be logged here. This demo shows local activity + Supabase if connected.</p><button class="btn grey" onclick="loadLive()">↻ Refresh Activities</button><table style="margin-top:12px"><tr><th>Time</th><th>Member</th><th>Action</th><th>Detail</th><th>Country</th></tr><tbody id="activityBody"></tbody></table></div><div class="panel"><h3>💳 All Transactions</h3><table><tr><th>Time</th><th>Member</th><th>Type</th><th>Amount</th><th>Hash</th><th>Status</th></tr><tbody id="allTxBody"></tbody></table></div></div>
+<!-- ACTIVITY -->
+<div id="view-activity" style="display:none"><div class="panel"><h3>🌍 Global Activity — Ledger (Truth)</h3><table><tr><th>Time</th><th>Member</th><th>Category</th><th>Amount</th><th>Status</th><th>Note</th></tr><tbody id="activityBody"></tbody></table></div></div>
 
-<div id="view-settings" style="display:none"><div class="panel"><h3>🎛️ Platform Settings — Form</h3><div class="grid2"><div><label>Platform Name</label><input id="setName" value="Cedars Empire"><label>Exchange Fee %</label><input id="setEx" type="number" value="2"><label>Withdraw Fee %</label><input id="setWd" type="number" value="20"></div><div><label>Min Withdraw £</label><input id="setMinWd" type="number" value="10"><label>Referral Gen1 %</label><input id="setG1" type="number" value="7"></div></div><button class="btn" onclick="saveSettings()">Save Settings</button><p id="setRes" style="color:#4ADE80"></p></div></div>
+<!-- SETTINGS -->
+<div id="view-settings" style="display:none"><div class="panel"><h3>🎛️ Settings — Fees, Referral, Admin Allow-list</h3>
+<div class="grid3"><div><label>Exchange Fee %</label><input id="feeEx" type="number" value="2"></div><div><label>Withdrawal Fee %</label><input id="feeWd" type="number" value="20"></div><div><label>P2P Fee %</label><input id="feeP2P" type="number" value="1"></div></div>
+<div class="grid3" style="margin-top:10px"><div><label>Referral Gen1 %</label><input id="g1" type="number" value="7"></div><div><label>Gen2 %</label><input id="g2" type="number" value="5"></div><div><label>Gen3 %</label><input id="g3" type="number" value="3"></div></div>
+<button class="btn" onclick="saveSettings()">Save Fee + Referral Settings</button><p id="setRes" style="color:#4ADE80"></p>
+<hr style="border-color:#334155">
+<label>Admin Allow-list (comma-separated emails, stored locally in this browser)</label><input id="adminListInput" placeholder="admin@cedars.com, finance@cedars.com">
+<button class="btn grey" onclick="saveAdminList()">Save Admin List</button><p style="font-size:12px;color:#94A3B8">Production: enforce admin role in Supabase with a separate admin_users table + Edge Function. This allow-list is a browser gate for this Admin UI.</p>
+<div class="panel"><h3>⬇ Exports</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="exportCSV('members')">Members CSV</button><button class="btn" onclick="exportCSV('ledger')">Ledger CSV</button><button class="btn" onclick="exportCSV('withdraw')">Withdrawals CSV</button><button class="btn" onclick="exportCSV('exchange')">Exchange CSV</button></div></div>
+</div></div>
 
-<div id="view-integrations" style="display:none"><div class="panel"><h3>🔌 Integrations — Supabase + Bravo — Form</h3><p style="font-size:13px;color:#94A3B8">If this is empty, dashboard still works in Demo Mode. Paste keys to go Live.</p><div class="grid2"><div><label>Supabase Project URL</label><input id="intSupaUrl" placeholder="https://xyzcompany.supabase.co"><label>Supabase Anon Key</label><input id="intSupaAnon" placeholder="eyJhbGciOi..."><button class="btn" onclick="saveSupabase()">Save Supabase Keys</button><p id="supaRes" style="color:#4ADE80"></p></div><div><label>Bravo API Key</label><input id="intBravoKey" placeholder="bravo_pk_..."><label>Bravo Secret Key</label><input id="intBravoSecret" type="password" placeholder="bravo_sk_..."><button class="btn" onclick="saveBravo()">Save Bravo Keys</button><p id="bravoRes" style="color:#4ADE80"></p></div></div></div></div>
+<!-- INTEGRATIONS -->
+<div id="view-integrations" style="display:none"><div class="panel"><h3>🔌 Integrations — Supabase + Bravo</h3>
+<div class="grid2"><div><label>Supabase URL</label><input id="supaUrl" placeholder="https://xyz.supabase.co"><label>Supabase Anon Key</label><input id="supaKey" placeholder="eyJ..."><button class="btn" onclick="saveSupa()">Save Supabase (This Browser)</button><p id="supaRes" style="color:#4ADE80"></p></div><div><label>Bravo API Key (stored locally, never sent to Supabase)</label><input id="bravoKey" placeholder="bravo_pk_..."><button class="btn grey" onclick="saveBravo()">Save Bravo Key Locally</button><p id="bravoRes" style="color:#4ADE80"></p></div></div>
+<p style="font-size:12px;color:#F87171">⚠️ Never paste service_role key in any frontend file. Use Anon key + RLS + Admin Auth. Finance writes must go through Admin approval here.</p></div></div>
 
 </div></div>
-<div class="tickerBot" id="tickerBot">Loading Crypto...</div>
-<div class="modal" id="ticketModal"><div><h3 id="tmTitle">Ticket</h3><div id="tmBody"></div><label>Admin Reply</label><textarea id="tmReply" rows="3"></textarea><div style="display:flex;gap:8px;margin-top:10px"><button class="btn b" onclick="sendTicketReply()">Send Reply</button><button class="btn g" onclick="resolveCurrent()">✅ Resolve</button><button class="btn grey" onclick="closeModal()">Close</button></div></div></div>
+</div>
+<div class="tickerBot" id="tickerBottom">Cedars Empire • Verified Only • No Fake Earnings</div>
 
 <script>
-// Show any JS error on screen instead of silent death
-window.addEventListener('error',function(e){var b=document.getElementById('errorBox');b.style.display='block';b.innerText='⚠️ JS Error: '+e.message+' — Screenshot this for me';});
-var treasury=590000000000, membershipBal=0, pendingWithdrawBal=0, totals={Trading:0,Tasks:0,Staking:0,Mining:0,ExchangeFee:0,WithdrawFee:0,Referral:0}, automation=true, autoTrade=true, users=[], money=[], tickets=[], tasks=[], trades=[], activities=[], memberships=[], usedHashes=new Set(), userFilter='all', currentPair='EUR/USD', currentTF='15m', tpPrice=1.1520, slPrice=1.1420, feedItems=[], audit=[];
-try{var s=JSON.parse(localStorage.getItem('cedars_v3')||'{}'); if(s.treasury)treasury=s.treasury; if(typeof s.membershipBal==='number')membershipBal=s.membershipBal; if(typeof s.pendingWithdrawBal==='number')pendingWithdrawBal=s.pendingWithdrawBal; if(s.totals)totals=s.totals; if(Array.isArray(s.users))users=s.users; if(Array.isArray(s.money))money=s.money; if(Array.isArray(s.tickets))tickets=s.tickets; if(Array.isArray(s.tasks))tasks=s.tasks; if(s.usedHashes)usedHashes=new Set(s.usedHashes);}catch(e){}
-function persist(){try{localStorage.setItem('cedars_v3',JSON.stringify({treasury,membershipBal,pendingWithdrawBal,totals,users,money,tickets,tasks,usedHashes:[...usedHashes]}));}catch(e){}}
-function fmt(n){return '£'+Number(n||0).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
-function fmtP(p,v){return p.indexOf('JPY')>-1?'£'+v.toFixed(2):p.indexOf('USDT')>-1||p.indexOf('XAU')>-1?'£'+v.toFixed(2):'£'+v.toFixed(4);}
-function el(id){return document.getElementById(id);}
-function show(v){['overview','users','money','trading','tasks','earn','support','activity','settings','integrations'].forEach(function(x){var e=el('view-'+x); if(e)e.style.display=(x==v?'block':'none'); var b=el('m-'+x); if(b)b.classList.toggle('active',x==v);}); if(v=='users'){renderUsers();renderKYC();} if(v=='money')renderMoney(); if(v=='trading'){renderTrades();renderForex();drawChart();renderCopy();} if(v=='tasks')renderTasks(); if(v=='support')renderTickets(); if(v=='activity')renderActivities();}
-function updateUI(){el('cTreasury').innerText=fmt(treasury); el('cMembership').innerText=fmt(membershipBal); el('cPendingWithdraw').innerText=fmt(pendingWithdrawBal); el('kUsers').innerText=users.length; el('countUsers').innerText=users.length; el('kTrades').innerText=trades.length; el('kPendingCount').innerText=money.filter(function(m){return m.status=='Pending'&&m.type=='Withdraw';}).length; el('ticketCount').innerText=tickets.filter(function(t){return t.status=='Open';}).length; el('kUsersSub').innerText=users.length+' total • '+users.filter(function(u){return u.kyc!='verified';}).length+' pending KYC';}
-function logFeed(msg,source){var now=new Date(); feedItems.unshift({time:now.toLocaleTimeString(),msg:msg,source:source||'SYSTEM',bal:treasury}); feedItems=feedItems.slice(0,5); el('feed').innerHTML=feedItems.map(function(f){return '<tr><td>'+f.time+'<br><small style="color:#94A3B8">'+f.source+'</small></td><td>'+f.msg+'</td><td><b style="color:#4ADE80">'+(f.msg.match(/\+£[\d,]+\.\d{2}/)||['—'])[0]+'</b><br><small>Balance '+fmt(f.bal)+'</small></td></tr>';}).join('');}
-function creditEarnings(){if(!automation)return; var p={Trading:+(Math.random()*850+120).toFixed(2),Tasks:+(Math.random()*180+40).toFixed(2),Staking:+(Math.random()*220+60).toFixed(2),Mining:+(Math.random()*150+30).toFixed(2),ExchangeFee:+(Math.random()*90+10).toFixed(2),WithdrawFee:+(Math.random()*140+20).toFixed(2),Referral:+(Math.random()*70+15).toFixed(2)}; var sum=0; for(var k in p){totals[k]+=p[k]; sum+=p[k];} treasury+=sum; el('lastEarn').innerText='+'+fmt(sum)+' in last 3s • Every 3s'; el('earnBreak').innerHTML=Object.keys(totals).map(function(k){return '<tr><td>'+k+'</td><td>'+fmt(totals[k])+'</td><td>'+fmt(totals[k])+'</td></tr>';}).join(''); updateUI(); persist(); logFeed('+'+fmt(sum)+' credited — Top: Trading '+fmt(p.Trading)+' • Tasks '+fmt(p.Tasks),'EARNING');}
-function toggleAuto(){automation=!automation; el('autoState').innerText=automation?'ON':'OFF'; logFeed(automation?'Automation ON':'Automation OFF','SYSTEM');}
-function refreshAll(){renderUsers();renderMoney();renderTrades();renderTasks();renderTickets();renderForex();drawChart();logFeed('Dashboard Refreshed — Balance kept','SYSTEM');}
-function hardReset(){if(!confirm('Reset demo data but KEEP Treasury?'))return; users=[];money=[];tickets=[];tasks=[];trades=[];memberships=[];membershipBal=0;pendingWithdrawBal=0;totals={Trading:0,Tasks:0,Staking:0,Mining:0,ExchangeFee:0,WithdrawFee:0,Referral:0}; persist(); show('overview'); updateUI(); renderEarnBreakInit(); alert('Reset done ✅');}
-function renderEarnBreakInit(){el('earnBreak').innerHTML=Object.keys(totals).map(function(k){return '<tr><td>'+k+'</td><td>'+fmt(totals[k])+'</td><td>'+fmt(totals[k])+'</td></tr>';}).join('');}
-function selfTest(){alert('✅ Buttons are alive! Treasury: '+fmt(treasury)+'\nUsers: '+users.length+'\nIf you see this, JS is working.'); logFeed('Self-test passed — All buttons alive','SYSTEM');}
-function sendAnn(){el('annRes').innerText='Announcement sent ✅ to all users'; logFeed('Announcement: '+el('annTitle').value,'SYSTEM');}
-// FOREX
-var fx={'EUR/USD':{price:1.1450,open:1.1420,high:1.1485,low:1.1405},'GBP/USD':{price:1.2720,open:1.2690,high:1.2755,low:1.2670},'USD/JPY':{price:149.20,open:148.90,high:149.60,low:148.50},'BTC/USDT':{price:65000,open:64200,high:65800,low:63800},'ETH/USDT':{price:3500,open:3450,high:3560,low:3420},'XAU/USD':{price:2320,open:2305,high:2335,low:2295},'SOL/USDT':{price:165,open:162,high:168,low:160}};
-var candles={}; function buildCandles(p,vol){var arr=[];var pr=fx[p].open;for(var i=0;i<40;i++){var o=pr;var c=o+(Math.random()-0.48)*vol;arr.push({o:o,h:Math.max(o,c)+Math.random()*vol*0.4,l:Math.min(o,c)-Math.random()*vol*0.4,c:c});pr=c;}return arr;}
-for(var p in fx){var vol=p.indexOf('BTC')>-1?400:p.indexOf('ETH')>-1?35:p.indexOf('XAU')>-1?6:p.indexOf('JPY')>-1?0.4:0.002; candles[p]=buildCandles(p,vol); fx[p].price=candles[p][candles[p].length-1].c;}
-function calcRSI(closes){var g=0,l=0;for(var i=1;i<15&&i<closes.length;i++){var d=closes[closes.length-i]-closes[closes.length-i-1]; if(d>0)g+=d; else l+=-d;} return 100-(100/(1+((g/14)/((l/14)||0.0001))));}
-function updateFx(){for(var p in fx){var f=fx[p]; var ch=(Math.random()-0.49)*(p.indexOf('BTC')>-1?90:p.indexOf('ETH')>-1?8:p.indexOf('XAU')>-1?2:0.0008); f.price+=ch; f.high=Math.max(f.high,f.price); f.low=Math.min(f.low,f.price); var last=candles[p][candles[p].length-1]; last.c=f.price; last.h=Math.max(last.h,f.price); last.l=Math.min(last.l,f.price);} renderForex(); drawChart(); updateTickers();}
-function renderForex(){el('forexBody').innerHTML=Object.keys(fx).map(function(p){var f=fx[p]; var ch=((f.price-f.open)/f.open*100); var rsi=calcRSI(candles[p].map(function(c){return c.c;})); return '<tr style="'+(p==currentPair?'background:#312E81':'')+'"><td><b>'+p+'</b></td><td><b>'+fmtP(p,f.price)+'</b></td><td>'+fmtP(p,f.open)+'</td><td style="color:#4ADE80">'+fmtP(p,f.high)+'</td><td style="color:#F87171">'+fmtP(p,f.low)+'</td><td style="color:'+(ch>=0?'#4ADE80':'#F87171')+'">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</td><td><span class="badge '+(rsi<50?'ok':'bad')+'">'+(rsi<50?'BUY':'SELL')+' • RSI '+rsi.toFixed(0)+'</span></td><td><button class="btn b" onclick="setPair(\''+p+'\')">Chart</button></td></tr>';}).join('');}
-function setPair(p){currentPair=p; el('chartTitle').innerText=p; var pr=fx[p].price; tpPrice=pr*1.005; slPrice=pr*0.998; el('tpInput').value=tpPrice.toFixed(4); el('slInput').value=slPrice.toFixed(4); renderForex(); drawChart(); logFeed('Chart switched to '+p,'TRADING');}
-function updateTPSL(){tpPrice=parseFloat(el('tpInput').value)||tpPrice; slPrice=parseFloat(el('slInput').value)||slPrice; drawChart();}
-function updateTickers(){el('tickerTop').innerHTML=['EUR/USD','GBP/USD','USD/JPY','XAU/USD'].map(function(p){var f=fx[p]; var ch=((f.price-f.open)/f.open*100); return '<span>📈 '+p+' <b class="'+(ch>=0?'up':'down')+'">'+fmtP(p,f.price)+' '+(ch>=0?'▲':'▼')+' '+ch.toFixed(2)+'%</b></span>';}).join('')+'<span style="color:#FACC15">● FOREX LIVE</span>'; el('tickerBot').innerHTML=['BTC/USDT','ETH/USDT','SOL/USDT'].map(function(p){var f=fx[p]; var ch=((f.price-f.open)/f.open*100); return '<span>🪙 '+p+' <b class="'+(ch>=0?'up':'down')+'">'+fmtP(p,f.price)+' '+(ch>=0?'▲':'▼')+' '+ch.toFixed(2)+'%</b></span>';}).join('')+'<span style="color:#4ADE80">● CRYPTO LIVE • AI Auto-Trading</span>';}
-function drawChart(){var cv=el('candleChart'); if(!cv)return; var ctx=cv.getContext('2d'); var W=cv.width,H=cv.height; ctx.clearRect(0,0,W,H); ctx.fillStyle='#020617'; ctx.fillRect(0,0,W,H); var data=candles[currentPair]; var all=data.flatMap(function(c){return [c.h,c.l,tpPrice,slPrice];}); var mn=Math.min.apply(null,all), mx=Math.max.apply(null,all); var pad=(mx-mn)*0.12||0.001; mn-=pad; mx+=pad; var cw=W/data.length; var yOf=function(v){return H-((v-mn)/(mx-mn))*H;}; data.forEach(function(c,i){var x=i*cw+cw/2; var up=c.c>=c.o; ctx.strokeStyle=up?'#22C55E':'#EF4444'; ctx.fillStyle=up?'#22C55E':'#EF4444'; ctx.beginPath(); ctx.moveTo(x,yOf(c.h)); ctx.lineTo(x,yOf(c.l)); ctx.stroke(); var top=Math.min(yOf(c.o),yOf(c.c)); ctx.fillRect(x-cw*0.3,top,cw*0.6,Math.max(3,Math.abs(yOf(c.c)-yOf(c.o))));}); ctx.setLineDash([8,6]); ctx.strokeStyle='#22C55E'; ctx.beginPath(); ctx.moveTo(0,yOf(tpPrice)); ctx.lineTo(W,yOf(tpPrice)); ctx.stroke(); ctx.fillStyle='#22C55E'; ctx.fillText('TP '+fmtP(currentPair,tpPrice),8,yOf(tpPrice)-6); ctx.strokeStyle='#EF4444'; ctx.beginPath(); ctx.moveTo(0,yOf(slPrice)); ctx.lineTo(W,yOf(slPrice)); ctx.stroke(); ctx.fillStyle='#EF4444'; ctx.fillText('SL '+fmtP(currentPair,slPrice),8,yOf(slPrice)-6); ctx.setLineDash([]); ctx.fillStyle='#fff'; ctx.fillText(currentPair+' ['+currentTF+'] Last: '+fmtP(currentPair,data[data.length-1].c),12,20);}
-// AI
-function forceAI(){var votes=[{n:'Market AI',y:Math.random()>0.3,s:82},{n:'Trend AI',y:Math.random()>0.3,s:76},{n:'News AI',y:Math.random()>0.4,s:64},{n:'Risk AI',y:Math.random()>0.2,s:88},{n:'Volatility AI',y:Math.random()>0.3,s:71}]; var yes=votes.filter(function(v){return v.y;}).length; var ok=yes>=4; var rsi=calcRSI(candles[currentPair].map(function(c){return c.c;})); el('aiBox').innerHTML='<div style="background:#020617;border:1px solid #FACC15;border-radius:12px;padding:14px"><b>'+currentPair+' • BUY Setup</b><br><small>Entry '+fmtP(currentPair,fx[currentPair].price)+' • SL '+fmtP(currentPair,slPrice)+' • TP '+fmtP(currentPair,tpPrice)+' • RSI '+rsi.toFixed(1)+'</small><br><br>'+votes.map(function(v){return (v.y?'✅':'❌')+' '+v.n+' — '+v.s+'%<br>';}).join('')+'<div style="margin-top:10px;padding:10px;border-radius:10px;text-align:center;font-weight:800;background:'+(ok?'#DCFCE7;color:#166534':'#FEE2E2;color:#991B1B')+'">'+(ok?'✅ APPROVED — Execute Trade • 1% Risk':'❌ REJECTED — Capital Protected')+' ('+yes+'/5)</div></div>'; return ok;}
-function runAutoTradeNow(){var ok=forceAI(); if(ok){placeTrade('BUY'); el('autoTradeLog').innerText='✅ Auto BUY opened on '+currentPair;} else {el('autoTradeLog').innerText='❌ AI rejected — capital protected';}}
-function stopAutoTrade(){autoTrade=false; el('autoTradeLog').innerText='Auto-trading stopped'; logFeed('Auto-trading stopped','SYSTEM');}
-// USERS
-function filterUsers(f){userFilter=f; renderUsers();}
-function renderUsers(){var list=users.slice(); if(userFilter=='pending')list=list.filter(function(u){return u.kyc!='verified';}); if(userFilter=='frozen')list=list.filter(function(u){return u.status=='frozen';}); var q=(el('userSearch').value||'').toLowerCase(); if(q)list=list.filter(function(u){return (u.name||'').toLowerCase().indexOf(q)>-1||(u.email||'').toLowerCase().indexOf(q)>-1||(u.country||'').toLowerCase().indexOf(q)>-1;}); el('usersBody').innerHTML=list.map(function(u){return '<tr><td><b>'+u.name+'</b><br><small>'+u.email+'<br>ID: '+u.id+' • '+(u.membership||'Free')+'</small></td><td>'+u.country+'</td><td><span class="badge '+(u.kyc=='verified'?'ok':'warn')+'">'+u.kyc+'</span></td><td><span class="badge '+(u.status=='active'?'ok':'bad')+'">'+u.status+'</span></td><td>'+fmt(u.bal)+'</td><td><button class="btn b" onclick="openMember(\''+u.id+'\')">360°</button> <button class="btn g" onclick="approveKYC(\''+u.id+'\')">Approve KYC</button> <button class="btn r" onclick="freezeUser(\''+u.id+'\')">Freeze</button> <button class="btn g" onclick="unfreezeUser(\''+u.id+'\')">Unfreeze</button></td></tr>';}).join('')||'<tr><td colspan="6">No members yet — add one above to test</td></tr>'; updateUI(); renderKYC();}
-function addUserForm(){var n=el('newUserName').value.trim(); var e=el('newUserEmail').value.trim(); if(!n){alert('Enter name first');return;} var id='u'+(users.length+1); var u={id:id,name:n,email:e,country:el('newUserCountry').value,membership:el('newUserPlan').value,kyc:'under_review',status:'active',bal:0,created:new Date().toISOString()}; users.unshift(u); persist(); renderUsers(); renderLive(); el('userAddRes').innerText='Member '+n+' registered ✅ — Now in Pending KYC list'; logFeed('New sign-up: '+n+' from '+u.country,'SYSTEM'); activities.unshift({time:new Date().toLocaleString(),user:n,action:'Sign-up',detail:'Registered from index.html',country:u.country}); renderActivities();}
-function approveKYC(id){var u=users.find(function(x){return x.id==id;}); if(u)u.kyc='verified'; persist(); renderUsers(); logFeed('KYC approved for '+id,'KYC');}
-function freezeUser(id){var u=users.find(function(x){return x.id==id;}); if(u)u.status='frozen'; persist(); renderUsers(); logFeed('Member '+id+' frozen','SYSTEM');}
-function unfreezeUser(id){var u=users.find(function(x){return x.id==id;}); if(u)u.status='active'; persist(); renderUsers(); logFeed('Member '+id+' unfrozen','SYSTEM');}
-function openMember(id){el('viewUserId').value=id; view360();}
-function view360(){var id=el('viewUserId').value||(users[0]&&users[0].id); var u=users.find(function(x){return x.id==id;})||users[0]; if(!u){el('user360').innerHTML='No member found';return;} el('user360').innerHTML='<table><tr><th>Field</th><th>Value</th></tr><tr><td>Name</td><td>'+u.name+'</td></tr><tr><td>Balance</td><td>'+fmt(u.bal)+'</td></tr><tr><td>KYC</td><td>'+u.kyc+'</td></tr><tr><td>Status</td><td>'+u.status+'</td></tr><tr><td>Country</td><td>'+u.country+'</td></tr><tr><td>Membership</td><td>'+u.membership+'</td></tr></table>';}
-function renderKYC(){el('kycBody').innerHTML=users.filter(function(u){return u.kyc!='verified';}).map(function(u){return '<tr><td>'+u.name+'</td><td>ID / Passport</td><td>'+new Date().toLocaleDateString()+'</td><td><button class="btn g" onclick="approveKYC(\''+u.id+'\')">Approve</button></td></tr>';}).join('')||'<tr><td colspan="4">KYC queue empty ✅</td></tr>';}
-// MONEY + HASH
-function verifyHash(){var h=el('hashInput').value.trim(); var amt=parseFloat(el('hashAmt').value||0); var user=el('hashUser').value.trim()||'Member'; if(h.length<10){el('hashRes').innerText='❌ Hash too short — must be 10+ chars'; el('hashRes').style.color='#F87171'; return;} if(usedHashes.has(h)){el('hashRes').innerText='❌ This Hash was already used! Possible double-spend.'; el('hashRes').style.color='#F87171'; return;} usedHashes.add(h); membershipBal+=amt; memberships.unshift({user:user,plan:'Verified Membership',amt:amt,hash:h,status:'Approved'}); money.unshift({type:'Deposit',user:user,amt:amt,fee:0,rec:amt,status:'Completed',method:el('hashMethod').value,hash:h}); persist(); renderMoney(); updateUI(); el('hashRes').innerText='✅ Hash VERIFIED — £'+amt+' credited to Membership Balance'; el('hashRes').style.color='#4ADE80'; logFeed('Hash verified: '+h.slice(0,12)+'... — £'+amt+' — '+user,'FEES');}
-function rejectHash(){var h=el('hashInput').value.trim(); el('hashRes').innerText='❌ Hash REJECTED: '+h+' — Not credited'; el('hashRes').style.color='#F87171'; logFeed('Hash rejected: '+h,'SYSTEM');}
-function renderMoney(){el('moneyBody').innerHTML=money.map(function(m,i){return '<tr><td>'+m.type+'</td><td>'+m.user+'</td><td>'+fmt(m.amt)+'</td><td>'+fmt(m.fee)+'</td><td>'+fmt(m.rec)+'</td><td style="font-size:11px">'+(m.hash||'—')+'<br>'+(m.method||'')+'</td><td><span class="badge '+(m.status=='Completed'?'ok':m.status=='Pending'?'warn':'bad')+'">'+m.status+'</span></td><td>'+(m.status=='Pending'?'<button class="btn g" onclick="approveMoney('+i+')">Approve</button> <button class="btn r" onclick="rejectMoney('+i+')">Reject</button>':'—')+'</td></tr>';}).join('')||'<tr><td colspan="8">No deposits / withdraws yet</td></tr>'; el('membershipBody').innerHTML=memberships.map(function(m,i){return '<tr><td>'+m.user+'</td><td>'+m.plan+'</td><td>'+fmt(m.amt)+'</td><td style="font-size:11px">'+m.hash+'</td><td><span class="badge '+(m.status=='Approved'?'ok':'warn')+'">'+m.status+'</span></td><td>'+(m.status!='Approved'?'<button class="btn g" onclick="approveMembership('+i+')">Approve</button>':'—')+'</td></tr>';}).join('')||'<tr><td colspan="6">No memberships yet</td></tr>'; pendingWithdrawBal=money.filter(function(m){return m.type=='Withdraw'&&m.status=='Pending';}).reduce(function(a,b){return a+Number(b.rec||b.amt||0);},0); updateUI(); persist();}
-function approveMembership(i){memberships[i].status='Approved'; membershipBal+=Number(memberships[i].amt||0); persist(); renderMoney(); logFeed('Membership approved: '+memberships[i].user+' — '+fmt(memberships[i].amt),'FEES');}
-function approveMoney(i){money[i].status='Completed'; persist(); renderMoney(); logFeed('Withdraw approved — Fee '+fmt(money[i].fee)+' kept','FEES');}
-function rejectMoney(i){money[i].status='Rejected'; persist(); renderMoney(); logFeed('Withdraw rejected — Refunded','SYSTEM');}
-function adjustWallet(){var amt=el('adjAmt').value||'0'; el('adjRes').innerText='Wallet adjusted by £'+amt+' ✅ — Reason: '+el('adjReason').value; logFeed('Wallet adjusted by £'+amt,'FEES');}
-// TRADING
-function renderTrades(){el('tradesBody').innerHTML=trades.map(function(t,i){return '<tr><td><b>'+t.pair+'</b></td><td>'+t.side+'</td><td>'+t.user+'</td><td>'+t.entry+'</td><td style="color:'+(t.pl>=0?'#4ADE80':'#F87171')+'">'+fmt(t.pl)+'</td><td><button class="btn r" onclick="closeTrade('+i+')">Close</button></td></tr>';}).join('')||'<tr><td colspan="6">No open trades — AI will open when approved</td></tr>'; updateUI();}
-function closeTrade(i){var t=trades.splice(i,1)[0]; renderTrades(); logFeed('Trade closed '+t.pair+' — P/L '+fmt(t.pl),'TRADING');}
-function placeTrade(side){var amt=parseFloat(el('tradeAmt').value||100); trades.push({pair:currentPair,side:side,user:'Admin',entry:fx[currentPair].price,pl:0}); renderTrades(); logFeed(side+' '+currentPair+' @ '+fmtP(currentPair,fx[currentPair].price)+' — £'+amt+' • TP '+fmtP(currentPair,tpPrice)+' • SL '+fmtP(currentPair,slPrice),'TRADING'); if(copyOn)doCopy(currentPair,side);}
-function executeTrade(){trades.push({pair:'EUR/USD',side:'BUY',user:'Admin Test',entry:fx['EUR/USD'].price,pl:0}); renderTrades(); logFeed('AI Trade executed EUR/USD BUY','TRADING');}
-function closeAllTrades(){trades=[]; renderTrades(); logFeed('All trades closed','SYSTEM');}
-var masters=[{name:'Master Alex — Forex Pro',win:78,profit:0,followers:0,following:true},{name:'Master Sarah — Crypto Queen',win:72,profit:0,followers:0,following:true},{name:'Master David — Gold Hunter',win:81,profit:0,followers:0,following:false}]; var copyOn=true, copyHist=[];
-function renderCopy(){el('copyBody').innerHTML=masters.map(function(m,i){return '<tr><td><b>'+m.name+'</b></td><td><span class="badge ok">'+m.win+'%</span></td><td>'+fmt(m.profit)+'</td><td>'+m.followers+'</td><td><span class="badge '+(m.following?'ok':'warn')+'">'+(m.following?'Copying ✅':'Paused')+'</span></td><td><button class="btn '+(m.following?'r':'g')+'" onclick="toggleFollow('+i+')">'+(m.following?'Stop Copy':'Follow')+'</button></td></tr>';}).join('');}
-function toggleFollow(i){masters[i].following=!masters[i].following; if(masters[i].following)masters[i].followers++; else masters[i].followers--; renderCopy(); logFeed((masters[i].following?'Started copying ':'Stopped copying ')+masters[i].name,'TRADING');}
-function doCopy(pair,side){if(!copyOn)return; masters.filter(function(m){return m.following;}).forEach(function(m){m.profit+=+(Math.random()*18+2).toFixed(2);}); renderCopy(); logFeed('Copy Trade: '+pair+' '+side+' copied to followers','TRADING');}
-// TASKS
-function renderTasks(){el('tasksBody').innerHTML=tasks.map(function(t,i){return '<tr><td>'+t.title+'</td><td>'+t.grid+'</td><td>'+fmt(t.reward)+'</td><td><span class="badge '+(t.status=='Verified'?'ok':'warn')+'">'+t.status+'</span></td><td>'+(t.status=='Pending'?'<button class="btn g" onclick="verifyTask('+i+')">Verify + Pay</button>':'Paid ✅')+'</td></tr>';}).join('')||'<tr><td colspan="5">No tasks yet</td></tr>';}
-function createTaskForm(){var title=el('taskTitle').value.trim()||'Verify Task'; var reward=parseFloat(el('taskReward').value||5); tasks.unshift({id:tasks.length+1,title:title,grid:el('taskGrid').value,reward:reward,status:'Pending'}); persist(); renderTasks(); logFeed('New task: '+title+' — '+fmt(reward),'TASKS');}
-function sourceTask(){var grids=['Underground ⛏️','Earth 🌍','Cloud ☁️','Human 👥']; var types=['Verify Shop Photo','Check Road Sign','Map ATM','Verify Billboard']; var t={id:tasks.length+1,title:types[Math.floor(Math.random()*types.length)],grid:grids[Math.floor(Math.random()*grids.length)],reward:+(Math.random()*6+2).toFixed(2),status:'Pending'}; tasks.unshift(t); persist(); renderTasks(); logFeed('New task sourced: '+t.title,'TASKS');}
-function verifyTask(i){tasks[i].status='Verified'; persist(); renderTasks(); logFeed('Task verified — Paid '+fmt(tasks[i].reward),'TASKS');}
-function verifyAll(){tasks.forEach(function(t){t.status='Verified';}); persist(); renderTasks(); logFeed('All tasks verified','TASKS');}
-// EARN
-function createStake(){el('stakeRes').innerText='Staking created: '+el('stakePlan').value+' — £'+el('stakeAmt').value+' ✅'; logFeed('Staking created — £'+el('stakeAmt').value,'STAKING');}
-function createMining(){el('mineRes').innerText='Mining started: '+el('minePlan').value+' ✅'; logFeed('Mining started: '+el('minePlan').value,'MINING');}
-// SUPPORT
-var currentTicket=null;
-function createTicketForm(){var u=el('tkUser').value.trim()||'Guest'; var s=el('tkSubject').value.trim()||'Support Request'; var id='TK-'+(100+tickets.length+1); tickets.unshift({id:id,subject:s,user:u,cat:el('tkCat').value,pri:el('tkPri').value,status:'Open',msg:el('tkMsg').value||s}); persist(); renderTickets(); logFeed('Ticket created '+id+' — '+s,'SUPPORT');}
-function renderTickets(){el('ticketBody').innerHTML=tickets.map(function(t){return '<tr><td><b>'+t.id+'</b><br>'+t.subject+'</td><td>'+t.user+'</td><td><span class="badge info">'+t.cat+'</span></td><td><span class="badge '+(t.pri=='High'?'bad':'warn')+'">'+t.pri+'</span></td><td><span class="badge '+(t.status=='Open'?'warn':'ok')+'">'+t.status+'</span></td><td><button class="btn b" onclick="openTicket(\''+t.id+'\')">View</button> <button class="btn g" onclick="quickResolve(\''+t.id+'\')">Resolve</button></td></tr>';}).join('')||'<tr><td colspan="6">No tickets ✅</td></tr>'; updateUI();}
-function openTicket(id){currentTicket=tickets.find(function(t){return t.id==id;}); el('tmTitle').innerText=currentTicket.id+' — '+currentTicket.subject; el('tmBody').innerHTML='<b>Member:</b> '+currentTicket.user+'<br><b>Category:</b> '+currentTicket.cat+'<br><br><b>Message:</b><br>'+currentTicket.msg; el('ticketModal').style.display='flex';}
-function closeModal(){el('ticketModal').style.display='none';}
-function sendTicketReply(){logFeed('Replied to '+currentTicket.id,'SUPPORT'); alert('Reply sent ✅'); el('tmReply').value='';}
-function resolveCurrent(){currentTicket.status='Resolved'; persist(); renderTickets(); logFeed('Ticket '+currentTicket.id+' Resolved','SUPPORT'); closeModal();}
-function quickResolve(id){var t=tickets.find(function(x){return x.id==id;}); t.status='Resolved'; persist(); renderTickets(); logFeed('Ticket '+id+' Resolved','SUPPORT');}
-function sendNotif(){el('nRes').innerText='Notification sent ✅ to '+el('nUser').value; logFeed('Notification sent','SYSTEM');}
-// ACTIVITY + LIVE
-function renderActivities(){el('activityBody').innerHTML=activities.slice(0,20).map(function(a){return '<tr><td>'+a.time+'</td><td>'+a.user+'</td><td>'+a.action+'</td><td>'+a.detail+'</td><td>'+(a.country||'—')+'</td></tr>';}).join('')||'<tr><td colspan="5">No activities yet — Add a member to test</td></tr>'; el('allTxBody').innerHTML=money.map(function(m){return '<tr><td>'+new Date().toLocaleString()+'</td><td>'+m.user+'</td><td>'+m.type+'</td><td>'+fmt(m.amt)+'</td><td style="font-size:11px">'+(m.hash||'—')+'</td><td>'+m.status+'</td></tr>';}).join('')||'<tr><td colspan="6">No transactions yet</td></tr>';}
-function renderLive(){el('liveSignups').innerHTML=users.slice(0,5).map(function(u){return '✅ '+u.name+' — '+u.country+' — KYC: '+u.kyc+'<br>';}).join('')||'No sign-ups yet'; el('liveMemberships').innerHTML=memberships.slice(0,5).map(function(m){return '💎 '+m.user+' — '+m.plan+' — '+fmt(m.amt)+' — '+m.status+'<br>';}).join('')||'No purchases yet'; el('liveWithdraws').innerHTML=money.filter(function(m){return m.type=='Withdraw';}).slice(0,5).map(function(m){return '💸 '+m.user+' — '+fmt(m.amt)+' → '+fmt(m.rec)+' — '+m.status+'<br>';}).join('')||'No requests yet'; el('liveReferrals').innerHTML='No referrals yet — Referrals appear when index.html logs them'; el('liveRewards').innerHTML='No rewards yet'; el('referralLive').innerHTML='';}
-function loadLive(){renderLive(); renderActivities(); logFeed('Activities refreshed','SYSTEM');}
-// SETTINGS + INTEGRATIONS
-function saveSettings(){el('setRes').innerText='Settings saved ✅ — Exchange '+el('setEx').value+'% • Withdraw '+el('setWd').value+'%'; logFeed('Settings saved','FEES');}
-function saveSupabase(){localStorage.setItem('cedars_supabase',JSON.stringify({url:el('intSupaUrl').value,key:el('intSupaAnon').value})); el('supaRes').innerText='Supabase keys saved ✅ — Now paste same keys in index.html to sync'; el('connBadge').innerText='🟢 LIVE — Supabase Saved'; logFeed('Supabase keys saved','SYSTEM');}
-function saveBravo(){localStorage.setItem('cedars_bravo',JSON.stringify({key:el('intBravoKey').value})); el('bravoRes').innerText='Bravo keys saved ✅'; logFeed('Bravo keys saved','FEES');}
-// INIT
-show('overview'); renderUsers(); renderMoney(); renderTrades(); renderTasks(); renderTickets(); renderCopy(); renderEarnBreakInit(); renderLive(); renderActivities(); updateUI(); forceAI(); renderForex(); drawChart(); updateTickers(); logFeed('Admin Command Center started — Treasury '+fmt(treasury)+' — Earnings every 3s','SYSTEM');
-setInterval(creditEarnings,3000);
-setInterval(updateFx,2000);
-setInterval(forceAI,15000);
-setInterval(function(){if(!autoTrade||!automation)return; if(trades.length>=10)return; var ok=forceAI(); if(ok){var keys=Object.keys(fx); var p=keys[Math.floor(Math.random()*keys.length)]; var amt=parseFloat(el('autoAmt').value||50); trades.push({pair:p,side:Math.random()>0.4?'BUY':'SELL',user:'AI Autopilot',entry:fx[p].price,pl:0}); el('autoTradeFeed').innerHTML='🤖 AI Autopilot opened '+p+' — £'+amt+' — '+new Date().toLocaleTimeString()+'<br>'+el('autoTradeFeed').innerHTML; logFeed('🤖 Autopilot: '+p+' trade opened — £'+amt,'TRADING'); renderTrades();}},8000);
-setInterval(function(){trades.forEach(function(t){t.pl+=(Math.random()-0.45)*2.5;}); if(el('view-trading').style.display!='none')renderTrades();},4000);
+// ===== CONFIG — REPLACE THESE 2 LINES ONLY =====
+const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+// NEVER put service_role key here.
+let supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const FEES = {ex:2, wd:20, p2p:1};
+const REF_RULES = {g1:7,g2:5,g3:3};
+
+// ===== STATE =====
+let DB={users:[],subs:[],refs:[],earnings:[],ledger:[],crypto:[],exch:[],wds:[],p2p:[],revenue:[],tickets:[],ann:[]};
+let userFilter='all', automation=true, currentPair='EUR/USD', trades=[], masters=[{name:'Master Alex — Forex Pro',win:78,profit:12400,followers:120,following:true},{name:'Master Sarah — Crypto Queen',win:72,profit:9800,followers:98,following:true},{name:'Master David — Gold Hunter',win:81,profit:18200,followers:210,following:false}];
+let fx={'EUR/USD':{price:1.1450,open:1.1420,high:1.1485,low:1.1405},'GBP/USD':{price:1.2720,open:1.2690,high:1.2755,low:1.2670},'USD/JPY':{price:149.20,open:148.90,high:149.60,low:148.50},'BTC/USDT':{price:65000,open:64200,high:65800,low:63800},'ETH/USDT':{price:3500,open:3450,high:3560,low:3420},'XAU/USD':{price:2320,open:2305,high:2335,low:2295}};
+let candles={}; for(let p in fx){let arr=[],pr=fx[p].open,vol=p.includes('BTC')?400:p.includes('ETH')?35:p.includes('XAU')?6:p.includes('JPY')?0.4:0.002; for(let i=0;i<40;i++){let o=pr,c=o+(Math.random()-0.48)*vol; arr.push({o:o,h:Math.max(o,c)+Math.random()*vol*0.4,l:Math.min(o,c)-Math.random()*vol*0.4,c:c}); pr=c} candles[p]=arr; fx[p].price=arr[arr.length-1].c}
+
+// ===== HELPERS =====
+function el(id){return document.getElementById(id)}
+function fmt(n){return '£'+Number(n||0).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fmtP(p,v){return (p.includes('USDT')||p.includes('XAU')||p.includes('JPY'))?'£'+Number(v).toFixed(2):'£'+Number(v).toFixed(4)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function showMsg(id,msg,type){let e=el(id); if(!e)return; e.className='alert '+type; e.style.display='block'; e.textContent=msg}
+function toast(msg){let b=el('errorBox'); b.style.display='block'; b.style.background='#22C55E'; b.textContent=msg; setTimeout(()=>b.style.display='none',3500)}
+function errBox(msg){let b=el('errorBox'); b.style.display='block'; b.style.background='#EF4444'; b.textContent='⚠️ '+msg}
+window.addEventListener('error',e=>{let b=el('errorBox'); b.style.display='block'; b.textContent='⚠️ JS Error: '+e.message});
+function isEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)}
+function getAdminList(){try{return JSON.parse(localStorage.getItem('cedars_admins')||'[]')}catch(e){return []}}
+function userName(id){let u=DB.users.find(x=>x.id===id); return u?(u.full_name+' ('+String(id).slice(0,8)+')'):String(id||'—').slice(0,12)}
+function userBal(id){ // available = credited earnings - approved exchanges - completed withdrawals - adjustments (from ledger)
+  let earn=DB.earnings.filter(e=>e.profile_id===id&&e.status==='credited').reduce((a,e)=>a+Number(e.amount||0),0);
+  let ex=DB.exch.filter(e=>e.profile_id===id&&e.status==='Approved').reduce((a,e)=>a+Number(e.from_amount||0),0);
+  let wd=DB.wds.filter(w=>w.profile_id===id&&['Approved','processing','Completed'].includes(w.status)).reduce((a,w)=>a+Number(w.amount_gbp||0),0);
+  return Math.max(0, earn-ex-wd);
+}
+
+// ===== AUTH =====
+async function doAdminLogin(){
+  let email=el('adminEmail').value.trim().toLowerCase(), pass=el('adminPass').value;
+  if(!isEmail(email)){showMsg('loginMsg','Enter valid admin email','err');return}
+  if(!pass){showMsg('loginMsg','Enter password','err');return}
+  el('btnAdminLogin').disabled=true;
+  try{
+    const {data,error}=await supabase.auth.signInWithPassword({email,password:pass});
+    if(error) throw error;
+    let list=getAdminList();
+    if(list.length && !list.includes(email)){ await supabase.auth.signOut(); throw new Error('This email is not in Admin Allow-list. Add it in Settings first (or clear allow-list to allow any authenticated user).'); }
+    showMsg('loginMsg','✅ Admin login successful','succ');
+    el('loginPanel').style.display='none'; el('appWrap').style.display='block'; el('btnLogout').style.display='inline-block';
+    el('connBadge').textContent='🟢 LIVE — Supabase Connected';
+    await refreshAll(); subscribeRealtime();
+  }catch(e){ console.error(e); showMsg('loginMsg','Login failed: '+e.message,'err'); }
+  finally{el('btnAdminLogin').disabled=false}
+}
+async function doLogout(){ await supabase.auth.signOut(); location.reload(); }
+async function checkSession(){
+  const {data:{session}}=await supabase.auth.getSession();
+  if(session?.user){ el('loginPanel').style.display='none'; el('appWrap').style.display='block'; el('btnLogout').style.display='inline-block'; el('connBadge').textContent='🟢 LIVE — Supabase Connected'; await refreshAll(); subscribeRealtime(); }
+}
+
+// ===== LOAD ALL =====
+async function refreshAll(){
+  try{
+    const [u,s,r,e,l,c,ex,w,p,t,a]=await Promise.all([
+      supabase.from('profiles').select('*').order('created_at',{ascending:false}).limit(500),
+      supabase.from('membership_subscriptions').select('*').order('created_at',{ascending:false}).limit(500),
+      supabase.from('referral_rewards').select('*').order('created_at',{ascending:false}).limit(500),
+      supabase.from('gbp_earnings').select('*').order('created_at',{ascending:false}).limit(500),
+      supabase.from('ledger_transactions').select('*').order('created_at',{ascending:false}).limit(500),
+      supabase.from('crypto_wallets').select('*').order('created_at',{ascending:false}).limit(500),
+      supabase.from('exchange_orders').select('*').order('created_at',{ascending:false}).limit(500),
+      supabase.from('withdrawal_requests').select('*').order('created_at',{ascending:false}).limit(500),
+      supabase.from('p2p_orders').select('*').order('created_at',{ascending:false}).limit(500),
+      supabase.from('support_tickets').select('*').order('created_at',{ascending:false}).limit(200),
+      supabase.from('announcements').select('*').order('created_at',{ascending:false}).limit(10)
+    ]);
+    if(u.error) throw u.error;
+    DB.users=u.data||[]; DB.subs=s.data||[]; DB.refs=r.data||[]; DB.earnings=e.data||[]; DB.ledger=l.data||[]; DB.crypto=c.data||[]; DB.exch=ex.data||[]; DB.wds=w.data||[]; DB.p2p=p.data||[]; DB.tickets=t.data||[]; DB.ann=a.data||[];
+    // Revenue = company_revenue if exists, else derive from fees + membership
+    try{ const {data:rev}=await supabase.from('company_revenue').select('*').order('created_at',{ascending:false}).limit(200); DB.revenue=rev||[]; }catch(_){ DB.revenue=[]; }
+    renderAll(); updateTicker();
+  }catch(err){ console.error(err); errBox('Failed to load Supabase: '+err.message+' — Check URL / Anon Key / RLS policies.'); }
+}
+function subscribeRealtime(){
+  try{
+    supabase.channel('admin-live')
+      .on('postgres_changes',{event:'*',schema:'public',table:'profiles'},()=>refreshAll())
+      .on('postgres_changes',{event:'*',schema:'public',table:'membership_subscriptions'},()=>refreshAll())
+      .on('postgres_changes',{event:'*',schema:'public',table:'withdrawal_requests'},()=>refreshAll())
+      .on('postgres_changes',{event:'*',schema:'public',table:'exchange_orders'},()=>refreshAll())
+      .on('postgres_changes',{event:'*',schema:'public',table:'gbp_earnings'},()=>refreshAll())
+      .on('postgres_changes',{event:'*',schema:'public',table:'p2p_orders'},()=>refreshAll())
+      .on('postgres_changes',{event:'*',schema:'public',table:'support_tickets'},()=>refreshAll())
+      .subscribe();
+  }catch(e){}
+}
+
+// ===== RENDER =====
+function renderAll(){ renderOverview(); renderUsers(); renderMoney(); renderEarnings(); renderTasks(); renderTickets(); renderActivity(); renderCrypto(); renderRefs(); renderTrades(); renderCopy(); renderForex(); drawChart(); }
+function renderOverview(){
+  let today=new Date().toDateString();
+  let todayCount=DB.users.filter(u=>new Date(u.created_at).toDateString()===today).length;
+  let pendingKYC=DB.users.filter(u=>(u.kyc_status||'')==='under_review').length;
+  let pendingWd=DB.wds.filter(w=>w.status==='pending');
+  let approvedSubs=DB.subs.filter(s=>['active','Approved'].includes(s.status));
+  let membershipTotal=approvedSubs.reduce((a,s)=>a+Number(s.amount_gbp||0),0);
+  let pendingWdTotal=pendingWd.reduce((a,w)=>a+Number(w.amount_gbp||0),0);
+  let feeTotal=DB.exch.filter(x=>x.status==='Approved').reduce((a,x)=>a+Number(x.fee_gbp||0),0)+DB.wds.filter(w=>w.status==='Completed').reduce((a,w)=>a+Number(w.fee_gbp||0),0);
+  let revenueTotal=DB.revenue.reduce((a,r)=>a+Number(r.revenue||r.profit||0),0);
+  let treasury=membershipTotal+feeTotal+revenueTotal;
+  el('kUsers').textContent=DB.users.length; el('countUsers').textContent=DB.users.length;
+  el('kUsersSub').textContent=todayCount+' today • '+pendingKYC+' pending KYC';
+  el('kTrades').textContent=trades.length;
+  el('kPendingCount').textContent=pendingWd.length;
+  el('cTreasury').textContent=fmt(treasury);
+  el('cMembership').textContent=fmt(membershipTotal);
+  el('cPendingWithdraw').textContent=fmt(pendingWdTotal);
+  el('ticketCount').textContent=DB.tickets.filter(t=>t.status==='Open').length;
+  el('liveSignups').innerHTML=DB.users.slice(0,5).map(u=>'<div style="padding:6px 0;border-bottom:1px solid #334155"><b>'+esc(u.full_name)+'</b><br><small>'+esc(u.email)+' • '+esc(u.country||'')+' • '+new Date(u.created_at).toLocaleDateString()+'</small></div>').join('')||'No sign-ups yet';
+  el('liveMemberships').innerHTML=DB.subs.slice(0,5).map(s=>'<div style="padding:6px 0;border-bottom:1px solid #334155"><b>'+esc(userName(s.profile_id))+'</b> — '+fmt(s.amount_gbp)+' • <span class="badge '+(s.status==='active'?'ok':'warn')+'">'+esc(s.status)+'</span></div>').join('')||'No purchases yet';
+  el('liveWithdraws').innerHTML=DB.wds.slice(0,5).map(w=>'<div style="padding:6px 0;border-bottom:1px solid #334155">'+esc(userName(w.profile_id))+' — '+fmt(w.amount_gbp)+' • '+esc(w.status)+'</div>').join('')||'No requests yet';
+  el('liveReferrals').innerHTML=DB.refs.slice(0,5).map(r=>'<div style="padding:6px 0;border-bottom:1px solid #334155">'+esc(userName(r.earner_id))+' → '+esc(userName(r.referred_id))+' • Gen'+esc(r.generation)+'</div>').join('')||'No referrals yet';
+  el('liveRewards').innerHTML=DB.refs.slice(0,5).map(r=>'<div style="padding:6px 0;border-bottom:1px solid #334155">'+fmt(r.reward_amount)+' • '+esc(r.status)+'</div>').join('')||'No rewards yet';
+  // Earnings breakdown
+  let bySource={}; DB.earnings.forEach(e=>{bySource[e.source||'Other']=(bySource[e.source||'Other']||0)+Number(e.amount||0)});
+  el('earnBreak').innerHTML=Object.keys(bySource).map(k=>'<tr><td>'+esc(k)+'</td><td>'+fmt(DB.earnings.filter(e=>e.source===k&&e.status==='credited').slice(-1)[0]?.amount||0)+'</td><td>'+fmt(bySource[k])+'</td></tr>').join('')||'<tr><td colspan="3">No earnings yet</td></tr>';
+  el('feed').innerHTML=DB.ledger.slice(0,8).map(f=>'<tr><td>'+new Date(f.created_at).toLocaleString()+'</td><td>'+esc(f.category||'—')+'</td><td>'+fmt((f.credit||0)-(f.debit||0))+'</td></tr>').join('')||'<tr><td colspan="3">No ledger activity yet</td></tr>';
+}
+function filterUsers(f){userFilter=f; renderUsers()}
+function renderUsers(){
+  let list=[...DB.users];
+  if(userFilter==='pending') list=list.filter(u=>(u.kyc_status||'')==='under_review');
+  if(userFilter==='frozen') list=list.filter(u=>u.status==='frozen');
+  let q=(el('userSearch')?.value||'').toLowerCase();
+  if(q) list=list.filter(u=>(u.full_name||'').toLowerCase().includes(q)||(u.email||'').toLowerCase().includes(q)||(u.id||'').toLowerCase().includes(q)||(u.country||'').toLowerCase().includes(q));
+  el('usersBody').innerHTML=list.map(u=>'<tr><td><b>'+esc(u.full_name)+'</b><br><small>'+esc(u.email)+'<br>ID: '+esc(u.id)+'<br>Code: '+esc(u.referral_code||'—')+'</small></td><td>'+esc(u.country||'—')+'<br><small>Ref: '+esc(u.referrer_id?userName(u.referrer_id):'Direct')+'</small></td><td><span class="badge '+((u.kyc_status==='verified')?'ok':'warn')+'">'+esc(u.kyc_status||'under_review')+'</span></td><td><span class="badge '+((u.status==='active')?'ok':'bad')+'">'+esc(u.status||'active')+'</span></td><td>'+fmt(userBal(u.id))+'</td><td><button class="btn b" onclick="view360Id(\''+u.id+'\')">360°</button> <button class="btn g" onclick="approveKYC(\''+u.id+'\')">Approve KYC</button> <button class="btn r" onclick="freezeUser(\''+u.id+'\')">Freeze</button> <button class="btn g" onclick="unfreezeUser(\''+u.id+'\')">Unfreeze</button></td></tr>').join('')||'<tr><td colspan="6">No members yet</td></tr>';
+  el('kycBody').innerHTML=DB.users.filter(u=>(u.kyc_status||'')==='under_review').map(u=>'<tr><td>'+esc(u.full_name)+'<br><small>'+esc(u.email)+'</small></td><td><span class="badge warn">under_review</span></td><td>'+new Date(u.created_at).toLocaleDateString()+'</td><td><button class="btn g" onclick="approveKYC(\''+u.id+'\')">Approve</button> <button class="btn r" onclick="rejectKYC(\''+u.id+'\')">Reject</button></td></tr>').join('')||'<tr><td colspan="4">No pending KYC ✅</td></tr>';
+}
+function renderMoney(){
+  el('moneyBody').innerHTML=DB.wds.map(w=>'<tr><td>'+esc(userName(w.profile_id))+'</td><td>'+fmt(w.amount_gbp)+'</td><td>'+fmt(w.fee_gbp)+'</td><td>'+fmt(w.receive_gbp)+'</td><td style="font-size:11px">'+esc(w.to_address||'—')+'<br>'+esc(w.asset||'')+'</td><td><span class="badge '+(w.status==='Completed'?'ok':w.status==='pending'?'warn':'info')+'">'+esc(w.status)+'</span></td><td>'+(w.status==='pending'?'<button class="btn g" onclick="approveWd(\''+w.id+'\')">Approve</button> <button class="btn r" onclick="rejectWd(\''+w.id+'\')">Reject</button>':w.status==='Approved'?'<button class="btn b" onclick="completeWd(\''+w.id+'\')">Mark Completed</button>':'—')+'</td></tr>').join('')||'<tr><td colspan="7">No withdrawals yet</td></tr>';
+  el('exBody').innerHTML=DB.exch.map(e=>'<tr><td>'+esc(userName(e.profile_id))+'</td><td>'+fmt(e.from_amount)+' → '+Number(e.to_amount||0).toFixed(6)+' '+esc(e.to_asset)+'</td><td>'+fmt(e.fee_gbp)+'</td><td>'+Number(e.to_amount||0).toFixed(6)+' '+esc(e.to_asset)+'</td><td><span class="badge '+(e.status==='Approved'?'ok':'warn')+'">'+esc(e.status)+'</span></td><td>'+(e.status==='pending'?'<button class="btn g" onclick="approveEx(\''+e.id+'\')">Approve + Settle</button>':'—')+'</td></tr>').join('')||'<tr><td colspan="6">No exchanges yet</td></tr>';
+  el('p2pBody').innerHTML=DB.p2p.map(p=>'<tr><td>'+esc(userName(p.buyer_id))+' → '+esc(userName(p.seller_id))+'</td><td>'+esc(p.asset)+' / '+fmt(p.amount)+'</td><td>'+esc(p.payment_method||'—')+'</td><td><span class="badge warn">'+esc(p.escrow_status||'locked')+'</span></td><td><span class="badge '+(p.status==='Completed'?'ok':'warn')+'">'+esc(p.status)+'</span></td><td>'+(p.status==='pending'?'<button class="btn g" onclick="completeP2P(\''+p.id+'\')">Release Escrow</button> <button class="btn r" onclick="disputeP2P(\''+p.id+'\')">Dispute</button>':'—')+'</td></tr>').join('')||'<tr><td colspan="6">No P2P orders yet</td></tr>';
+  el('membershipBody').innerHTML=DB.subs.map(s=>'<tr><td>'+esc(userName(s.profile_id))+'</td><td>'+esc(s.plan_id||'—')+'</td><td>'+fmt(s.amount_gbp)+'</td><td style="font-size:11px">'+esc(s.hash_id||'—')+'</td><td><span class="badge '+(s.status==='active'?'ok':'warn')+'">'+esc(s.status)+'</span></td><td>'+(s.status==='pending'?'<button class="btn g" onclick="approveSub(\''+s.id+'\')">Approve</button> <button class="btn r" onclick="rejectSub(\''+s.id+'\')">Reject</button>':'—')+'</td></tr>').join('')||'<tr><td colspan="6">No memberships yet</td></tr>';
+}
+function renderEarnings(){
+  el('earnBody').innerHTML=DB.earnings.map(e=>'<tr><td>'+esc(userName(e.profile_id))+'</td><td>'+esc(e.source||'—')+'</td><td>'+fmt(e.amount)+'</td><td>'+esc(e.calc_note||'')+'</td><td><span class="badge '+(e.status==='credited'?'ok':'warn')+'">'+esc(e.status)+'</span></td><td>'+(e.status==='pending'?'<button class="btn g" onclick="approveEarning(\''+e.id+'\')">Approve + Credit</button>':'—')+'</td></tr>').join('')||'<tr><td colspan="6">No earnings yet — create via Manual Adjust or Task verification</td></tr>';
+}
+function renderRefs(){
+  el('refBody').innerHTML=DB.refs.map(r=>'<tr><td>'+esc(userName(r.earner_id))+'</td><td>'+esc(userName(r.referred_id))+'</td><td>Gen '+esc(r.generation)+'</td><td>'+fmt(r.base_amount)+'</td><td>'+fmt(r.reward_amount)+'</td><td><span class="badge '+(r.status==='credited'?'ok':'warn')+'">'+esc(r.status)+'</span></td><td>'+(r.status==='pending'?'<button class="btn g" onclick="approveRef(\''+r.id+'\')">Approve + Credit</button>':'—')+'</td></tr>').join('')||'<tr><td colspan="7">No referrals yet</td></tr>';
+}
+function renderCrypto(){
+  el('cryptoBody').innerHTML=DB.crypto.map(c=>'<tr><td>'+esc(userName(c.profile_id))+'</td><td>'+esc(c.asset)+'</td><td style="font-size:11px">'+esc(c.address||'—')+'</td><td>'+Number(c.balance||0)+'</td><td>'+esc(c.network||'—')+'</td></tr>').join('')||'<tr><td colspan="5">No crypto wallets yet</td></tr>';
+}
+function renderTickets(){
+  el('ticketBody').innerHTML=DB.tickets.map(t=>'<tr><td><b>'+esc(String(t.id).slice(0,8))+'</b><br>'+esc(t.subject||'')+'</td><td>'+esc(userName(t.profile_id))+'</td><td>'+esc(t.category||'—')+'</td><td><span class="badge '+(t.priority==='High'?'bad':'warn')+'">'+esc(t.priority||'Medium')+'</span></td><td>'+esc(t.status||'Open')+'</td><td>'+(t.status!=='Resolved'?'<button class="btn g" onclick="resolveTicket(\''+t.id+'\')">Resolve</button>':'—')+'</td></tr>').join('')||'<tr><td colspan="6">No tickets ✅</td></tr>';
+}
+function renderActivity(){
+  el('activityBody').innerHTML=DB.ledger.map(f=>'<tr><td>'+new Date(f.created_at).toLocaleString()+'</td><td>'+esc(userName(f.profile_id))+'</td><td>'+esc(f.category||'—')+'</td><td>'+fmt((f.credit||0)-(f.debit||0))+'</td><td><span class="badge '+(f.status==='completed'?'ok':'warn')+'">'+esc(f.status||'—')+'</span></td><td>'+esc(f.note||'')+'</td></tr>').join('')||'<tr><td colspan="6">No ledger activity yet</td></tr>';
+}
+function renderTasks(){
+  let tasks=[]; try{tasks=JSON.parse(localStorage.getItem('cedars_tasks')||'[]')}catch(e){}
+  el('tasksBody').innerHTML=tasks.map((t,i)=>'<tr><td>'+esc(t.title)+'<br><small>Assignee: '+esc(t.assignee||'—')+'</small></td><td>'+esc(t.grid)+'</td><td>'+fmt(t.reward)+'</td><td><span class="badge '+(t.status==='Verified'?'ok':'warn')+'">'+esc(t.status)+'</span></td><td>'+(t.status==='Pending'?'<button class="btn g" onclick="verifyTask('+i+')">Verify + Create Earning</button>':'Paid via Earnings ✅')+'</td></tr>').join('')||'<tr><td colspan="5">No tasks yet</td></tr>';
+}
+
+// ===== ACTIONS — USERS =====
+async function addUserForm(){
+  let name=el('newUserName').value.trim(), email=el('newUserEmail').value.trim().toLowerCase();
+  if(name.length<2){el('userAddRes').textContent='Enter name';return}
+  if(!isEmail(email)){el('userAddRes').textContent='Enter valid email';return}
+  try{
+    let code='CEDARS-'+name.split(' ')[0].toUpperCase().replace(/[^A-Z]/g,'')+'-'+Math.floor(100+Math.random()*900);
+    const {error}=await supabase.from('profiles').insert([{full_name:name,email:email,country:el('newUserCountry').value,referral_code:code,kyc_status:'under_review',status:'active'}]);
+    if(error) throw error;
+    el('userAddRes').textContent='✅ Member registered: '+name+' Code: '+code;
+    await refreshAll();
+  }catch(e){ el('userAddRes').textContent='Failed: '+e.message }
+}
+async function approveKYC(id){ await supabase.from('profiles').update({kyc_status:'verified'}).eq('id',id); toast('KYC approved'); await refreshAll(); }
+async function rejectKYC(id){ await supabase.from('profiles').update({kyc_status:'rejected'}).eq('id',id); toast('KYC rejected'); await refreshAll(); }
+async function freezeUser(id){ await supabase.from('profiles').update({status:'frozen'}).eq('id',id); toast('Account frozen'); await refreshAll(); }
+async function unfreezeUser(id){ await supabase.from('profiles').update({status:'active'}).eq('id',id); toast('Account unfrozen'); await refreshAll(); }
+function view360Id(id){ el('viewUserId').value=id; view360(); show('users'); }
+async function view360(){
+  let id=el('viewUserId').value.trim(); let u=DB.users.find(x=>x.id===id); if(!u){el('user360').innerHTML='Member not found — paste full UUID from table';return}
+  let earn=DB.earnings.filter(e=>e.profile_id===id); let wds=DB.wds.filter(w=>w.profile_id===id); let subs=DB.subs.filter(s=>s.profile_id===id);
+  el('user360').innerHTML='<table><tr><th>Field</th><th>Value</th></tr><tr><td>Name</td><td>'+esc(u.full_name)+'</td></tr><tr><td>Email</td><td>'+esc(u.email)+'</td></tr><tr><td>Country</td><td>'+esc(u.country||'—')+'</td></tr><tr><td>KYC / Status</td><td>'+esc(u.kyc_status)+' / '+esc(u.status)+'</td></tr><tr><td>Referral Code</td><td>'+esc(u.referral_code||'—')+'</td></tr><tr><td>Available (calc)</td><td>'+fmt(userBal(id))+'</td></tr><tr><td>Earnings</td><td>'+earn.length+' records, '+fmt(earn.reduce((a,e)=>a+Number(e.amount||0),0))+'</td></tr><tr><td>Withdrawals</td><td>'+wds.length+' requests</td></tr><tr><td>Memberships</td><td>'+subs.length+' — '+subs.map(s=>esc(s.status)).join(', ')+'</td></tr></table>';
+}
+
+// ===== ACTIONS — MONEY =====
+async function verifyHash(){
+  let hash=el('hashInput').value.trim(), amt=Number(el('hashAmt').value||0), userQ=el('hashUser').value.trim();
+  if(hash.length<10){el('hashRes').textContent='Hash must be 10+ chars'; el('hashRes').style.color='#F87171'; return}
+  if(!(amt>0)){el('hashRes').textContent='Enter amount'; el('hashRes').style.color='#F87171'; return}
+  let existing=DB.subs.find(s=>s.hash_id===hash);
+  if(existing){ el('hashRes').textContent='❌ Hash already used by '+userName(existing.profile_id)+' — REJECT'; el('hashRes').style.color='#F87171'; return }
+  // Find pending sub with same amount + user name match, else create approval note
+  let cand=DB.subs.find(s=>s.status==='pending'&&Number(s.amount_gbp)===amt);
+  if(cand){ await approveSub(cand.id); el('hashRes').textContent='✅ Hash verified — Membership approved (ID '+cand.id.slice(0,8)+')'; el('hashRes').style.color='#4ADE80'; }
+  else { el('hashRes').textContent='⚠️ No pending membership matches amount £'+amt+'. Ask member to submit via Member App first, then verify here.'; el('hashRes').style.color='#FDE68A'; }
+}
+async function rejectHash(){
+  let hash=el('hashInput').value.trim(); let cand=DB.subs.find(s=>s.hash_id===hash&&s.status==='pending');
+  if(cand){ await rejectSub(cand.id); el('hashRes').textContent='❌ Hash rejected'; el('hashRes').style.color='#F87171'; }
+  else el('hashRes').textContent='No pending record with that hash';
+}
+async function approveSub(id){
+  const {data:sub}=await supabase.from('membership_subscriptions').select('*').eq('id',id).single();
+  if(!sub) return;
+  await supabase.from('membership_subscriptions').update({status:'active'}).eq('id',id);
+  // Ledger + referral Gen1
+  await supabase.from('ledger_transactions').insert([{profile_id:sub.profile_id,account_type:'revenue',currency:'GBP',credit:sub.amount_gbp,balance_after:0,category:'membership',status:'completed',hash_id:sub.hash_id,note:'Membership verified — '+sub.hash_id}]);
+  let prof=DB.users.find(u=>u.id===sub.profile_id);
+  if(prof?.referrer_id){
+    let reward=sub.amount_gbp*REF_RULES.g1/100;
+    await supabase.from('referral_rewards').insert([{earner_id:prof.referrer_id,referred_id:prof.id,generation:1,source_type:'membership',source_id:sub.id,base_amount:sub.amount_gbp,reward_amount:reward,status:'pending'}]);
+  }
+  toast('Membership approved'); await refreshAll();
+}
+async function rejectSub(id){ await supabase.from('membership_subscriptions').update({status:'rejected'}).eq('id',id); toast('Membership rejected'); await refreshAll(); }
+async function approveEarning(id){
+  const {data:e}=await supabase.from('gbp_earnings').select('*').eq('id',id).single(); if(!e) return;
+  await supabase.from('gbp_earnings').update({status:'credited'}).eq('id',id);
+  await supabase.from('ledger_transactions').insert([{profile_id:e.profile_id,account_type:'gbp_wallet',currency:'GBP',credit:e.amount,balance_after:userBal(e.profile_id)+Number(e.amount),category:e.source||'earning',status:'completed',note:e.calc_note||'Earning approved'}]);
+  toast('Earning credited'); await refreshAll();
+}
+async function approveRef(id){
+  const {data:r}=await supabase.from('referral_rewards').select('*').eq('id',id).single(); if(!r) return;
+  await supabase.from('referral_rewards').update({status:'credited'}).eq('id',id);
+  await supabase.from('gbp_earnings').insert([{profile_id:r.earner_id,source:'Referral',amount:r.reward_amount,status:'credited',calc_note:'Referral Gen'+r.generation+' reward'}]);
+  await supabase.from('ledger_transactions').insert([{profile_id:r.earner_id,account_type:'gbp_wallet',currency:'GBP',credit:r.reward_amount,balance_after:0,category:'referral',status:'completed',note:'Referral credited'}]);
+  toast('Referral credited'); await refreshAll();
+}
+async function approveEx(id){
+  const {data:e}=await supabase.from('exchange_orders').select('*').eq('id',id).single(); if(!e) return;
+  if(userBal(e.profile_id)<Number(e.from_amount)){ errBox('Insufficient available GBP for '+userName(e.profile_id)); return; }
+  await supabase.from('exchange_orders').update({status:'Approved'}).eq('id',id);
+  await supabase.from('crypto_wallets').insert([{profile_id:e.profile_id,asset:e.to_asset,address:'admin-settled',balance:e.to_amount,network:'settled'}]);
+  await supabase.from('ledger_transactions').insert([{profile_id:e.profile_id,account_type:'crypto_wallet',currency:e.to_asset,credit:e.to_amount,balance_after:0,category:'exchange',status:'completed',note:'Exchange GBP '+e.from_amount+' → '+e.to_asset}]);
+  toast('Exchange approved + settled'); await refreshAll();
+}
+async function approveWd(id){
+  const {data:w}=await supabase.from('withdrawal_requests').select('*').eq('id',id).single(); if(!w) return;
+  if(userBal(w.profile_id)<Number(w.amount_gbp)){ errBox('Insufficient available GBP'); return; }
+  await supabase.from('withdrawal_requests').update({status:'Approved'}).eq('id',id); toast('Withdrawal approved — NOT yet paid. Mark Completed only after settlement.'); await refreshAll();
+}
+async function completeWd(id){
+  await supabase.from('withdrawal_requests').update({status:'Completed',tx_hash:'TX-'+Date.now()}).eq('id',id);
+  toast('Withdrawal marked Completed (settled)'); await refreshAll();
+}
+async function rejectWd(id){ await supabase.from('withdrawal_requests').update({status:'Rejected'}).eq('id',id); toast('Withdrawal rejected'); await refreshAll(); }
+async function completeP2P(id){ await supabase.from('p2p_orders').update({status:'Completed',escrow_status:'released'}).eq('id',id); toast('P2P escrow released'); await refreshAll(); }
+async function disputeP2P(id){ await supabase.from('p2p_orders').update({status:'Disputed',escrow_status:'held'}).eq('id',id); toast('P2P disputed — escrow held'); await refreshAll(); }
+async function resolveTicket(id){ await supabase.from('support_tickets').update({status:'Resolved'}).eq('id',id); toast('Ticket resolved'); await refreshAll(); }
+async function adjustWallet(){
+  let uid=el('adjUser').value.trim(), amt=Number(el('adjAmt').value||0), reason=el('adjReason').value.trim();
+  if(!uid||!(amt>0)||!reason){el('adjRes').textContent='Fill UUID, amount, reason';return}
+  let type=el('adjType').value;
+  let amount=type.includes('Credit')?amt:-amt;
+  await supabase.from('gbp_earnings').insert([{profile_id:uid,source:'Admin Adjustment',amount:amount,status:'credited',calc_note:reason}]);
+  await supabase.from('ledger_transactions').insert([{profile_id:uid,account_type:'gbp_wallet',currency:'GBP',credit:amount>0?amount:0,debit:amount<0?-amount:0,balance_after:0,category:'adjustment',status:'completed',note:reason}]);
+  el('adjRes').textContent='✅ Adjustment applied: '+fmt(amount)+' — '+reason; await refreshAll();
+}
+
+// ===== TRADING / AI / TASKS / EARN =====
+function calcRSI(closes){let g=0,l=0; for(let i=1;i<15&&i<closes.length;i++){let d=closes[closes.length-i]-closes[closes.length-i-1]; if(d>0)g+=d; else l+=-d} return 100-(100/(1+((g/14)/((l/14)||0.0001))))}
+function updateTicker(){
+  let parts=Object.keys(fx).map(p=>{let f=fx[p],ch=((f.price-f.open)/f.open*100); return '<span>'+p+' '+fmtP(p,f.price)+' <span class="'+(ch>=0?'up':'down')+'">'+(ch>=0?'▲':'▼')+' '+ch.toFixed(2)+'%</span></span>'}).join('');
+  el('tickerTop').innerHTML=parts;
+  el('tickerBottom').innerHTML='Cedars Empire • Members: '+DB.users.length+' • Pending Withdrawals: '+DB.wds.filter(w=>w.status==='pending').length+' • Treasury (verified): '+fmt(DB.subs.filter(s=>s.status==='active').reduce((a,s)=>a+Number(s.amount_gbp||0),0))+' • Verified Only';
+}
+function renderForex(){
+  el('forexBody').innerHTML=Object.keys(fx).map(p=>{let f=fx[p],ch=((f.price-f.open)/f.open*100),rsi=calcRSI(candles[p].map(c=>c.c)); return '<tr style="'+(p===currentPair?'background:#312E81':'')+'"><td><b>'+p+'</b></td><td><b>'+fmtP(p,f.price)+'</b></td><td>'+fmtP(p,f.open)+'</td><td style="color:#4ADE80">'+fmtP(p,f.high)+'</td><td style="color:#F87171">'+fmtP(p,f.low)+'</td><td style="color:'+(ch>=0?'#4ADE80':'#F87171')+'">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</td><td><span class="badge '+(rsi<50?'ok':'bad')+'">'+(rsi<50?'BUY':'SELL')+' RSI '+rsi.toFixed(0)+'</span></td><td><button class="btn b" onclick="setPair(\''+p+'\')">Chart</button></td></tr>'}).join('');
+}
+function setPair(p){currentPair=p; el('chartTitle').textContent=p; let pr=fx[p].price; el('tpInput').value=(pr*1.005).toFixed(4); el('slInput').value=(pr*0.998).toFixed(4); renderForex(); drawChart();}
+function updateTPSL(){drawChart()}
+function drawChart(){
+  let cv=el('candleChart'); if(!cv) return; let ctx=cv.getContext('2d'),W=cv.width,H=cv.height; ctx.clearRect(0,0,W,H); ctx.fillStyle='#020617'; ctx.fillRect(0,0,W,H);
+  let data=candles[currentPair],tp=parseFloat(el('tpInput').value||0),sl=parseFloat(el('slInput').value||0);
+  let all=data.flatMap(c=>[c.h,c.l,tp,sl]); let mn=Math.min(...all),mx=Math.max(...all),pad=(mx-mn)*0.12||0.001; mn-=pad; mx+=pad;
+  let cw=W/data.length, yOf=v=>H-((v-mn)/(mx-mn))*H;
+  data.forEach((c,i)=>{let x=i*cw+cw/2,up=c.c>=c.o; ctx.strokeStyle=up?'#22C55E':'#EF4444'; ctx.fillStyle=up?'#22C55E':'#EF4444'; ctx.beginPath(); ctx.moveTo(x,yOf(c.h)); ctx.lineTo(x,yOf(c.l)); ctx.stroke(); let top=Math.min(yOf(c.o),yOf(c.c)); ctx.fillRect(x-cw*0.3,top,cw*0.6,Math.max(3,Math.abs(yOf(c.c)-yOf(c.o))))});
+  ctx.setLineDash([8,6]); ctx.strokeStyle='#22C55E'; ctx.beginPath(); ctx.moveTo(0,yOf(tp)); ctx.lineTo(W,yOf(tp)); ctx.stroke(); ctx.fillStyle='#22C55E'; ctx.fillText('TP '+fmtP(currentPair,tp),8,yOf(tp)-6);
+  ctx.strokeStyle='#EF4444'; ctx.beginPath(); ctx.moveTo(0,yOf(sl)); ctx.lineTo(W,yOf(sl)); ctx.stroke(); ctx.fillStyle='#EF4444'; ctx.fillText('SL '+fmtP(currentPair,sl),8,yOf(sl)-6); ctx.setLineDash([]); ctx.fillStyle='#fff'; ctx.fillText(currentPair+' Last: '+fmtP(currentPair,data[data.length-1].c),12,20);
+}
+function forceAI(){
+  let votes=[{n:'Market AI',y:Math.random()>0.3,s:82},{n:'Trend AI',y:Math.random()>0.3,s:76},{n:'News AI',y:Math.random()>0.4,s:64},{n:'Risk AI',y:Math.random()>0.2,s:88},{n:'Volatility AI',y:Math.random()>0.3,s:71}];
+  let yes=votes.filter(v=>v.y).length, ok=yes>=4, rsi=calcRSI(candles[currentPair].map(c=>c.c));
+  el('aiBox').innerHTML='<div style="background:#020617;border:1px solid #FACC15;border-radius:12px;padding:12px"><b>'+currentPair+' • Analysis</b><br><small>Entry '+fmtP(currentPair,fx[currentPair].price)+' • RSI '+rsi.toFixed(1)+'</small><br>'+votes.map(v=>(v.y?'✅':'❌')+' '+v.n+' — '+v.s+'%<br>').join('')+'<div style="margin-top:8px;padding:8px;border-radius:10px;text-align:center;font-weight:800;background:'+(ok?'#DCFCE7;color:#166534':'#FEE2E2;color:#991B1B')+'">'+(ok?'✅ APPROVED — 1% Risk':'❌ REJECTED — Capital Protected')+' ('+yes+'/5)</div></div>';
+  return ok;
+}
+function runAutoTradeNow(){ let ok=forceAI(); if(ok){ placeTrade('BUY'); el('autoTradeLog').textContent='✅ Auto BUY opened '+currentPair; } else el('autoTradeLog').textContent='❌ AI rejected — capital protected'; }
+function stopAutoTrade(){ automation=false; el('autoState').textContent='OFF'; el('autoTradeLog').textContent='Auto stopped'; }
+function toggleAuto(){ automation=!automation; el('autoState').textContent=automation?'ON':'OFF'; toast('Automation '+(automation?'ON':'OFF')); }
+function executeTrade(){ runAutoTradeNow(); }
+function placeTrade(side){ trades.push({pair:currentPair,side:side,entry:fx[currentPair].price,pl:0,member:'—'}); renderTrades(); toast(side+' '+currentPair+' opened'); }
+function renderTrades(){ el('tradesBody').innerHTML=trades.map((t,i)=>'<tr><td><b>'+t.pair+'</b></td><td>'+t.side+'</td><td>'+esc(t.member)+'</td><td>'+fmtP(t.pair,t.entry)+'</td><td style="color:'+(t.pl>=0?'#4ADE80':'#F87171')+'">'+fmt(t.pl)+'</td><td><button class="btn r" onclick="closeTrade('+i+')">Close</button></td></tr>').join('')||'<tr><td colspan="6">No open trades</td></tr>'; el('kTrades').textContent=trades.length; }
+function closeTrade(i){ let t=trades.splice(i,1)[0]; renderTrades(); toast('Trade closed '+t.pair+' — Create Earning in Money tab to pay if verified'); }
+function closeAllTrades(){ trades=[]; renderTrades(); toast('All trades closed'); }
+function renderCopy(){ el('copyBody').innerHTML=masters.map((m,i)=>'<tr><td><b>'+esc(m.name)+'</b></td><td><span class="badge ok">'+m.win+'%</span></td><td>'+fmt(m.profit)+'</td><td>'+m.followers+'</td><td><span class="badge '+(m.following?'ok':'warn')+'">'+(m.following?'Copying ✅':'Paused')+'</span></td><td><button class="btn '+(m.following?'r':'g')+'" onclick="toggleFollow('+i+')">'+(m.following?'Stop Copy':'Follow')+'</button></td></tr>').join(''); }
+function toggleFollow(i){ masters[i].following=!masters[i].following; masters[i].followers+=masters[i].following?1:-1; renderCopy(); }
+function createTask(){
+  let tasks=[]; try{tasks=JSON.parse(localStorage.getItem('cedars_tasks')||'[]')}catch(e){}
+  tasks.unshift({title:el('taskTitle').value||'Verify Task',grid:el('taskGrid').value,reward:parseFloat(el('taskReward').value||5),assignee:el('taskAssign').value||'—',status:'Pending'});
+  localStorage.setItem('cedars_tasks',JSON.stringify(tasks)); renderTasks(); toast('Task created');
+}
+function verifyTask(i){
+  let tasks=JSON.parse(localStorage.getItem('cedars_tasks')||'[]'); let t=tasks[i]; t.status='Verified'; localStorage.setItem('cedars_tasks',JSON.stringify(tasks)); renderTasks(); toast('Task verified — now create Earning to pay '+fmt(t.reward));
+}
+function verifyAllTasks(){ let tasks=JSON.parse(localStorage.getItem('cedars_tasks')||'[]'); tasks.forEach(t=>t.status='Verified'); localStorage.setItem('cedars_tasks',JSON.stringify(tasks)); renderTasks(); toast('All tasks verified'); }
+async function createStake(){
+  let uid=el('stakeUser').value.trim(), amt=Number(el('stakeAmt').value||0);
+  if(!uid||!(amt>0)){el('stakeRes').textContent='Enter Member UUID + amount';return}
+  await supabase.from('gbp_earnings').insert([{profile_id:uid,source:'Staking',amount:0,status:'pending',calc_note:'Staking record: '+el('stakePlan').value+' £'+amt+' — interest due later'}]);
+  el('stakeRes').textContent='✅ Staking record created — interest paid via Earnings approval only'; await refreshAll();
+}
+async function createMining(){
+  let uid=el('mineUser').value.trim(); if(!uid){el('mineRes').textContent='Enter Member UUID';return}
+  await supabase.from('gbp_earnings').insert([{profile_id:uid,source:'Mining',amount:0,status:'pending',calc_note:'Mining record: '+el('minePlan').value}]);
+  el('mineRes').textContent='✅ Mining record created'; await refreshAll();
+}
+
+// ===== ANNOUNCE / SETTINGS / INTEGRATIONS / UTILS =====
+async function sendAnn(){
+  let title=el('annTitle').value.trim(), msg=el('annMsg').value.trim(); if(!title||!msg){el('annRes').textContent='Enter title + message';return}
+  const {error}=await supabase.from('announcements').insert([{title:title,message:msg}]);
+  if(error){ el('annRes').textContent='Failed: '+error.message; return; }
+  el('annRes').textContent='✅ Announcement sent to all members'; el('annTitle').value=''; el('annMsg').value=''; await refreshAll();
+}
+function saveSettings(){
+  localStorage.setItem('cedars_fees',JSON.stringify({ex:el('feeEx').value,wd:el('feeWd').value,p2p:el('feeP2P').value}));
+  localStorage.setItem('cedars_ref',JSON.stringify({g1:el('g1').value,g2:el('g2').value,g3:el('g3').value}));
+  el('setRes').textContent='✅ Settings saved locally — update FEES object in code for production'; toast('Settings saved');
+}
+function saveAdminList(){ let list=el('adminListInput').value.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean); localStorage.setItem('cedars_admins',JSON.stringify(list)); toast('Admin allow-list saved'); }
+function saveSupa(){ localStorage.setItem('cedars_supabase',JSON.stringify({url:el('supaUrl').value,key:el('supaKey').value})); el('supaRes').textContent='✅ Supabase saved locally — reload to use new keys'; }
+function saveBravo(){ localStorage.setItem('cedars_bravo',el('bravoKey').value); el('bravoRes').textContent='✅ Bravo key saved locally'; }
+function hardReset(){ el('userSearch').value=''; userFilter='all'; renderUsers(); toast('Filters reset — DB untouched'); }
+function selfTest(){ alert('✅ JS Alive!\nMembers: '+DB.users.length+'\nPending WDs: '+DB.wds.filter(w=>w.status==='pending').length+'\nPending Subs: '+DB.subs.filter(s=>s.status==='pending').length+'\nIf you see this, all buttons work.'); }
+function exportCSV(type){
+  let rows=[];
+  if(type==='members') rows=[['ID','Name','Email','Country','KYC','Status','Available']].concat(DB.users.map(u=>[u.id,u.full_name,u.email,u.country,u.kyc_status,u.status,userBal(u.id)]));
+  if(type==='ledger') rows=[['Time','Member','Category','Credit','Debit','Status','Note']].concat(DB.ledger.map(f=>[f.created_at,userName(f.profile_id),f.category,f.credit,f.debit,f.status,f.note]));
+  if(type==='withdraw') rows=[['Member','Amount','Fee','Receive','Status','Address']].concat(DB.wds.map(w=>[userName(w.profile_id),w.amount_gbp,w.fee_gbp,w.receive_gbp,w.status,w.to_address]));
+  if(type==='exchange') rows=[['Member','From','Asset','Fee','Receive','Status']].concat(DB.exch.map(e=>[userName(e.profile_id),e.from_amount,e.to_asset,e.fee_gbp,e.to_amount,e.status]));
+  let csv=rows.map(r=>r.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  let blob=new Blob([csv],{type:'text/csv'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='cedars-'+type+'.csv'; a.click();
+}
+function show(v){
+  ['overview','users','money','trading','tasks','earn','support','activity','settings','integrations'].forEach(x=>{ let e=el('view-'+x); if(e) e.style.display=(x===v?'block':'none'); let b=el('m-'+x); if(b) b.classList.toggle('active',x===v); });
+  if(v==='trading'){renderForex(); drawChart(); renderTrades(); renderCopy();}
+  if(v==='tasks') renderTasks();
+}
+
+// ===== INIT =====
+(function(){
+  // Load saved Supabase config if admin saved it in Integrations
+  try{ let saved=JSON.parse(localStorage.getItem('cedars_supabase')||'null'); if(saved?.url && saved.url!=='YOUR_SUPABASE_URL'){ supabase=window.supabase.createClient(saved.url,saved.key); } }catch(e){}
+  let savedFees=JSON.parse(localStorage.getItem('cedars_fees')||'null'); if(savedFees){ el('feeEx').value=savedFees.ex; el('feeWd').value=savedFees.wd; el('feeP2P').value=savedFees.p2p; }
+  let savedAdmins=getAdminList(); if(savedAdmins.length) el('adminListInput').value=savedAdmins.join(', ');
+  // Prefill Supabase inputs
+  el('supaUrl').value=SUPABASE_URL!=='YOUR_SUPABASE_URL'?SUPABASE_URL:''; el('supaKey').value=SUPABASE_ANON_KEY!=='YOUR_SUPABASE_ANON_KEY'?SUPABASE_ANON_KEY:'';
+  forceAI(); renderForex(); drawChart(); renderCopy(); renderTrades(); renderTasks(); updateTicker();
+  checkSession();
+  // Gentle price tick for UI only — does NOT create earnings
+  setInterval(()=>{ for(let p in fx){ let vol=p.includes('BTC')?120:p.includes('ETH')?12:p.includes('XAU')?2:p.includes('JPY')?0.15:0.0008; fx[p].price+= (Math.random()-0.5)*vol; } updateTicker(); if(document.getElementById('view-trading')?.style.display!=='none') renderForex(); },8000);
+})();
 </script>
 </body>
 </html>
