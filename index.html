@@ -1,434 +1,116 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cedars — Member App</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CEDARS EMPIRE — Your Money. Your Empire.</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0F172A;color:#E2E8F0}
-.top{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,#111827,#1E3A8A,#7C3AED);padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
-.top b{color:#FACC15;font-size:19px}.top small{display:block;color:#CBD5E1;font-size:11px}
-.wrap{max-width:1100px;margin:auto;padding:16px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.card{background:#1E293B;border:1px solid #334155;border-radius:14px;padding:14px}.card small{color:#94A3B8}.card b{font-size:20px;display:block;margin:4px 0}
-.card.gold{background:linear-gradient(135deg,#422006,#92400E)}.card.dark{background:linear-gradient(135deg,#111827,#312E81);border-color:#FACC15}.card.dark b{color:#FACC15}
-.panel{background:#1E293B;border:1px solid #334155;border-radius:14px;padding:16px;margin-top:12px}.panel h3{margin:0 0 10px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs button{background:#1E293B;color:#fff;border:1px solid #334155;padding:9px 14px;border-radius:20px;cursor:pointer;font-weight:700}.tabs button.active{background:#FACC15;color:#000}
-table{width:100%;border-collapse:collapse;font-size:13px}th{background:#0F172A;text-align:left;padding:9px;color:#94A3B8}td{padding:9px;border-bottom:1px solid #334155;vertical-align:top}
-input,select,textarea{width:100%;padding:11px;border:1px solid #475569;border-radius:10px;margin:4px 0;background:#0F172A;color:#fff;font-size:14px}label{font-size:12px;font-weight:700;color:#CBD5E1}
-.btn{background:#FACC15;color:#000;border:0;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:800}.btn.g{background:#22C55E;color:#fff}.btn.r{background:#EF4444;color:#fff}.btn.b{background:#3B82F6;color:#fff}.btn.grey{background:#334155;color:#fff}.btn:disabled{opacity:.5;cursor:not-allowed}
-.badge{padding:3px 8px;border-radius:20px;font-size:11px;font-weight:800}.ok{background:#DCFCE7;color:#166534}.warn{background:#FEF9C3;color:#854D0E}.bad{background:#FEE2E2;color:#991B1B}.info{background:#DBEAFE;color:#1E40AF}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-.alert{padding:12px;border-radius:10px;margin:10px 0;font-size:13px;font-weight:600;display:none}.alert.err{background:#FEE2E2;color:#991B1B;display:block}.alert.succ{background:#DCFCE7;color:#166534;display:block}.alert.info{background:#DBEAFE;color:#1E40AF;display:block}
-.muted{font-size:12px;color:#94A3B8}.hidden{display:none!important}
-.ticker{background:#020617;white-space:nowrap;overflow:hidden;padding:7px 0;border-bottom:2px solid #FACC15;font-size:13px;font-weight:600}
-@media(max-width:800px){.cards,.grid2,.grid3{grid-template-columns:1fr 1fr}}
-</style></head><body>
-
-<div class="top"><div><b>🌲 CEDARS</b><small>Member App • GBP Earnings → GBP Wallet → Exchange → Crypto → Withdraw / P2P</small></div><div id="topAuth"><button class="btn" onclick="showTab('auth')">Login / Sign Up</button></div></div>
-<div class="ticker" id="ticker">Loading prices...</div>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#EEF2F7;color:#0F172A;padding-bottom:92px}
+.top{position:sticky;top:0;z-index:20;background:#0F172A;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 14px}
+.logo{font-weight:900;letter-spacing:.3px}.logo span{color:#FACC15}.top .pill{background:#1E293B;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.top .pill b{color:#FACC15}.kyc{background:#FEE2E2;color:#B91C1C;padding:3px 8px;border-radius:999px;font-size:11px;margin-left:6px}
+.wrap{max-width:480px;margin:0 auto;padding:12px}
+/* NEW COMPACT HERO - not big blue table */
+.hero{background:linear-gradient(135deg,#0F172A 0%,#1D4ED8 55%,#7C3AED 100%);color:#fff;border-radius:22px;padding:18px 16px 16px;position:relative;overflow:hidden}
+.hero .live{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.16);padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.hero .live i{width:8px;height:8px;background:#22C55E;border-radius:50%;display:block}
+.hero h1{font-size:30px;line-height:1.05;margin:12px 0 6px}.hero h1 em{color:#FACC15;font-style:normal}
+.hero p{margin:0 0 14px;opacity:.85;font-size:14px}
+.btn{border:0;border-radius:999px;padding:12px 16px;font-weight:800;cursor:pointer;width:100%}
+.btn-yellow{background:#FACC15;color:#111}.btn-white{background:#fff}.btn-green{background:#16A34A;color:#fff}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.card{background:#fff;border-radius:18px;padding:14px;margin-top:12px;box-shadow:0 4px 18px rgba(15,23,42,.06)}
+.card h3{margin:0 0 10px;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+/* Forex pills - replaces dull table */
+.scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.fx{white-space:nowrap;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:999px;padding:9px 12px;font-weight:800;font-size:13px}.up{color:#16A34A}.down{color:#DC2626}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mini{background:#fff;border-radius:18px;padding:14px;box-shadow:0 4px 18px rgba(15,23,42,.06);cursor:pointer}.mini .ico{font-size:28px}.mini b{font-size:16px;display:block;margin-top:6px}.mini small{color:#64748B}
+/* FORMS - clean, neat, engaging */
+label{display:block;font-size:12px;font-weight:800;color:#475569;margin:12px 0 6px}label:first-child{margin-top:0}
+input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid #E2E8F0;border-radius:13px;font-size:15px;outline:none;background:#F8FAFC}input:focus,select:focus,textarea:focus{border-color:#1D4ED8;background:#fff;box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+.hint{font-size:12px;color:#64748B;margin-top:6px}.ok{background:#DCFCE7;color:#166534;padding:10px;border-radius:12px;font-size:13px;font-weight:700;display:none;margin-top:10px}.err{background:#FEE2E2;color:#991B1B;padding:10px;border-radius:12px;font-size:13px;font-weight:700;display:none;margin-top:10px}
+.plan{border:2px solid #E2E8F0;border-radius:16px;padding:14px;margin-top:10px}.plan.active{border-color:#FACC15;background:#FFFBEB}.plan b{font-size:17px}.plan p{margin:6px 0;color:#64748B;font-size:13px}.price{font-size:22px;font-weight:900}
+.tabs{display:flex;gap:8px;overflow-x:auto}.tab{white-space:nowrap;padding:9px 14px;border-radius:999px;background:#E2E8F0;font-weight:800;font-size:13px;cursor:pointer;border:0}.tab.on{background:#0F172A;color:#fff}
+.hidden{display:none!important}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #E2E8F0;display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:30}.bottom button{border:0;background:none;font-size:11px;font-weight:700;color:#64748B;display:flex;flex-direction:column;align-items:center;gap:2px}.bottom button.on{color:#1D4ED8}.bottom span{font-size:20px}
+.ticker{position:fixed;bottom:68px;left:0;right:0;background:#0F172A;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;padding:6px 0;z-index:20}.ticker div{display:inline-block;animation:tick 22s linear infinite}@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+</style></head>
+<body>
+<div class="top"><div class="logo">🌲 CEDARS <span>EMPIRE</span><div style="font-size:11px;font-weight:400;opacity:.7">193 Countries • Fiat + Crypto</div></div><div class="pill">💰 <b id="bal">£0.00</b><span class="kyc" id="kycBadge">KYC ❌</span></div></div>
 
 <div class="wrap">
-<div id="globalAlert" class="alert"></div>
+  <!-- COMPACT HERO -->
+  <div class="hero"><span class="live"><i></i> LIVE • 193 Countries</span><h1>Your Money.<br>Your Empire.<br><em>One Clean App.</em></h1><p>Click a Plan → Get its Wallet + QR → Pay.</p>
+  <button class="btn btn-yellow" onclick="show('auth')">🚀 Start — Register Free</button><div class="row" style="margin-top:10px"><button class="btn btn-white" onclick="show('plans')">👑 Plans</button><button class="btn btn-green" onclick="show('stake')">🔒 Stake 0.2% Daily</button></div></div>
 
-<!-- AUTH -->
-<div id="tab-auth" class="panel">
-<h3>🔐 Member Access — Secure Login</h3>
-<p class="muted">Your password is handled by Supabase Auth — never stored in our tables. Use a strong password. Never share your login.</p>
-<div class="grid2">
-<div><h4>Create Account</h4>
-<label>Full Name *</label><input id="suName" placeholder="John Kamau" maxlength="80" autocomplete="name">
-<label>Email *</label><input id="suEmail" type="email" placeholder="you@email.com" autocomplete="email">
-<label>Phone</label><input id="suPhone" placeholder="+254 7XX XXX XXX" maxlength="20">
-<label>Country</label><select id="suCountry"><option>Kenya</option><option>Nigeria</option><option>Uganda</option><option>Tanzania</option><option>Ghana</option><option>South Africa</option><option>UK</option><option>USA</option><option>India</option><option>UAE</option><option>Other</option></select>
-<label>Referral Code (Optional)</label><input id="suRef" placeholder="CEDARS-JOHN-1" maxlength="30">
-<label>Password * (min 8, 1 number)</label><input id="suPass" type="password" placeholder="••••••••" autocomplete="new-password">
-<label><input type="checkbox" id="suTerms" style="width:auto"> I agree to Terms & understand earnings are verified, not guaranteed</label>
-<button class="btn g" id="btnSignup" onclick="doSignup()">Create Account →</button>
-<div id="suMsg" class="alert"></div></div>
-<div><h4>Login</h4>
-<label>Email *</label><input id="liEmail" type="email" placeholder="you@email.com" autocomplete="email">
-<label>Password *</label><input id="liPass" type="password" placeholder="••••••••" autocomplete="current-password">
-<button class="btn" id="btnLogin" onclick="doLogin()">Login →</button>
-<button class="btn grey" onclick="doLogout()">Logout</button>
-<div id="liMsg" class="alert"></div>
-<div style="margin-top:12px;background:#0F172A;padding:12px;border-radius:10px"><b>🔒 Security Checklist</b><ul style="font-size:13px;line-height:1.7;margin:6px 0"><li>Check URL is your official Cedars domain</li><li>Never send password on WhatsApp / Telegram</li><li>Admin will NEVER ask for your password</li><li>Enable 2FA in your email account</li></ul></div></div>
-</div></div>
+  <!-- FOREX - PILLS NOT TABLE -->
+  <div class="card"><h3>📊 Forex <span style="color:#16A34A;font-size:12px">● LIVE</span></h3><div class="scroll" id="fxRow"></div><div class="hint">Live rates • Updated every 30s</div></div>
 
-<!-- DASHBOARD -->
-<div id="tab-dashboard" class="hidden">
-<div class="cards">
-<div class="card"><small>GBP Available</small><b id="mAvail">£0.00</b><span class="muted">Ready to exchange / withdraw</span></div>
-<div class="card"><small>GBP Pending</small><b id="mPend">£0.00</b><span class="muted">Awaiting admin approval</span></div>
-<div class="card"><small>GBP Reserved</small><b id="mRes">£0.00</b><span class="muted">Escrow / P2P locked</span></div>
-<div class="card gold"><small>My Referral Code</small><b id="mCode" style="font-size:16px">—</b><button class="btn" onclick="copyCode()">Copy Code</button></div>
-<div class="card dark"><small>Total Earnings (Credited)</small><b id="mEarn">£0.00</b></div>
-<div class="card"><small>Crypto Holdings</small><b id="mCrypto">£0.00</b><span class="muted" id="mCryptoSub">—</span></div>
-<div class="card"><small>Withdrawn (Completed)</small><b id="mWd">£0.00</b></div>
-<div class="card"><small>KYC / Status</small><b id="mKyc" style="font-size:16px">—</b><span class="muted" id="mStatus">—</span></div>
-</div>
-<div class="tabs">
-<button class="active" data-t="dashboard" onclick="showTab('dashboard')">📊 Dashboard</button>
-<button data-t="membership" onclick="showTab('membership')">💎 Membership</button>
-<button data-t="referral" onclick="showTab('referral')">🔗 Referrals</button>
-<button data-t="exchange" onclick="showTab('exchange')">🔄 Exchange</button>
-<button data-t="withdraw" onclick="showTab('withdraw')">💸 Withdraw</button>
-<button data-t="p2p" onclick="showTab('p2p')">🤝 P2P</button>
-<button data-t="crypto" onclick="showTab('crypto')">🪙 Crypto</button>
-<button data-t="history" onclick="showTab('history')">📜 History</button>
-<button data-t="support" onclick="showTab('support')">🎫 Support</button>
+  <div class="grid2">
+    <div class="mini" onclick="show('dash')"><div class="ico">📊</div><b>Dashboard</b><small>Balance • Earnings</small></div>
+    <div class="mini" onclick="show('send')"><div class="ico">📤</div><b>Send</b><small>Fiat • Crypto</small></div>
+    <div class="mini" onclick="show('receive')"><div class="ico">📥</div><b>Receive</b><small>Wallet + QR</small></div>
+    <div class="mini" onclick="show('withdraw')"><div class="ico">💸</div><b>Withdraw</b><small>To Bank / Wallet</small></div>
+  </div>
+
+  <!-- AUTH -->
+  <div class="card" id="sec-auth"><h3>Welcome back</h3><div class="tabs"><button class="tab on" id="tLogin" onclick="tabAuth('login')">Login</button><button class="tab" id="tReg" onclick="tabAuth('reg')">Register</button></div>
+    <div id="authLogin"><label>Email</label><input id="loginEmail" type="email" placeholder="you@email.com"><label>Password</label><input id="loginPass" type="password" placeholder="••••••••"><button class="btn btn-yellow" style="margin-top:14px" onclick="doLogin()">Login →</button><div class="hint" style="text-align:center;cursor:pointer;color:#1D4ED8;font-weight:700" onclick="doReset()">Forgot password? Send reset link</div></div>
+    <div id="authReg" class="hidden"><label>Full Name</label><input id="regName" placeholder="Emmanuel Ogwal"><label>Email</label><input id="regEmail" type="email" placeholder="you@email.com"><label>Country</label><select id="regCountry"><option>Uganda</option><option>Kenya</option><option>Nigeria</option><option>United Kingdom</option><option>United States</option><option>Other</option></select><label>Password</label><input id="regPass" type="password" placeholder="Min 6 characters"><label>Referral Code (optional)</label><input id="regRef" placeholder="CEDARS123"><button class="btn btn-green" style="margin-top:14px" onclick="doRegister()">Create Free Account →</button></div>
+    <div class="ok" id="authOk"></div><div class="err" id="authErr"></div></div>
+
+  <!-- SEND -->
+  <div class="card hidden" id="sec-send"><h3>📤 Send Money</h3><label>To Email / Wallet</label><input id="sendTo" placeholder="friend@email.com or 0x..."><label>Amount (GBP)</label><input id="sendAmt" type="number" placeholder="10.00"><label>Asset</label><select id="sendAsset"><option>GBP → Bank</option><option>USDT</option><option>BTC</option><option>TRX</option></select><button class="btn btn-yellow" style="margin-top:14px" onclick="doSend()">Send Now →</button><div class="ok" id="sendOk"></div><div class="err" id="sendErr"></div></div>
+
+  <!-- RECEIVE -->
+  <div class="card hidden" id="sec-receive"><h3>📥 Receive</h3><label>Your Wallet</label><select id="recvAsset" onchange="updRecv()"><option value="USDT">USDT — TRC20</option><option value="BTC">BTC</option><option value="GBP">GBP — Bank</option></select><div style="background:#F8FAFC;border:1px dashed #CBD5E1;border-radius:14px;padding:12px;margin-top:10px;text-align:center"><div style="font-size:40px">⬛ QR CODE</div><b id="recvAddr">Login to see your wallet</b><div class="hint">Share this address — funds appear in Dashboard</div></div><button class="btn btn-white" style="margin-top:10px;border:1px solid #E2E8F0" onclick="copyRecv()">Copy Address</button></div>
+
+  <!-- STAKE -->
+  <div class="card hidden" id="sec-stake"><h3>🔒 Stake — 0.2% Daily</h3><label>Amount to Stake (GBP)</label><input id="stakeAmt" type="number" placeholder="100"><div class="hint">You earn <b>£0.20 per £100 per day</b>. Withdraw anytime after 7 days.</div><button class="btn btn-green" style="margin-top:14px" onclick="doStake()">Stake Now →</button><div class="ok" id="stakeOk"></div></div>
+
+  <!-- PLANS -->
+  <div class="card hidden" id="sec-plans"><h3>👑 Membership Plans</h3>
+    <div class="plan" onclick="pickPlan(this,'STARTER',20)"><b>⭐ Starter</b><div class="price">£20</div><p>Basic wallet • 1 referral level • Daily earnings</p></div>
+    <div class="plan active" onclick="pickPlan(this,'PRO',50)"><b>👑 Pro — Most Popular</b><div class="price">£50</div><p>All wallets • 3 referral levels • Priority support</p></div>
+    <div class="plan" onclick="pickPlan(this,'EMPIRE',100)"><b>💎 Empire</b><div class="price">£100</div><p>VIP • 5 referral levels • 0% fees</p></div>
+    <label>Your Transaction Hash / ID</label><input id="planHash" placeholder="Paste Hash ID after you pay"><button class="btn btn-yellow" style="margin-top:12px" onclick="submitPlan()">Submit for Approval →</button><div class="ok" id="planOk"></div><div class="err" id="planErr"></div><div class="hint">1. Pick plan → 2. Pay to wallet in Receive → 3. Paste Hash → Admin approves in 10 mins</div></div>
+
+  <!-- WITHDRAW -->
+  <div class="card hidden" id="sec-withdraw"><h3>💸 Withdraw</h3><label>Amount (GBP)</label><input id="wdAmt" type="number" placeholder="20.00"><label>To Address / Bank</label><input id="wdTo" placeholder="Bank account or wallet"><button class="btn btn-yellow" style="margin-top:14px" onclick="doWithdraw()">Request Withdrawal →</button><div class="ok" id="wdOk"></div><div class="err" id="wdErr"></div></div>
+
+  <!-- DASHBOARD -->
+  <div class="card hidden" id="sec-dash"><h3>📊 Dashboard</h3><div style="font-size:32px;font-weight:900" id="dashBal">£0.00</div><div class="hint">Total Balance • GBP Earnings</div><div class="row" style="margin-top:12px"><div style="background:#F0FDF4;padding:12px;border-radius:14px;flex:1"><small>Earnings</small><b id="dashEarn" style="display:block">£0.00</b></div><div style="background:#FFFBEB;padding:12px;border-radius:14px;flex:1"><small>Referrals</small><b id="dashRef" style="display:block">0</b></div></div><div class="hint" id="dashMsg">Login to see your real balance.</div></div>
+
+  <!-- SUPPORT -->
+  <div class="card"><h3>💬 Need Help?</h3><label>Subject</label><input id="supSubj" placeholder="Payment not showing"><label>Message</label><textarea id="supMsg" rows="3" placeholder="Tell us what happened..."></textarea><button class="btn btn-white" style="margin-top:12px;border:1px solid #E2E8F0" onclick="doSupport()">Send Ticket →</button><div class="ok" id="supOk"></div></div>
 </div>
 
-<div id="view-dashboard">
-<div class="panel"><h3>📢 Announcements</h3><div id="annList">Loading...</div></div>
-<div class="panel"><h3>🧾 Recent Activity — Live from Ledger</h3><table><tr><th>Date</th><th>Type</th><th>Amount</th><th>Status</th></tr><tbody id="feedBody"><tr><td colspan="4">Login to see your activity</td></tr></tbody></table></div>
-<div class="panel"><h3>💡 How Cedars Money Works (Read This)</h3><p style="font-size:13px;line-height:1.7">1. You buy membership → Admin verifies hash → You become shareholder.<br>2. You earn via Trading / Tasks / Staking / Mining → Admin verifies → GBP credited to Available.<br>3. You exchange GBP → Crypto (2% fee) → Crypto appears in Crypto Wallet.<br>4. You withdraw → 20% fee → Admin approves → Admin settles → Marked Completed ONLY after settlement.<br><b>Nothing is credited automatically. No fake earnings.</b></p></div>
+<div class="ticker"><div id="tickText">TRON $0.2168 ▲ 0.42% &nbsp;&nbsp;•&nbsp;&nbsp; BNB $... &nbsp;&nbsp;•&nbsp;&nbsp; BTC $... &nbsp;&nbsp;•&nbsp;&nbsp; ETH $... &nbsp;&nbsp;•&nbsp;&nbsp; TRON $0.2168 ▲ 0.42% &nbsp;&nbsp;•&nbsp;&nbsp; BNB $... &nbsp;&nbsp;•&nbsp;&nbsp; BTC $... &nbsp;&nbsp;•&nbsp;&nbsp; ETH $...</div></div>
+
+<div class="bottom">
+<button class="on" onclick="show('dash',this)"> <span>📊</span>Dashboard</button><button onclick="show('send',this)"><span>📤</span>Send</button><button onclick="show('receive',this)"><span>📥</span>Receive</button><button onclick="show('stake',this)"><span>🔒</span>Staking</button><button onclick="show('plans',this)"><span>👑</span>Plans</button><button onclick="show('auth',this)"><span>👤</span>Account</button>
 </div>
 
-<div id="view-membership" class="hidden"><div class="panel"><h3>💎 Membership Plans — Pay, Paste Hash, Wait for Verification</h3><div class="grid3" id="planCards"></div>
-<div class="grid2" style="margin-top:12px"><div><label>Select Plan</label><select id="buyPlan"><option value="Starter|50">Starter — £50</option><option value="Pro|150">Pro — £150</option><option value="Whale|500">Whale — £500</option></select><label>Transaction Hash ID * (min 10 chars, must be unique)</label><input id="buyHash" placeholder="0xabc123... or Bravo / M-Pesa code" maxlength="120"></div><div><label>Payment Method</label><select id="buyMethod"><option>Crypto USDT</option><option>M-Pesa</option><option>Bank Transfer</option><option>Bravo</option></select><p class="muted">⚠️ Only send to the OFFICIAL Cedars wallet / paybill shown by Admin. If hash is fake or reused, your membership will be rejected and account flagged.</p><button class="btn g" id="btnBuy" onclick="buyMembership()">Submit for Verification →</button><div id="buyMsg" class="alert"></div></div></div>
-<table style="margin-top:12px"><tr><th>Plan</th><th>Amount</th><th>Hash</th><th>Status</th><th>Date</th></tr><tbody id="mySubs"></tbody></table></div></div>
-
-<div id="view-referral" class="hidden"><div class="panel"><h3>🔗 My Referrals — 15% Total = 7% + 5% + 3%</h3><p class="muted">You earn ONLY when your referral's payment is verified. Registration alone = £0. Gen1 = 7%, Gen2 = 5%, Gen3 = 3%.</p>
-<div style="background:#0F172A;padding:12px;border-radius:10px">Your Code: <b id="refCodeBig">—</b> &nbsp; <button class="btn" onclick="copyCode()">Copy</button> &nbsp; Your Link: <span id="refLink" style="font-size:12px">—</span></div>
-<table style="margin-top:12px"><tr><th>Referred</th><th>Gen</th><th>Base</th><th>Your Reward</th><th>Status</th></tr><tbody id="myRefs"></tbody></table></div></div>
-
-<div id="view-exchange" class="hidden"><div class="panel"><h3>🔄 Exchange GBP → Crypto</h3>
-<div class="grid3"><div><label>GBP Amount * (Min £10, Max = Available)</label><input id="exAmt" type="number" min="10" step="0.01" value="100" oninput="calcEx()"></div><div><label>To Asset</label><select id="exAsset" onchange="calcEx()"><option>USDT</option><option>USDC</option><option>BTC</option><option>ETH</option><option>BNB</option><option>SOL</option></select></div><div><label>Your Crypto Wallet Address (for receipt)</label><input id="exAddr" placeholder="0x... (optional, for record)"></div></div>
-<div id="exPreview" style="background:#0F172A;padding:12px;border-radius:10px;margin:10px 0"></div>
-<button class="btn g" id="btnEx" onclick="doExchange()">Create Exchange Order →</button><div id="exMsg" class="alert"></div>
-<table style="margin-top:12px"><tr><th>GBP → Asset</th><th>Rate</th><th>Fee</th><th>Receive</th><th>Status</th><th>Date</th></tr><tbody id="myEx"></tbody></table></div></div>
-
-<div id="view-withdraw" class="hidden"><div class="panel"><h3>💸 Withdraw — 20% Fee • Address Verified • Settlement Required</h3>
-<div class="grid2"><div><label>Amount £ * (Min £20, Max = Available)</label><input id="wdAmt" type="number" min="20" step="0.01" value="100" oninput="calcWd()"><label>Asset / Network *</label><select id="wdAsset"><option>USDT TRC20</option><option>USDT ERC20</option><option>BTC</option><option>ETH</option><option>BNB</option><option>SOL</option></select></div><div><label>Destination Wallet Address *</label><input id="wdAddr" placeholder="Paste carefully — wrong address = lost funds" maxlength="120"><label>Confirm Address *</label><input id="wdAddr2" placeholder="Paste again to confirm" maxlength="120"><p class="muted">⚠️ Double-check address. Cedars cannot reverse crypto sent to wrong address.</p></div></div>
-<div id="wdPreview" style="background:#0F172A;padding:12px;border-radius:10px;margin:10px 0"></div>
-<label><input type="checkbox" id="wdConfirm" style="width:auto"> I confirm this address is mine and correct</label><br>
-<button class="btn g" id="btnWd" onclick="doWithdraw()">Request Withdrawal →</button><div id="wdMsg" class="alert"></div>
-<table style="margin-top:12px"><tr><th>Amount</th><th>Fee 20%</th><th>You Receive</th><th>Address</th><th>Status</th><th>Date</th></tr><tbody id="myWd"></tbody></table></div></div>
-
-<div id="view-p2p" class="hidden"><div class="panel"><h3>🤝 P2P Marketplace — Escrow Protects Both Sides</h3>
-<div class="grid2"><div><label>I Want To</label><select id="p2pSide"><option value="buy">Buy Crypto (I pay, seller sends crypto)</option><option value="sell">Sell Crypto (I send crypto, buyer pays me)</option></select><label>Asset</label><select id="p2pAsset"><option>USDT</option><option>BTC</option><option>ETH</option></select><label>Amount £ * (Min £10)</label><input id="p2pAmt" type="number" min="10" value="100"></div><div><label>Payment Method *</label><select id="p2pPay"><option>M-Pesa</option><option>Bank Transfer</option><option>Bravo</option><option>Cash</option></select><label>Counterparty Member ID / Name (if known, else leave blank for open order)</label><input id="p2pOther" placeholder="SH2 or blank"><p class="muted">Escrow: Funds locked until both confirm. NEVER release escrow until payment confirmed. Dispute → Admin holds funds.</p><button class="btn g" id="btnP2P" onclick="doP2P()">Create P2P Order →</button><div id="p2pMsg" class="alert"></div></div></div>
-<table style="margin-top:12px"><tr><th>Role</th><th>Asset / Amount</th><th>Payment</th><th>Escrow</th><th>Status</th><th>Date</th></tr><tbody id="myP2P"></tbody></table></div></div>
-
-<div id="view-crypto" class="hidden"><div class="panel"><h3>🪙 My Crypto Wallets</h3><div class="grid2"><div><label>Asset</label><select id="crAsset"><option>USDT</option><option>USDC</option><option>BTC</option><option>ETH</option><option>BNB</option><option>SOL</option></select><label>Network</label><select id="crNet"><option>TRC20</option><option>ERC20</option><option>BTC</option><option>BSC</option><option>SOL</option></select></div><div><label>My Wallet Address * (to receive)</label><input id="crAddr" placeholder="0x..." maxlength="120"><label>Amount Deposited (for record, Admin will verify)</label><input id="crAmt" type="number" min="1" value="100"></div></div><button class="btn g" onclick="addCrypto()">+ Register Crypto Deposit →</button><div id="crMsg" class="alert"></div>
-<table style="margin-top:12px"><tr><th>Asset</th><th>Address</th><th>Amount</th><th>Network</th><th>Status</th></tr><tbody id="myCrypto"></tbody></table><p class="muted">Deposits show as Pending until 6 confirmations verified by Admin. Do not trade on unconfirmed deposits.</p></div></div>
-
-<div id="view-history" class="hidden"><div class="panel"><h3>📜 Full History — Earnings / Ledger</h3><table><tr><th>Date</th><th>Source</th><th>Amount</th><th>Status / Note</th></tr><tbody id="histBody"></tbody></table><button class="btn grey" onclick="exportMyCSV()">⬇ Export My CSV</button></div></div>
-
-<div id="view-support" class="hidden"><div class="panel"><h3>🎫 Support Ticket</h3><div class="grid2"><div><label>Subject *</label><input id="tkSubj" placeholder="Withdraw not received" maxlength="100"><label>Category</label><select id="tkCat"><option>Wallet</option><option>Account</option><option>KYC</option><option>Money</option><option>Exchange</option><option>Withdrawal</option><option>P2P</option></select></div><div><label>Priority</label><select id="tkPri"><option>High</option><option>Medium</option><option>Low</option></select></div></div><label>Message * (min 10 chars)</label><textarea id="tkMsg" rows="3" maxlength="1000" placeholder="Describe issue, include IDs / hashes, no passwords"></textarea><button class="btn b" onclick="doTicket()">Send Ticket →</button><div id="tkMsgBox" class="alert"></div>
-<table style="margin-top:12px"><tr><th>Ticket</th><th>Subject</th><th>Category</th><th>Status</th><th>Date</th></tr><tbody id="myTickets"></tbody></table></div></div>
-
-</div></div>
 <script>
-// ============ CONFIG - REPLACE THESE 2 LINES ONLY ============
-const SUPABASE_URL = 'YOUR_SUPABASE_URL';
-const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
-// NEVER put service_role key here. This file uses anon key + RLS only.
+const SUPABASE_URL='https://ipyvewpjtpgfuqfwizlr.supabase.co';
+const SUPABASE_ANON_KEY='PASTE_YOUR_ANON_KEY_HERE';
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-const RATES = {USDT:1,USDC:1,BTC:65000,ETH:3500,BNB:600,SOL:165};
-const FEES = {ex:2, wd:20, p2p:1};
-const MIN_EX=10, MIN_WD=20, MIN_P2P=10;
-
-// ============ HELPERS - SECURITY ============
-function esc(s){return String(s??'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function fmt(n){return '£'+Number(n||0).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})}
-function showMsg(id,msg,type){var e=document.getElementById(id); if(!e)return; e.className='alert '+type; e.style.display='block'; e.textContent=msg; setTimeout(function(){e.style.display='none'},6000)}
-function showGlobal(msg,type){var e=document.getElementById('globalAlert'); e.className='alert '+type; e.style.display='block'; e.textContent=msg}
-function setBtn(id,disabled,text){var b=document.getElementById(id); if(!b)return; b.disabled=disabled; if(text)b.dataset.orig=b.textContent, b.textContent=text; else if(b.dataset.orig)b.textContent=b.dataset.orig}
-function isEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)}
-function isStrongPass(v){return v.length>=8 && /\d/.test(v)}
-function isValidCryptoAddr(a){return /^[a-zA-Z0-9]{10,120}$/.test(a.trim()) && !/\s/.test(a)}
-function validAmount(v,min,max){var n=Number(v); return Number.isFinite(n) && n>=min && (!max || n<=max) && /^\d+(\.\d{1,2})?$/.test(String(v).trim())}
-let lastAction=0; function rateLimit(){var now=Date.now(); if(now-lastAction<2000){showGlobal('Please wait 2 seconds between actions','err'); return false} lastAction=now; return true}
-let currentUser=null, myProfile=null, myAvail=0, myPend=0, myRes=0;
-
-// ============ TABS / UI ============
-function showTab(name){
-  ['auth','dashboard'].forEach(function(t){var e=document.getElementById('tab-'+t); if(e)e.classList.toggle('hidden',t!==name)});
-  if(name!=='auth'){ document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('active',b.dataset.t===name)}); ['dashboard','membership','referral','exchange','withdraw','p2p','crypto','history','support'].forEach(function(v){var e=document.getElementById('view-'+v); if(e)e.classList.toggle('hidden',v!==name)}); }
-  if(name==='dashboard') loadDashboard();
-  if(name==='membership') loadMembership();
-  if(name==='referral') loadReferrals();
-  if(name==='exchange') loadExchange();
-  if(name==='withdraw') loadWithdraw();
-  if(name==='p2p') loadP2P();
-  if(name==='crypto') loadCrypto();
-  if(name==='history') loadHistory();
-  if(name==='support') loadTickets();
-}
-function copyCode(){if(!myProfile?.referral_code){showGlobal('Login first to get your code','err');return} navigator.clipboard.writeText(myProfile.referral_code).then(function(){showGlobal('Referral code copied: '+myProfile.referral_code,'succ')})}
-function calcEx(){var amt=Number(document.getElementById('exAmt').value||0), a=document.getElementById('exAsset').value, rate=RATES[a]||1, fee=amt*FEES.ex/100, net=amt-fee, rec=net/rate; document.getElementById('exPreview').innerHTML='You send <b>'+fmt(amt)+'</b> GBP • Fee '+FEES.ex+'% = <b>'+fmt(fee)+'</b> • You receive <b>'+rec.toFixed(6)+' '+esc(a)+'</b> @ £'+rate.toLocaleString()+' • Available: '+fmt(myAvail)}
-function calcWd(){var amt=Number(document.getElementById('wdAmt').value||0), fee=amt*FEES.wd/100, rec=amt-fee; document.getElementById('wdPreview').innerHTML='You request <b>'+fmt(amt)+'</b> • Fee 20% = <b>'+fmt(fee)+'</b> kept by Cedars • You receive <b>'+fmt(rec)+'</b> • Available: '+fmt(myAvail)}
-
-// ============ AUTH ============
-async function doSignup(){
-  if(!rateLimit())return;
-  var name=document.getElementById('suName').value.trim(), email=document.getElementById('suEmail').value.trim().toLowerCase(), phone=document.getElementById('suPhone').value.trim(), country=document.getElementById('suCountry').value, ref=document.getElementById('suRef').value.trim(), pass=document.getElementById('suPass').value;
-  if(name.length<2){showMsg('suMsg','Enter your full name (min 2 chars)','err');return}
-  if(!isEmail(email)){showMsg('suMsg','Enter a valid email address','err');return}
-  if(!isStrongPass(pass)){showMsg('suMsg','Password must be 8+ chars and contain a number','err');return}
-  if(!document.getElementById('suTerms').checked){showMsg('suMsg','You must accept Terms to continue','err');return}
-  setBtn('btnSignup',true,'Creating...');
-  try{
-    const {data,error}=await supabase.auth.signUp({email:email,password:pass});
-    if(error) throw error;
-    var uid=data.user?.id;
-    if(!uid) throw new Error('Signup failed - check email');
-    // Create profile row - member can only create OWN profile (RLS: auth.uid() = id)
-    var code='CEDARS-'+name.split(' ')[0].toUpperCase().replace(/[^A-Z]/g,'')+'-'+Math.floor(100+Math.random()*900);
-    // Find referrer if code given
-    let referrer_id=null;
-    if(ref){
-      const {data:refRows}=await supabase.from('profiles').select('id').eq('referral_code',ref).limit(1);
-      if(refRows && refRows[0]) referrer_id=refRows[0].id;
-    }
-    const {error:perr}=await supabase.from('profiles').insert([{id:uid,full_name:name,email:email,phone:phone,country:country,referrer_id:referrer_id,referral_code:code,kyc_status:'under_review',status:'active'}]);
-    if(perr) throw perr;
-    showMsg('suMsg','✅ Account created! Check your email to confirm, then Login. Your referral code: '+code,'succ');
-    await loadSession();
-  }catch(e){ console.error(e); showMsg('suMsg','Signup failed: '+(e.message||'Try again. If email already exists, Login instead.'),'err'); }
-  finally{setBtn('btnSignup',false)}
-}
-async function doLogin(){
-  if(!rateLimit())return;
-  var email=document.getElementById('liEmail').value.trim().toLowerCase(), pass=document.getElementById('liPass').value;
-  if(!isEmail(email)){showMsg('liMsg','Enter a valid email','err');return}
-  if(!pass){showMsg('liMsg','Enter password','err');return}
-  setBtn('btnLogin',true,'Logging in...');
-  try{
-    const {data,error}=await supabase.auth.signInWithPassword({email:email,password:pass});
-    if(error) throw error;
-    showMsg('liMsg','✅ Login successful — loading dashboard...','succ');
-    await loadSession();
-  }catch(e){ console.error(e); showMsg('liMsg','Login failed: Invalid email or password. If you just signed up, confirm your email first.','err'); }
-  finally{setBtn('btnLogin',false)}
-}
-async function doLogout(){ await supabase.auth.signOut(); currentUser=null; myProfile=null; document.getElementById('topAuth').innerHTML='<button class="btn" onclick="showTab(\'auth\')">Login / Sign Up</button>'; showTab('auth'); showGlobal('Logged out safely','info')}
-async function loadSession(){
-  const {data:{session}}=await supabase.auth.getSession();
-  if(!session?.user){ showTab('auth'); return }
-  currentUser=session.user;
-  const {data:prof,error}=await supabase.from('profiles').select('*').eq('id',currentUser.id).single();
-  if(error){ showGlobal('Profile not found - contact support. Error: '+error.message,'err'); return }
-  myProfile=prof;
-  document.getElementById('topAuth').innerHTML='<span style="font-size:13px">👋 '+esc(prof.full_name)+' • '+esc(prof.email)+' &nbsp;</span><button class="btn grey" onclick="doLogout()">Logout</button>';
-  showTab('dashboard');
-}
-
-// ============ DASHBOARD - READ ONLY, BALANCES FROM LEDGER / PROFILE ============
-async function loadDashboard(){
-  if(!myProfile) return;
-  try{
-    // Balances are calculated from ledger_transactions + earnings in Admin. Here we show profile-derived view:
-    // We query own earnings (credited) + own withdrawals + own exchanges to compute display.
-    // NOTE: Authoritative balance lives in Admin ledger - this is a member-facing summary, not a write.
-    const [earnRes, wdRes, exRes, cryRes, annRes] = await Promise.all([
-      supabase.from('gbp_earnings').select('amount,status').eq('profile_id',myProfile.id),
-      supabase.from('withdrawal_requests').select('amount_gbp,status').eq('profile_id',myProfile.id),
-      supabase.from('exchange_orders').select('from_amount,status').eq('profile_id',myProfile.id),
-      supabase.from('crypto_wallets').select('asset,balance').eq('profile_id',myProfile.id),
-      supabase.from('announcements').select('*').order('created_at',{ascending:false}).limit(3)
-    ]);
-    if(earnRes.error) throw earnRes.error;
-    var credited=(earnRes.data||[]).filter(function(e){return e.status==='credited'}).reduce(function(a,e){return a+Number(e.amount||0)},0);
-    var pendingEarn=(earnRes.data||[]).filter(function(e){return e.status==='pending'}).reduce(function(a,e){return a+Number(e.amount||0)},0);
-    var wdDone=(wdRes.data||[]).filter(function(w){return w.status==='Completed'}).reduce(function(a,w){return a+Number(w.amount_gbp||0)},0);
-    var exDone=(exRes.data||[]).filter(function(x){return x.status==='Approved'}).reduce(function(a,x){return a+Number(x.from_amount||0)},0);
-    // For demo parity with Admin local ledger, available = credited - withdrawn - exchanged - fees already in those amounts
-    // In production, Admin ledger_transactions.balance_after is truth - we show that if present:
-    const {data:led}=await supabase.from('ledger_transactions').select('balance_after,category,status').eq('profile_id',myProfile.id).order('created_at',{ascending:false}).limit(1);
-    var avail = led && led[0] ? Number(led[0].balance_after||0) : Math.max(0, credited - wdDone - exDone);
-    myAvail=avail; myPend=pendingEarn; myRes=0;
-    document.getElementById('mAvail').textContent=fmt(avail);
-    document.getElementById('mPend').textContent=fmt(pendingEarn);
-    document.getElementById('mRes').textContent=fmt(0);
-    document.getElementById('mEarn').textContent=fmt(credited);
-    document.getElementById('mWd').textContent=fmt(wdDone);
-    document.getElementById('mCode').textContent=myProfile.referral_code||'—';
-    document.getElementById('mKyc').textContent=myProfile.kyc_status||'—';
-    document.getElementById('mStatus').textContent='Status: '+(myProfile.status||'active');
-    var cryVal=(cryRes.data||[]).reduce(function(a,c){return a+Number(c.balance||0)*(RATES[c.asset]||0)},0);
-    document.getElementById('mCrypto').textContent=fmt(cryVal);
-    document.getElementById('mCryptoSub').textContent=(cryRes.data||[]).map(function(c){return c.asset+' '+Number(c.balance||0)}).join(' • ')||'No crypto yet';
-    document.getElementById('annList').innerHTML=(annRes.data||[]).map(function(a){return '<div style="padding:8px 0;border-bottom:1px solid #334155"><b>'+esc(a.title)+'</b><br><span style="font-size:13px">'+esc(a.message)+'</span></div>'}).join('')||'No announcements';
-    // Feed = own ledger
-    const {data:feed}=await supabase.from('ledger_transactions').select('*').eq('profile_id',myProfile.id).order('created_at',{ascending:false}).limit(8);
-    document.getElementById('feedBody').innerHTML=(feed||[]).map(function(f){return '<tr><td>'+new Date(f.created_at).toLocaleDateString()+'</td><td>'+esc(f.category||'—')+'</td><td>'+fmt((f.credit||0)-(f.debit||0))+'</td><td><span class="badge '+(f.status==='completed'?'ok':'warn')+'">'+esc(f.status)+'</span></td></tr>'}).join('')||'<tr><td colspan="4">No activity yet</td></tr>';
-    calcEx(); calcWd();
-  }catch(e){ console.error(e); showGlobal('Failed to load dashboard: '+e.message,'err') }
-}
-
-// ============ MEMBERSHIP ============
-async function loadMembership(){
-  if(!myProfile) return;
-  document.getElementById('planCards').innerHTML=['Starter|50|Starter Membership','Pro|150|Pro Membership','Whale|500|Whale Membership'].map(function(p){var parts=p.split('|'); return '<div class="card gold"><b>'+parts[0]+'</b><small>'+fmt(parts[1])+' • '+parts[2]+'</small></div>'}).join('');
-  const {data}=await supabase.from('membership_subscriptions').select('*').eq('profile_id',myProfile.id).order('created_at',{ascending:false});
-  document.getElementById('mySubs').innerHTML=(data||[]).map(function(s){return '<tr><td>'+esc(s.plan_id||'—')+'</td><td>'+fmt(s.amount_gbp)+'</td><td style="font-size:11px">'+esc(s.hash_id||'—')+'</td><td><span class="badge '+(s.status==='active'||s.status==='Approved'?'ok':'warn')+'">'+esc(s.status)+'</span></td><td>'+new Date(s.created_at).toLocaleDateString()+'</td></tr>'}).join('')||'<tr><td colspan="5">No membership yet — buy one above</td></tr>';
-}
-async function buyMembership(){
-  if(!myProfile){showGlobal('Login first','err');return}
-  if(!rateLimit())return;
-  var sel=document.getElementById('buyPlan').value.split('|'), plan=sel[0], amt=Number(sel[1]), hash=document.getElementById('buyHash').value.trim();
-  if(hash.length<10){showMsg('buyMsg','Hash must be at least 10 characters — paste your real payment hash / M-Pesa code','err');return}
-  if(!/^[a-zA-Z0-9\-_]{10,120}$/.test(hash)){showMsg('buyMsg','Hash contains invalid characters','err');return}
-  setBtn('btnBuy',true,'Checking hash...');
-  try{
-    // Duplicate hash check - prevents double-spend / reuse
-    const {data:dup}=await supabase.from('membership_subscriptions').select('id').eq('hash_id',hash).limit(1);
-    if(dup && dup.length>0) throw new Error('This hash has already been used. Use a new payment hash.');
-    // Insert as PENDING - Admin must verify in cedars.html. Member cannot set status=active.
-    const {error}=await supabase.from('membership_subscriptions').insert([{profile_id:myProfile.id,plan_id:null,amount_gbp:amt,hash_id:hash,status:'pending'}]);
-    if(error) throw error;
-    showMsg('buyMsg','✅ Submitted! Admin will verify your hash. Status: Pending. Do NOT send another payment until verified.','succ');
-    document.getElementById('buyHash').value='';
-    await loadMembership();
-  }catch(e){ console.error(e); showMsg('buyMsg','Failed: '+e.message,'err') }
-  finally{setBtn('btnBuy',false)}
-}
-
-// ============ REFERRALS ============
-async function loadReferrals(){
-  if(!myProfile) return;
-  document.getElementById('refCodeBig').textContent=myProfile.referral_code||'—';
-  document.getElementById('refLink').textContent=location.origin+location.pathname+'?ref='+(myProfile.referral_code||'');
-  const {data}=await supabase.from('referral_rewards').select('*').eq('earner_id',myProfile.id).order('created_at',{ascending:false});
-  document.getElementById('myRefs').innerHTML=(data||[]).map(function(r){return '<tr><td>'+esc(r.referred_id||'—')+'</td><td>Gen '+esc(r.generation)+'</td><td>'+fmt(r.base_amount)+'</td><td>'+fmt(r.reward_amount)+'</td><td><span class="badge '+(r.status==='credited'?'ok':'warn')+'">'+esc(r.status)+'</span></td></tr>'}).join('')||'<tr><td colspan="5">No referrals yet — share your code</td></tr>';
-}
-
-// ============ EXCHANGE ============
-async function loadExchange(){
-  if(!myProfile) return; calcEx();
-  const {data}=await supabase.from('exchange_orders').select('*').eq('profile_id',myProfile.id).order('created_at',{ascending:false}).limit(20);
-  document.getElementById('myEx').innerHTML=(data||[]).map(function(e){return '<tr><td>'+fmt(e.from_amount)+' → '+Number(e.to_amount||0).toFixed(6)+' '+esc(e.to_asset)+'</td><td>£'+Number(e.rate||0)+'</td><td>'+fmt(e.fee_gbp)+'</td><td>'+Number(e.to_amount||0).toFixed(6)+' '+esc(e.to_asset)+'</td><td><span class="badge '+(e.status==='Approved'?'ok':'warn')+'">'+esc(e.status)+'</span></td><td>'+new Date(e.created_at).toLocaleDateString()+'</td></tr>'}).join('')||'<tr><td colspan="6">No exchanges yet</td></tr>';
-}
-async function doExchange(){
-  if(!myProfile){showGlobal('Login first','err');return}
-  if(!rateLimit())return;
-  var amtStr=document.getElementById('exAmt').value, amt=Number(amtStr), asset=document.getElementById('exAsset').value;
-  if(!validAmount(amtStr,MIN_EX,myAvail)){showMsg('exMsg','Amount must be £'+MIN_EX+' to '+fmt(myAvail)+' (your Available) with max 2 decimals','err');return}
-  var rate=RATES[asset]||1, fee=amt*FEES.ex/100, rec=(amt-fee)/rate;
-  setBtn('btnEx',true,'Creating order...');
-  try{
-    const {error}=await supabase.from('exchange_orders').insert([{profile_id:myProfile.id,from_currency:'GBP',to_asset:asset,from_amount:amt,to_amount:rec,rate:rate,fee_gbp:fee,status:'pending'}]);
-    if(error) throw error;
-    showMsg('exMsg','✅ Exchange order created (Pending). Admin will settle. You will receive '+rec.toFixed(6)+' '+asset,'succ');
-    await loadExchange(); await loadDashboard();
-  }catch(e){ console.error(e); showMsg('exMsg','Exchange failed: '+e.message,'err') }
-  finally{setBtn('btnEx',false)}
-}
-
-// ============ WITHDRAW ============
-async function loadWithdraw(){
-  if(!myProfile) return; calcWd();
-  const {data}=await supabase.from('withdrawal_requests').select('*').eq('profile_id',myProfile.id).order('created_at',{ascending:false}).limit(20);
-  document.getElementById('myWd').innerHTML=(data||[]).map(function(w){return '<tr><td>'+fmt(w.amount_gbp)+'</td><td>'+fmt(w.fee_gbp)+'</td><td>'+fmt(w.receive_gbp)+'</td><td style="font-size:11px">'+esc(w.to_address||'—')+'<br>'+esc(w.asset||'')+'</td><td><span class="badge '+(w.status==='Completed'?'ok':w.status==='Rejected'?'bad':'warn')+'">'+esc(w.status)+'</span></td><td>'+new Date(w.created_at).toLocaleDateString()+'</td></tr>'}).join('')||'<tr><td colspan="6">No withdrawals yet</td></tr>';
-}
-async function doWithdraw(){
-  if(!myProfile){showGlobal('Login first','err');return}
-  if(!rateLimit())return;
-  var amtStr=document.getElementById('wdAmt').value, amt=Number(amtStr), addr=document.getElementById('wdAddr').value.trim(), addr2=document.getElementById('wdAddr2').value.trim(), asset=document.getElementById('wdAsset').value;
-  if(!validAmount(amtStr,MIN_WD,myAvail)){showMsg('wdMsg','Amount must be £'+MIN_WD+' to '+fmt(myAvail)+' (your Available)','err');return}
-  if(!isValidCryptoAddr(addr)){showMsg('wdMsg','Enter a valid wallet address (10-120 chars, no spaces)','err');return}
-  if(addr!==addr2){showMsg('wdMsg','Addresses do not match — paste again carefully','err');return}
-  if(!document.getElementById('wdConfirm').checked){showMsg('wdMsg','Tick the confirmation checkbox','err');return}
-  if(myProfile.kyc_status!=='verified'){showMsg('wdMsg','KYC must be Verified before withdrawal. Contact support.','err');return}
-  var fee=amt*FEES.wd/100, rec=amt-fee;
-  setBtn('btnWd',true,'Creating request...');
-  try{
-    const {error}=await supabase.from('withdrawal_requests').insert([{profile_id:myProfile.id,amount_gbp:amt,fee_gbp:fee,receive_gbp:rec,to_address:addr,asset:asset,network:asset,status:'pending'}]);
-    if(error) throw error;
-    showMsg('wdMsg','✅ Withdrawal requested (Pending). Admin will approve + settle. You receive '+fmt(rec)+' after 20% fee.','succ');
-    document.getElementById('wdAddr').value=''; document.getElementById('wdAddr2').value=''; document.getElementById('wdConfirm').checked=false;
-    await loadWithdraw(); await loadDashboard();
-  }catch(e){ console.error(e); showMsg('wdMsg','Withdrawal failed: '+e.message,'err') }
-  finally{setBtn('btnWd',false)}
-}
-
-// ============ P2P / CRYPTO / HISTORY / SUPPORT ============
-async function loadP2P(){
-  if(!myProfile) return;
-  const {data}=await supabase.from('p2p_orders').select('*').or('buyer_id.eq.'+myProfile.id+',seller_id.eq.'+myProfile.id).order('created_at',{ascending:false}).limit(20);
-  document.getElementById('myP2P').innerHTML=(data||[]).map(function(p){return '<tr><td>'+(p.buyer_id===myProfile.id?'Buyer':'Seller')+'</td><td>'+esc(p.asset)+' / '+fmt(p.amount)+'</td><td>'+esc(p.payment_method)+'</td><td><span class="badge warn">'+esc(p.escrow_status||'locked')+'</span></td><td><span class="badge '+(p.status==='Completed'?'ok':'warn')+'">'+esc(p.status)+'</span></td><td>'+new Date(p.created_at).toLocaleDateString()+'</td></tr>'}).join('')||'<tr><td colspan="6">No P2P orders yet</td></tr>';
-}
-async function doP2P(){
-  if(!myProfile){showGlobal('Login first','err');return}
-  if(!rateLimit())return;
-  var amtStr=document.getElementById('p2pAmt').value, amt=Number(amtStr), side=document.getElementById('p2pSide').value;
-  if(!validAmount(amtStr,MIN_P2P,null)){showMsg('p2pMsg','Amount must be min £'+MIN_P2P,'err');return}
-  setBtn('btnP2P',true,'Creating...');
-  try{
-    // If buyer, we are buyer; if seller, we are seller. Counterparty left null for open order - Admin matches.
-    var payload={asset:document.getElementById('p2pAsset').value,amount:amt,payment_method:document.getElementById('p2pPay').value,status:'pending',escrow_status:'locked'};
-    if(side==='buy') payload.buyer_id=myProfile.id; else payload.seller_id=myProfile.id;
-    const {error}=await supabase.from('p2p_orders').insert([payload]);
-    if(error) throw error;
-    showMsg('p2pMsg','✅ P2P order created — Escrow locked. Wait for match + Admin.','succ');
-    await loadP2P();
-  }catch(e){ console.error(e); showMsg('p2pMsg','P2P failed: '+e.message,'err') }
-  finally{setBtn('btnP2P',false)}
-}
-async function loadCrypto(){
-  if(!myProfile) return;
-  const {data}=await supabase.from('crypto_wallets').select('*').eq('profile_id',myProfile.id).order('created_at',{ascending:false});
-  document.getElementById('myCrypto').innerHTML=(data||[]).map(function(c){return '<tr><td>'+esc(c.asset)+'</td><td style="font-size:11px">'+esc(c.address||'—')+'</td><td>'+Number(c.balance||0)+'</td><td>'+esc(c.network||'—')+'</td><td><span class="badge ok">Registered</span></td></tr>'}).join('')||'<tr><td colspan="5">No crypto wallets yet</td></tr>';
-}
-async function addCrypto(){
-  if(!myProfile){showGlobal('Login first','err');return}
-  if(!rateLimit())return;
-  var addr=document.getElementById('crAddr').value.trim(), amt=Number(document.getElementById('crAmt').value||0);
-  if(!isValidCryptoAddr(addr)){showMsg('crMsg','Enter valid wallet address','err');return}
-  if(!(amt>0)){showMsg('crMsg','Enter amount > 0','err');return}
-  try{
-    const {error}=await supabase.from('crypto_wallets').insert([{profile_id:myProfile.id,asset:document.getElementById('crAsset').value,address:addr,balance:amt,network:document.getElementById('crNet').value}]);
-    if(error) throw error;
-    showMsg('crMsg','✅ Crypto deposit registered (Pending verification by Admin)','succ');
-    await loadCrypto();
-  }catch(e){ console.error(e); showMsg('crMsg','Failed: '+e.message,'err') }
-}
-async function loadHistory(){
-  if(!myProfile) return;
-  const {data}=await supabase.from('gbp_earnings').select('*').eq('profile_id',myProfile.id).order('created_at',{ascending:false}).limit(50);
-  document.getElementById('histBody').innerHTML=(data||[]).map(function(e){return '<tr><td>'+new Date(e.created_at).toLocaleDateString()+'</td><td>'+esc(e.source)+'</td><td>'+fmt(e.amount)+'</td><td><span class="badge '+(e.status==='credited'?'ok':'warn')+'">'+esc(e.status)+'</span> '+esc(e.calc_note||'')+'</td></tr>'}).join('')||'<tr><td colspan="4">No earnings history yet</td></tr>';
-}
-function exportMyCSV(){
-  var rows=[['Date','Source','Amount','Status']];
-  document.querySelectorAll('#histBody tr').forEach(function(tr){var tds=tr.querySelectorAll('td'); if(tds.length) rows.push([tds[0].textContent,tds[1].textContent,tds[2].textContent,tds[3].textContent])});
-  var csv=rows.map(function(r){return r.join(',')}).join('\n'); var blob=new Blob([csv],{type:'text/csv'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='cedars-my-history.csv'; a.click();
-}
-async function loadTickets(){
-  if(!myProfile) return;
-  const {data}=await supabase.from('support_tickets').select('*').eq('profile_id',myProfile.id).order('created_at',{ascending:false});
-  document.getElementById('myTickets').innerHTML=(data||[]).map(function(t){return '<tr><td>'+esc(t.id.slice(0,8))+'</td><td>'+esc(t.subject)+'</td><td>'+esc(t.category)+'</td><td>'+esc(t.status)+'</td><td>'+new Date(t.created_at).toLocaleDateString()+'</td></tr>'}).join('')||'<tr><td colspan="5">No tickets yet</td></tr>';
-}
-async function doTicket(){
-  if(!myProfile){showGlobal('Login first','err');return}
-  var subj=document.getElementById('tkSubj').value.trim(), msg=document.getElementById('tkMsg').value.trim();
-  if(subj.length<3){showMsg('tkMsgBox','Subject min 3 chars','err');return}
-  if(msg.length<10){showMsg('tkMsgBox','Message min 10 chars. Include IDs, no passwords.','err');return}
-  if(/password/i.test(msg)){showMsg('tkMsgBox','Never include your password in a ticket','err');return}
-  try{
-    const {error}=await supabase.from('support_tickets').insert([{profile_id:myProfile.id,subject:subj,category:document.getElementById('tkCat').value,priority:document.getElementById('tkPri').value,status:'Open',message:msg}]);
-    if(error) throw error;
-    showMsg('tkMsgBox','✅ Ticket sent. Admin will reply.','succ'); document.getElementById('tkSubj').value=''; document.getElementById('tkMsg').value=''; await loadTickets();
-  }catch(e){ console.error(e); showMsg('tkMsgBox','Failed: '+e.message,'err') }
-}
-
-// ============ TICKER + REALTIME + INIT ============
-async function loadTicker(){
-  try{
-    var pairs=[['EUR/USD',1.1450],['GBP/USD',1.2720],['BTC/USDT',65000],['ETH/USDT',3500],['XAU/USD',2320]];
-    document.getElementById('ticker').innerHTML=pairs.map(function(p){return '<span>'+p[0]+' £'+p[1].toLocaleString()+' <span style="color:#4ADE80">▲</span></span>'}).join('')+' &nbsp; <span style="color:#FACC15">• Live prices in Admin are for reference — settlement uses Admin-verified rate</span>';
-  }catch(e){}
-}
-async function init(){
-  loadTicker(); calcEx(); calcWd();
-  // Prefill referral from URL ?ref=CODE
-  var refParam=new URLSearchParams(location.search).get('ref');
-  if(refParam) document.getElementById('suRef').value=refParam;
-  // Supabase Realtime: if Admin approves, member sees it without refresh
-  supabase.channel('member-updates')
-    .on('postgres_changes',{event:'*',schema:'public',table:'gbp_earnings'},function(){ if(myProfile) loadDashboard() })
-    .on('postgres_changes',{event:'*',schema:'public',table:'withdrawal_requests'},function(){ if(myProfile) loadDashboard() })
-    .on('postgres_changes',{event:'*',schema:'public',table:'exchange_orders'},function(){ if(myProfile) loadDashboard() })
-    .subscribe();
-  await loadSession();
-}
-init();
+let selectedPlan='PRO', selectedPrice=50, currentUser=null;
+function show(id,btn){['auth','send','receive','stake','plans','withdraw','dash'].forEach(s=>{let el=document.getElementById('sec-'+s); if(el) el.classList.add('hidden')}); let t=document.getElementById('sec-'+id); if(t) t.classList.remove('hidden'); document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('on')); if(btn) btn.classList.add('on'); window.scrollTo({top:0,behavior:'smooth'});}
+function tabAuth(m){document.getElementById('authLogin').classList.toggle('hidden',m!=='login');document.getElementById('authReg').classList.toggle('hidden',m!=='reg');document.getElementById('tLogin').classList.toggle('on',m==='login');document.getElementById('tReg').classList.toggle('on',m==='reg');}
+function showMsg(okId,errId,ok,msg){let o=document.getElementById(okId),e=document.getElementById(errId); if(ok){o.style.display='block';o.textContent=msg; if(e)e.style.display='none';}else{e.style.display='block';e.textContent=msg; if(o)o.style.display='none';}}
+function pickPlan(el,name,price){document.querySelectorAll('.plan').forEach(p=>p.classList.remove('active'));el.classList.add('active');selectedPlan=name;selectedPrice=price;}
+function updRecv(){let a=document.getElementById('recvAsset').value; document.getElementById('recvAddr').textContent = a==='GBP' ? 'CEDARS EMPIRE LTD • Sort: 00-00-00 • Acc: Ask Support' : a+' Wallet — Login to generate';}
+function copyRecv(){navigator.clipboard.writeText(document.getElementById('recvAddr').textContent); alert('Copied!');}
+// FOREX PILLS
+const fx=[['EUR/USD',1.093,'+0.12%'],['GBP/USD',1.278,'+0.12%'],['USD/JPY',149.2,'-0.08%'],['BTC/USD',97400,'+1.2%'],['ETH/USD',3420,'+0.8%'],['USDT/USD',1.00,'0.00%']];
+document.getElementById('fxRow').innerHTML=fx.map(f=>`<div class="fx">${f[0]} <b>${f[1]}</b> <span class="${f[2].startsWith('-')?'down':'up'}">${f[2].startsWith('-')?'▼':'▲'} ${f[2]}</span></div>`).join('');
+async function doRegister(){let name=document.getElementById('regName').value.trim(),email=document.getElementById('regEmail').value.trim(),pass=document.getElementById('regPass').value,country=document.getElementById('regCountry').value; if(!name||!email||pass.length<6) return showMsg('authOk','authErr',false,'Fill name, valid email, password 6+ chars'); let {data,error}=await supabase.auth.signUp({email,password:pass}); if(error) return showMsg('authOk','authErr',false,error.message); showMsg('authOk','authErr',true,'Account created! Check email to confirm, then Login.');}
+async function doLogin(){let email=document.getElementById('loginEmail').value.trim(),pass=document.getElementById('loginPass').value; let {data,error}=await supabase.auth.signInWithPassword({email,password:pass}); if(error) return showMsg('authOk','authErr',false,error.message); currentUser=data.user; showMsg('authOk','authErr',true,'Welcome back! Loading dashboard...'); loadDash(); show('dash');}
+async function doReset(){let email=document.getElementById('loginEmail').value.trim(); if(!email) return showMsg('authOk','authErr',false,'Enter your email first'); let {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:'https://www.cedarsempire.org/'}); if(error) return showMsg('authOk','authErr',false,error.message); showMsg('authOk','authErr',true,'Reset link sent! Check inbox + spam.');}
+async function loadDash(){let {data:{user}}=await supabase.auth.getUser(); if(!user) return; currentUser=user; let {data}=await supabase.from('profiles').select('*').eq('id',user.id).single(); if(data){document.getElementById('dashBal').textContent='£'+(data.balance||0); document.getElementById('bal').textContent='£'+(data.balance||0); document.getElementById('kycBadge').textContent=data.kyc_status==='approved'?'KYC ✅':'KYC ❌';}}
+async function doSend(){if(!currentUser) return showMsg('sendOk','sendErr',false,'Login first'); let to=document.getElementById('sendTo').value, amt=+document.getElementById('sendAmt').value; if(!to||!amt) return showMsg('sendOk','sendErr',false,'Enter recipient + amount'); let {error}=await supabase.from('exchange_orders').insert([{profile_id:currentUser.id,from_amount:amt,to_asset:document.getElementById('sendAsset').value,status:'pending'}]); if(error) return showMsg('sendOk','sendErr',false,error.message); showMsg('sendOk','sendErr',true,'Send request created! Admin will approve.');}
+async function doStake(){if(!currentUser) return showMsg('stakeOk','stakeOk',false,'Login first'); let amt=+document.getElementById('stakeAmt').value; if(!amt) return; let {error}=await supabase.from('gbp_earnings').insert([{profile_id:currentUser.id,source:'stake',amount:amt*0.002,status:'pending',calc_note:'Stake '+amt}]); if(error) alert(error.message); else document.getElementById('stakeOk').style.display='block',document.getElementById('stakeOk').textContent='Staked £'+amt+'! You earn £'+(amt*0.002).toFixed(2)+' / day.';}
+async function submitPlan(){if(!currentUser) return showMsg('planOk','planErr',false,'Login first, then submit Hash'); let h=document.getElementById('planHash').value.trim(); if(!h) return showMsg('planOk','planErr',false,'Paste your Hash ID'); let {error}=await supabase.from('membership_subscriptions').insert([{profile_id:currentUser.id,plan_id:selectedPlan,amount_gbp:selectedPrice,hash_id:h,status:'pending'}]); if(error) return showMsg('planOk','planErr',false,error.message); showMsg('planOk','planErr',true,selectedPlan+' submitted! Admin approves in ~10 mins.');}
+async function doWithdraw(){if(!currentUser) return showMsg('wdOk','wdErr',false,'Login first'); let amt=+document.getElementById('wdAmt').value, to=document.getElementById('wdTo').value; if(!amt||!to) return showMsg('wdOk','wdErr',false,'Enter amount + address'); let {error}=await supabase.from('withdrawal_requests').insert([{profile_id:currentUser.id,amount_gbp:amt,fee_gbp:amt*0.02,receive_gbp:amt*0.98,to_address:to,asset:'GBP',status:'pending'}]); if(error) return showMsg('wdOk','wdErr',false,error.message); showMsg('wdOk','wdErr',true,'Withdrawal requested! Fee 2% — you receive £'+(amt*0.98).toFixed(2));}
+async function doSupport(){let s=document.getElementById('supSubj').value,m=document.getElementById('supMsg').value; if(!s||!m) return alert('Fill subject + message'); let {error}=await supabase.from('support_tickets').insert([{profile_id:currentUser?.id||null,subject:s,message:m,status:'Open'}]); if(error) alert(error.message); else {document.getElementById('supOk').style.display='block';document.getElementById('supOk').textContent='Ticket sent! We reply in 24h.';}}
+loadDash();
 </script></body></html>
