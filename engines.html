@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 - Omega Engine | Sourcing + Verification Nonstop</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0F172A;color:#E2E8F0;font-family:Inter,Arial,sans-serif}
+  .top{background:#111827;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .top b{color:#FACC15;font-size:20px}
+  .badge{padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px;background:#EF4444;color:#fff}
+  .badge.on{background:#22C55E;color:#000}
+  .nav{background:#1E293B;padding:10px 18px;overflow-x:auto;white-space:nowrap}.nav a{color:#fff;text-decoration:none;margin-right:14px;font-size:13px}.nav a.active{color:#FACC15;font-weight:800}
+  .main{padding:18px;max-width:1200px;margin:auto}
+  .panel{background:#1E293B;border:1px solid #334155;border-radius:16px;padding:16px;margin-top:14px}
+  .warn{background:#422006;border:1px solid #F59E0B;padding:12px;border-radius:12px;font-size:13px;line-height:1.6}
+  .okBox{background:#14532D;border:1px solid #22C55E;padding:12px;border-radius:12px;font-size:13px;line-height:1.6}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}
+  .kpi{background:#0F172A;border:1px solid #334155;border-radius:12px;padding:12px;text-align:center}
+  .kpi b{font-size:22px}
+  table{width:100%;border-collapse:collapse;font-size:13px}th{background:#0F172A;text-align:left;padding:10px;color:#94A3B8}td{padding:10px;border-bottom:1px solid #334155;vertical-align:top}
+  input,select,textarea{width:100%;background:#0F172A;border:1px solid #334155;color:#fff;padding:10px;border-radius:10px;margin:6px 0 10px}
+  label{font-size:12px;color:#94A3B8}
+  .btn{background:#FACC15;border:0;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer;margin-right:6px}
+  .btn.g{background:#22C55E}.btn.d{background:#334155;color:#fff}.btn.r{background:#EF4444;color:#fff}.btn.b{background:#3B82F6;color:#fff}
+  .pill{padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#334155}
+  .pill.ok{background:#14532D;color:#4ADE80}.pill.pend{background:#713F12;color:#FACC15}.pill.no{background:#7F1D1D;color:#FECACA}.pill.info{background:#1E3A8A;color:#93C5FD}
+  .log{font-size:12px;line-height:1.7;background:#0F172A;border:1px solid #334155;border-radius:12px;padding:12px;max-height:300px;overflow:auto}
+  @media(max-width:800px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div><b>💎 CEDARS — OMEGA ENGINE</b><br><small style="color:#CBD5E1">Page 6 — Sourcing + Verification • Works Nonstop • Supabase Inside</small></div>
+  <div><span id="conn" class="badge">CONNECTING...</span> <span id="engineBadge" class="badge">ENGINE: STOPPED</span> <button class="btn d" onclick="loadAll()">↻ Refresh</button></div>
+</div>
+<div class="nav">
+  <a href="01-overview.html">Overview</a><a href="02-users.html">Members</a><a href="03-money.html">Money</a>
+  <a href="04-referrals.html">Referrals</a><a href="05-daily.html">Daily Credit</a><a class="active" href="06-engines.html">Engine</a>
+  <a href="07-reports.html">Reports</a><a href="08-roles.html">Roles</a><a href="09-audit.html">Audit</a><a href="10-settings.html">Settings</a>
+</div>
+
+<div class="main">
+  <div class="panel">
+    <h3>⚙️ ONE LARGEST GLOBAL ENGINE — How It Works Nonstop</h3>
+    <div class="okBox">
+      <b>Loop every 30 seconds (or your interval):</b><br>
+      1. <b>SOURCE</b> — Add opportunities from manual entry, web, tenders, grants, jobs, customers<br>
+      2. <b>VERIFY</b> — Check: Has source URL? Has contact? Has deadline? Has value? Is it duplicate? Is it fake?<br>
+      3. <b>SCORE</b> — Value + Probability + Speed + Fit + Scale = 0-100<br>
+      4. <b>QUEUE</b> — Score 90+ = Immediate • 75-89 = High • 60-74 = Medium • Below 60 = Watchlist<br>
+      5. <b>NEVER</b> creates money. Money only exists AFTER a real customer pays + invoice + proof. Engine only finds work.
+    </div>
+    <div class="grid4" style="margin-top:12px">
+      <div class="kpi"><small>Total Sourced</small><br><b id="kTotal">0</b></div>
+      <div class="kpi"><small>Verified</small><br><b id="kVerified" style="color:#4ADE80">0</b></div>
+      <div class="kpi"><small>Needs Review / Fake?</small><br><b id="kFlagged" style="color:#FACC15">0</b></div>
+      <div class="kpi"><small>Queued 60+</small><br><b id="kQueued" style="color:#93C5FD">0</b></div>
+    </div>
+    <div style="margin-top:12px">
+      <button class="btn g" id="btnStart" onclick="startEngine()">▶️ START ENGINE — Nonstop</button>
+      <button class="btn r" id="btnStop" onclick="stopEngine()">⏹️ STOP ENGINE</button>
+      <button class="btn b" onclick="runOneCycle()">🔄 Run One Cycle Now</button>
+      <button class="btn d" onclick="clearLogs()">Clear Log View</button>
+    </div>
+    <p>Interval: <b id="intervalLabel">30s</b> • Auto-Verify: <b id="autoVerifyLabel">ON</b> • Min Score to Queue: <b id="minScoreLabel">60</b> • Last Cycle: <b id="lastCycle">Never</b></p>
+    <div class="log" id="liveLog">Engine log will appear here...</div>
+  </div>
+
+  <div class="panel">
+    <h3>➕ Source New Opportunity (Manual / Paste from Web)</h3>
+    <div class="grid2">
+      <div>
+        <label>Title * — What is the opportunity?</label><input id="oTitle" placeholder="e.g. NGO needs proposal writing - $100">
+        <label>Source URL * — Link to prove it exists</label><input id="oUrl" placeholder="https://...">
+        <label>Source Type</label><select id="oType"><option>Grant</option><option>Tender</option><option>Job</option><option>Customer / Lead</option><option>Contract</option><option>Business Idea</option><option>Training</option><option>Other</option></select>
+        <label>Country</label><input id="oCountry" placeholder="Uganda / Kenya / Global">
+      </div>
+      <div>
+        <label>Category</label><select id="oCat"><option>Proposal Writing</option><option>Data Work</option><option>Sales</option><option>Training</option><option>Farming</option><option>Tech</option><option>Other</option></select>
+        <label>Estimated Value $</label><input id="oValue" type="number" placeholder="100">
+        <label>Deadline</label><input id="oDeadline" type="date">
+        <label>Contact / How to Apply</label><input id="oContact" placeholder="Email / WhatsApp / Portal link">
+      </div>
+    </div>
+    <button class="btn" onclick="addOpportunity()">+ Add & Auto-Verify</button>
+    <p id="addRes"></p>
+  </div>
+
+  <div class="panel">
+    <h3>🔍 Search & Filter Opportunities</h3>
+    <div class="grid4">
+      <div><label>Search Title / URL</label><input id="qOpp" placeholder="Search..." oninput="renderOpps()"></div>
+      <div><label>Filter Status</label><select id="fStatus" onchange="renderOpps()"><option value="">All Status</option><option>SOURCED</option><option>VERIFIED</option><option>QUEUED</option><option>FLAGGED</option><option>REJECTED</option><option>DONE</option></select></div>
+      <div><label>Filter Verification</label><select id="fVerify" onchange="renderOpps()"><option value="">All</option><option>VERIFIED</option><option>UNVERIFIED</option><option>NEEDS_REVIEW</option><option>FAKE_SUSPECT</option></select></div>
+      <div><label>Min Score</label><select id="fScore" onchange="renderOpps()"><option value="0">0+</option><option value="60">60+</option><option value="75">75+</option><option value="90">90+</option></select></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>📋 Opportunities — Full Table</h3>
+    <table><tr><th>Opportunity</th><th>Value / Deadline</th><th>Score</th><th>Verification</th><th>Status</th><th>Action</th></tr><tbody id="oppBody"></tbody></table>
+  </div>
+
+  <div class="panel">
+    <h3>🧪 Score Calculator — Test Before You Save</h3>
+    <div class="grid4">
+      <div><label>Value (0-20)</label><input id="sValue" type="number" value="15"></div>
+      <div><label>Probability (0-20)</label><input id="sProb" type="number" value="12"></div>
+      <div><label>Speed (0-20)</label><input id="sSpeed" type="number" value="16"></div>
+      <div><label>Fit (0-20)</label><input id="sFit" type="number" value="18"></div>
+    </div>
+    <div class="grid2">
+      <div><label>Scale (0-20)</label><input id="sScale" type="number" value="14"></div>
+      <div><label>Result</label><input id="sResult" readonly></div>
+    </div>
+    <button class="btn b" onclick="calcScore()">Calculate Score</button>
+  </div>
+</div>
+
+<script>
+/* ================= SUPABASE ================= */
+const SUPA_URL = "https://YOUR-PROJECT.supabase.co";
+const SUPA_KEY = "YOUR-ANON-KEY";
+const sb = window.supabase.createClient(SUPA_URL, SUPA_KEY);
+
+const el = id => document.getElementById(id);
+const fmt$ = n => "$" + (Number(n||0)).toLocaleString('en-US', {minimumFractionDigits:0});
+let opps = [], logs = [], engSettings = { engine_running:false, scan_interval_seconds:30, auto_verify:true, min_score_to_queue:60 };
+let engineTimer = null;
+
+function setConn(ok, msg){ el('conn').innerText = msg || (ok?'🟢 LIVE':'🔴 OFFLINE'); el('conn').style.background = ok?'#22C55E':'#EF4444'; el('conn').style.color = ok?'#000':'#fff'; }
+function log(msg){ const t = new Date().toLocaleTimeString(); el('liveLog').innerHTML = `[${t}] ${msg}<br>` + el('liveLog').innerHTML; }
+function clearLogs(){ el('liveLog').innerHTML = 'Log cleared...'; }
+async function audit(action, detail){ try{ await sb.from('engine_logs').insert([{ worker_name:'Omega Engine', action, detail:String(detail||'') }]); }catch(e){} }
+
+/* ============ SCORING ============ */
+function opportunityScore(v,p,s,f,sc){ return Math.max(0, Math.min(100, Number(v||0)+Number(p||0)+Number(s||0)+Number(f||0)+Number(sc||0))); }
+function scoreLabel(score){ if(score>=90) return '🔴 Immediate'; if(score>=75) return '🟠 High'; if(score>=60) return '🟡 Medium'; if(score>=40) return '🔵 Watchlist'; return '⚪ Ignore'; }
+function calcScore(){
+  const score = opportunityScore(el('sValue').value, el('sProb').value, el('sSpeed').value, el('sFit').value, el('sScale').value);
+  el('sResult').value = score + ' / 100 — ' + scoreLabel(score);
+}
+
+/* ============ VERIFICATION — THE CORE ============ */
+function verifyOpportunity(o){
+  let notes = [];
+  let status = 'VERIFIED';
+  let vStatus = 'VERIFIED';
+  let v = 10, p = 10, s = 10, f = 10, sc = 10;
+
+  // Rule 1: Must have source URL
+  if(!o.source_url || !o.source_url.startsWith('http')){ notes.push('No valid source URL'); vStatus='NEEDS_REVIEW'; status='FLAGGED'; p=4; }
+  // Rule 2: Must have contact / how to apply
+  if(!o.contact_info){ notes.push('No contact / apply link'); vStatus='NEEDS_REVIEW'; if(status!=='FLAGGED') status='SOURCED'; p=Math.min(p,6); }
+  // Rule 3: Value must be realistic
+  if(Number(o.value_estimate||0) <= 0){ notes.push('Value = 0 — need estimate'); v=2; }
+  if(Number(o.value_estimate||0) > 1000000){ notes.push('Value too high — suspect'); vStatus='FAKE_SUSPECT'; status='FLAGGED'; v=2; }
+  // Rule 4: Duplicate check
+  const dup = opps.filter(x => x.id !== o.id && (x.source_url||'').toLowerCase() === (o.source_url||'').toLowerCase() && o.source_url);
+  if(dup.length > 0){ notes.push('Duplicate of ID ' + dup[0].id); vStatus='NEEDS_REVIEW'; status='FLAGGED'; }
+  // Rule 5: Fake keywords
+  const title = (o.title||'').toLowerCase();
+  if(title.includes('guaranteed') || title.includes('double your money') || title.includes('no work')){ notes.push('Fake promise keywords'); vStatus='FAKE_SUSPECT'; status='FLAGGED'; }
+  // Rule 6: Deadline in past
+  if(o.deadline && new Date(o.deadline) < new Date(new Date().toISOString().slice(0,10))){ notes.push('Deadline passed'); s=2; }
+  // Speed: closer deadline = higher speed if still valid
+  if(o.deadline && new Date(o.deadline) >= new Date()){ const diff = (new Date(o.deadline)-new Date())/86400000; s = diff < 7 ? 18 : diff < 30 ? 14 : 8; }
+  // Fit: if country is Uganda / Kenya / Global, fit higher for Bonny team
+  if((o.country||'').toLowerCase().includes('uganda') || (o.country||'').toLowerCase().includes('global')) f=16;
+  // Scale
+  sc = o.category === 'Proposal Writing' || o.category === 'Data Work' ? 16 : 10;
+
+  const score = opportunityScore(v,p,s,f,sc);
+  if(vStatus === 'VERIFIED' && score >= Number(engSettings.min_score_to_queue||60)) status='QUEUED';
+  else if(vStatus === 'VERIFIED') status='VERIFIED';
+
+  return { status, verification_status: vStatus, verification_notes: notes.join(' | ') || 'All checks passed: URL + contact + value + no duplicate + no fake keywords', value_score:v, probability_score:p, speed_score:s, fit_score:f, scale_score:sc, opportunity_score:score };
+}
+
+/* ============ LOAD ============ */
+async function loadAll(){
+  try{
+    const s = await sb.from('engine_settings').select('*').eq('id',1).single();
+    if(s.data) engSettings = s.data;
+    opps = (await sb.from('engine_opportunities').select('*').order('opportunity_score',{ascending:false})).data || [];
+    logs = (await sb.from('engine_logs').select('*').order('created_at',{ascending:false}).limit(20)).data || [];
+    setConn(true, '🟢 LIVE • ' + opps.length + ' opps');
+    renderAll();
+    syncEngineUI();
+  }catch(e){ setConn(false, '🔴 ERROR: ' + e.message); }
+}
+function syncEngineUI(){
+  const on = !!engSettings.engine_running;
+  el('engineBadge').innerText = on ? 'ENGINE: RUNNING 🟢' : 'ENGINE: STOPPED';
+  el('engineBadge').className = 'badge ' + (on ? 'on' : '');
+  el('intervalLabel').innerText = engSettings.scan_interval_seconds + 's';
+  el('autoVerifyLabel').innerText = engSettings.auto_verify ? 'ON' : 'OFF';
+  el('minScoreLabel').innerText = engSettings.min_score_to_queue;
+}
+function renderAll(){
+  el('kTotal').innerText = opps.length;
+  el('kVerified').innerText = opps.filter(o=>o.verification_status==='VERIFIED').length;
+  el('kFlagged').innerText = opps.filter(o=>o.status==='FLAGGED' || o.verification_status==='FAKE_SUSPECT' || o.verification_status==='NEEDS_REVIEW').length;
+  el('kQueued').innerText = opps.filter(o=>o.opportunity_score>=60 && o.verification_status==='VERIFIED').length;
+  renderOpps();
+}
+function renderOpps(){
+  const q = (el('qOpp').value||'').toLowerCase();
+  const fS = el('fStatus').value, fV = el('fVerify').value, fScore = Number(el('fScore').value||0);
+  const list = opps.filter(o=>{
+    if(fS && o.status!==fS) return false;
+    if(fV && o.verification_status!==fV) return false;
+    if(o.opportunity_score < fScore) return false;
+    if(q && !((o.title||'').toLowerCase().includes(q) || (o.source_url||'').toLowerCase().includes(q))) return false;
+    return true;
+  });
+  el('oppBody').innerHTML = list.map(o=>`
+    <tr>
+      <td><b>${o.title}</b><br><small><a href="${o.source_url||'#'}" target="_blank" style="color:#93C5FD">${o.source_url||'No URL'}</a></small><br><small>${o.source_type} • ${o.country||''} • ${o.category||''}</small><br><small>${o.contact_info||''}</small></td>
+      <td>${fmt$(o.value_estimate)}<br><small>Deadline: ${o.deadline||'—'}</small></td>
+      <td><b>${o.opportunity_score}/100</b><br><small>${scoreLabel(o.opportunity_score)}</small></td>
+      <td><span class="pill ${o.verification_status==='VERIFIED'?'ok':o.verification_status==='FAKE_SUSPECT'?'no':'pend'}">${o.verification_status}</span><br><small>${o.verification_notes||''}</small></td>
+      <td><span class="pill ${o.status==='QUEUED'?'info':o.status==='VERIFIED'||o.status==='DONE'?'ok':o.status==='FLAGGED'?'no':'pend'}">${o.status}</span></td>
+      <td>
+        <button class="btn b" onclick="reverify('${o.id}')">Re-Verify</button>
+        <button class="btn g" onclick="markStatus('${o.id}','DONE')">Done</button>
+        <button class="btn r" onclick="markStatus('${o.id}','REJECTED')">Reject</button>
+        <button class="btn d" onclick="deleteOpp('${o.id}')">Delete</button>
+      </td>
+    </tr>`).join('') || '<tr><td colspan="6">No opportunities yet — add one above to start sourcing</td></tr>';
+}
+
+/* ============ ACTIONS ============ */
+async function addOpportunity(){
+  const title = el('oTitle').value.trim();
+  const url = el('oUrl').value.trim();
+  if(!title) return el('addRes').innerText = '❌ Title required';
+  if(!url) return el('addRes').innerText = '❌ Source URL required — engine cannot verify without proof link';
+  const obj = { title, source_url:url, source_type:el('oType').value, country:el('oCountry').value.trim()||'Global', category:el('oCat').value, value_estimate:Number(el('oValue').value||0), deadline:el('oDeadline').value||null, contact_info:el('oContact').value.trim(), status:'SOURCED', verification_status:'UNVERIFIED' };
+  const v = verifyOpportunity(obj);
+  const { error } = await sb.from('engine_opportunities').insert([{ ...obj, ...v }]);
+  if(error) return el('addRes').innerText = '❌ ' + error.message;
+  el('addRes').innerText = `✅ Added — Verified: ${v.verification_status} • Score: ${v.opportunity_score}/100 • Status: ${v.status}`;
+  await audit('Opportunity Sourced', `${title} — Score ${v.opportunity_score} — ${v.verification_status}`);
+  el('oTitle').value=''; el('oUrl').value=''; el('oValue').value=''; el('oContact').value='';
+  loadAll();
+}
+async function reverify(id){
+  const o = opps.find(x=>String(x.id)===String(id));
+  if(!o) return;
+  const v = verifyOpportunity(o);
+  await sb.from('engine_opportunities').update({ ...v, updated_at:new Date().toISOString() }).eq('id', id);
+  log(`Re-verified #${id} — ${v.verification_status} — Score ${v.opportunity_score}`);
+  await audit('Re-Verify', `#${id} ${v.verification_status} ${v.opportunity_score}`);
+  loadAll();
+}
+async function markStatus(id, status){
+  await sb.from('engine_opportunities').update({ status, updated_at:new Date().toISOString() }).eq('id', id);
+  await audit('Opportunity ' + status, '#' + id);
+  loadAll();
+}
+async function deleteOpp(id){
+  if(!confirm('Delete this opportunity?')) return;
+  await sb.from('engine_opportunities').delete().eq('id', id);
+  await audit('Opportunity Deleted', '#' + id);
+  loadAll();
+}
+
+/* ============ NONSTOP ENGINE LOOP ============ */
+async function runOneCycle(){
+  el('lastCycle').innerText = new Date().toLocaleTimeString();
+  log('Cycle start — checking ' + opps.length + ' opportunities...');
+  let verified=0, flagged=0, queued=0;
+  // Re-verify all UNVERIFIED / SOURCED / FLAGGED
+  for(const o of opps.filter(x=>x.verification_status!=='VERIFIED' || x.status==='SOURCED')){
+    if(!engSettings.auto_verify) break;
+    const v = verifyOpportunity(o);
+    if(v.verification_status !== o.verification_status || v.opportunity_score !== o.opportunity_score){
+      await sb.from('engine_opportunities').update({ ...v, updated_at:new Date().toISOString() }).eq('id', o.id);
+      if(v.verification_status==='VERIFIED') verified++;
+      if(v.status==='FLAGGED') flagged++;
+      if(v.status==='QUEUED') queued++;
+    }
+  }
+  log(`Cycle done — New Verified: ${verified} • Flagged: ${flagged} • Queued: ${queued} • Engine will run again in ${engSettings.scan_interval_seconds}s`);
+  await audit('Engine Cycle', `Verified ${verified} Flagged ${flagged} Queued ${queued}`);
+  loadAll();
+}
+async function startEngine(){
+  await sb.from('engine_settings').update({ engine_running:true }).eq('id',1);
+  engSettings.engine_running = true;
+  syncEngineUI();
+  log('▶️ ENGINE STARTED — Nonstop sourcing + verification ON');
+  await audit('Engine Started', 'Nonstop loop ON');
+  if(engineTimer) clearInterval(engineTimer);
+  engineTimer = setInterval(runOneCycle, Number(engSettings.scan_interval_seconds||30)*1000);
+  runOneCycle();
+}
+async function stopEngine(){
+  await sb.from('engine_settings').update({ engine_running:false }).eq('id',1);
+  engSettings.engine_running = false;
+  syncEngineUI();
+  if(engineTimer) clearInterval(engineTimer);
+  log('⏹️ ENGINE STOPPED');
+  await audit('Engine Stopped', 'Loop OFF');
+}
+
+loadAll();
+setInterval(loadAll, 10000);
+// Auto-resume if engine was ON before refresh
+setTimeout(async ()=>{
+  if(engSettings.engine_running && !engineTimer){
+    engineTimer = setInterval(runOneCycle, Number(engSettings.scan_interval_seconds||30)*1000);
+    log('🔄 Engine auto-resumed — was ON before refresh');
+  }
+}, 1500);
+</script>
+</body>
+</html>
