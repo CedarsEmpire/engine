@@ -1,26 +1,99 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Page 3 - Money</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>body{margin:0;background:#0F172A;color:#E2E8F0;font-family:Inter,Arial} .top{background:#111827;padding:14px 18px} .top b{color:#FACC15} .nav{background:#1E293B;padding:10px 18px} .nav a{color:#fff;text-decoration:none;margin-right:14px;font-size:13px} .nav a.active{color:#FACC15;font-weight:800} .main{padding:18px;max-width:1150px} .panel{background:#1E293B;border:1px solid #334155;border-radius:16px;padding:16px;margin-top:14px} table{width:100%;border-collapse:collapse;font-size:13px} th{background:#0F172A;text-align:left;padding:10px;color:#94A3B8} td{padding:10px;border-bottom:1px solid #334155} input,select{width:100%;background:#0F172A;border:1px solid #334155;color:#fff;padding:10px;border-radius:10px;margin:6px 0 10px} label{font-size:12px;color:#94A3B8} .btn{background:#FACC15;border:0;padding:9px 13px;border-radius:10px;font-weight:800;cursor:pointer;margin-right:5px} .btn.g{background:#22C55E} .btn.r{background:#EF4444;color:#fff} .pill{padding:4px 8px;border-radius:999px;font-size:11px;background:#334155} .pill.ok{background:#14532D;color:#4ADE80} .pill.pend{background:#713F12;color:#FACC15} .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:800px){.grid2{grid-template-columns:1fr}}</style></head><body>
-<div class="top"><b>💎 CEDARS ADMIN</b> <span style="color:#CBD5E1;font-size:12px">Page 3 — Money</span></div>
-<div class="nav"><a href="01-overview.html">Overview</a><a href="02-users.html">Members</a><a class="active" href="03-money.html">Money</a><a href="04-referrals.html">Referrals</a><a href="05-daily.html">Daily Credit</a><a href="06-engines.html">AI Workers</a><a href="07-reports.html">Reports</a><a href="08-roles.html">Roles</a><a href="09-audit.html">Audit</a><a href="10-settings.html">Settings</a></div>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 - Money | Real Wallet</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>*{box-sizing:border-box}body{margin:0;background:#0F172A;color:#E2E8F0;font-family:Inter,Arial,sans-serif}.top{background:#111827;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.top b{color:#FACC15;font-size:20px}.badge{padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px;background:#EF4444;color:#fff}.badge.on{background:#22C55E;color:#000}.nav{background:#1E293B;padding:10px 18px;overflow-x:auto;white-space:nowrap}.nav a{color:#fff;text-decoration:none;margin-right:14px;font-size:13px}.nav a.active{color:#FACC15;font-weight:800}.main{padding:18px;max-width:1100px;margin:auto}.panel{background:#1E293B;border:1px solid #334155;border-radius:16px;padding:16px;margin-top:14px}.okBox{background:#14532D;border:1px solid #22C55E;padding:12px;border-radius:12px;font-size:13px;line-height:1.6}.warn{background:#422006;border:1px solid #F59E0B;padding:12px;border-radius:12px;font-size:13px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}.kpi{background:#0F172A;border:1px solid #334155;border-radius:12px;padding:12px;text-align:center}.kpi b{font-size:22px}table{width:100%;border-collapse:collapse;font-size:13px}th{background:#0F172A;text-align:left;padding:10px;color:#94A3B8}td{padding:10px;border-bottom:1px solid #334155;vertical-align:top}input,select{width:100%;background:#0F172A;border:1px solid #334155;color:#fff;padding:10px;border-radius:10px;margin:6px 0 10px}label{font-size:12px;color:#94A3B8}.btn{background:#FACC15;border:0;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer;margin-right:6px;margin-bottom:6px}.btn.g{background:#22C55E}.btn.d{background:#334155;color:#fff}.btn.r{background:#EF4444;color:#fff}.btn.b{background:#3B82F6;color:#fff}.pill{padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#334155}.pill.ok{background:#14532D;color:#4ADE80}.pill.pend{background:#713F12;color:#FACC15}.pill.no{background:#7F1D1D;color:#FECACA}.log{font-size:12px;line-height:1.7;background:#0F172A;border:1px solid #334155;border-radius:12px;padding:12px;max-height:280px;overflow:auto}@media(max-width:800px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}</style></head><body>
+<div class="top"><div><b>💎 CEDARS — MONEY</b><br><small style="color:#CBD5E1">Page 03 — Real Wallet • Supabase = Truth</small></div><div><span id="conn" class="badge">CONNECTING...</span> <button class="btn d" onclick="loadAll()">↻ Refresh</button></div></div>
+<div class="nav"><a href="01-overview.html">Overview</a><a href="02-users.html">Members</a><a class="active" href="03-money.html">Money</a><a href="04-referrals.html">Referrals</a><a href="05-daily.html">Daily Credit</a><a href="06-engines.html">Engine</a><a href="07-reports.html">Reports</a><a href="08-roles.html">Roles</a><a href="09-audit.html">Audit</a><a href="10-settings.html">Settings</a></div>
 <div class="main">
-<div class="panel"><h3>🔗 Verify Deposit by Hash ID</h3><div class="grid2"><div><label>Hash ID *</label><input id="hHash" placeholder="0x..."><label>Amount £</label><input id="hAmt" type="number"></div><div><label>Method</label><select id="hMethod"><option>USDT TRC20</option><option>USDT ERC20</option><option>BTC</option><option>M-Pesa</option><option>Bank Transfer</option></select><label>Member Name</label><input id="hUser" placeholder="John Kamau"></div></div><button class="btn g" onclick="verifyHash()">✅ Verify & Save</button><button class="btn r" onclick="rejectHash()">❌ Reject</button><p id="hRes"></p><p style="font-size:12px;color:#94A3B8">Hash 10+ chars, never reused. Credit to Ledger happens on Approve below.</p></div>
-<div class="panel"><h3>💰 Deposits & Withdrawals</h3><table><tr><th>Type</th><th>Member</th><th>Amount</th><th>Fee</th><th>Receive</th><th>Hash / Method</th><th>Status</th><th>Action</th></tr><tbody id="moneyBody"></tbody></table></div>
-<div class="panel"><h3>💎 Memberships</h3><table><tr><th>Member</th><th>Plan</th><th>Amount</th><th>Hash</th><th>Status</th><th>Action</th></tr><tbody id="memBody"></tbody></table></div>
-<div class="panel"><h3>⚖️ Manual Adjustment — Requires Reason</h3><div class="grid2"><div><label>Member UUID</label><input id="aUser"><label>Amount £</label><input id="aAmt" type="number"></div><div><label>Type</label><select id="aType"><option>Credit (+)</option><option>Debit (-)</option></select><label>Reason *</label><input id="aReason" placeholder="e.g. Correction for TX123"></div></div><button class="btn" onclick="adjust()">Apply via Ledger</button><p id="aRes"></p></div>
+<div class="panel"><h3>💰 Real Wallet — Admin</h3><div class="okBox"><b>How Balance Accumulates:</b> 1) Task DONE in 06 → 2) Client Really Pays → 3) Enter Real Paid Amount + Confirm Paid → 4) Balance += Amount. DONE alone = £0. Double-click = 1 credit only.</div>
+<div class="grid4" style="margin-top:12px"><div class="kpi"><small>Real Balance</small><br><b id="realBalance" style="color:#4ADE80">Loading...</b></div><div class="kpi"><small>Total Earned</small><br><b id="realEarned">Loading...</b></div><div class="kpi"><small>Total Withdrawn</small><br><b id="realWithdrawn">Loading...</b></div><div class="kpi"><small>Pending Withdrawals</small><br><b id="pendingW">0</b></div></div>
+<p style="font-size:12px;color:#94A3B8">Wallet: <b>admin-001</b> • Supabase: <b id="supaShow">...</b></p><p style="font-size:12px;color:#FACC15" id="cfgDebug">Checking Supabase...</p></div>
+<div class="panel"><h3>➕ Add Invoice / Credit Balance</h3><div class="grid3"><div><label>Amount £ * — Real Amount Client Paid</label><input id="creditAmount" type="number" placeholder="e.g. 100"></div><div><label>Reason / Task *</label><input id="creditReason" placeholder="e.g. Proposal job DONE - Client paid via MoMo"></div><div><label>Task Link / Proof</label><input id="creditLink" placeholder="https://..."></div></div>
+<button class="btn g" onclick="creditRealBalance()">✅ Confirm Paid + Credit Balance</button><button class="btn d" onclick="loadAll()">↻ Reload Balance</button><p id="creditRes"></p></div>
+<div class="panel"><h3>⏳ Tasks DONE — Waiting For Payment Confirmation</h3><table><tr><th>Task</th><th>Estimated</th><th>Paid Amount To Confirm</th><th>Action</th></tr><tbody id="pendingBody"></tbody></table></div>
+<div class="panel"><h3>➖ Withdraw Request</h3><div class="grid3"><div><label>Amount £ *</label><input id="wdAmount" type="number" placeholder="e.g. 50"></div><div><label>Method</label><select id="wdMethod"><option>MTN MoMo</option><option>Airtel Money</option><option>Bank</option></select></div><div><label>Account / Phone</label><input id="wdAccount" placeholder="e.g. 077..."></div></div>
+<button class="btn r" onclick="requestWithdraw()">Request Withdrawal</button><p id="wdRes"></p></div>
+<div class="panel"><h3>📜 Money History</h3><table><tr><th>Type</th><th>Amount</th><th>Reason</th><th>Status</th><th>Date</th><th>Action</th></tr><tbody id="moneyBody"></tbody></table></div>
+<div class="panel"><h3>📋 Log</h3><div class="log" id="logBox">Loading...</div></div>
 </div>
 <script>
-const sb=window.supabase.createClient("https://YOUR-PROJECT.supabase.co","YOUR-ANON-KEY");
-const fmt=n=>"£"+(Number(n||0)).toLocaleString('en-GB',{minimumFractionDigits:2}), pill=s=>`<span class="pill ${s==='Approved'?'ok':s==='Pending'?'pend':''}">${s}</span>`;
-let txs=[],mems=[],ledger=[],users=[],settings={exchange_fee:1.5};
-const bal=id=>ledger.filter(l=>l.user_id===id).reduce((s,l)=>s+Number(l.amount||0),0);
-async function loadAll(){txs=(await sb.from('transactions').select('*').order('created_at',{ascending:false})).data||[];mems=(await sb.from('memberships').select('*').order('created_at',{ascending:false})).data||[];ledger=(await sb.from('ledger').select('*')).data||[];users=(await sb.from('users').select('*')).data||[];const s=(await sb.from('settings').select('*').eq('id',1).single()).data;if(s)settings=s;
-document.getElementById('moneyBody').innerHTML=txs.map(m=>`<tr><td>${m.type}</td><td>${m.user_name}</td><td>${fmt(m.amount)}</td><td>${fmt(m.fee)}</td><td>${fmt(m.receive)}</td><td><small>${m.hash_id||'—'}<br>${m.method||''}</small></td><td>${pill(m.status)}</td><td>${m.status==='Pending'?`<button class="btn g" onclick="txAct('${m.id}','Approved')">Approve</button><button class="btn r" onclick="txAct('${m.id}','Rejected')">Reject</button>`:'—'}</td></tr>`).join('')||'<tr><td colspan="8">No transactions</td></tr>';
-document.getElementById('memBody').innerHTML=mems.map(m=>`<tr><td>${m.user_name}</td><td>${m.plan}</td><td>${fmt(m.amount)}</td><td><small>${m.hash_id||'—'}</small></td><td>${pill(m.status)}</td><td>${m.status==='Pending'?`<button class="btn g" onclick="memAct('${m.id}','Approved')">Approve</button><button class="btn r" onclick="memAct('${m.id}','Rejected')">Reject</button>`:'—'}</td></tr>`).join('')||'<tr><td colspan="6">No memberships</td></tr>';}
-async function txAct(id,st){const t=txs.find(x=>x.id===id);const {error}=await sb.from('transactions').update({status:st}).eq('id',id);if(error)return alert(error.message);if(st==='Approved'&&t){const amt=t.type==='Withdraw'?-Number(t.receive||t.amount):Number(t.receive||t.amount);await sb.from('ledger').insert([{user_id:t.user_id,user_name:t.user_name,kind:t.type,amount:amt,ref_key:'TX-'+id,note:t.hash_id||t.method}]);}await sb.from('audit_logs').insert([{admin_name:'Admin',action:'Transaction '+st,detail:`${t?.user_name} ${t?.type} ${fmt(t?.amount)}`}]);loadAll();}
-async function memAct(id,st){await sb.from('memberships').update({status:st}).eq('id',id);await sb.from('audit_logs').insert([{admin_name:'Admin',action:'Membership '+st,detail:id}]);loadAll();}
-async function verifyHash(){const hash=document.getElementById('hHash').value.trim(),amt=Number(document.getElementById('hAmt').value),name=document.getElementById('hUser').value.trim();if(hash.length<10)return document.getElementById('hRes').innerText='❌ Hash 10+ chars';if(!amt||!name)return document.getElementById('hRes').innerText='❌ Amount + Name required';const {data:ex}=await sb.from('transactions').select('id').eq('hash_id',hash).maybeSingle();if(ex)return document.getElementById('hRes').innerText='❌ Hash already used';const fee=amt*settings.exchange_fee/100;const {error}=await sb.from('transactions').insert([{user_name:name,type:'Deposit',amount:amt,fee,receive:amt-fee,method:document.getElementById('hMethod').value,hash_id:hash,status:'Approved'}]);document.getElementById('hRes').innerText=error?'❌ '+error.message:'✅ Verified & Saved';if(!error)loadAll();}
-async function rejectHash(){const {error}=await sb.from('transactions').insert([{user_name:document.getElementById('hUser').value||'Unknown',type:'Deposit',amount:Number(document.getElementById('hAmt').value||0),method:document.getElementById('hMethod').value,hash_id:document.getElementById('hHash').value,status:'Rejected'}]);document.getElementById('hRes').innerText=error?'❌ '+error.message:'❌ Rejected & logged';if(!error)loadAll();}
-async function adjust(){const id=document.getElementById('aUser').value.trim(),amt=Number(document.getElementById('aAmt').value),reason=document.getElementById('aReason').value.trim();if(!id||!amt||!reason)return document.getElementById('aRes').innerText='❌ ID, Amount & Reason required';const u=users.find(x=>x.id===id);if(!u)return document.getElementById('aRes').innerText='❌ Member not found';const delta=document.getElementById('aType').value.includes('Credit')?amt:-amt;if(delta<0&&bal(id)+delta<0)return document.getElementById('aRes').innerText='❌ Would make balance negative — blocked';const {error}=await sb.from('ledger').insert([{user_id:id,user_name:u.name,kind:'Adjustment',amount:delta,ref_key:'ADJ-'+Date.now()+'-'+id,note:reason}]);document.getElementById('aRes').innerText=error?'❌ '+error.message:'✅ Applied via Ledger';if(!error){await sb.from('audit_logs').insert([{admin_name:'Admin',action:'Adjustment',detail:`${u.name} ${fmt(delta)} — ${reason}`}]);loadAll();}}
-loadAll(); setInterval(loadAll,3500);
+// ===== SUPABASE - HARDCODED + OVERRIDE FROM 06 IF SAVED =====
+const DEFAULT_SUPA_URL = "https://ipyvewpjtpgfuqfwizlr.supabase.co";
+const DEFAULT_SUPA_KEY = "sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj";
+function getCfg(){ try{ return JSON.parse(localStorage.getItem('cedars_api_cfg')||'{}'); }catch(e){ return {}; } }
+const CFG = getCfg();
+const SUPA_URL = (CFG.supaUrl || DEFAULT_SUPA_URL).replace(/\/rest\/v1\/?$/,'').replace(/\/$/,'');
+const SUPA_KEY = CFG.supaKey || DEFAULT_SUPA_KEY;
+const sb = window.supabase.createClient(SUPA_URL, SUPA_KEY);
+const el=id=>document.getElementById(id);
+const fmt=n=>'£'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2});
+let wallet=null, txns=[], pendingOpps=[];
+function log(m){ el('logBox').innerHTML=`[${new Date().toLocaleTimeString()}] ${m}<br>`+el('logBox').innerHTML; }
+async function loadAll(){
+  el('supaShow').innerText = SUPA_URL;
+  el('cfgDebug').innerText = '✅ Supabase hardcoded: '+SUPA_URL+' — Key: '+SUPA_KEY.slice(0,12)+'...';
+  el('cfgDebug').style.color = '#4ADE80';
+  try{
+    const w=await sb.from('wallets').select('*').eq('user_id','admin-001').single();
+    if(w.error) throw w.error;
+    wallet=w.data;
+    el('conn').innerText='🟢 LIVE'; el('conn').className='badge on';
+    el('realBalance').innerText=fmt(wallet.balance);
+    el('realEarned').innerText=fmt(wallet.total_earned);
+    el('realWithdrawn').innerText=fmt(wallet.total_withdrawn);
+    const t=await sb.from('money_transactions').select('*').order('created_at',{ascending:false}).limit(100);
+    txns=t.data||[];
+    el('pendingW').innerText=txns.filter(x=>x.type==='WITHDRAW'&&x.status==='PENDING').length;
+    el('moneyBody').innerHTML=txns.map(x=>`<tr><td><b>${x.type}</b></td><td>${fmt(x.amount)}</td><td><small>${x.reason||''}<br>${x.link||''}</small></td><td><span class="pill ${x.status==='APPROVED'||x.status==='PAID'?'ok':x.status==='PENDING'?'pend':'no'}">${x.status}</span></td><td><small>${x.created_at?new Date(x.created_at).toLocaleString():''}</small></td><td>${x.status==='PENDING'&&x.type==='WITHDRAW'?`<button class="btn g" onclick="approveWithdraw('${x.id}')">Approve</button> <button class="btn r" onclick="rejectTxn('${x.id}')">Reject</button>`:'—'}</td></tr>`).join('')||'<tr><td colspan="6">No transactions yet</td></tr>';
+    const p=await sb.from('engine_opportunities').select('*').eq('status','DONE').eq('is_paid',false).order('updated_at',{ascending:false}).limit(20);
+    pendingOpps=p.data||[];
+    el('pendingBody').innerHTML=pendingOpps.map(o=>`<tr><td><b>${o.title||''}</b><br><small>${o.source_url||''}</small></td><td>${fmt(o.value_estimate)}</td><td><input id="pay-${o.id}" type="number" placeholder="Real amount paid e.g. 100"></td><td><button class="btn g" onclick="confirmPaidFromOpp('${o.id}')">✅ Confirm Paid</button></td></tr>`).join('')||'<tr><td colspan="4">No DONE tasks waiting — Mark a task DONE in 06 first</td></tr>';
+  }catch(e){ el('conn').innerText='🔴 ERROR: '+e.message; el('realBalance').innerText='Error: '+e.message; log('❌ Load failed: '+e.message+' — Run SQL file below'); }
+}
+async function doCredit(amount, reason, link, opportunityId){
+  amount=Number(amount);
+  if(!amount||amount<=0) throw new Error('Amount must be > 0');
+  if(opportunityId){
+    const chk=await sb.from('money_transactions').select('id').eq('opportunity_id', opportunityId).eq('type','CREDIT').limit(1);
+    if(chk.data && chk.data.length) throw new Error('ALREADY CREDITED for this task — blocked double credit');
+  }
+  const newBal=Number(wallet.balance||0)+amount, newEarned=Number(wallet.total_earned||0)+amount;
+  const {error}=await sb.from('wallets').update({balance:newBal,total_earned:newEarned,updated_at:new Date().toISOString()}).eq('user_id','admin-001');
+  if(error) throw error;
+  await sb.from('money_transactions').insert([{user_id:'admin-001',type:'CREDIT',amount,reason,link: link||'',status:'PAID',opportunity_id: opportunityId||null}]);
+  if(opportunityId) await sb.from('engine_opportunities').update({is_paid:true,paid_amount:amount,paid_at:new Date().toISOString()}).eq('id',opportunityId);
+  await sb.from('engine_logs').insert([{worker_name:'Money',action:'CREDIT '+fmt(amount),detail:reason+' | New Bal: '+fmt(newBal)}]);
+  return newBal;
+}
+async function creditRealBalance(){
+  const amt=el('creditAmount').value, reason=el('creditReason').value.trim(), link=el('creditLink').value.trim();
+  if(!amt||Number(amt)<=0) return el('creditRes').innerText='❌ Enter amount > 0';
+  if(!reason) return el('creditRes').innerText='❌ Enter reason';
+  if(!confirm(`Confirm client REALLY paid ${fmt(amt)} for: ${reason}?`)) return;
+  try{ const nb=await doCredit(amt, reason, link, null); el('creditRes').innerText=`✅ Credited ${fmt(amt)} — New Balance ${fmt(nb)}`; el('creditAmount').value=''; el('creditReason').value=''; log(`✅ Credited ${fmt(amt)} — ${reason}`); loadAll(); }catch(e){ el('creditRes').innerText='❌ '+e.message; }
+}
+async function confirmPaidFromOpp(id){
+  const o=pendingOpps.find(x=>String(x.id)===String(id)); if(!o) return;
+  const amt=document.getElementById('pay-'+id).value;
+  if(!amt||Number(amt)<=0) return alert('Enter real amount client paid — NOT the estimate');
+  if(!confirm(`Confirm ${fmt(amt)} received for: ${o.title}? This can only be done ONCE.`)) return;
+  try{ const nb=await doCredit(amt, `Task DONE PAID: ${o.title}`, o.source_url, id); alert(`✅ Balance accumulated: +${fmt(amt)} → New Balance ${fmt(nb)}`); loadAll(); }catch(e){ alert('❌ '+e.message); }
+}
+async function requestWithdraw(){
+  const amt=Number(el('wdAmount').value), method=el('wdMethod').value, acct=el('wdAccount').value.trim();
+  if(!amt||amt<=0) return el('wdRes').innerText='❌ Enter amount';
+  if(amt>Number(wallet.balance||0)) return el('wdRes').innerText=`❌ Insufficient — Balance is ${fmt(wallet.balance)}`;
+  await sb.from('money_transactions').insert([{user_id:'admin-001',type:'WITHDRAW',amount:amt,reason:`Withdraw via ${method} to ${acct}`,status:'PENDING'}]);
+  el('wdRes').innerText=`✅ Withdraw request ${fmt(amt)} sent`; loadAll();
+}
+async function approveWithdraw(id){
+  const t=txns.find(x=>String(x.id)===String(id)); if(!t) return;
+  if(!confirm(`Approve withdraw ${fmt(t.amount)}? Balance will drop.`)) return;
+  const newBal=Number(wallet.balance||0)-Number(t.amount), newWd=Number(wallet.total_withdrawn||0)+Number(t.amount);
+  await sb.from('wallets').update({balance:newBal,total_withdrawn:newWd,updated_at:new Date().toISOString()}).eq('user_id','admin-001');
+  await sb.from('money_transactions').update({status:'APPROVED'}).eq('id',id);
+  await sb.from('engine_logs').insert([{worker_name:'Money',action:'WITHDRAW APPROVED '+fmt(t.amount),detail:t.reason}]);
+  loadAll();
+}
+async function rejectTxn(id){ await sb.from('money_transactions').update({status:'REJECTED'}).eq('id',id); loadAll(); }
+loadAll(); setInterval(loadAll,15000);
 </script></body></html>
