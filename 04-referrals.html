@@ -1,247 +1,27 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>04 - Referrals | 15% Gen 1 / 2 / 3</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-  *{box-sizing:border-box}
-  body{margin:0;background:#0F172A;color:#E2E8F0;font-family:Inter,Arial,sans-serif}
-  .top{background:#111827;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
-  .top b{color:#FACC15;font-size:20px}
-  .badge{background:#22C55E;color:#000;padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px}
-  .nav{background:#1E293B;padding:10px 18px}
-  .nav a{color:#fff;text-decoration:none;margin-right:14px;font-size:13px}
-  .nav a.active{color:#FACC15;font-weight:800}
-  .main{padding:18px;max-width:1150px}
-  .panel{background:#1E293B;border:1px solid #334155;border-radius:16px;padding:16px;margin-top:14px}
-  .warn{background:#422006;border:1px solid #F59E0B;padding:12px;border-radius:12px;font-size:13px;line-height:1.6}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-  table{width:100%;border-collapse:collapse;font-size:13px}
-  th{background:#0F172A;text-align:left;padding:10px;color:#94A3B8}
-  td{padding:10px;border-bottom:1px solid #334155;vertical-align:top}
-  input,select{width:100%;background:#0F172A;border:1px solid #334155;color:#fff;padding:10px;border-radius:10px;margin:6px 0 10px}
-  label{font-size:12px;color:#94A3B8}
-  .btn{background:#FACC15;border:0;padding:9px 13px;border-radius:10px;font-weight:800;cursor:pointer;margin-right:5px}
-  .btn.g{background:#22C55E}.btn.r{background:#EF4444;color:#fff}.btn.d{background:#334155;color:#fff}
-  .pill{padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#334155}
-  .pill.ok{background:#14532D;color:#4ADE80}.pill.pend{background:#713F12;color:#FACC15}.pill.no{background:#7F1D1D;color:#FECACA}
-  @media(max-width:800px){.grid2,.grid3{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<div class="top"><div><b>💎 CEDARS ADMIN</b><br><small style="color:#CBD5E1">Page 4 — Referrals • 15% Gen 1 / 2 / 3 • Supabase Inside</small></div><div><span id="conn" class="badge">CONNECTING...</span> <button class="btn d" onclick="loadAll()">↻ Refresh</button></div></div>
-<div class="nav">
-  <a href="01-overview.html">Overview</a><a href="02-users.html">Members</a><a href="03-money.html">Money</a>
-  <a class="active" href="04-referrals.html">Referrals</a><a href="05-daily.html">Daily Credit</a><a href="06-engines.html">AI Workers</a>
-  <a href="07-reports.html">Reports</a><a href="08-roles.html">Roles</a><a href="09-audit.html">Audit</a><a href="10-settings.html">Settings</a>
-</div>
-
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 - Referrals | CEDARS</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>*{box-sizing:border-box}body{margin:0;background:#0F172A;color:#E2E8F0;font-family:Inter,Arial,sans-serif}.top{background:#111827;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.top b{color:#FACC15;font-size:20px}.badge{padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px;background:#EF4444;color:#fff}.badge.on{background:#22C55E;color:#000}.nav{background:#1E293B;padding:10px 18px;overflow-x:auto;white-space:nowrap}.nav a{color:#fff;text-decoration:none;margin-right:14px;font-size:13px}.nav a.active{color:#FACC15;font-weight:800}.main{padding:18px;max-width:1100px;margin:auto}.panel{background:#1E293B;border:1px solid #334155;border-radius:16px;padding:16px;margin-top:14px}.okBox{background:#14532D;border:1px solid #22C55E;padding:12px;border-radius:12px;font-size:13px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.kpi{background:#0F172A;border:1px solid #334155;border-radius:12px;padding:12px;text-align:center}.kpi b{font-size:22px}table{width:100%;border-collapse:collapse;font-size:13px}th{background:#0F172A;text-align:left;padding:10px;color:#94A3B8}td{padding:10px;border-bottom:1px solid #334155;vertical-align:top}input,select{width:100%;background:#0F172A;border:1px solid #334155;color:#fff;padding:10px;border-radius:10px;margin:6px 0 10px}label{font-size:12px;color:#94A3B8}.btn{background:#FACC15;border:0;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer;margin-right:6px}.btn.g{background:#22C55E}.btn.d{background:#334155;color:#fff}.btn.b{background:#3B82F6;color:#fff}.pill{padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#334155}.pill.ok{background:#14532D;color:#4ADE80}.pill.pend{background:#713F12;color:#FACC15}.log{font-size:12px;line-height:1.7;background:#0F172A;border:1px solid #334155;border-radius:12px;padding:12px;max-height:200px;overflow:auto}@media(max-width:800px){.grid3{grid-template-columns:1fr}}</style></head><body>
+<div class="top"><div><b>💎 CEDARS — REFERRALS</b><br><small style="color:#CBD5E1">Page 04 — Invite → New user joins → You earn bonus on their first paid task</small></div><div><span id="conn" class="badge">CONNECTING...</span> <button class="btn d" onclick="loadAll()">↻ Refresh</button></div></div>
+<div class="nav"><a href="01-overview.html">Overview</a><a href="02-users.html">Members</a><a href="03-money.html">Money</a><a class="active" href="04-referrals.html">Referrals</a><a href="05-daily.html">Daily Credit</a><a href="06-engines.html">Engine</a><a href="07-reports.html">Reports</a><a href="08-roles.html">Roles</a><a href="09-audit.html">Audit</a><a href="10-settings.html">Settings</a><a href="admin.html">Admin</a></div>
 <div class="main">
-  <div class="panel">
-    <h3>🤝 Referral Bonus Rule — 15% / 15% / 15%</h3>
-    <div class="warn">
-      <b>When a user earns base amount:</b><br>
-      Gen 1 (direct referrer) = <b>15%</b> &nbsp;|&nbsp; Gen 2 = <b>15%</b> &nbsp;|&nbsp; Gen 3 = <b>15%</b><br>
-      Example: Base £100 → Gen1 £15 + Gen2 £15 + Gen3 £15 = £45 total.<br>
-      Paid <b>ONLY from Reward Pool</b>. If pool is low, remaining generations are skipped and logged. One bonus per source per generation.
-    </div>
-    <div class="grid3" style="margin-top:12px">
-      <div><small>Reward Pool Left</small><br><b id="poolLeft" style="font-size:20px">£0.00</b></div>
-      <div><small>Total Referral Bonuses Paid</small><br><b id="totalBonus" style="font-size:20px">£0.00</b></div>
-      <div><small>Total Referral Rows</small><br><b id="totalRows" style="font-size:20px">0</b></div>
-    </div>
-  </div>
-
-  <div class="panel">
-    <h3>🔍 Search & Filter</h3>
-    <div class="grid3">
-      <div><label>Search Referrer / Referred</label><input id="qRef" placeholder="Name or code..." oninput="renderReferrals()"></div>
-      <div><label>Filter Status</label><select id="fStatus" onchange="renderReferrals()"><option value="">All Status</option><option>Pending</option><option>Approved</option><option>Rejected</option></select></div>
-      <div><label>Filter Generation</label><select id="fGen" onchange="renderReferrals()"><option value="">All Generations</option><option value="1">Gen 1</option><option value="2">Gen 2</option><option value="3">Gen 3</option></select></div>
-    </div>
-  </div>
-
-  <div class="panel">
-    <h3>🤝 Referrals — Full Table</h3>
-    <table><tr><th>Referrer</th><th>Referred Member</th><th>Generation</th><th>Reward / Bonus</th><th>Status</th><th>Date</th><th>Action</th></tr><tbody id="refBody"></tbody></table>
-  </div>
-
-  <div class="panel">
-    <h3>🏆 Top Referrers (Gen 1)</h3>
-    <div id="topRef">Loading...</div>
-  </div>
-
-  <div class="panel">
-    <h3>🧪 Test / Pay 15% Gen 1 / 2 / 3 Bonus Manually</h3>
-    <div class="grid2">
-      <div><label>Earner Member UUID *</label><input id="testEarnerId" placeholder="Paste earner UUID"><label>Earner Name</label><input id="testEarnerName" placeholder="e.g. John Kamau"></div>
-      <div><label>Base Earning Amount £ *</label><input id="testBaseAmt" type="number" placeholder="100"><label>Source Ref (unique, prevents double-pay)</label><input id="testSource" placeholder="e.g. TEST-001 or DAILY-2026-12-12-xxxx"></div>
-    </div>
-    <button class="btn g" onclick="testBonus()">▶️ Pay 15% to Gen 1, 2, 3 Now</button>
-    <p id="testRes"></p>
-  </div>
-
-  <div class="panel">
-    <h3>➕ Add Referral Manually + Link Chain</h3>
-    <div class="grid2">
-      <div><label>Referrer Referral Code * (e.g. CED12345)</label><input id="refByCode" placeholder="Referrer referral_code"><label>Referred Member UUID *</label><input id="refToId" placeholder="New member UUID"></div>
-      <div><label>Referred Member Name</label><input id="refToName" placeholder="New member name"><label>Initial Reward £ (optional)</label><input id="refReward" type="number" value="0"></div>
-    </div>
-    <button class="btn" onclick="addReferral()">Add Referral & Link Chain</button>
-    <p id="refRes"></p>
-  </div>
-
-  <div class="panel">
-    <h3>🧾 Referral Bonus Ledger (Last 30)</h3>
-    <table><tr><th>Referrer</th><th>Generation</th><th>Amount</th><th>Note</th><th>Date</th></tr><tbody id="bonusBody"></tbody></table>
-  </div>
+<div class="panel"><h3>🔗 My Referral Link</h3><div class="okBox">Share this link. When a new user logs in with your code as referrer, they are linked to you. When they get their FIRST paid task, you get £5 bonus (Admin confirms in 03).</div>
+<div class="grid3" style="margin-top:12px"><div><label>Your User ID</label><input id="myId" placeholder="e.g. user-001" value="user-001"></div><div><label>Your Referral Code</label><input id="myCode" readonly></div><div><label>&nbsp;</label><button class="btn g" onclick="genCode()">Generate / Copy Link</button></div></div><p id="linkOut" style="font-size:12px;color:#FACC15"></p>
+<div class="grid3"><div class="kpi"><small>My Referrals</small><br><b id="kRef">—</b></div><div class="kpi"><small>Referral Bonus Earned</small><br><b id="kBonus" style="color:#4ADE80">—</b></div><div class="kpi"><small>Pending</small><br><b id="kPend">—</b></div></div></div>
+<div class="panel"><h3>➕ Record Referral Manually (Admin)</h3><div class="grid3"><div><label>Referrer User ID</label><input id="refBy" placeholder="e.g. user-001"></div><div><label>New User ID</label><input id="refNew" placeholder="e.g. user-002"></div><div><label>&nbsp;</label><button class="btn b" onclick="addReferral()">+ Add Referral</button></div></div><p id="addRes"></p></div>
+<div class="panel"><h3>⚡ API Benchmark</h3><table><tr><th>API</th><th>Latency</th><th>Status</th><th>Rows</th></tr><tbody id="benchBody"></tbody></table></div>
+<div class="panel"><h3>📋 Referrals List</h3><table><tr><th>Referrer</th><th>New User</th><th>Bonus</th><th>Status</th><th>Action</th></tr><tbody id="refBody"></tbody></table></div>
+<div class="panel"><h3>📋 Log</h3><div class="log" id="logBox">Loading...</div></div>
 </div>
-
 <script>
-/* ================= SUPABASE ================= */
-const SUPA_URL = " https://ipyvewpjtpgfuqfwizlr.supabase.co";
-const SUPA_KEY = "sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj";
-const sb = window.supabase.createClient(SUPA_URL, SUPA_KEY);
-const BONUS_RATE = 0.15;
-
-const fmt = n => "£" + (Number(n || 0)).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const pill = s => `<span class="pill ${s === 'Approved' || s === 'Verified' ? 'ok' : s === 'Pending' || s === 'Queued' ? 'pend' : 'no'}">${s}</span>`;
-const el = id => document.getElementById(id);
-
-let users = [], referrals = [], ledger = [], settings = { reward_pool: 0 };
-
-function setConn(ok, msg){ el('conn').innerText = msg || (ok ? '🟢 LIVE' : '🔴 OFFLINE'); el('conn').style.background = ok ? '#22C55E' : '#EF4444'; el('conn').style.color = ok ? '#000' : '#fff'; }
-
-async function audit(action, detail){
-  try{ await sb.from('audit_logs').insert([{ admin_name: 'Admin', action, detail: String(detail||'') }]); }catch(e){}
-}
-
-async function loadAll(){
-  try{
-    users = (await sb.from('users').select('*').order('created_at', { ascending: false })).data || [];
-    referrals = (await sb.from('referrals').select('*').order('created_at', { ascending: false })).data || [];
-    ledger = (await sb.from('ledger').select('*').order('created_at', { ascending: false })).data || [];
-    const s = await sb.from('settings').select('*').eq('id', 1).single();
-    if(s.data) settings = s.data;
-    setConn(true, '🟢 LIVE • ' + users.length + ' users');
-    renderAll();
-  }catch(e){ setConn(false, '🔴 ERROR: ' + e.message); }
-}
-
-function renderAll(){
-  el('poolLeft').innerText = fmt(settings.reward_pool);
-  el('totalRows').innerText = referrals.length;
-  const totalBonus = ledger.filter(l => l.kind && l.kind.includes('Referral Bonus')).reduce((a,l)=>a+Number(l.amount||0),0);
-  el('totalBonus').innerText = fmt(totalBonus);
-  renderReferrals();
-  renderTop();
-  renderBonusLedger();
-}
-
-function renderReferrals(){
-  const q = (el('qRef').value || '').toLowerCase();
-  const fS = el('fStatus').value;
-  const fG = el('fGen').value;
-  const list = referrals.filter(r => {
-    if(fS && r.status !== fS) return false;
-    if(fG && String(r.generation || 1) !== fG) return false;
-    if(q && !( (r.referrer_name||'').toLowerCase().includes(q) || (r.referred_name||'').toLowerCase().includes(q) || (r.referrer_id||'').toLowerCase().includes(q) )) return false;
-    return true;
-  });
-  el('refBody').innerHTML = list.map(r => `
-    <tr>
-      <td><b>${r.referrer_name||'—'}</b><br><small>${r.referrer_id||''}</small></td>
-      <td><b>${r.referred_name||'—'}</b><br><small>${r.referred_id||''}</small></td>
-      <td>Gen ${r.generation || 1}</td>
-      <td>${fmt(r.reward)}</td>
-      <td>${pill(r.status)}</td>
-      <td>${new Date(r.created_at).toLocaleDateString()}</td>
-      <td>${r.status === 'Pending' ? `<button class="btn g" onclick="approveReferral('${r.id}')">Approve</button><button class="btn r" onclick="rejectReferral('${r.id}')">Reject</button>` : '—'}</td>
-    </tr>`).join('') || '<tr><td colspan="7">No referrals match filter</td></tr>';
-}
-
-function renderTop(){
-  const counts = {};
-  referrals.forEach(r => { const k = r.referrer_name || 'Unknown'; counts[k] = (counts[k]||0)+1; });
-  el('topRef').innerHTML = Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([n,c])=>`🏆 <b>${n}</b> — ${c} direct referrals<br>`).join('') || 'No referrals yet';
-}
-
-function renderBonusLedger(){
-  const list = ledger.filter(l => l.kind && l.kind.includes('Referral Bonus')).slice(0,30);
-  el('bonusBody').innerHTML = list.map(l => `<tr><td>${l.user_name}</td><td>${l.kind}</td><td>${fmt(l.amount)}</td><td><small>${l.note||''}</small></td><td>${new Date(l.created_at).toLocaleString()}</td></tr>`).join('') || '<tr><td colspan="5">No referral bonuses yet</td></tr>';
-}
-
-/* ============ CORE: PAY 15% GEN 1/2/3 ============ */
-async function payReferralBonus(earnerId, baseAmount, sourceRef){
-  if(!earnerId || !baseAmount || Number(baseAmount) <= 0) return { paid:0, details:['Invalid earner / amount'] };
-  const earner = users.find(u => u.id === earnerId);
-  if(!earner) return { paid:0, details:['Earner not found in users list — reload page'] };
-  let currentCode = earner.referred_by;
-  let paid = 0; let details = [];
-  const seen = new Set([earnerId]);
-  for(let gen=1; gen<=3; gen++){
-    if(!currentCode){ details.push(`Gen ${gen}: No referrer — stop`); break; }
-    const referrer = users.find(u => u.referral_code === currentCode);
-    if(!referrer){ details.push(`Gen ${gen}: Code ${currentCode} not found — stop`); break; }
-    if(seen.has(referrer.id)){ details.push(`Gen ${gen}: Loop detected — stop`); break; }
-    seen.add(referrer.id);
-    const bonus = Number((Number(baseAmount) * BONUS_RATE).toFixed(2));
-    const refKey = `REFBONUS-${sourceRef}-G${gen}-${referrer.id}`;
-    const { data: exists } = await sb.from('ledger').select('id').eq('ref_key', refKey).maybeSingle();
-    if(exists){ details.push(`Gen ${gen}: Already paid to ${referrer.name}`); currentCode = referrer.referred_by; continue; }
-    if(Number(settings.reward_pool) < bonus){ details.push(`Gen ${gen}: Pool ${fmt(settings.reward_pool)} < bonus ${fmt(bonus)} — skipped`); break; }
-    const { error } = await sb.from('ledger').insert([{ user_id: referrer.id, user_name: referrer.name, kind: `Referral Bonus (Gen ${gen})`, amount: bonus, ref_key: refKey, note: `15% of ${fmt(baseAmount)} earned by ${earner.name} — ${sourceRef}` }]);
-    if(error){ details.push(`Gen ${gen}: Failed — ${error.message}`); break; }
-    const newPool = Number(settings.reward_pool) - bonus;
-    await sb.from('settings').update({ reward_pool: newPool }).eq('id', 1);
-    settings.reward_pool = newPool;
-    paid++; details.push(`Gen ${gen}: Paid ${fmt(bonus)} to ${referrer.name}`);
-    currentCode = referrer.referred_by;
-  }
-  await audit('Referral Bonus 15% Gen1-3', `${earner.name} base ${fmt(baseAmount)} source ${sourceRef} — paid ${paid} gens`);
-  return { paid, details };
-}
-
-async function testBonus(){
-  const earnerId = el('testEarnerId').value.trim();
-  const baseAmt = Number(el('testBaseAmt').value);
-  const source = el('testSource').value.trim() || ('TEST-' + Date.now());
-  if(!earnerId || !baseAmt) return el('testRes').innerText = '❌ Earner UUID + Base Amount required';
-  const res = await payReferralBonus(earnerId, baseAmt, source);
-  el('testRes').innerHTML = '✅ Done — Paid ' + res.paid + ' generations<br>' + res.details.join('<br>');
-  loadAll();
-}
-
-async function approveReferral(id){
-  await sb.from('referrals').update({ status:'Approved' }).eq('id', id);
-  await audit('Referral Approved', id);
-  loadAll();
-}
-async function rejectReferral(id){
-  await sb.from('referrals').update({ status:'Rejected' }).eq('id', id);
-  await audit('Referral Rejected', id);
-  loadAll();
-}
-
-async function addReferral(){
-  const code = el('refByCode').value.trim();
-  const toId = el('refToId').value.trim();
-  const toName = el('refToName').value.trim();
-  const reward = Number(el('refReward').value || 0);
-  if(!code || !toId) return el('refRes').innerText = '❌ Referrer code + Referred UUID required';
-  const referrer = users.find(u => u.referral_code === code);
-  if(!referrer) return el('refRes').innerText = '❌ Referrer code not found — check referral_code in Page 2';
-  await sb.from('users').update({ referred_by: code }).eq('id', toId);
-  const { error } = await sb.from('referrals').insert([{ referrer_id: referrer.id, referrer_name: referrer.name, referred_id: toId, referred_name: toName || 'Member', reward, status:'Approved', generation:1 }]);
-  el('refRes').innerText = error ? '❌ ' + error.message : '✅ Referral linked — Gen chain updated';
-  if(!error){ await audit('Referral Added Manually', `${referrer.name} -> ${toName}`); loadAll(); }
-}
-
+const DEFAULT_SUPA_URL="https://ipyvewpjtpgfuqfwizlr.supabase.co"; const DEFAULT_SUPA_KEY="sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj";
+function getCfg(){ try{ return JSON.parse(localStorage.getItem('cedars_api_cfg')||'{}'); }catch(e){ return {}; } } const CFG=getCfg();
+const SUPA_URL=(CFG.supaUrl||DEFAULT_SUPA_URL).replace(/\/rest\/v1\/?$/,'').replace(/\/$/,''); const SUPA_KEY=CFG.supaKey||DEFAULT_SUPA_KEY;
+const sb=window.supabase.createClient(SUPA_URL,SUPA_KEY); const el=id=>document.getElementById(id); const fmt=n=>'£'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2});
+let bench=[], refs=[]; function log(m){ el('logBox').innerHTML=`[${new Date().toLocaleTimeString()}] ${m}<br>`+el('logBox').innerHTML; }
+async function timed(n,fn){ const t0=performance.now(); try{ const r=await fn(); bench.push({n,ms:Math.round(performance.now()-t0),ok:!r.error,rows:Array.isArray(r.data)?r.data.length:(r.data?1:0),err:r.error?r.error.message:''}); return r; }catch(e){ bench.push({n,ms:0,ok:false,rows:0,err:e.message}); return {data:null,[STRIPPED] } }
+function genCode(){ const id=el('myId').value.trim()||'user-001'; const code='CEDARS-'+id.toUpperCase(); el('myCode').value=code; const link=location.href.split('?')[0].replace('04-referrals.html','index.html')+'?ref='+encodeURIComponent(id); el('linkOut').innerText='Share: '+link; try{ navigator.clipboard.writeText(link); }catch(e){} log('Link generated for '+id); }
+async function loadAll(){ bench=[]; genCode(); try{ const r=await timed('referrals',()=>sb.from('referrals').select('*').order('created_at',{ascending:false}).limit(100)); await timed('wallets',()=>sb.from('wallets').select('user_id').limit(1)); if(r.error) throw r.error; refs=r.data||[]; el('conn').innerText='🟢 LIVE'; el('conn').className='badge on'; const my=el('myId').value.trim(); const mine=refs.filter(x=>x.referrer_id===my); el('kRef').innerText=mine.length; el('kBonus').innerText=fmt(mine.filter(x=>x.status==='PAID').reduce((a,b)=>a+Number(b.bonus||0),0)); el('kPend').innerText=mine.filter(x=>x.status==='PENDING').length; el('refBody').innerHTML=refs.map(x=>`<tr><td><b>${x.referrer_id}</b></td><td>${x.referred_id}</td><td>${fmt(x.bonus||5)}</td><td><span class="pill ${x.status==='PAID'?'ok':'pend'}">${x.status}</span></td><td>${x.status==='PENDING'?`<button class="btn g" onclick="payBonus('${x.id}','${x.referrer_id}',${x.bonus||5})">Pay £${x.bonus||5} Bonus</button>`: '—'}</td></tr>`).join('')||'<tr><td colspan="5">No referrals yet</td></tr>'; el('benchBody').innerHTML=bench.map(b=>`<tr><td>${b.n}</td><td>${b.ms}ms</td><td>${b.ok?'✅ OK':'❌ '+b.err}</td><td>${b.rows}</td></tr>`).join(''); }catch(e){ el('conn').innerText='🔴 ERROR: '+e.message; log('❌ '+e.message+' — Run SQL in 10'); el('benchBody').innerHTML=bench.map(b=>`<tr><td>${b.n}</td><td>${b.ms}ms</td><td>${b.ok?'OK':b.err}</td><td>${b.rows}</td></tr>`).join(''); } }
+async function addReferral(){ const by=el('refBy').value.trim(), nw=el('refNew').value.trim(); if(!by||!nw) return el('addRes').innerText='❌ Both IDs required'; const {error}=await sb.from('referrals').insert([{referrer_id:by,referred_id:nw,bonus:5,status:'PENDING'}]); if(error) return el('addRes').innerText='❌ '+error.message; el('addRes').innerText='✅ Referral added'; loadAll(); }
+async function payBonus(id, referrer, bonus){ if(!confirm(`Pay £${bonus} bonus to ${referrer}?`)) return; const w=await sb.from('wallets').select('*').eq('user_id',referrer).single(); if(w.error) return alert('Wallet not found for '+referrer); const nb=Number(w.data.balance||0)+Number(bonus), ne=Number(w.data.total_earned||0)+Number(bonus); await sb.from('wallets').update({balance:nb,total_earned:ne}).eq('user_id',referrer); await sb.from('money_transactions').insert([{user_id:referrer,type:'CREDIT',amount:bonus,reason:'Referral bonus',status:'PAID'}]); await sb.from('referrals').update({status:'PAID'}).eq('id',id); loadAll(); }
 loadAll();
-setInterval(loadAll, 3500);
-</script>
-</body>
-</html>
+</script></body></html>
