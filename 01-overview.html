@@ -1,39 +1,38 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Page 1 - Overview</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>body{margin:0;background:#0F172A;color:#E2E8F0;font-family:Inter,Arial} .top{background:linear-gradient(90deg,#111827,#1E3A8A,#7C3AED);padding:14px 18px} .top b{color:#FACC15;font-size:20px}
-.nav{background:#111827;padding:10px 18px} .nav a{color:#fff;text-decoration:none;margin-right:14px;font-size:13px} .nav a.active{color:#FACC15;font-weight:800}
-.main{padding:18px;max-width:1100px} .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px} .card{background:#1E293B;border:1px solid #334155;border-radius:16px;padding:16px} .card small{color:#94A3B8} .card b{font-size:24px;display:block}
-.panel{background:#1E293B;border:1px solid #334155;border-radius:16px;padding:16px;margin-top:14px} .btn{background:#FACC15;border:0;padding:9px 13px;border-radius:10px;font-weight:800;cursor:pointer}
-@media(max-width:800px){.cards{grid-template-columns:1fr 1fr}}</style></head><body>
-<div class="top"><b>💎 CEDARS ADMIN</b><div style="color:#CBD5E1;font-size:12px">Page 1 — Overview • Balance = Sum of Ledger</div></div>
-<div class="nav"><a class="active" href="01-overview.html">Overview</a><a href="02-users.html">Members</a><a href="03-money.html">Money</a><a href="04-referrals.html">Referrals</a><a href="05-daily.html">Daily Credit</a><a href="06-engines.html">AI Workers</a><a href="07-reports.html">Reports</a><a href="08-roles.html">Roles</a><a href="09-audit.html">Audit</a><a href="10-settings.html">Settings</a></div>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 - Overview | CEDARS</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>*{box-sizing:border-box}body{margin:0;background:#0F172A;color:#E2E8F0;font-family:Inter,Arial,sans-serif}.top{background:#111827;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.top b{color:#FACC15;font-size:20px}.badge{padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px;background:#EF4444;color:#fff}.badge.on{background:#22C55E;color:#000}.nav{background:#1E293B;padding:10px 18px;overflow-x:auto;white-space:nowrap}.nav a{color:#fff;text-decoration:none;margin-right:14px;font-size:13px}.nav a.active{color:#FACC15;font-weight:800}.main{padding:18px;max-width:1100px;margin:auto}.panel{background:#1E293B;border:1px solid #334155;border-radius:16px;padding:16px;margin-top:14px}.okBox{background:#14532D;border:1px solid #22C55E;padding:12px;border-radius:12px;font-size:13px;line-height:1.6}.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}.kpi{background:#0F172A;border:1px solid #334155;border-radius:12px;padding:12px;text-align:center}.kpi b{font-size:22px}table{width:100%;border-collapse:collapse;font-size:13px}th{background:#0F172A;text-align:left;padding:10px;color:#94A3B8}td{padding:10px;border-bottom:1px solid #334155;vertical-align:top}.btn{background:#FACC15;border:0;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer;margin-right:6px}.btn.d{background:#334155;color:#fff}.btn.b{background:#3B82F6;color:#fff}.btn.g{background:#22C55E}.pill{padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#334155}.pill.ok{background:#14532D;color:#4ADE80}.pill.pend{background:#713F12;color:#FACC15}.log{font-size:12px;line-height:1.7;background:#0F172A;border:1px solid #334155;border-radius:12px;padding:12px;max-height:250px;overflow:auto}@media(max-width:800px){.grid4{grid-template-columns:1fr 1fr}}</style></head><body>
+<div class="top"><div><b>💎 CEDARS — OVERVIEW</b><br><small style="color:#CBD5E1">Page 01 — Whole system at a glance</small></div><div><span id="conn" class="badge">CONNECTING...</span> <button class="btn d" onclick="loadAll()">↻ Refresh</button></div></div>
+<div class="nav"><a class="active" href="01-overview.html">Overview</a><a href="02-users.html">Members</a><a href="03-money.html">Money</a><a href="04-referrals.html">Referrals</a><a href="05-daily.html">Daily Credit</a><a href="06-engines.html">Engine</a><a href="07-reports.html">Reports</a><a href="08-roles.html">Roles</a><a href="09-audit.html">Audit</a><a href="10-settings.html">Settings</a><a href="admin.html">Admin</a><a href="index.html">User App</a></div>
 <div class="main">
-<div class="cards">
-<div class="card"><small>Total Members</small><b id="sUsers">0</b></div>
-<div class="card"><small>Total Balance (Ledger)</small><b id="sBal">£0.00</b></div>
-<div class="card"><small>Pending Withdrawals</small><b id="sPend">£0.00</b></div>
-<div class="card"><small>Reward Pool Left</small><b id="sPool">£0.00</b></div>
-</div>
-<div class="panel"><h3>📈 Recent Signups</h3><div id="liveUsers">Loading...</div></div>
-<div class="panel"><h3>💸 Recent Ledger</h3><div id="liveLedger">Loading...</div></div>
-<div class="panel"><button class="btn" onclick="loadAll()">↻ Refresh</button> <small>Auto-refreshes every 3.5s — refresh only, never adds money.</small></div>
+<div class="panel"><h3>📊 System Overview — Live</h3><div class="grid4"><div class="kpi"><small>Total Users</small><br><b id="kUsers">—</b></div><div class="kpi"><small>Total Balance All</small><br><b id="kBal" style="color:#4ADE80">—</b></div><div class="kpi"><small>Total Earned</small><br><b id="kEarn">—</b></div><div class="kpi"><small>Engine</small><br><b id="kEng">—</b></div></div>
+<div class="grid4" style="margin-top:12px"><div class="kpi"><small>Opportunities</small><br><b id="kOpps">—</b></div><div class="kpi"><small>Verified</small><br><b id="kVer">—</b></div><div class="kpi"><small>Queued 60+</small><br><b id="kQ">—</b></div><div class="kpi"><small>DONE Waiting Paid</small><br><b id="kDone">—</b></div></div>
+<p style="font-size:12px;color:#94A3B8">Supabase: <b id="supaShow">...</b> • If this page shows Error, run SQL in 10-settings.</p>
+<div><button class="btn b" onclick="location.href='06-engines.html'">Go To Engine →</button><button class="btn g" onclick="location.href='03-money.html'">Go To Money →</button><button class="btn d" onclick="location.href='admin.html'">Go To Admin →</button></div></div>
+<div class="panel"><h3>⚡ API Benchmark</h3><table><tr><th>API</th><th>Latency</th><th>Status</th><th>Rows</th></tr><tbody id="benchBody"><tr><td colspan="4">Loading...</td></tr></tbody></table></div>
+<div class="panel"><h3>🆕 Latest Tasks</h3><table><tr><th>Task</th><th>Score</th><th>Status</th><th>Paid?</th></tr><tbody id="oppBody"></tbody></table></div>
+<div class="panel"><h3>📋 Log</h3><div class="log" id="logBox">Loading...</div></div>
 </div>
 <script>
-const SUPA_URL="https://YOUR-PROJECT.supabase.co", SUPA_KEY="YOUR-ANON-KEY";
-const sb=window.supabase.createClient(SUPA_URL,SUPA_KEY);
-const fmt=n=>"£"+(Number(n||0)).toLocaleString('en-GB',{minimumFractionDigits:2});
-async function loadAll(){
- const u=(await sb.from('users').select('*').order('created_at',{ascending:false})).data||[];
- const l=(await sb.from('ledger').select('*').order('created_at',{ascending:false})).data||[];
- const t=(await sb.from('transactions').select('*')).data||[];
- const s=(await sb.from('settings').select('*').eq('id',1).single()).data||{};
- const bal=id=>l.filter(x=>x.user_id===id).reduce((a,x)=>a+Number(x.amount||0),0);
- document.getElementById('sUsers').innerText=u.length;
- document.getElementById('sBal').innerText=fmt(l.reduce((a,x)=>a+Number(x.amount||0),0));
- document.getElementById('sPend').innerText=fmt(t.filter(x=>x.type==='Withdraw'&&x.status==='Pending').reduce((a,x)=>a+Number(x.amount||0),0));
- document.getElementById('sPool').innerText=fmt(s.reward_pool||0);
- document.getElementById('liveUsers').innerHTML=u.slice(0,5).map(x=>`✅ ${x.name} — ${x.country||''} — Balance ${fmt(bal(x.id))}<br>`).join('')||'No signups';
- document.getElementById('liveLedger').innerHTML=l.slice(0,5).map(x=>`💸 ${x.user_name} — ${x.kind} ${fmt(x.amount)} — ${x.note||''}<br>`).join('')||'No ledger';
-}
-loadAll(); setInterval(loadAll,3500);
+const DEFAULT_SUPA_URL="https://ipyvewpjtpgfuqfwizlr.supabase.co"; const DEFAULT_SUPA_KEY="sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj";
+function getCfg(){ try{ return JSON.parse(localStorage.getItem('cedars_api_cfg')||'{}'); }catch(e){ return {}; } } const CFG=getCfg();
+const SUPA_URL=(CFG.supaUrl||DEFAULT_SUPA_URL).replace(/\/rest\/v1\/?$/,'').replace(/\/$/,''); const SUPA_KEY=CFG.supaKey||DEFAULT_SUPA_KEY;
+const sb=window.supabase.createClient(SUPA_URL,SUPA_KEY); const el=id=>document.getElementById(id); const fmt=n=>'£'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2});
+let bench=[]; function log(m){ el('logBox').innerHTML=`[${new Date().toLocaleTimeString()}] ${m}<br>`+el('logBox').innerHTML; }
+async function timed(n,fn){ const t0=performance.now(); try{ const r=await fn(); const ms=Math.round(performance.now()-t0); bench.push({n,ms,ok:!r.error,rows:Array.isArray(r.data)?r.data.length:(r.data?1:0),err:r.error?r.error.message:''}); return r; }catch(e){ bench.push({n,ms:Math.round(performance.now()-t0),ok:false,rows:0,err:e.message}); return {data:null,[STRIPPED] } }
+async function loadAll(){ el('supaShow').innerText=SUPA_URL; bench=[]; try{
+  const w=await timed('wallets',()=>sb.from('wallets').select('*').limit(100));
+  const o=await timed('engine_opportunities',()=>sb.from('engine_opportunities').select('*').order('opportunity_score',{ascending:false}).limit(50));
+  const s=await timed('engine_settings',()=>sb.from('engine_settings').select('*').eq('id',1).single());
+  const u=await timed('app_users',()=>sb.from('app_users').select('*').limit(100));
+  if(w.error) throw w.error;
+  const wallets=w.data||[], opps=o.data||[];
+  el('conn').innerText='🟢 LIVE'; el('conn').className='badge on';
+  el('kUsers').innerText=(u.data||[]).length; el('kBal').innerText=fmt(wallets.reduce((a,b)=>a+Number(b.balance||0),0)); el('kEarn').innerText=fmt(wallets.reduce((a,b)=>a+Number(b.total_earned||0),0));
+  el('kEng').innerText=s.data?(s.data.engine_running?'RUNNING 🟢':'STOPPED'):'—';
+  el('kOpps').innerText=opps.length; el('kVer').innerText=opps.filter(x=>x.verification_status==='VERIFIED').length; el('kQ').innerText=opps.filter(x=>x.opportunity_score>=60&&x.verification_status==='VERIFIED').length; el('kDone').innerText=opps.filter(x=>x.status==='DONE'&&!x.is_paid).length;
+  el('oppBody').innerHTML=opps.slice(0,10).map(x=>`<tr><td><b>${x.title||''}</b></td><td>${x.opportunity_score}/100</td><td><span class="pill ${x.status==='QUEUED'?'ok':'pend'}">${x.status}</span></td><td>${x.is_paid?'✅ £'+x.paid_amount:'—'}</td></tr>`).join('')||'<tr><td colspan="4">No tasks — Go to 06 and click Run Cycle</td></tr>';
+  el('benchBody').innerHTML=bench.map(b=>`<tr><td><b>${b.n}</b></td><td>${b.ms}ms</td><td><span class="pill ${b.ok?'ok':'no'}">${b.ok?'✅ OK':'❌ '+b.err}</span></td><td>${b.rows}</td></tr>`).join('');
+  log('✅ Overview loaded');
+}catch(e){ el('conn').innerText='🔴 ERROR: '+e.message; log('❌ '+e.message+' — Run SQL in 10'); el('benchBody').innerHTML=bench.map(b=>`<tr><td>${b.n}</td><td>${b.ms}ms</td><td>${b.ok?'OK':b.err}</td><td>${b.rows}</td></tr>`).join(''); } }
+loadAll(); setInterval(loadAll,30000);
 </script></body></html>
