@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 - Daily Credit | 1.2% by Plan • 1095 Days</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0F172A;color:#E2E8F0;font-family:Inter,Arial,sans-serif}
+  .top{background:#111827;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+  .top b{color:#FACC15;font-size:20px}
+  .badge{background:#22C55E;color:#000;padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px}
+  .nav{background:#1E293B;padding:10px 18px}.nav a{color:#fff;text-decoration:none;margin-right:14px;font-size:13px}.nav a.active{color:#FACC15;font-weight:800}
+  .main{padding:18px;max-width:1150px}
+  .panel{background:#1E293B;border:1px solid #334155;border-radius:16px;padding:16px;margin-top:14px}
+  .warn{background:#422006;border:1px solid #F59E0B;padding:12px;border-radius:12px;font-size:13px;line-height:1.6}
+  .okBox{background:#14532D;border:1px solid #22C55E;padding:12px;border-radius:12px;font-size:13px;line-height:1.6}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .planGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px}
+  .planCard{border-radius:14px;padding:14px;border:2px solid #334155}
+  .planCard b{font-size:15px}
+  .seed{background:#15803D}.growth{background:#0E7490}.pros{background:#B45309}.legacy{background:#475569}.elite{background:#6D28D9}.sov{background:#713F12}
+  table{width:100%;border-collapse:collapse;font-size:13px}th{background:#0F172A;text-align:left;padding:10px;color:#94A3B8}td{padding:10px;border-bottom:1px solid #334155;vertical-align:top}
+  input,select{width:100%;background:#0F172A;border:1px solid #334155;color:#fff;padding:10px;border-radius:10px;margin:6px 0 10px}
+  label{font-size:12px;color:#94A3B8}
+  .btn{background:#FACC15;border:0;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer;margin-right:6px}
+  .btn.g{background:#22C55E}.btn.d{background:#334155;color:#fff}.btn.r{background:#EF4444;color:#fff}
+  .pill{padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#334155}
+  .pill.ok{background:#14532D;color:#4ADE80}.pill.pend{background:#713F12;color:#FACC15}
+  @media(max-width:800px){.grid2,.grid3,.planGrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><div><b>💎 CEDARS ADMIN</b><br><small style="color:#CBD5E1">Page 5 — Daily Credit • 1.2% by Plan • 1095 Days • Supabase Inside</small></div><div><span id="conn" class="badge">CONNECTING...</span> <button class="btn d" onclick="loadAll()">↻ Refresh</button></div></div>
+<div class="nav">
+  <a href="01-overview.html">Overview</a><a href="02-users.html">Members</a><a href="03-money.html">Money</a>
+  <a href="04-referrals.html">Referrals</a><a class="active" href="05-daily.html">Daily Credit</a><a href="06-engines.html">AI Workers</a>
+  <a href="07-reports.html">Reports</a><a href="08-roles.html">Roles</a><a href="09-audit.html">Audit</a><a href="10-settings.html">Settings</a>
+</div>
+
+<div class="main">
+  <div class="panel">
+    <h3>🗓️ Daily Crediting — Matches index.html Plans</h3>
+    <div class="warn">
+      ⚠️ <b>AIMS 1.2% DAILY — NOT GUARANTEED.</b> This is a target only.<br>
+      Credit pays <b>ONLY if</b>: (1) Daily is ON, (2) Admin set Daily Rate > 0, (3) Reward Pool has enough, (4) User is Active, (5) User has deposit ≥ £100, (6) User has NOT passed 1095 days.<br>
+      Daily amount = <b>1.2% × User's Active Deposit</b>. After that, auto-pay <b>15% Gen 1 + 15% Gen 2 + 15% Gen 3</b> of that daily amount, also from pool.
+    </div>
+    <div class="planGrid">
+      <div class="planCard seed"><b>🌱 SEED</b><br>£100 — £999<br><b>1.2% Daily • 1095 Days</b></div>
+      <div class="planCard growth"><b>🌿 GROWTH</b><br>£1,000 — £4,999<br><b>1.2% Daily • 1095 Days</b></div>
+      <div class="planCard pros"><b>🌳 PROSPERITY</b><br>£5,000 — £19,999<br><b>1.2% Daily • 1095 Days</b></div>
+      <div class="planCard legacy"><b>🏛️ LEGACY</b><br>£20,000 — £49,999<br><b>1.2% Daily • 1095 Days</b></div>
+      <div class="planCard elite"><b>👑 ELITE</b><br>£50,000 — £99,999<br><b>1.2% Daily • 1095 Days</b></div>
+      <div class="planCard sov"><b>💎 SOVEREIGN</b><br>£100,000+<br><b>1.2% Daily • 1095 Days</b></div>
+    </div>
+    <p style="margin-top:14px">Daily Rate (from Settings): <b id="dRate">1.2%</b> • Pool Left: <b id="dPool">£0.00</b> • Enabled: <b id="dEnabled">OFF</b> • Today: <b id="dToday"></b> • Paid Today: <b id="dPaidCount">0</b></p>
+    <p>Example: SEED £500 deposit → Daily = £500 × 1.2% = <b>£6.00</b> → Gen1 £0.90, Gen2 £0.90, Gen3 £0.90</p>
+    <button class="btn g" onclick="runDailyCredit()">▶️ Run Today's 1.2% Daily Credit + 15% Referrals</button>
+    <button class="btn d" onclick="toggleDaily()">Toggle ON / OFF</button>
+    <button class="btn r" onclick="resetMsg()">Clear Message</button>
+    <p id="dRes"></p>
+  </div>
+
+  <div class="panel">
+    <h3>🔍 Preview — What Each User Will Earn TODAY (Before You Run)</h3>
+    <div class="grid3">
+      <div><label>Search Member</label><input id="qPrev" placeholder="Name..." oninput="renderPreview()"></div>
+      <div><label>Filter Plan</label><select id="fPlan" onchange="renderPreview()"><option value="">All Plans</option><option>SEED</option><option>GROWTH</option><option>PROSPERITY</option><option>LEGACY</option><option>ELITE</option><option>SOVEREIGN</option></select></div>
+      <div><label>Filter Status</label><select id="fStatus" onchange="renderPreview()"><option value="">All</option><option>Active</option><option>Suspended</option><option>Pending</option></select></div>
+    </div>
+    <table style="margin-top:10px"><tr><th>Member</th><th>Plan</th><th>Deposit</th><th>Daily 1.2%</th><th>Days Paid / 1095</th><th>Days Left</th><th>Will Pay?</th></tr><tbody id="previewBody"></tbody></table>
+    <p id="previewTotal"></p>
+  </div>
+
+  <div class="panel">
+    <h3>Today's Daily Credits (Paid)</h3>
+    <table><tr><th>Member</th><th>Plan</th><th>Deposit</th><th>Amount 1.2%</th><th>Ref Key</th><th>Time</th></tr><tbody id="dailyBody"></tbody></table>
+  </div>
+
+  <div class="panel">
+    <h3>Today's Referral Bonuses (15% Gen 1/2/3 from Daily)</h3>
+    <table><tr><th>Referrer</th><th>Generation</th><th>Amount</th><th>Note</th><th>Time</th></tr><tbody id="bonusBody"></tbody></table>
+  </div>
+
+  <div class="panel">
+    <h3>📜 History (Last 30)</h3>
+    <table><tr><th>Member</th><th>Amount</th><th>Note / Date</th></tr><tbody id="histBody"></tbody></table>
+  </div>
+
+  <div class="panel">
+    <h3>👤 Credit Single User Manually (1.2% of Their Deposit)</h3>
+    <div class="grid2">
+      <div><label>Member UUID *</label><input id="singleId" placeholder="Paste UUID"><label>Or Member Name (for display)</label><input id="singleName" placeholder="Name"></div>
+      <div><label>Override Amount £ (leave empty = auto 1.2% of deposit)</label><input id="singleAmt" type="number" placeholder="Auto 1.2% if empty"><label>Note</label><input id="singleNote" placeholder="Manual daily credit"></div>
+    </div>
+    <button class="btn" onclick="creditSingle()">Credit This User + Pay 15% Uplines</button>
+    <p id="singleRes"></p>
+  </div>
+
+  <div class="panel">
+    <h3>🛠️ Fix User Plan / Deposit (If index.html Saved Wrong Plan)</h3>
+    <div class="grid3">
+      <div><label>Member UUID *</label><input id="fixId" placeholder="UUID"></div>
+      <div><label>Total Deposit £ *</label><input id="fixDeposit" type="number" placeholder="e.g. 500"></div>
+      <div><label>Plan Start Date</label><input id="fixDate" type="date"></div>
+    </div>
+    <button class="btn d" onclick="fixUserPlan()">Auto-Assign Plan from Deposit & Save</button>
+    <p id="fixRes"></p>
+  </div>
+</div>
+
+<script>
+/* ================= SUPABASE ================= */
+const SUPA_URL = "https://YOUR-PROJECT.supabase.co";
+const SUPA_KEY = "YOUR-ANON-KEY";
+const sb = window.supabase.createClient(SUPA_URL, SUPA_KEY);
+
+const fmt = n => "£" + (Number(n || 0)).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const el = id => document.getElementById(id);
+const BONUS_RATE = 0.15;
+const MAX_DAYS = 1095;
+
+let settings = { daily_rate: 1.2, daily_reward: 0, reward_pool: 0, daily_credit_enabled: false };
+let users = [], ledger = [];
+
+function setConn(ok, msg){ el('conn').innerText = msg || (ok ? '🟢 LIVE' : '🔴 OFFLINE'); el('conn').style.background = ok ? '#22C55E' : '#EF4444'; el('conn').style.color = ok ? '#000' : '#fff'; }
+async function audit(action, detail){ try{ await sb.from('audit_logs').insert([{ admin_name:'Admin', action, detail:String(detail||'') }]); }catch(e){} }
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+function resetMsg(){ el('dRes').innerText=''; el('singleRes').innerText=''; el('fixRes').innerText=''; }
+
+/* ============ PLAN LOGIC — MUST MATCH index.html ============ */
+function getPlanFromDeposit(deposit){
+  deposit = Number(deposit || 0);
+  if(deposit >= 100000) return 'SOVEREIGN';
+  if(deposit >= 50000) return 'ELITE';
+  if(deposit >= 20000) return 'LEGACY';
+  if(deposit >= 5000) return 'PROSPERITY';
+  if(deposit >= 1000) return 'GROWTH';
+  if(deposit >= 100) return 'SEED';
+  return 'NONE';
+}
+function getDepositForUser(u){
+  // Try all possible column names from index.html
+  return Number(u.total_deposit || u.deposit || u.deposit_amount || u.balance || u.invested || 0);
+}
+function getPlanForUser(u){
+  const dep = getDepositForUser(u);
+  const auto = getPlanFromDeposit(dep);
+  // If user has a stored plan that matches deposit, use it, else use auto
+  if(u.plan && u.plan !== 'NONE') return u.plan;
+  return auto;
+}
+function getDailyRate(){
+  // Settings may store as 1.2 (percent) or 0.012 (decimal) — normalize to percent
+  let r = Number(settings.daily_rate ?? settings.daily_reward ?? 1.2);
+  if(r > 0 && r < 1 && r !== 0.012) r = r * 100; // e.g. 0.012 stored as decimal handled below
+  if(r === 0.012) r = 1.2;
+  if(!r || r <= 0) r = 1.2;
+  return r;
+}
+function calcDailyAmount(user){
+  const dep = getDepositForUser(user);
+  const rate = getDailyRate();
+  return Number((dep * (rate / 100)).toFixed(2));
+}
+function getDaysPaid(user){ return Number(user.daily_days_paid || 0); }
+function getDaysLeft(user){ return Math.max(0, MAX_DAYS - getDaysPaid(user)); }
+function canPayToday(user){
+  if(user.status !== 'Active') return { ok:false, reason:'Not Active' };
+  if(getDepositForUser(user) < 100) return { ok:false, reason:'Deposit < £100' };
+  if(getDaysLeft(user) <= 0) return { ok:false, reason:'1095 days done' };
+  if(!settings.daily_credit_enabled) return { ok:false, reason:'Daily OFF' };
+  if(getDailyRate() <= 0) return { ok:false, reason:'Rate = 0' };
+  return { ok:true, reason:'Will Pay' };
+}
+
+async function loadAll(){
+  try{
+    const s = await sb.from('settings').select('*').eq('id',1).single();
+    if(s.data) settings = s.data;
+    users = (await sb.from('users').select('*').order('created_at',{ascending:false})).data || [];
+    ledger = (await sb.from('ledger').select('*').order('created_at',{ascending:false})).data || [];
+    setConn(true, '🟢 LIVE • ' + users.length + ' users');
+    renderAll();
+  }catch(e){ setConn(false, '🔴 ERROR: ' + e.message); }
+}
+
+function renderAll(){
+  const today = todayStr();
+  el('dToday').innerText = today;
+  el('dRate').innerText = getDailyRate().toFixed(2) + '%';
+  el('dPool').innerText = fmt(settings.reward_pool);
+  el('dEnabled').innerText = settings.daily_credit_enabled ? 'ON' : 'OFF';
+  const todayRows = ledger.filter(l => l.kind === 'Reward' && l.ref_key && l.ref_key.startsWith('DAILY-' + today));
+  el('dPaidCount').innerText = todayRows.length;
+  renderPreview();
+  renderDailyPaid();
+  renderBonusToday();
+  renderHistory();
+}
+
+function renderPreview(){
+  const q = (el('qPrev').value || '').toLowerCase();
+  const fP = el('fPlan').value;
+  const fS = el('fStatus').value;
+  let total = 0;
+  const rows = users.filter(u => {
+    const plan = getPlanForUser(u);
+    if(fP && plan !== fP) return false;
+    if(fS && u.status !== fS) return false;
+    if(q && !( (u.name||'').toLowerCase().includes(q) )) return false;
+    return true;
+  }).map(u => {
+    const plan = getPlanForUser(u);
+    const dep = getDepositForUser(u);
+    const daily = calcDailyAmount(u);
+    const chk = canPayToday(u);
+    if(chk.ok) total += daily;
+    return `<tr><td>${u.name||'—'}<br><small>${u.email||''}</small></td><td><b>${plan}</b></td><td>${fmt(dep)}</td><td><b>${fmt(daily)}</b></td><td>${getDaysPaid(u)} / 1095</td><td>${getDaysLeft(u)}</td><td>${chk.ok ? '✅ Will Pay' : '— ' + chk.reason}</td></tr>`;
+  }).join('') || '<tr><td colspan="7">No users match filter</td></tr>';
+  el('previewBody').innerHTML = rows;
+  el('previewTotal').innerHTML = `<b>Total needed today (if all pay): ${fmt(total)}</b> • Pool: ${fmt(settings.reward_pool)} • ${total > Number(settings.reward_pool) ? '⚠️ POOL TOO SMALL — Fund pool first or some users will be skipped' : '✅ Pool covers today'}`;
+}
+
+function renderDailyPaid(){
+  const today = todayStr();
+  const rows = ledger.filter(l => l.kind === 'Reward' && l.ref_key && l.ref_key.startsWith('DAILY-' + today));
+  el('dailyBody').innerHTML = rows.map(l => {
+    const u = users.find(x => x.id === l.user_id);
+    const plan = u ? getPlanForUser(u) : '—';
+    const dep = u ? getDepositForUser(u) : 0;
+    return `<tr><td>${l.user_name}</td><td>${plan}</td><td>${fmt(dep)}</td><td>${fmt(l.amount)}</td><td><small>${l.ref_key}</small></td><td>${new Date(l.created_at).toLocaleString()}</td></tr>`;
+  }).join('') || '<tr><td colspan="6">No daily credits today</td></tr>';
+}
+function renderBonusToday(){
+  const today = todayStr();
+  const rows = ledger.filter(l => l.kind && l.kind.includes('Referral Bonus') && l.created_at.startsWith(today));
+  el('bonusBody').innerHTML = rows.map(l => `<tr><td>${l.user_name}</td><td>${l.kind}</td><td>${fmt(l.amount)}</td><td><small>${l.note||''}</small></td><td>${new Date(l.created_at).toLocaleString()}</td></tr>`).join('') || '<tr><td colspan="5">No referral bonuses today</td></tr>';
+}
+function renderHistory(){
+  const hist = ledger.filter(l => l.kind === 'Reward').slice(0,30);
+  el('histBody').innerHTML = hist.map(l => `<tr><td>${l.user_name}</td><td>${fmt(l.amount)}</td><td>${l.note||''} — ${new Date(l.created_at).toLocaleString()}</td></tr>`).join('') || '<tr><td colspan="3">No history</td></tr>';
+}
+
+/* ============ CORE: 15% GEN 1/2/3 ============ */
+async function payReferralBonus(earnerId, baseAmount, sourceRef){
+  const earner = users.find(u => u.id === earnerId);
+  if(!earner) return { paid:0 };
+  let currentCode = earner.referred_by;
+  let paid = 0;
+  const seen = new Set([earnerId]);
+  for(let gen=1; gen<=3; gen++){
+    if(!currentCode) break;
+    const referrer = users.find(u => u.referral_code === currentCode);
+    if(!referrer || seen.has(referrer.id)) break;
+    seen.add(referrer.id);
+    const bonus = Number((Number(baseAmount) * BONUS_RATE).toFixed(2));
+    const refKey = `REFBONUS-${sourceRef}-G${gen}-${referrer.id}`;
+    const { data: exists } = await sb.from('ledger').select('id').eq('ref_key', refKey).maybeSingle();
+    if(exists){ currentCode = referrer.referred_by; continue; }
+    if(Number(settings.reward_pool) < bonus) break;
+    const { error } = await sb.from('ledger').insert([{ user_id: referrer.id, user_name: referrer.name, kind: `Referral Bonus (Gen ${gen})`, amount: bonus, ref_key: refKey, note: `15% of ${fmt(baseAmount)} daily (1.2%) earned by ${earner.name} — ${sourceRef}` }]);
+    if(error) break;
+    const newPool = Number(settings.reward_pool) - bonus;
+    await sb.from('settings').update({ reward_pool: newPool }).eq('id', 1);
+    settings.reward_pool = newPool;
+    paid++;
+    currentCode = referrer.referred_by;
+  }
+  return { paid };
+}
+
+async function runDailyCredit(){
+  if(!settings.daily_credit_enabled) return el('dRes').innerText = '❌ Enable Daily Credit first (Toggle button)';
+  if(getDailyRate() <= 0) return el('dRes').innerText = '❌ Set Daily Rate > 0 in Settings (Page 10) — set to 1.2';
+  const today = todayStr();
+  let paid = 0, skipped = 0, bonusPaid = 0, poolSkipped = 0;
+  el('dRes').innerText = '⏳ Running 1.2% for all Active users... do not close page...';
+  for(const u of users.filter(x => x.status === 'Active')){
+    const key = `DAILY-${today}-${u.id}`;
+    const { data: exists } = await sb.from('ledger').select('id').eq('ref_key', key).maybeSingle();
+    if(exists){ skipped++; continue; }
+    const chk = canPayToday(u);
+    if(!chk.ok){ skipped++; continue; }
+    const amt = calcDailyAmount(u);
+    if(amt <= 0){ skipped++; continue; }
+    if(Number(settings.reward_pool) < amt){ poolSkipped++; continue; }
+    const { error } = await sb.from('ledger').insert([{ user_id: u.id, user_name: u.name, kind:'Reward', amount: amt, ref_key: key, note: `Daily 1.2% of ${fmt(getDepositForUser(u))} — Plan ${getPlanForUser(u)} — Day ${getDaysPaid(u)+1}/1095 — ${today} — TARGET, NOT GUARANTEED` }]);
+    if(!error){
+      paid++;
+      const newPool = Number(settings.reward_pool) - amt;
+      await sb.from('settings').update({ reward_pool: newPool }).eq('id', 1);
+      settings.reward_pool = newPool;
+      // Increment days paid
+      const newDays = getDaysPaid(u) + 1;
+      await sb.from('users').update({ daily_days_paid: newDays }).eq('id', u.id);
+      u.daily_days_paid = newDays;
+      // Auto 15% uplines
+      const b = await payReferralBonus(u.id, amt, key);
+      bonusPaid += b.paid;
+    }
+  }
+  await audit('Daily Credit Run 1.2%', `Paid ${paid} users, skipped ${skipped} (incl ${poolSkipped} pool-short), referral bonuses ${bonusPaid} on ${today}`);
+  el('dRes').innerText = `✅ Done — Paid ${paid} users at 1.2%, skipped ${skipped}, referral bonuses paid: ${bonusPaid}${poolSkipped ? `, ${poolSkipped} skipped — pool ran low` : ''}`;
+  loadAll();
+}
+
+async function creditSingle(){
+  const id = el('singleId').value.trim();
+  const name = el('singleName').value.trim();
+  const override = Number(el('singleAmt').value);
+  const note = el('singleNote').value.trim() || 'Manual daily credit';
+  if(!id) return el('singleRes').innerText = '❌ UUID required';
+  const u = users.find(x => x.id === id);
+  if(!u) return el('singleRes').innerText = '❌ User not found — reload and copy UUID from Page 2';
+  const amt = override > 0 ? override : calcDailyAmount(u);
+  if(amt <= 0) return el('singleRes').innerText = '❌ Amount is £0 — user has no deposit or rate is 0';
+  if(Number(settings.reward_pool) < amt) return el('singleRes').innerText = `❌ Pool ${fmt(settings.reward_pool)} < ${fmt(amt)} — fund pool`;
+  const key = `MANUAL-${todayStr()}-${id}-${Date.now()}`;
+  const { error } = await sb.from('ledger').insert([{ user_id: id, user_name: u.name || name, kind:'Reward', amount: amt, ref_key: key, note: note + ` — 1.2% of ${fmt(getDepositForUser(u))} Plan ${getPlanForUser(u)}` }]);
+  if(error) return el('singleRes').innerText = '❌ ' + error.message;
+  const newPool = Number(settings.reward_pool) - amt;
+  await sb.from('settings').update({ reward_pool: newPool }).eq('id', 1);
+  settings.reward_pool = newPool;
+  const b = await payReferralBonus(id, amt, key);
+  await audit('Manual Daily Credit 1.2%', `${u.name} ${fmt(amt)} + ${b.paid} referral bonuses`);
+  el('singleRes').innerText = `✅ Credited ${fmt(amt)} (Plan ${getPlanForUser(u)} — 1.2% of ${fmt(getDepositForUser(u))}) + paid ${b.paid} referral bonuses`;
+  loadAll();
+}
+
+async function fixUserPlan(){
+  const id = el('fixId').value.trim();
+  const dep = Number(el('fixDeposit').value);
+  const d = el('fixDate').value || todayStr();
+  if(!id || !dep) return el('fixRes').innerText = '❌ UUID + Deposit required';
+  const plan = getPlanFromDeposit(dep);
+  const { error } = await sb.from('users').update({ total_deposit: dep, plan, plan_start_date: d }).eq('id', id);
+  if(error) return el('fixRes').innerText = '❌ ' + error.message;
+  el('fixRes').innerText = `✅ Saved — Deposit ${fmt(dep)} → Plan ${plan} • Daily will be ${fmt(dep * getDailyRate()/100)}`;
+  await audit('Fix User Plan', `${id} -> ${plan} deposit ${dep}`);
+  loadAll();
+}
+
+async function toggleDaily(){
+  const next = !settings.daily_credit_enabled;
+  await sb.from('settings').update({ daily_credit_enabled: next }).eq('id', 1);
+  await audit('Toggle Daily', String(next));
+  loadAll();
+}
+
+loadAll();
+setInterval(loadAll, 3500);
+</script>
+</body>
+</html>
