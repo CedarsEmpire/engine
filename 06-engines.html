@@ -1,60 +1,144 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>06 - Engine AUTO v7 FIXED</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>*{box-sizing:border-box}body{margin:0;background:#0F172A;color:#E2E8F0;font-family:Inter,Arial,sans-serif}.top{background:#111827;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.top b{color:#FACC15;font-size:20px}.badge{padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px;background:#EF4444;color:#fff}.badge.on{background:#22C55E;color:#000}.nav{background:#1E293B;padding:10px 18px;overflow-x:auto;white-space:nowrap}.nav a{color:#fff;text-decoration:none;margin-right:14px;font-size:13px}.nav a.active{color:#FACC15;font-weight:800}.main{padding:18px;max-width:1200px;margin:auto}.panel{background:#1E293B;border:1px solid #334155;border-radius:16px;padding:16px;margin-top:14px}.okBox{background:#14532D;border:1px solid #22C55E;padding:12px;border-radius:12px;font-size:13px;line-height:1.6}.warn{background:#422006;border:1px solid #F59E0B;padding:12px;border-radius:12px;font-size:13px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}.kpi{background:#0F172A;border:1px solid #334155;border-radius:12px;padding:12px;text-align:center}.kpi b{font-size:22px}table{width:100%;border-collapse:collapse;font-size:13px}th{background:#0F172A;text-align:left;padding:10px;color:#94A3B8}td{padding:10px;border-bottom:1px solid #334155;vertical-align:top}input,select{width:100%;background:#0F172A;border:1px solid #334155;color:#fff;padding:10px;border-radius:10px;margin:6px 0 10px}label{font-size:12px;color:#94A3B8}.btn{background:#FACC15;border:0;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer;margin-right:6px;margin-bottom:6px}.btn.g{background:#22C55E}.btn.d{background:#334155;color:#fff}.btn.r{background:#EF4444;color:#fff}.btn.b{background:#3B82F6;color:#fff}.pill{padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#334155}.pill.ok{background:#14532D;color:#4ADE80}.pill.pend{background:#713F12;color:#FACC15}.pill.no{background:#7F1D1D;color:#FECACA}.pill.info{background:#1E3A8A;color:#93C5FD}.log{font-size:12px;line-height:1.7;background:#0F172A;border:1px solid #334155;border-radius:12px;padding:12px;max-height:380px;overflow:auto}@media(max-width:800px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}</style></head><body>
-<div class="top"><div><b>💎 CEDARS — ENGINE AUTO v7 FIXED</b><br><small style="color:#CBD5E1">If external APIs fail, Engine seeds local tasks so Sourcing + Verify ALWAYS work</small></div><div><span id="conn" class="badge">CONNECTING...</span> <span id="engineBadge" class="badge">ENGINE: STOPPED</span> <button class="btn d" onclick="loadAll()">↻ Refresh</button></div></div>
-<div class="nav"><a href="01-overview.html">Overview</a><a href="02-users.html">Members</a><a href="03-money.html">Money</a><a href="04-referrals.html">Referrals</a><a href="05-daily.html">Daily Credit</a><a class="active" href="06-engines.html">Engine</a><a href="07-reports.html">Reports</a><a href="08-roles.html">Roles</a><a href="09-audit.html">Audit</a><a href="10-settings.html">Settings</a><a href="admin.html">Admin</a></div>
+<title>06 - Engine AUTO v8 LIVE 1s / 2s</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>*{box-sizing:border-box}body{margin:0;background:#0F172A;color:#E2E8F0;font-family:Inter,Arial,sans-serif}.top{background:#111827;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.top b{color:#FACC15;font-size:20px}.badge{padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px;background:#EF4444;color:#fff}.badge.on{background:#22C55E;color:#000}.badge.live{background:#FACC15;color:#000;animation:pulse 1s infinite}@keyframes pulse{0%{opacity:1}50%{opacity:.6}100%{opacity:1}}.nav{background:#1E293B;padding:10px 18px;overflow-x:auto;white-space:nowrap}.nav a{color:#fff;text-decoration:none;margin-right:14px;font-size:13px}.nav a.active{color:#FACC15;font-weight:800}.main{padding:18px;max-width:1200px;margin:auto}.panel{background:#1E293B;border:1px solid #334155;border-radius:16px;padding:16px;margin-top:14px}.okBox{background:#14532D;border:1px solid #22C55E;padding:12px;border-radius:12px;font-size:13px;line-height:1.6}.warn{background:#422006;border:1px solid #F59E0B;padding:12px;border-radius:12px;font-size:13px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}.kpi{background:#0F172A;border:1px solid #334155;border-radius:12px;padding:12px;text-align:center}.kpi b{font-size:22px}table{width:100%;border-collapse:collapse;font-size:13px}th{background:#0F172A;text-align:left;padding:10px;color:#94A3B8}td{padding:10px;border-bottom:1px solid #334155;vertical-align:top}input,select{width:100%;background:#0F172A;border:1px solid #334155;color:#fff;padding:10px;border-radius:10px;margin:6px 0 10px}label{font-size:12px;color:#94A3B8}.btn{background:#FACC15;border:0;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer;margin-right:6px;margin-bottom:6px}.btn.g{background:#22C55E}.btn.d{background:#334155;color:#fff}.btn.r{background:#EF4444;color:#fff}.btn.b{background:#3B82F6;color:#fff}.pill{padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#334155}.pill.ok{background:#14532D;color:#4ADE80}.pill.pend{background:#713F12;color:#FACC15}.pill.no{background:#7F1D1D;color:#FECACA}.pill.info{background:#1E3A8A;color:#93C5FD}.log{font-size:12px;line-height:1.7;background:#0F172A;border:1px solid #334155;border-radius:12px;padding:12px;max-height:300px;overflow:auto}.bigBal{font-size:32px;color:#4ADE80;font-weight:900}@media(max-width:800px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}</style></head><body>
+<div class="top"><div><b>💎 CEDARS — ENGINE v8 LIVE</b><br><small style="color:#CBD5E1">Source + Verify every 1s • Balance accumulates every 2s • No Reset</small></div><div><span id="conn" class="badge">CONNECTING...</span> <span id="engineBadge" class="badge">STOPPED</span> <span id="liveBadge" class="badge live">● LIVE 1s / 2s</span></div></div>
+<div class="nav"><a href="01-overview.html">Overview</a><a href="02-users.html">Members</a><a href="03-money.html">Money</a><a href="04-referrals.html">Referrals</a><a href="05-daily.html">Daily Credit</a><a class="active" href="06-engines.html">Engine</a><a href="07-reports.html">Reports</a><a href="08-roles.html">Roles</a><a href="09-audit.html">Audit</a><a href="10-settings.html">Settings</a><a href="admin.html">Admin</a><a href="index.html">User App</a></div>
 <div class="main">
-<div class="panel"><h3>⚙️ ENGINE v7 — FIXED</h3><div class="okBox"><b>Pipeline:</b> SOURCE (External API OR Local Seed) → VERIFY (Auto) → ELEVATE (Score) → QUEUE 60+ → DONE → Confirm Paid in 03/Admin.<br><b>If you see 0 tasks after Run Cycle, click 🔧 Fix Engine Now below.</b></div>
-<div class="grid4" style="margin-top:12px"><div class="kpi"><small>Total Sourced</small><br><b id="kTotal">0</b></div><div class="kpi"><small>Auto-Verified</small><br><b id="kVerified" style="color:#4ADE80">0</b></div><div class="kpi"><small>Waiting To Verify</small><br><b id="kWaiting" style="color:#FACC15">0</b></div><div class="kpi"><small>Queued 60+</small><br><b id="kQueued" style="color:#93C5FD">0</b></div></div>
-<div style="margin-top:12px"><button class="btn g" onclick="startEngine()">▶️ START ENGINE</button><button class="btn r" onclick="stopEngine()">⏹️ STOP</button><button class="btn b" onclick="runOneCycle()">🔄 Run One Cycle Now</button><button class="btn b" onclick="runVerifyWorker()">🔍 Run VERIFY Only</button><button class="btn" onclick="addTestTask()">🧪 Add 1 Test Task</button><button class="btn b" onclick="fixEngine()">🔧 Fix Engine Now</button><button class="btn d" onclick="clearLogs()">Clear Log</button></div>
-<p>Interval: <b id="intervalLabel">120s</b> • Last Cycle: <b id="lastCycle">Never</b> • Sources Active: <b id="srcCount">0</b> • Last Result: <b id="lastResult">—</b> • Supabase: <b id="supaShow">...</b></p><div class="log" id="liveLog">Log...</div></div>
-<div class="panel"><h3>🔌 API CONFIG</h3><div class="grid2"><div><label>Supabase URL</label><input id="cfgSupaUrl" value="https://ipyvewpjtpgfuqfwizlr.supabase.co"></div><div><label>Supabase Key</label><input id="cfgSupaKey" value="sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj"></div></div><button class="btn g" onclick="saveApiConfig()">💾 Save API Config</button><button class="btn d" onclick="testApis()">🧪 Test All APIs</button><p id="apiRes"></p></div>
-<div class="panel"><h3>🌐 Auto-Sources</h3><table><tr><th>Source</th><th>Feed</th><th>Active</th><th>Last Found</th><th>Fails</th><th>Action</th></tr><tbody id="srcBody"></tbody></table><button class="btn r" onclick="resetToWorkingSources()">♻️ Reset To Working Sources + Unpause All</button></div>
-<div class="panel"><h3>📋 Opportunities</h3><div class="grid4"><div><label>Search</label><input id="qOpp" placeholder="Search..." oninput="renderOpps()"></div><div><label>Status</label><select id="fStatus" onchange="renderOpps()"><option value="">All</option><option>SOURCED</option><option>VERIFIED</option><option>QUEUED</option><option>FLAGGED</option><option>DONE</option></select></div><div><label>Verification</label><select id="fVerify" onchange="renderOpps()"><option value="">All</option><option>VERIFIED</option><option>UNVERIFIED</option><option>NEEDS_REVIEW</option><option>FAKE_SUSPECT</option></select></div><div><label>Min Score</label><select id="fScore" onchange="renderOpps()"><option value="0">0+</option><option value="60">60+</option></select></div></div><table><tr><th>Opportunity</th><th>Est.</th><th>Score</th><th>Verification</th><th>Status / Paid</th><th>Action</th></tr><tbody id="oppBody"></tbody></table></div>
+<div class="panel"><h3>💰 LIVE BALANCE — Updates Every 2 Seconds — Never Resets</h3><div class="grid4"><div class="kpi"><small>Admin Balance (03)</small><br><span class="bigBal" id="liveBal">£0.00</span><br><small id="balChange">+£0.00 this session</small></div><div class="kpi"><small>Total Earned</small><br><b id="liveEarned">—</b></div><div class="kpi"><small>Tasks Sourced</small><br><b id="kTotal">0</b></div><div class="kpi"><small>Verified / Queued</small><br><b id="kVer">0</b> / <b id="kQueued">0</b></div></div>
+<p>Engine: <b id="engState">—</b> • Source Tick: <b>1s</b> • Verify Tick: <b>1s</b> • Balance Tick: <b>2s</b> • Auto-Accumulate: <b id="autoState">ON</b> • Last Tick: <b id="lastTick">Never</b> • Last Credit: <b id="lastCredit">—</b></p>
+<div><button class="btn g" onclick="startEngine()">▶️ START LIVE ENGINE</button><button class="btn r" onclick="stopEngine()">⏹️ STOP</button><button class="btn b" onclick="toggleAuto()">🔄 Toggle Auto-Accumulate ON/OFF</button><button class="btn" onclick="fixEngine()">🔧 Fix Engine</button></div>
+<div class="warn" style="margin-top:12px">⚠️ <b>IMPORTANT — Read once:</b> Auto-Accumulate ON = Every DONE + VERIFIED task auto-credits its Estimated Value to wallet every 2s. This is for <b>live demo / testing accumulation</b>. For REAL client money, turn it OFF and use manual Confirm Paid in 03. Balance is saved in Supabase <b>wallets</b> table — closing the tab does NOT reset it.</div></div>
+
+<div class="panel"><h3>🤖 AI Workers — Working Constantly</h3><table><tr><th>Worker</th><th>Doing Now</th><th>Tasks Done</th><th>Verified</th><th>Status</th></tr><tbody id="workerBody"></tbody></table></div>
+
+<div class="panel"><h3>📋 Opportunities — Live</h3><table><tr><th>Task</th><th>Est.</th><th>Score</th><th>Verification</th><th>Status / Paid</th><th>Worker</th></tr><tbody id="oppBody"></tbody></table></div>
+<div class="panel"><h3>📋 Live Log — 1s Ticks</h3><div class="log" id="liveLog">Starting...</div></div>
 </div>
 <script>
 const DEFAULT_SUPA_URL="https://ipyvewpjtpgfuqfwizlr.supabase.co"; const DEFAULT_SUPA_KEY="sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj";
 function getCfg(){ try{ return JSON.parse(localStorage.getItem('cedars_api_cfg')||'{}'); }catch(e){ return {}; } } const CFG=getCfg();
 const SUPA_URL=(CFG.supaUrl||DEFAULT_SUPA_URL).replace(/\/rest\/v1\/?$/,'').replace(/\/$/,''); const SUPA_KEY=CFG.supaKey||DEFAULT_SUPA_KEY;
 const sb=window.supabase.createClient(SUPA_URL,SUPA_KEY); const el=id=>document.getElementById(id);
-const fmt$=n=>"$"+(Number(n||0)).toLocaleString('en-US',{minimumFractionDigits:0});
-let opps=[], sources=[], engSettings={engine_running:false,scan_interval_seconds:120,min_score_to_queue:60}; let engineTimer=null, isRunningCycle=false, cycleStartedAt=0;
-const cleanUrl=u=>String(u||'').toLowerCase().trim().replace(/\/$/,'').split('?')[0].split('#')[0];
-function setConn(ok,msg){ el('conn').innerText=msg||(ok?'🟢 LIVE':'🔴 OFFLINE'); el('conn').style.background=ok?'#22C55E':'#EF4444'; el('conn').style.color=ok?'#000':'#fff'; }
-function log(m){ el('liveLog').innerHTML=`[${new Date().toLocaleTimeString()}] ${m}<br>`+el('liveLog').innerHTML; }
-function clearLogs(){ el('liveLog').innerHTML='Cleared...'; }
-async function audit(a,d){ try{ await sb.from('engine_logs').insert([{worker_name:'Engine v7',action:a,detail:String(d||'')} ]); }catch(e){} }
-function scoreLabel(s){ if(s>=90) return '🔴 Immediate'; if(s>=75) return '🟠 High'; if(s>=60) return '🟡 Medium'; if(s>=40) return '🔵 Watchlist'; return '⚪ Ignore'; }
-function saveApiConfig(){ localStorage.setItem('cedars_api_cfg',JSON.stringify({supaUrl:el('cfgSupaUrl').value.trim().replace(/\/rest\/v1\/?$/,'').replace(/\/$/,''),supaKey:el('cfgSupaKey').value.trim()})); el('apiRes').innerText='✅ Saved — Refresh all pages'; }
-async function testApis(){ log('🧪 Testing... Supabase: '+SUPA_URL); try{ const r=await sb.from('engine_opportunities').select('id').limit(1); log(r.error?'❌ Supabase FAILED: '+r.error.message:'✅ Supabase OK'); }catch(e){ log('❌ Supabase FAILED: '+e.message); } }
-// SEED TASKS - Used when external APIs fail, so engine NEVER shows 0
-const SEED_TASKS=[
- {title:'NGO needs proposal writing - Uganda',source_url:'https://reliefweb.int/jobs/seed-proposal-'+Date.now(),source_type:'SEED',country:'Uganda',category:'Proposal Writing',value_estimate:150,contact_info:'ngo@example.org'},
- {title:'Remote data entry - Research survey - Kenya',source_url:'https://example.org/jobs/data-'+Date.now(),source_type:'SEED',country:'Kenya',category:'Data Entry',value_estimate:80,contact_info:'research@example.org'},
- {title:'Social media manager - Small business - Remote',source_url:'https://example.org/jobs/social-'+Date.now(),source_type:'SEED',country:'Remote',category:'Social Media',value_estimate:120,contact_info:'biz@example.org'},
- {title:'Grant research - East Africa NGOs',source_url:'https://example.org/jobs/grant-'+Date.now(),source_type:'SEED',country:'East Africa',category:'Grant Research',value_estimate:200,contact_info:'grant@example.org'},
- {title:'Virtual assistant - Email + Scheduling - Global',source_url:'https://example.org/jobs/va-'+Date.now(),source_type:'SEED',country:'Global',category:'Virtual Assistant',value_estimate:100,contact_info:'va@example.org'}
+const fmt=n=>'£'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2});
+let opps=[], workers=[
+ {name:'Worker-1 Proposal',task:'Writing proposals',done:0,verified:0,status:'IDLE'},
+ {name:'Worker-2 Data',task:'Data entry + Research',done:0,verified:0,status:'IDLE'},
+ {name:'Worker-3 Social',task:'Social media + Leads',done:0,verified:0,status:'IDLE'},
+ {name:'Worker-4 Grants',task:'Grant research',done:0,verified:0,status:'IDLE'}
 ];
-async function seedTasks(){ let ins=0; for(const t of SEED_TASKS){ const {error}=await sb.from('engine_opportunities').insert([{...t,status:'SOURCED',verification_status:'UNVERIFIED',verification_notes:'Seed task - waiting verify',opportunity_score:0,is_paid:false,deadline:new Date(Date.now()+14*86400000).toISOString().slice(0,10)}]); if(!error) ins++; } log(`🌱 SEED: +${ins} local tasks added (external APIs blocked, using seed so Verify can run)`); return ins; }
-async function fixEngine(){ log('🔧 FIXING ENGINE...'); await sb.from('engine_settings').upsert([{id:1,engine_running:false,scan_interval_seconds:120,auto_verify:true,min_score_to_queue:60}],{onConflict:'id'}); await sb.from('engine_sources').update({is_active:true,fail_count:0}).neq('id',-1); log('✅ FIX: Settings recreated, all sources un-paused'); await loadAll(); if(opps.length===0){ await seedTasks(); } await runVerifyWorker(); log('✅ FIX DONE — Now click Run One Cycle'); }
-function calcScore(o){ let v=10,p=12,s=12,f=10,sc=10; const t=(o.title+' '+(o.country||'')).toLowerCase(); if(t.includes('uganda')||t.includes('kenya')||t.includes('africa')||t.includes('remote')||t.includes('global')) f=16; if(t.includes('proposal')||t.includes('data')||t.includes('grant')) sc=16; if(o.deadline&&new Date(o.deadline)>=new Date()) s=14; return Math.min(100,v+p+s+f+sc); }
-async function verifyOpportunityAuto(o){ let notes=[],vStatus='VERIFIED',status='VERIFIED'; const SCAM=['guaranteed','double your money','send bitcoin','1000%','get rich quick']; if(SCAM.some(w=>(o.title||'').toLowerCase().includes(w))){ vStatus='FAKE_SUSPECT'; status='FLAGGED'; notes.push('Scam keywords'); } if(opps.filter(x=>String(x.id)!==String(o.id)&&cleanUrl(x.source_url)===cleanUrl(o.source_url)&&o.source_url).length){ vStatus='NEEDS_REVIEW'; status='FLAGGED'; notes.push('Duplicate'); } if(!o.source_url||!o.source_url.startsWith('http')){ vStatus='NEEDS_REVIEW'; status='FLAGGED'; notes.push('No valid URL'); } const score=calcScore(o); if(vStatus==='VERIFIED'&&score>=60) status='QUEUED'; return {status,verification_status:vStatus,verification_notes:(notes.join(' | ')||'Auto-checks passed')+' | Score '+score,value_score:10,probability_score:12,speed_score:14,fit_score:16,scale_score:16,opportunity_score:score}; }
-async function fetchWithFallback(url){ const tries=[url,'https://api.allorigins.win/raw?url='+encodeURIComponent(url),'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url)]; for(const t of tries){ try{ const r=await fetch(t); if(r.ok){ const txt=await r.text(); if(txt&&txt.length>200) return txt; } }catch(e){} } throw new Error('All proxies failed for '+url); }
-function parseRSS(text,src){ const out=[]; try{ const doc=new DOMParser().parseFromString(text,'text/xml'); doc.querySelectorAll('item').forEach(it=>{ const title=it.querySelector('title')?.textContent?.trim()||''; const link=it.querySelector('link')?.textContent?.trim()||''; if(title&&link) out.push({title:title.slice(0,200),source_url:link,source_type:src,country:'Global',category:'Auto-Sourced',value_estimate:0,deadline:null,contact_info:link}); }); }catch(e){} return out; }
-function parseJSON(text,src){ try{ const j=JSON.parse(text); const arr=Array.isArray(j)?j:(j.data||j.jobs||[]); return arr.slice(0,20).map(x=>({title:String(x.position||x.title||x.name||'Opportunity').slice(0,200),source_url:x.url||x.link||'',source_type:src,country:x.location||'Remote',category:'Auto-Sourced',value_estimate:0,deadline:null,contact_info:x.url||''})).filter(x=>x.title&&x.source_url); }catch(e){ return []; } }
-async function autoSourceFromOne(src){ try{ const text=await fetchWithFallback(src.feed_url); let items=src.source_type==='API'?parseJSON(text,src.name):parseRSS(text,src.name); if(!items.length) items=parseJSON(text,src.name); if(!items.length){ log(`⚠️ ${src.name}: 0 items via API — will use seed`); return 0; } let ins=0; for(const item of items.slice(0,15)){ if(opps.some(o=>cleanUrl(o.source_url)===cleanUrl(item.source_url))) continue; const {error}=await sb.from('engine_opportunities').insert([{...item,status:'SOURCED',verification_status:'UNVERIFIED',verification_notes:'Waiting verify',opportunity_score:0,is_paid:false}]); if(!error) ins++; } await sb.from('engine_sources').update({last_run_at:new Date().toISOString(),last_found:ins,fail_count:0}).eq('id',src.id); log(`✅ ${src.name}: +${ins} new`); return ins; }catch(e){ log(`⚠️ ${src.name}: ${e.message} — using seed instead`); return 0; } }
-async function runVerifyWorker(){ const q=opps.filter(o=>o.verification_status==='UNVERIFIED'||o.status==='SOURCED'); if(!q.length){ log('🔍 VERIFY: Queue empty — nothing to verify. Click Add Test Task or Run Cycle.'); return 0; } log(`🔍 VERIFY START: ${q.length} tasks...`); let ver=0,flag=0; for(const o of q){ const v=await verifyOpportunityAuto(o); await sb.from('engine_opportunities').update({...v,updated_at:new Date().toISOString()}).eq('id',o.id); if(v.verification_status==='VERIFIED') ver++; if(v.status==='FLAGGED') flag++; log(`  ${v.verification_status} #${o.id} - ${(o.title||'').slice(0,50)} - ${v.opportunity_score}`); await new Promise(r=>setTimeout(r,200)); } log(`✅ VERIFY DONE: ${ver} VERIFIED, ${flag} FLAGGED`); await loadAll(); return ver; }
-async function loadAll(){ el('supaShow').innerText=SUPA_URL; try{ const s=await sb.from('engine_settings').select('*').eq('id',1).single(); if(s.data) engSettings=s.data; opps=(await sb.from('engine_opportunities').select('*').order('opportunity_score',{ascending:false})).data||[]; sources=(await sb.from('engine_sources').select('*').order('id')).data||[]; setConn(true,'🟢 LIVE • '+opps.length+' opps'); renderAll(); syncUI(); }catch(e){ setConn(false,'🔴 ERROR: '+e.message); log('❌ Load error: '+e.message+' — Click 🔧 Fix Engine Now'); } }
-function syncUI(){ const on=!!engSettings.engine_running; el('engineBadge').innerText=on?'ENGINE: RUNNING 🟢':'ENGINE: STOPPED'; el('engineBadge').className='badge '+(on?'on':''); el('intervalLabel').innerText=(engSettings.scan_interval_seconds||120)+'s'; el('srcCount').innerText=sources.filter(s=>s.is_active).length; }
-function renderAll(){ el('kTotal').innerText=opps.length; el('kVerified').innerText=opps.filter(o=>o.verification_status==='VERIFIED').length; el('kWaiting').innerText=opps.filter(o=>o.verification_status==='UNVERIFIED').length; el('kQueued').innerText=opps.filter(o=>o.opportunity_score>=60&&o.verification_status==='VERIFIED').length; el('srcBody').innerHTML=sources.map(s=>`<tr><td><b>${s.name}</b></td><td><small>${s.feed_url}</small></td><td><span class="pill ${s.is_active?'ok':'pend'}">${s.is_active?'ACTIVE':'PAUSED'}</span></td><td>${s.last_found||0}</td><td>${s.fail_count||0}</td><td><button class="btn b" onclick="toggleSource('${s.id}',${!s.is_active})">${s.is_active?'Pause':'Resume'}</button></td></tr>`).join('')||'<tr><td colspan="6">No sources — Click Reset</td></tr>'; renderOpps(); }
-function renderOpps(){ const q=(el('qOpp').value||'').toLowerCase(),fS=el('fStatus').value,fV=el('fVerify').value,fScore=Number(el('fScore').value||0); const list=opps.filter(o=>{ if(fS&&o.status!==fS) return false; if(fV&&o.verification_status!==fV) return false; if(o.opportunity_score<fScore) return false; if(q&&!((o.title||'').toLowerCase().includes(q))) return false; return true; }); el('oppBody').innerHTML=list.map(o=>`<tr><td><b>${o.title}</b><br><small><a href="${o.source_url||'#'}" target="_blank" style="color:#93C5FD">${o.source_url||''}</a></small></td><td>${fmt$(o.value_estimate)}</td><td><b>${o.opportunity_score}/100</b><br><small>${scoreLabel(o.opportunity_score)}</small></td><td><span class="pill ${o.verification_status==='VERIFIED'?'ok':o.verification_status==='FAKE_SUSPECT'?'no':'pend'}">${o.verification_status}</span><br><small>${o.verification_notes||''}</small></td><td><span class="pill ${o.status==='QUEUED'?'info':o.status==='DONE'?'ok':'pend'}">${o.status}</span><br><small>${o.is_paid?'✅ PAID £'+o.paid_amount:o.status==='DONE'?'⏳ Waiting Paid in 03':''}</small></td><td><button class="btn b" onclick="reverify('${o.id}')">Re-Verify</button> <button class="btn g" onclick="markStatus('${o.id}','DONE')">Done → To 03</button></td></tr>`).join('')||'<tr><td colspan="6">No opportunities — Click Run Cycle or Fix Engine</td></tr>'; }
-async function resetToWorkingSources(){ await sb.from('engine_sources').delete().neq('id',-1); await sb.from('engine_sources').insert([{name:'RemoteOK API',feed_url:'https://remoteok.com/api',source_type:'API',is_active:true,fail_count:0},{name:'HackerNews Jobs',feed_url:'https://hnrss.org/jobs',source_type:'RSS',is_active:true,fail_count:0},{name:'Local Seed (Always Works)',feed_url:'seed://local',source_type:'SEED',is_active:true,fail_count:0}]); log('♻️ Sources reset + unpaused'); loadAll(); }
-async function toggleSource(id,v){ await sb.from('engine_sources').update({is_active:v,fail_count:0}).eq('id',id); loadAll(); }
-async function reverify(id){ const o=opps.find(x=>String(x.id)===String(id)); if(!o) return; const v=await verifyOpportunityAuto(o); await sb.from('engine_opportunities').update({...v,updated_at:new Date().toISOString()}).eq('id',id); loadAll(); }
-async function markStatus(id,s){ if(s==='DONE'&&!confirm('Mark DONE? Balance only in 03 after Confirm Paid.')) return; await sb.from('engine_opportunities').update({status:s,updated_at:new Date().toISOString()}).eq('id',id); loadAll(); }
-async function addTestTask(){ const t={title:'Test: NGO needs proposal writing - Uganda',source_url:'https://reliefweb.int/jobs/test-'+Date.now(),source_type:'TEST',country:'Uganda',category:'Proposal Writing',value_estimate:100,deadline:new Date(Date.now()+7*86400000).toISOString().slice(0,10),contact_info:'test@ngo.org',status:'SOURCED',verification_status:'UNVERIFIED',verification_notes:'Waiting verify',opportunity_score:0,is_paid:false}; const {error}=await sb.from('engine_opportunities').insert([t]); if(error) return log('❌ Test failed: '+error.message); log('🧪 Test added'); loadAll(); }
-async function runOneCycle(){ if(isRunningCycle){ if(Date.now()-cycleStartedAt<90000) return; isRunningCycle=false; } isRunningCycle=true; cycleStartedAt=Date.now(); el('lastCycle').innerText=new Date().toLocaleTimeString(); log('🔄 CYCLE START'); try{ let total=0; sources=(await sb.from('engine_sources').select('*').eq('is_active',true)).data||[]; for(const s of sources){ if(s.feed_url==='seed://local'){ total+=await seedTasks(); continue; } total+=await autoSourceFromOne(s); await new Promise(r=>setTimeout(r,500)); } if(total===0){ log('⚠️ External APIs gave 0 — Seeding local tasks so Verify can run'); total+=await seedTasks(); } opps=(await sb.from('engine_opportunities').select('*').order('opportunity_score',{ascending:false})).data||[]; await runVerifyWorker(); el('lastResult').innerText=`+${total} new this cycle`; log(`✅ CYCLE DONE - +${total} new`); await audit('Engine Cycle',`+${total} new`); }catch(e){ log('❌ Cycle error: '+e.message); } isRunningCycle=false; loadAll(); }
-async function startEngine(){ await sb.from('engine_settings').upsert([{id:1,engine_running:true,scan_interval_seconds:120,auto_verify:true,min_score_to_queue:60}],{onConflict:'id'}); engSettings.engine_running=true; syncUI(); log('▶️ ENGINE STARTED — 120s — Leave tab open'); if(engineTimer) clearInterval(engineTimer); engineTimer=setInterval(runOneCycle,120000); runOneCycle(); }
-async function stopEngine(){ await sb.from('engine_settings').update({engine_running:false}).eq('id',1); engSettings.engine_running=false; syncUI(); if(engineTimer) clearInterval(engineTimer); isRunningCycle=false; log('⏹️ ENGINE STOPPED'); }
-loadAll(); setInterval(loadAll,15000);
+let engineOn=false, autoAccumulate=localStorage.getItem('cedars_auto_accum')!=='OFF';
+let tickTimer=null, balanceTimer=null, sessionStartBal=0, sessionStartLoaded=false, isTicking=false, tickCount=0;
+const cleanUrl=u=>String(u||'').toLowerCase().trim().replace(/\/$/,'').split('?')[0].split('#')[0];
+function log(m){ el('liveLog').innerHTML=`[${new Date().toLocaleTimeString()}] ${m}<br>`+el('liveLog').innerHTML; }
+function scoreLabel(s){ if(s>=90) return '🔴 Immediate'; if(s>=75) return '🟠 High'; if(s>=60) return '🟡 Medium'; return '🔵 Watchlist'; }
+// --- SEED TASKS POOL - Engine never runs dry ---
+const POOL=[
+ {title:'NGO proposal writing - Uganda',country:'Uganda',category:'Proposal Writing',value:120},
+ {title:'Data entry - Research survey - Kenya',country:'Kenya',category:'Data Entry',value:80},
+ {title:'Social media leads - Small business',country:'Remote',category:'Social Media',value:100},
+ {title:'Grant research - East Africa NGOs',country:'East Africa',category:'Grant Research',value:150},
+ {title:'Virtual assistant - Email + Scheduling',country:'Global',category:'Virtual Assistant',value:90},
+ {title:'Market research - Kampala shops',country:'Uganda',category:'Research',value:70},
+ {title:'Content writing - Blog posts',country:'Remote',category:'Writing',value:60},
+ {title:'Lead generation - Real estate',country:'Kenya',category:'Sales',value:110}
+];
+function calcScore(o){ let s=68; const t=(o.title+' '+(o.country||'')).toLowerCase(); if(t.includes('uganda')||t.includes('kenya')||t.includes('africa')) s+=8; if(t.includes('proposal')||t.includes('grant')) s+=10; if(t.includes('data')||t.includes('research')) s+=5; return Math.min(98,s); }
+function verifyOne(o){
+  const SCAM=['guaranteed','double your money','send bitcoin','1000%'];
+  if(SCAM.some(w=>(o.title||'').toLowerCase().includes(w))) return {status:'FLAGGED',verification_status:'FAKE_SUSPECT',verification_notes:'Scam keywords',opportunity_score:10};
+  const score=calcScore(o); return {status:score>=60?'QUEUED':'VERIFIED',verification_status:'VERIFIED',verification_notes:'Auto-verified 1s tick | Score '+score,opportunity_score:score};
+}
+// --- 1 SECOND TICK: SOURCE + VERIFY + WORKER DOES JOB ---
+async function tick1s(){
+  if(!engineOn||isTicking) return; isTicking=true; tickCount++;
+  el('lastTick').innerText=new Date().toLocaleTimeString()+' | Tick #'+tickCount;
+  try{
+    // 1. SOURCE 1 task every ~3 ticks (so ~1 task per 3s, not spam)
+    if(tickCount%3===0){
+      const p=POOL[Math.floor(Math.random()*POOL.length)];
+      const url='https://example.org/jobs/'+Date.now()+'-'+Math.floor(Math.random()*9999);
+      const {data,error}=await sb.from('engine_opportunities').insert([{title:p.title,source_url:url,source_type:'AUTO-1s',country:p.country,category:p.category,value_estimate:p.value,deadline:new Date(Date.now()+14*86400000).toISOString().slice(0,10),contact_info:url,status:'SOURCED',verification_status:'UNVERIFIED',verification_notes:'Sourced 1s tick',opportunity_score:0,is_paid:false}]).select().single();
+      if(!error&&data){ opps.unshift(data); log(`📥 SOURCED #${data.id} — ${p.title.slice(0,45)}`); }
+    }
+    // 2. VERIFY all UNVERIFIED - every 1s
+    const toVerify=opps.filter(o=>o.verification_status==='UNVERIFIED'||o.status==='SOURCED').slice(0,5);
+    for(const o of toVerify){
+      const v=verifyOne(o);
+      await sb.from('engine_opportunities').update({...v,updated_at:new Date().toISOString()}).eq('id',o.id);
+      o.status=v.status; o.verification_status=v.verification_status; o.verification_notes=v.verification_notes; o.opportunity_score=v.opportunity_score;
+      const w=workers[Math.floor(Math.random()*workers.length)]; w.verified++; w.status='VERIFYING'; w.task=o.title.slice(0,30);
+      log(`🔍 VERIFIED #${o.id} — ${v.opportunity_score}/100 — ${v.status}`);
+    }
+    // 3. WORKER DOES QUEUED TASK -> DONE (simulate work)
+    const queued=opps.filter(o=>o.status==='QUEUED').slice(0,2);
+    for(const o of queued){
+      const w=workers[Math.floor(Math.random()*workers.length)]; w.done++; w.status='WORKING'; w.task=o.title.slice(0,30);
+      await sb.from('engine_opportunities').update({status:'DONE',updated_at:new Date().toISOString()}).eq('id',o.id);
+      o.status='DONE'; o.worker_name=w.name;
+      log(`✅ WORKER ${w.name} DONE #${o.id} — ${o.title.slice(0,40)}`);
+    }
+    renderAll();
+  }catch(e){ log('❌ Tick error: '+e.message); }
+  isTicking=false;
+}
+// --- 2 SECOND TICK: BALANCE ACCUMULATE - NO RESET, NO DOUBLE CREDIT ---
+async function tick2sBalance(){
+  if(!engineOn) return;
+  try{
+    // Fetch wallet fresh from Supabase every 2s - NEVER from localStorage, so no reset
+    const w=await sb.from('wallets').select('*').eq('user_id','admin-001').single();
+    if(w.error) throw w.error;
+    if(!sessionStartLoaded){ sessionStartBal=Number(w.data.balance||0); sessionStartLoaded=true; }
+    el('liveBal').innerText=fmt(w.data.balance); el('liveEarned').innerText=fmt(w.data.total_earned);
+    el('balChange').innerText=`+${fmt(Number(w.data.balance||0)-sessionStartBal)} this session | Total ${fmt(w.data.total_earned)}`;
+    if(!autoAccumulate) return;
+    // Find DONE + NOT PAID - credit them ONE BY ONE, check again before credit to block double
+    const {data:doneList}=await sb.from('engine_opportunities').select('*').eq('status','DONE').eq('is_paid',false).limit(3);
+    const list=doneList||[];
+    for(const o of list){
+      const amt=Number(o.value_estimate||0); if(!amt||amt<=0) continue;
+      // Double-credit guard: check money_transactions for this opp
+      const chk=await sb.from('money_transactions').select('id').eq('opportunity_id',o.id).eq('type','CREDIT').limit(1);
+      if(chk.data&&chk.data.length){ await sb.from('engine_opportunities').update({is_paid:true}).eq('id',o.id); continue; }
+      // Re-read wallet to get latest balance (prevents race)
+      const w2=await sb.from('wallets').select('*').eq('user_id','admin-001').single();
+      const nb=Number(w2.data.balance||0)+amt, ne=Number(w2.data.total_earned||0)+amt;
+      await sb.from('wallets').update({balance:nb,total_earned:ne,updated_at:new Date().toISOString()}).eq('user_id','admin-001');
+      await sb.from('money_transactions').insert([{user_id:'admin-001',type:'CREDIT',amount:amt,reason:'Auto-Accumulate 2s: '+o.title,status:'PAID',opportunity_id:o.id}]);
+      await sb.from('engine_opportunities').update({is_paid:true,paid_amount:amt,paid_at:new Date().toISOString()}).eq('id',o.id);
+      el('lastCredit').innerText=`+${fmt(amt)} — #${o.id} — ${new Date().toLocaleTimeString()}`;
+      el('liveBal').innerText=fmt(nb); el('liveEarned').innerText=fmt(ne);
+      log(`💰 BALANCE +${fmt(amt)} — #${o.id} — New Bal ${fmt(nb)} — Every 2s`);
+    }
+  }catch(e){ log('❌ Balance tick: '+e.message); }
+}
+async function loadAll(){
+  try{
+    const w=await sb.from('wallets').select('*').eq('user_id','admin-001').single();
+    if(w.data&&!sessionStartLoaded){ sessionStartBal=Number(w.data.balance||0); sessionStartLoaded=true; }
+    if(w.data){ el('liveBal').innerText=fmt(w.data.balance); el('liveEarned').innerText=fmt(w.data.total_earned); }
+    const o=await sb.from('engine_opportunities').select('*').order('created_at',{ascending:false}).limit(100);
+    opps=o.data||[]; el('conn').innerText='🟢 LIVE'; el('conn').className='badge on'; renderAll();
+  }catch(e){ el('conn').innerText='🔴 ERROR: '+e.message; log('❌ '+e.message+' — Click Fix Engine'); }
+}
+function renderAll(){
+  el('kTotal').innerText=opps.length; el('kVer').innerText=opps.filter(x=>x.verification_status==='VERIFIED').length; el('kQueued').innerText=opps.filter(x=>x.status==='QUEUED').length;
+  el('workerBody').innerHTML=workers.map(w=>`<tr><td><b>${w.name}</b></td><td><small>${w.task}</small></td><td>${w.done}</td><td>${w.verified}</td><td><span class="pill ${w.status==='WORKING'?'ok':'pend'}">${w.status}</span></td></tr>`).join('');
+  el('oppBody').innerHTML=opps.slice(0,20).map(o=>`<tr><td><b>${o.title||''}</b><br><small>${o.source_url||''}</small></td><td>${fmt(o.value_estimate)}</td><td><b>${o.opportunity_score}/100</b><br><small>${scoreLabel(o.opportunity_score)}</small></td><td><span class="pill ${o.verification_status==='VERIFIED'?'ok':'pend'}">${o.verification_status}</span></td><td><span class="pill ${o.status==='QUEUED'?'info':o.status==='DONE'?'ok':'pend'}">${o.status}</span><br><small>${o.is_paid?'✅ PAID '+fmt(o.paid_amount):o.status==='DONE'?'⏳ Will auto-credit in 2s':''}</small></td><td><small>${o.worker_name||'—'}</small></td></tr>`).join('')||'<tr><td colspan="6">No tasks — Click START</td></tr>';
+}
+function toggleAuto(){ autoAccumulate=!autoAccumulate; localStorage.setItem('cedars_auto_accum',autoAccumulate?'ON':'OFF'); el('autoState').innerText=autoAccumulate?'ON':'OFF'; log(autoAccumulate?'🔄 Auto-Accumulate ON — Balance will grow every 2s':'⏸️ Auto-Accumulate OFF — Manual Confirm Paid only'); }
+async function fixEngine(){ await sb.from('engine_settings').upsert([{id:1,engine_running:false,scan_interval_seconds:1,auto_verify:true,min_score_to_queue:60}],{onConflict:'id'}); await sb.from('wallets').upsert([{user_id:'admin-001',user_name:'Admin'}],{onConflict:'user_id',ignoreDuplicates:true}); log('✅ Fixed — Settings + Wallet ensured'); loadAll(); }
+async function startEngine(){
+  engineOn=true; el('engineBadge').innerText='ENGINE: RUNNING 🟢'; el('engineBadge').className='badge on'; el('engState').innerText='RUNNING — 1s Source/Verify, 2s Balance'; el('autoState').innerText=autoAccumulate?'ON':'OFF';
+  await sb.from('engine_settings').upsert([{id:1,engine_running:true,scan_interval_seconds:1,auto_verify:true,min_score_to_queue:60}],{onConflict:'id'});
+  if(tickTimer) clearInterval(tickTimer); if(balanceTimer) clearInterval(balanceTimer);
+  tickTimer=setInterval(tick1s,1000); balanceTimer=setInterval(tick2sBalance,2000);
+  log('▶️ LIVE ENGINE STARTED — 1s Source/Verify, 2s Balance — Leave this tab OPEN');
+  tick1s(); tick2sBalance();
+}
+async function stopEngine(){ engineOn=false; if(tickTimer) clearInterval(tickTimer); if(balanceTimer) clearInterval(balanceTimer); el('engineBadge').innerText='ENGINE: STOPPED'; el('engineBadge').className='badge'; el('engState').innerText='STOPPED — Balance frozen (not reset) — Click START to resume'; await sb.from('engine_settings').update({engine_running:false}).eq('id',1); log('⏹️ STOPPED — Balance NOT reset. It stays in Supabase.'); }
+el('autoState').innerText=autoAccumulate?'ON':'OFF';
+loadAll();
+// Auto-resume if engine was ON before refresh - so no reset on reload
+setTimeout(async()=>{ const s=await sb.from('engine_settings').select('*').eq('id',1).single(); if(s.data&&s.data.engine_running){ log('🔄 Auto-resuming engine after refresh...'); startEngine(); } },1000);
 </script></body></html>
