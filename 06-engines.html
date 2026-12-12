@@ -1,362 +1,132 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>06 - Omega Engine AUTO v3 | Source + Verify</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 - Engine AUTO v4 | API + AI Elevator</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-  *{box-sizing:border-box}
-  body{margin:0;background:#0F172A;color:#E2E8F0;font-family:Inter,Arial,sans-serif}
-  .top{background:#111827;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-  .top b{color:#FACC15;font-size:20px}
-  .badge{padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px;background:#EF4444;color:#fff}
-  .badge.on{background:#22C55E;color:#000}
-  .nav{background:#1E293B;padding:10px 18px;overflow-x:auto;white-space:nowrap}.nav a{color:#fff;text-decoration:none;margin-right:14px;font-size:13px}.nav a.active{color:#FACC15;font-weight:800}
-  .main{padding:18px;max-width:1200px;margin:auto}
-  .panel{background:#1E293B;border:1px solid #334155;border-radius:16px;padding:16px;margin-top:14px}
-  .okBox{background:#14532D;border:1px solid #22C55E;padding:12px;border-radius:12px;font-size:13px;line-height:1.6}
-  .warn{background:#422006;border:1px solid #F59E0B;padding:12px;border-radius:12px;font-size:13px;line-height:1.6}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-  .grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}
-  .kpi{background:#0F172A;border:1px solid #334155;border-radius:12px;padding:12px;text-align:center}
-  .kpi b{font-size:22px}
-  table{width:100%;border-collapse:collapse;font-size:13px}th{background:#0F172A;text-align:left;padding:10px;color:#94A3B8}td{padding:10px;border-bottom:1px solid #334155;vertical-align:top}
-  input,select,textarea{width:100%;background:#0F172A;border:1px solid #334155;color:#fff;padding:10px;border-radius:10px;margin:6px 0 10px}
-  label{font-size:12px;color:#94A3B8}
-  .btn{background:#FACC15;border:0;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer;margin-right:6px;margin-bottom:6px}
-  .btn.g{background:#22C55E}.btn.d{background:#334155;color:#fff}.btn.r{background:#EF4444;color:#fff}.btn.b{background:#3B82F6;color:#fff}
-  .pill{padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#334155}
-  .pill.ok{background:#14532D;color:#4ADE80}.pill.pend{background:#713F12;color:#FACC15}.pill.no{background:#7F1D1D;color:#FECACA}.pill.info{background:#1E3A8A;color:#93C5FD}.pill.auto{background:#312E81;color:#C7D2FE}
-  .log{font-size:12px;line-height:1.7;background:#0F172A;border:1px solid #334155;border-radius:12px;padding:12px;max-height:380px;overflow:auto}
-  @media(max-width:800px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<div class="top">
-  <div><b>💎 CEDARS — OMEGA ENGINE AUTO v3</b><br><small style="color:#CBD5E1">Page 6 — SOURCE Worker + VERIFY Worker • Separate • Nonstop</small></div>
-  <div><span id="conn" class="badge">CONNECTING...</span> <span id="engineBadge" class="badge">ENGINE: STOPPED</span> <button class="btn d" onclick="loadAll()">↻ Refresh</button></div>
-</div>
-<div class="nav">
-  <a href="01-overview.html">Overview</a><a href="02-users.html">Members</a><a href="03-money.html">Money</a>
-  <a href="04-referrals.html">Referrals</a><a href="05-daily.html">Daily Credit</a><a class="active" href="06-engines.html">Engine</a>
-  <a href="07-reports.html">Reports</a><a href="08-roles.html">Roles</a><a href="09-audit.html">Audit</a><a href="10-settings.html">Settings</a>
-</div>
-
+*{box-sizing:border-box}body{margin:0;background:#0F172A;color:#E2E8F0;font-family:Inter,Arial,sans-serif}
+.top{background:#111827;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.top b{color:#FACC15;font-size:20px}.badge{padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px;background:#EF4444;color:#fff}.badge.on{background:#22C55E;color:#000}
+.nav{background:#1E293B;padding:10px 18px;overflow-x:auto;white-space:nowrap}.nav a{color:#fff;text-decoration:none;margin-right:14px;font-size:13px}.nav a.active{color:#FACC15;font-weight:800}
+.main{padding:18px;max-width:1200px;margin:auto}.panel{background:#1E293B;border:1px solid #334155;border-radius:16px;padding:16px;margin-top:14px}
+.okBox{background:#14532D;border:1px solid #22C55E;padding:12px;border-radius:12px;font-size:13px;line-height:1.6}
+.warn{background:#422006;border:1px solid #F59E0B;padding:12px;border-radius:12px;font-size:13px;line-height:1.6}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}
+.kpi{background:#0F172A;border:1px solid #334155;border-radius:12px;padding:12px;text-align:center}.kpi b{font-size:22px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{background:#0F172A;text-align:left;padding:10px;color:#94A3B8}td{padding:10px;border-bottom:1px solid #334155;vertical-align:top}
+input,select,textarea{width:100%;background:#0F172A;border:1px solid #334155;color:#fff;padding:10px;border-radius:10px;margin:6px 0 10px}
+label{font-size:12px;color:#94A3B8}.btn{background:#FACC15;border:0;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer;margin-right:6px;margin-bottom:6px}
+.btn.g{background:#22C55E}.btn.d{background:#334155;color:#fff}.btn.r{background:#EF4444;color:#fff}.btn.b{background:#3B82F6;color:#fff}
+.pill{padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#334155}.pill.ok{background:#14532D;color:#4ADE80}.pill.pend{background:#713F12;color:#FACC15}.pill.no{background:#7F1D1D;color:#FECACA}.pill.info{background:#1E3A8A;color:#93C5FD}.pill.auto{background:#312E81;color:#C7D2FE}
+.log{font-size:12px;line-height:1.7;background:#0F172A;border:1px solid #334155;border-radius:12px;padding:12px;max-height:380px;overflow:auto}
+@media(max-width:800px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+</style></head><body>
+<div class="top"><div><b>💎 CEDARS — OMEGA ENGINE AUTO v4</b><br><small style="color:#CBD5E1">Page 6 — API Layer + AI Elevator • Source → Verify → Score → Queue</small></div><div><span id="conn" class="badge">CONNECTING...</span> <span id="engineBadge" class="badge">ENGINE: STOPPED</span> <button class="btn d" onclick="loadAll()">↻ Refresh</button></div></div>
+<div class="nav"><a href="01-overview.html">Overview</a><a href="02-users.html">Members</a><a href="03-money.html">Money</a><a href="04-referrals.html">Referrals</a><a href="05-daily.html">Daily Credit</a><a class="active" href="06-engines.html">Engine</a><a href="07-reports.html">Reports</a><a href="08-roles.html">Roles</a><a href="09-audit.html">Audit</a><a href="10-settings.html">Settings</a></div>
 <div class="main">
-  <div class="panel">
-    <h3>⚙️ AUTOMATED ENGINE v3 — Source + Verify Are Separate</h3>
-    <div class="okBox">
-      <b>Every cycle the engine does 2 jobs, in order:</b><br>
-      <b>STEP 1 - SOURCE:</b> Fetch all ACTIVE sources → If 1 proxy fails, try next 3 proxies → Insert new tasks as UNVERIFIED<br>
-      <b>STEP 2 - VERIFY:</b> Take ALL UNVERIFIED tasks → Check URL + Domain + Scam words + Duplicate + Deadline → VERIFIED / NEEDS_REVIEW / FAKE_SUSPECT → Score 0-100 → 60+ = QUEUED<br>
-      <b>Income rule:</b> Verification does NOT create money. Money only exists after a human does the work + client pays + invoice is logged in Page 3 Money.
-    </div>
-    <div class="grid4" style="margin-top:12px">
-      <div class="kpi"><small>Total Sourced</small><br><b id="kTotal">0</b></div>
-      <div class="kpi"><small>Auto-Verified</small><br><b id="kVerified" style="color:#4ADE80">0</b></div>
-      <div class="kpi"><small>Waiting To Verify</small><br><b id="kWaiting" style="color:#FACC15">0</b></div>
-      <div class="kpi"><small>Auto-Queued 60+</small><br><b id="kQueued" style="color:#93C5FD">0</b></div>
-    </div>
-    <div style="margin-top:12px">
-      <button class="btn g" onclick="startEngine()">▶️ START ENGINE — AUTO</button>
-      <button class="btn r" onclick="stopEngine()">⏹️ STOP ENGINE</button>
-      <button class="btn b" onclick="runOneCycle()">🔄 Run One Auto-Cycle Now</button>
-      <button class="btn b" onclick="runVerifyWorker()">🔍 Run VERIFY Worker Only</button>
-      <button class="btn" onclick="addTestTask()">🧪 Add 1 Test Task To Verify</button>
-      <button class="btn d" onclick="clearLogs()">Clear Log View</button>
-    </div>
-    <p>Interval: <b id="intervalLabel">120s</b> • Auto-Verify: <b id="autoVerifyLabel">ON</b> • Min Score: <b id="minScoreLabel">60</b> • Last Cycle: <b id="lastCycle">Never</b> • Sources Active: <b id="srcCount">0</b></p>
-    <div class="log" id="liveLog">Engine log will appear here... Click START ENGINE or Run One Auto-Cycle Now</div>
-  </div>
+<div class="panel"><h3>⚙️ ENGINE v4 — API + AI Elevator</h3>
+<div class="okBox"><b>Pipeline:</b> API SOURCE → VERIFY → AI ELEVATOR (Score + Clean Title + Match Skills) → QUEUE if 60+<br><b>AI Elevator is a helper.</b> It does NOT create money. It only makes tasks clearer and better matched. Money only after human does work + client pays + invoice in Page 3.</div>
+<div class="grid4" style="margin-top:12px"><div class="kpi"><small>Total Sourced</small><br><b id="kTotal">0</b></div><div class="kpi"><small>Auto-Verified</small><br><b id="kVerified" style="color:#4ADE80">0</b></div><div class="kpi"><small>Waiting To Verify</small><br><b id="kWaiting" style="color:#FACC15">0</b></div><div class="kpi"><small>Auto-Queued 60+</small><br><b id="kQueued" style="color:#93C5FD">0</b></div></div>
+<div style="margin-top:12px"><button class="btn g" onclick="startEngine()">▶️ START ENGINE — AUTO</button><button class="btn r" onclick="stopEngine()">⏹️ STOP</button><button class="btn b" onclick="runOneCycle()">🔄 Run One Cycle Now</button><button class="btn b" onclick="runVerifyWorker()">🔍 Run VERIFY Only</button><button class="btn" onclick="addTestTask()">🧪 Add 1 Test Task</button><button class="btn d" onclick="clearLogs()">Clear Log</button></div>
+<p>Interval: <b id="intervalLabel">120s</b> • AI Elevator: <b id="aiLabel">RULE-BASED (No Key = Still Works)</b> • Last Cycle: <b id="lastCycle">Never</b> • Sources Active: <b id="srcCount">0</b></p>
+<div class="log" id="liveLog">Log will appear here...</div></div>
 
-  <div class="panel">
-    <h3>🌐 Auto-Sources — Engine Pulls These By Itself</h3>
-    <div class="warn">Add ANY public RSS / JSON API here once. Engine will fetch it every cycle. Do NOT add sites that need login.</div>
-    <div class="grid3">
-      <div><label>Source Name *</label><input id="srcName" placeholder="e.g. Kenya Tenders RSS"></div>
-      <div><label>Feed URL * (RSS or JSON API)</label><input id="srcUrl" placeholder="https://.../rss.xml or .../api"></div>
-      <div><label>Type</label><select id="srcType"><option>RSS</option><option>API</option></select></div>
-    </div>
-    <button class="btn" onclick="addSource()">+ Add Auto-Source</button>
-    <button class="btn r" onclick="resetToWorkingSources()">♻️ Reset To 2 Working Sources</button>
-    <p id="srcRes"></p>
-    <table><tr><th>Source</th><th>Feed URL</th><th>Active</th><th>Last Found</th><th>Last Run</th><th>Action</th></tr><tbody id="srcBody"></tbody></table>
-  </div>
+<div class="panel"><h3>🔌 API CONFIG — Fill Once, All Pages Use Same Keys</h3>
+<div class="grid2"><div><label>Supabase URL *</label><input id="cfgSupaUrl" placeholder="https://YOUR-PROJECT.supabase.co"></div><div><label>Supabase Anon Key *</label><input id="cfgSupaKey" placeholder="eyJ..."></div></div>
+<div class="grid2"><div><label>AI Elevator API URL (Optional)</label><input id="cfgAiUrl" placeholder="Leave empty = Rule-Based mode. e.g. https://api.openai.com/v1/chat/completions"></div><div><label>AI Elevator API Key (Optional - Never share publicly)</label><input id="cfgAiKey" type="password" placeholder="sk-... Leave empty = Rule-Based"></div></div>
+<button class="btn g" onclick="saveApiConfig()">💾 Save API Config (Browser Only)</button><button class="btn d" onclick="testApis()">🧪 Test All APIs</button><p id="apiRes"></p>
+<div class="warn">Security: For Vercel live site, DO NOT paste secret keys in HTML. Use Vercel Env Vars + Supabase Row Level Security. For now, this saves to browser localStorage only for testing.</div></div>
 
-  <div class="panel">
-    <h3>🔍 Filter Opportunities</h3>
-    <div class="grid4">
-      <div><label>Search</label><input id="qOpp" placeholder="Search title..." oninput="renderOpps()"></div>
-      <div><label>Status</label><select id="fStatus" onchange="renderOpps()"><option value="">All</option><option>SOURCED</option><option>VERIFIED</option><option>QUEUED</option><option>FLAGGED</option><option>REJECTED</option><option>DONE</option></select></div>
-      <div><label>Verification</label><select id="fVerify" onchange="renderOpps()"><option value="">All</option><option>VERIFIED</option><option>UNVERIFIED</option><option>NEEDS_REVIEW</option><option>FAKE_SUSPECT</option></select></div>
-      <div><label>Min Score</label><select id="fScore" onchange="renderOpps()"><option value="0">0+</option><option value="60">60+</option><option value="75">75+</option><option value="90">90+</option></select></div>
-    </div>
-  </div>
+<div class="panel"><h3>🌐 Auto-Sources</h3><div class="grid3"><div><label>Source Name *</label><input id="srcName" placeholder="e.g. ReliefWeb Jobs"></div><div><label>Feed URL *</label><input id="srcUrl" placeholder="https://.../rss.xml or .../api"></div><div><label>Type</label><select id="srcType"><option>RSS</option><option>API</option></select></div></div>
+<button class="btn" onclick="addSource()">+ Add Auto-Source</button><button class="btn r" onclick="resetToWorkingSources()">♻️ Reset To 3 Working Sources</button><p id="srcRes"></p>
+<table><tr><th>Source</th><th>Feed URL</th><th>Active</th><th>Last Found</th><th>Last Run</th><th>Action</th></tr><tbody id="srcBody"></tbody></table></div>
 
-  <div class="panel">
-    <h3>📋 Opportunities — Full Table</h3>
-    <table><tr><th>Opportunity (Auto)</th><th>Value / Deadline</th><th>Score</th><th>Verification</th><th>Status</th><th>Action</th></tr><tbody id="oppBody"></tbody></table>
-  </div>
+<div class="panel"><h3>📋 Opportunities</h3><div class="grid4"><div><label>Search</label><input id="qOpp" placeholder="Search..." oninput="renderOpps()"></div><div><label>Status</label><select id="fStatus" onchange="renderOpps()"><option value="">All</option><option>SOURCED</option><option>VERIFIED</option><option>QUEUED</option><option>FLAGGED</option><option>REJECTED</option><option>DONE</option></select></div><div><label>Verification</label><select id="fVerify" onchange="renderOpps()"><option value="">All</option><option>VERIFIED</option><option>UNVERIFIED</option><option>NEEDS_REVIEW</option><option>FAKE_SUSPECT</option></select></div><div><label>Min Score</label><select id="fScore" onchange="renderOpps()"><option value="0">0+</option><option value="60">60+</option><option value="75">75+</option></select></div></div>
+<table><tr><th>Opportunity</th><th>Value / Deadline</th><th>Score</th><th>Verification</th><th>Status</th><th>Action</th></tr><tbody id="oppBody"></tbody></table></div>
 </div>
-
 <script>
-const SUPA_URL = " https://ipyvewpjtpgfuqfwizlr.supabase.co";
-const SUPA_KEY = "sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj";
+// ===== API LAYER - SINGLE PLACE =====
+const DEFAULT_SUPA_URL = " https://ipyvewpjtpgfuqfwizlr.supabase.co";
+const DEFAULT_SUPA_KEY = "sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj";
+function getCfg(){ try{ return JSON.parse(localStorage.getItem('cedars_api_cfg')||'{}'); }catch(e){ return {}; } }
+const CFG = getCfg();
+const SUPA_URL = CFG.supaUrl || DEFAULT_SUPA_URL;
+const SUPA_KEY = CFG.supaKey || DEFAULT_SUPA_KEY;
+const AI_URL = CFG.aiUrl || "";
+const AI_KEY = CFG.aiKey || "";
 const sb = window.supabase.createClient(SUPA_URL, SUPA_KEY);
 const el = id => document.getElementById(id);
 const fmt$ = n => "$" + (Number(n||0)).toLocaleString('en-US',{minimumFractionDigits:0});
 let opps=[], sources=[], engSettings={engine_running:false, scan_interval_seconds:120, auto_verify:true, min_score_to_queue:60};
 let engineTimer=null, isRunningCycle=false;
-
 function setConn(ok,msg){ el('conn').innerText=msg||(ok?'🟢 LIVE':'🔴 OFFLINE'); el('conn').style.background=ok?'#22C55E':'#EF4444'; el('conn').style.color=ok?'#000':'#fff'; }
-function log(msg){ const t=new Date().toLocaleTimeString(); el('liveLog').innerHTML=`[${t}] ${msg}<br>`+el('liveLog').innerHTML; }
-function clearLogs(){ el('liveLog').innerHTML='Log cleared...'; }
-async function audit(action,detail){ try{ await sb.from('engine_logs').insert([{worker_name:'Omega Engine AUTO v3', action, detail:String(detail||'')} ]); }catch(e){} }
+function log(m){ const t=new Date().toLocaleTimeString(); el('liveLog').innerHTML=`[${t}] ${m}<br>`+el('liveLog').innerHTML; }
+function clearLogs(){ el('liveLog').innerHTML='Cleared...'; }
+async function audit(a,d){ try{ await sb.from('engine_logs').insert([{worker_name:'Engine v4', action:a, detail:String(d||'')} ]); }catch(e){} }
 function scoreLabel(s){ if(s>=90) return '🔴 Immediate'; if(s>=75) return '🟠 High'; if(s>=60) return '🟡 Medium'; if(s>=40) return '🔵 Watchlist'; return '⚪ Ignore'; }
+function saveApiConfig(){ const c={supaUrl:el('cfgSupaUrl').value.trim(), supaKey:el('cfgSupaKey').value.trim(), aiUrl:el('cfgAiUrl').value.trim(), aiKey:el('cfgAiKey').value.trim()}; localStorage.setItem('cedars_api_cfg', JSON.stringify(c)); el('apiRes').innerText='✅ Saved in this browser. Refresh page to use new keys.'; }
+async function testApis(){ log('🧪 Testing APIs...'); try{ const r=await sb.from('engine_opportunities').select('id').limit(1); log(r.error? '❌ Supabase FAILED: '+r.error.message : '✅ Supabase OK — connected'); }catch(e){ log('❌ Supabase FAILED: '+e.message); } try{ const t=await fetchWithFallback('https://remoteok.com/api'); log(t.length>200?'✅ Jobs API OK — RemoteOK returned '+t.length+' chars':'⚠️ Jobs API returned empty'); }catch(e){ log('❌ Jobs API FAILED: '+e.message); } log(AI_KEY? '✅ AI Elevator Key Present — AI mode ON' : 'ℹ️ AI Elevator: No key — Rule-Based mode ON (still works)'); el('apiRes').innerText='Test done — see log.'; }
 
-/* ===== VERIFICATION — AUTOMATED ===== */
-const BLOCKED_DOMAINS = ['bit.ly','tinyurl','t.me','whatsapp','double-money','crypto-double'];
-const SCAM_WORDS = ['guaranteed','double your money','no work','send bitcoin','send crypto','1000%','get rich quick'];
+// ===== AI ELEVATOR =====
+async function aiElevate(o, baseScore, baseNotes){
+  // If no AI key, use rule-based elevator - fast, free, no API needed
+  if(!AI_URL || !AI_KEY){
+    let bonus=0, tags=[];
+    const t=(o.title+' '+(o.country||'')+' '+(o.category||'')).toLowerCase();
+    if(t.includes('uganda')||t.includes('kenya')||t.includes('east africa')){ bonus+=8; tags.push('East Africa Fit'); }
+    if(t.includes('remote')){ bonus+=6; tags.push('Remote'); }
+    if(t.includes('proposal')||t.includes('grant')){ bonus+=7; tags.push('Proposal Skill'); }
+    if(t.includes('data')||t.includes('research')){ bonus+=5; tags.push('Data Skill'); }
+    if(o.value_estimate>100) bonus+=5;
+    return { score: Math.min(100, baseScore+bonus), elevatorNotes: 'AI Elevator (Rule-Based): '+tags.join(', ')||'No special match', skills: tags.join(', ') };
+  }
+  // If AI key present, call AI to clean + score
+  try{
+    const r=await fetch(AI_URL,{method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+AI_KEY}, body: JSON.stringify({model:'gpt-4o-mini', messages:[{role:'user', content:`Score this job 0-100 for a Ugandan freelancer, list 3 skills, 1 line reason. Title: ${o.title} Country: ${o.country} Value: ${o.value_estimate} URL: ${o.source_url}`}], max_tokens:200})});
+    const j=await r.json(); const txt=j.choices?.[0]?.message?.content||'';
+    const m=txt.match(/(\d{1,3})/); const s=m?parseInt(m[1]):baseScore;
+    return { score: Math.min(100, Math.max(0,s)), elevatorNotes:'AI Elevator (AI): '+txt.slice(0,180), skills: txt.slice(0,120) };
+  }catch(e){ return { score: baseScore, elevatorNotes:'AI Elevator fallback - AI call failed: '+e.message, skills:'' }; }
+}
+
+// ===== VERIFY + ELEVATE =====
+const BLOCKED=['bit.ly','tinyurl','t.me','double-money','crypto-double']; const SCAM=['guaranteed','double your money','no work','send bitcoin','send crypto','1000%','get rich quick'];
 async function verifyOpportunityAuto(o){
-  let notes=[], vStatus='VERIFIED', status='VERIFIED';
-  let v=10,p=12,s=12,f=10,sc=10;
-  if(!o.source_url || !o.source_url.startsWith('http')){ notes.push('No valid URL'); vStatus='NEEDS_REVIEW'; status='FLAGGED'; p=4; }
-  try{ const dom = new URL(o.source_url).hostname.toLowerCase(); if(BLOCKED_DOMAINS.some(b=>dom.includes(b))){ notes.push('Blocked domain: '+dom); vStatus='FAKE_SUSPECT'; status='FLAGGED'; } }catch(e){}
-  const title=(o.title||'').toLowerCase();
-  if(SCAM_WORDS.some(w=>title.includes(w))){ notes.push('Scam keywords'); vStatus='FAKE_SUSPECT'; status='FLAGGED'; }
-  const dup = opps.filter(x=>String(x.id)!==String(o.id) && (x.source_url||'').toLowerCase()===(o.source_url||'').toLowerCase() && o.source_url);
-  if(dup.length){ notes.push('Duplicate of #'+dup[0].id); vStatus='NEEDS_REVIEW'; status='FLAGGED'; }
-  if(o.deadline && new Date(o.deadline) < new Date()){ notes.push('Deadline passed'); s=2; }
-  if(o.deadline && new Date(o.deadline) >= new Date()){ const diff=(new Date(o.deadline)-new Date())/86400000; s = diff<7?18:diff<30?14:8; }
-  const t2=(o.title+' '+(o.country||'')).toLowerCase();
-  if(t2.includes('uganda')||t2.includes('kenya')||t2.includes('africa')||t2.includes('remote')||t2.includes('global')) f=16;
-  if(t2.includes('proposal')||t2.includes('data')||t2.includes('sales')||t2.includes('grant')) sc=16;
-  const score=Math.max(0,Math.min(100, v+p+s+f+sc));
-  if(vStatus==='VERIFIED' && score>=Number(engSettings.min_score_to_queue||60)) status='QUEUED';
-  else if(vStatus==='VERIFIED') status='VERIFIED';
-  return { status, verification_status:vStatus, verification_notes: notes.join(' | ')||'Auto-checks passed: URL + domain + no scam words + no duplicate', value_score:v, probability_score:p, speed_score:s, fit_score:f, scale_score:sc, opportunity_score:score };
+  let notes=[], vStatus='VERIFIED', status='VERIFIED'; let v=10,p=12,s=12,f=10,sc=10;
+  if(!o.source_url||!o.source_url.startsWith('http')){ notes.push('No valid URL'); vStatus='NEEDS_REVIEW'; status='FLAGGED'; p=4; }
+  try{ const dom=new URL(o.source_url).hostname.toLowerCase(); if(BLOCKED.some(b=>dom.includes(b))){ notes.push('Blocked domain: '+dom); vStatus='FAKE_SUSPECT'; status='FLAGGED'; } }catch(e){}
+  if(SCAM.some(w=>(o.title||'').toLowerCase().includes(w))){ notes.push('Scam keywords'); vStatus='FAKE_SUSPECT'; status='FLAGGED'; }
+  const dup=opps.filter(x=>String(x.id)!==String(o.id)&&(x.source_url||'').toLowerCase()===(o.source_url||'').toLowerCase()&&o.source_url);
+  if(dup.length){ notes.push('Duplicate #'+dup[0].id); vStatus='NEEDS_REVIEW'; status='FLAGGED'; }
+  if(o.deadline&&new Date(o.deadline)<new Date()){ notes.push('Deadline passed'); s=2; }
+  if(o.deadline&&new Date(o.deadline)>=new Date()){ const d=(new Date(o.deadline)-new Date())/86400000; s=d<7?18:d<30?14:8; }
+  const t2=(o.title+' '+(o.country||'')).toLowerCase(); if(t2.includes('uganda')||t2.includes('kenya')||t2.includes('africa')||t2.includes('remote')||t2.includes('global')) f=16; if(t2.includes('proposal')||t2.includes('data')||t2.includes('sales')||t2.includes('grant')) sc=16;
+  const base=Math.max(0,Math.min(100,v+p+s+f+sc));
+  const elev=await aiElevate(o, base, notes.join(' | '));
+  const score=elev.score;
+  if(vStatus==='VERIFIED'&&score>=Number(engSettings.min_score_to_queue||60)) status='QUEUED'; else if(vStatus==='VERIFIED') status='VERIFIED';
+  return { status, verification_status:vStatus, verification_notes:(notes.join(' | ')||'Auto-checks passed')+' | '+elev.elevatorNotes, value_score:v, probability_score:p, speed_score:s, fit_score:f, scale_score:sc, opportunity_score:score };
 }
 
-/* ===== FETCH WITH FALLBACK — 4 tries ===== */
-async function fetchWithFallback(url){
-  const tries = [
-    url,
-    'https://api.allorigins.win/raw?url=' + encodeURIComponent(url),
-    'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(url),
-    'https://corsproxy.io/?url=' + encodeURIComponent(url)
-  ];
-  for(const t of tries){
-    try{
-      const r = await fetch(t);
-      if(r.ok){
-        const txt = await r.text();
-        if(txt && txt.length > 200) return txt;
-      }
-    }catch(e){}
-  }
-  throw new Error('All proxies failed for ' + url);
-}
-function parseRSS(text, sourceName){
-  const out=[];
-  const doc = new DOMParser().parseFromString(text, 'text/xml');
-  const items = doc.querySelectorAll('item');
-  if(items.length){
-    items.forEach(it=>{
-      const title = it.querySelector('title')?.textContent?.trim()||'';
-      const link = it.querySelector('link')?.textContent?.trim()|| it.querySelector('guid')?.textContent?.trim()||'';
-      if(title && link) out.push({ title:title.slice(0,200), source_url:link, source_type:sourceName, country:'Global', category:'Auto-Sourced', value_estimate:0, deadline:null, contact_info:link });
-    });
-    return out;
-  }
-  const entries = doc.querySelectorAll('entry');
-  entries.forEach(e=>{
-    const title=e.querySelector('title')?.textContent?.trim()||'';
-    const link=e.querySelector('link')?.getAttribute('href')||'';
-    if(title && link) out.push({ title:title.slice(0,200), source_url:link, source_type:sourceName, country:'Global', category:'Auto-Sourced', value_estimate:0, deadline:null, contact_info:link });
-  });
-  return out;
-}
-function parseJSON(text, sourceName){
-  try{
-    const j=JSON.parse(text);
-    const arr = Array.isArray(j) ? j : (j.data || j.jobs || j.results || []);
-    return arr.slice(0,30).map(x=>({ title:String(x.position||x.title||x.name||'Opportunity').slice(0,200), source_url: x.url||x.link||'', source_type:sourceName, country: x.location||'Remote', category:'Auto-Sourced', value_estimate: Number(x.salary_max||x.value||0)||0, deadline: x.deadline||null, contact_info: x.url||x.company||'' })).filter(x=>x.title && x.source_url);
-  }catch(e){ return []; }
-}
-
-/* ===== SOURCE WORKER ===== */
-async function autoSourceFromOne(src){
-  try{
-    const text = await fetchWithFallback(src.feed_url);
-    let items=[];
-    if(src.source_type==='API') items=parseJSON(text, src.name);
-    else { items=parseRSS(text, src.name); if(!items.length) items=parseJSON(text, src.name); }
-    log(`📡 SOURCE: ${src.name}: Fetched ${items.length} items`);
-    if(items.length===0){ log(`⚠️ SOURCE: ${src.name}: Got 0 items - feed empty or format changed. Will retry next cycle`); return 0; }
-    let inserted=0;
-    for(const item of items.slice(0,20)){
-      const exists = opps.some(o=>(o.source_url||'').toLowerCase()===item.source_url.toLowerCase());
-      if(exists) continue;
-      const { error } = await sb.from('engine_opportunities').insert([{...item, status:'SOURCED', verification_status:'UNVERIFIED', verification_notes:'Waiting for auto-verify worker', opportunity_score:0}]);
-      if(!error){ inserted++; opps.push({...item, status:'SOURCED', verification_status:'UNVERIFIED'}); }
-    }
-    await sb.from('engine_sources').update({ last_run_at:new Date().toISOString(), last_found:inserted }).eq('id', src.id);
-    log(`✅ SOURCE: ${src.name}: +${inserted} new UNVERIFIED tasks added to verify queue`);
-    return inserted;
-  }catch(e){
-    log(`⚠️ SOURCE: ${src.name}: Fetch failed — ${e.message}`);
-    return 0;
-  }
-}
-
-/* ===== VERIFY WORKER — SEPARATE ===== */
-async function runVerifyWorker(){
-  const toVerify = opps.filter(o => o.verification_status === 'UNVERIFIED' || o.status === 'SOURCED');
-  if(!toVerify.length){
-    log(`🔍 VERIFY WORKER: Queue empty - 0 tasks to verify. Need sourcing to add tasks first. Click 🧪 Add Test Task to test verification.`);
-    return 0;
-  }
-  log(`🔍 VERIFY WORKER START: Verifying ${toVerify.length} tasks...`);
-  let verified=0, flagged=0;
-  for(const o of toVerify){
-    const v = await verifyOpportunityAuto(o);
-    await sb.from('engine_opportunities').update({...v, updated_at:new Date().toISOString()}).eq('id', o.id);
-    if(v.verification_status==='VERIFIED') verified++;
-    if(v.status==='FLAGGED') flagged++;
-    log(`  ${v.verification_status} #${o.id} - ${(o.title||'').slice(0,60)} - Score ${v.opportunity_score} - ${(v.verification_notes||'').slice(0,80)}`);
-    await new Promise(r=>setTimeout(r,300));
-  }
-  log(`✅ VERIFY WORKER DONE: ${verified} VERIFIED, ${flagged} FLAGGED`);
-  await audit('Verify Worker', `Verified ${verified} Flagged ${flagged}`);
-  await loadAll();
-  return verified;
-}
-
-/* ===== LOAD / RENDER ===== */
-async function loadAll(){
-  try{
-    const s=await sb.from('engine_settings').select('*').eq('id',1).single();
-    if(s.data) engSettings=s.data;
-    opps=(await sb.from('engine_opportunities').select('*').order('opportunity_score',{ascending:false})).data||[];
-    sources=(await sb.from('engine_sources').select('*').order('id')).data||[];
-    setConn(true,'🟢 LIVE • '+opps.length+' opps');
-    renderAll(); syncUI();
-  }catch(e){ setConn(false,'🔴 ERROR: '+e.message); log('❌ Load error: '+e.message+' — Check Supabase URL + Key + Tables exist'); }
-}
-function syncUI(){
-  const on=!!engSettings.engine_running;
-  el('engineBadge').innerText=on?'ENGINE: RUNNING 🟢':'ENGINE: STOPPED';
-  el('engineBadge').className='badge '+(on?'on':'');
-  el('intervalLabel').innerText=engSettings.scan_interval_seconds+'s';
-  el('autoVerifyLabel').innerText=engSettings.auto_verify?'ON':'OFF';
-  el('minScoreLabel').innerText=engSettings.min_score_to_queue;
-  el('srcCount').innerText=sources.filter(s=>s.is_active).length;
-}
-function renderAll(){
-  el('kTotal').innerText=opps.length;
-  el('kVerified').innerText=opps.filter(o=>o.verification_status==='VERIFIED').length;
-  el('kWaiting').innerText=opps.filter(o=>o.verification_status==='UNVERIFIED').length;
-  el('kQueued').innerText=opps.filter(o=>o.opportunity_score>=60 && o.verification_status==='VERIFIED').length;
-  el('srcBody').innerHTML=sources.map(s=>`<tr><td><b>${s.name}</b></td><td><small>${s.feed_url}</small></td><td><span class="pill ${s.is_active?'ok':'pend'}">${s.is_active?'ACTIVE':'OFF'}</span></td><td>${s.last_found||0}</td><td><small>${s.last_run_at?new Date(s.last_run_at).toLocaleString():'Never'}</small></td><td><button class="btn b" onclick="toggleSource('${s.id}',${!s.is_active})">${s.is_active?'Pause':'Resume'}</button> <button class="btn r" onclick="deleteSource('${s.id}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="6">No sources — click Reset To 2 Working Sources</td></tr>';
-  renderOpps();
-}
-function renderOpps(){
-  const q=(el('qOpp').value||'').toLowerCase(), fS=el('fStatus').value, fV=el('fVerify').value, fScore=Number(el('fScore').value||0);
-  const list=opps.filter(o=>{ if(fS&&o.status!==fS) return false; if(fV&&o.verification_status!==fV) return false; if(o.opportunity_score<fScore) return false; if(q&&!((o.title||'').toLowerCase().includes(q))) return false; return true; });
-  el('oppBody').innerHTML=list.map(o=>`<tr><td><b>${o.title}</b><br><small><a href="${o.source_url||'#'}" target="_blank" style="color:#93C5FD">${o.source_url||'No URL'}</a></small><br><small>${o.source_type} • ${o.country||''} • ${o.category||''}</small><br><span class="pill auto">AUTO</span></td><td>${fmt$(o.value_estimate)}<br><small>${o.deadline||'—'}</small></td><td><b>${o.opportunity_score}/100</b><br><small>${scoreLabel(o.opportunity_score)}</small></td><td><span class="pill ${o.verification_status==='VERIFIED'?'ok':o.verification_status==='FAKE_SUSPECT'?'no':'pend'}">${o.verification_status}</span><br><small>${o.verification_notes||''}</small></td><td><span class="pill ${o.status==='QUEUED'?'info':o.status==='VERIFIED'||o.status==='DONE'?'ok':o.status==='FLAGGED'?'no':'pend'}">${o.status}</span></td><td><button class="btn b" onclick="reverify('${o.id}')">Re-Verify</button> <button class="btn g" onclick="markStatus('${o.id}','DONE')">Done</button> <button class="btn r" onclick="markStatus('${o.id}','REJECTED')">Reject</button></td></tr>`).join('')||'<tr><td colspan="6">No opportunities yet — click START ENGINE or 🧪 Add Test Task</td></tr>';
-}
-
-/* ===== ACTIONS ===== */
-async function addSource(){
-  const name=el('srcName').value.trim(), url=el('srcUrl').value.trim(), type=el('srcType').value;
-  if(!name||!url) return el('srcRes').innerText='❌ Name + Feed URL required';
-  const {error}=await sb.from('engine_sources').insert([{name, feed_url:url, source_type:type, is_active:true}]);
-  if(error) return el('srcRes').innerText='❌ '+error.message;
-  el('srcRes').innerText='✅ Auto-source added — engine will pull it every cycle';
-  el('srcName').value=''; el('srcUrl').value='';
-  loadAll();
-}
-async function resetToWorkingSources(){
-  if(!confirm('Delete all old sources and keep only 2 working ones?')) return;
-  await sb.from('engine_sources').delete().neq('id', -1);
-  await sb.from('engine_sources').insert([
-    {name:'RemoteOK API', feed_url:'https://remoteok.com/api', source_type:'API', is_active:true},
-    {name:'HackerNews Jobs', feed_url:'https://hnrss.org/jobs', source_type:'RSS', is_active:true}
-  ]);
-  log('♻️ Sources reset to 2 working sources');
-  loadAll();
-}
-async function toggleSource(id, val){ await sb.from('engine_sources').update({is_active:val}).eq('id',id); loadAll(); }
-async function deleteSource(id){ if(!confirm('Delete source?')) return; await sb.from('engine_sources').delete().eq('id',id); loadAll(); }
-async function reverify(id){
-  const o=opps.find(x=>String(x.id)===String(id)); if(!o) return;
-  const v=await verifyOpportunityAuto(o);
-  await sb.from('engine_opportunities').update({...v, updated_at:new Date().toISOString()}).eq('id',id);
-  log(`Re-verified #${id} — ${v.verification_status} — Score ${v.opportunity_score}`);
-  loadAll();
-}
-async function markStatus(id,status){ await sb.from('engine_opportunities').update({status, updated_at:new Date().toISOString()}).eq('id',id); loadAll(); }
-async function addTestTask(){
-  const test = {
-    title: 'Test: NGO needs proposal writing - Uganda',
-    source_url: 'https://reliefweb.int/jobs/test-' + Date.now(),
-    source_type: 'TEST',
-    country: 'Uganda',
-    category: 'Proposal Writing',
-    value_estimate: 100,
-    deadline: new Date(Date.now() + 7*86400000).toISOString().slice(0,10),
-    contact_info: 'test@ngo.org',
-    status: 'SOURCED',
-    verification_status: 'UNVERIFIED',
-    verification_notes: 'Waiting for verify worker',
-    opportunity_score: 0
-  };
-  const { error } = await sb.from('engine_opportunities').insert([test]);
-  if(error) return log('❌ Test task failed: ' + error.message);
-  log('🧪 Test task added as UNVERIFIED — now click 🔍 Run VERIFY Worker Only to verify it');
-  loadAll();
-}
-
-/* ===== NONSTOP LOOP — SOURCE then VERIFY ===== */
-async function runOneCycle(){
-  if(isRunningCycle) return log('Cycle already running — skipping');
-  isRunningCycle=true;
-  el('lastCycle').innerText=new Date().toLocaleTimeString();
-  log(`🔄 CYCLE START - Step 1: SOURCE, Step 2: VERIFY`);
-  let totalNew=0;
-  sources=(await sb.from('engine_sources').select('*').eq('is_active',true)).data||[];
-  for(const src of sources){
-    totalNew += await autoSourceFromOne(src);
-    await new Promise(r=>setTimeout(r,800));
-  }
-  opps=(await sb.from('engine_opportunities').select('*').order('opportunity_score',{ascending:false})).data||[];
-  await runVerifyWorker();
-  log(`✅ CYCLE DONE - +${totalNew} sourced. Next cycle in ${engSettings.scan_interval_seconds}s`);
-  await audit('Engine Auto-Cycle', `+${totalNew} new`);
-  isRunningCycle=false;
-  loadAll();
-}
-async function startEngine(){
-  await sb.from('engine_settings').update({engine_running:true}).eq('id',1);
-  engSettings.engine_running=true; syncUI();
-  log('▶️ ENGINE STARTED — AUTO sourcing + verification ON. Leave this tab open.');
-  await audit('Engine Started','AUTO loop ON');
-  if(engineTimer) clearInterval(engineTimer);
-  engineTimer=setInterval(runOneCycle, Number(engSettings.scan_interval_seconds||120)*1000);
-  runOneCycle();
-}
-async function stopEngine(){
-  await sb.from('engine_settings').update({engine_running:false}).eq('id',1);
-  engSettings.engine_running=false; syncUI();
-  if(engineTimer) clearInterval(engineTimer);
-  log('⏹️ ENGINE STOPPED');
-  await audit('Engine Stopped','Loop OFF');
-}
-loadAll();
-setInterval(loadAll,15000);
-setTimeout(async()=>{ if(engSettings.engine_running && !engineTimer){ engineTimer=setInterval(runOneCycle, Number(engSettings.scan_interval_seconds||120)*1000); log('🔄 Engine auto-resumed — was ON before refresh'); } },1500);
-</script>
-</body>
-</html>
+// ===== FETCH + PARSE =====
+async function fetchWithFallback(url){ const tries=[url,'https://api.allorigins.win/raw?url='+encodeURIComponent(url),'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url),'https://corsproxy.io/?url='+encodeURIComponent(url)]; for(const t of tries){ try{ const r=await fetch(t); if(r.ok){ const txt=await r.text(); if(txt&&txt.length>200) return txt; } }catch(e){} } throw new Error('All proxies failed for '+url); }
+function parseRSS(text,src){ const out=[]; const doc=new DOMParser().parseFromString(text,'text/xml'); doc.querySelectorAll('item').forEach(it=>{ const title=it.querySelector('title')?.textContent?.trim()||''; const link=it.querySelector('link')?.textContent?.trim()||''; if(title&&link) out.push({title:title.slice(0,200), source_url:link, source_type:src, country:'Global', category:'Auto-Sourced', value_estimate:0, deadline:null, contact_info:link}); }); if(out.length) return out; doc.querySelectorAll('entry').forEach(e=>{ const title=e.querySelector('title')?.textContent?.trim()||''; const link=e.querySelector('link')?.getAttribute('href')||''; if(title&&link) out.push({title:title.slice(0,200), source_url:link, source_type:src, country:'Global', category:'Auto-Sourced', value_estimate:0, deadline:null, contact_info:link}); }); return out; }
+function parseJSON(text,src){ try{ const j=JSON.parse(text); const arr=Array.isArray(j)?j:(j.data||j.jobs||j.results||[]); return arr.slice(0,30).map(x=>({title:String(x.position||x.title||x.name||'Opportunity').slice(0,200), source_url:x.url||x.link||'', source_type:src, country:x.location||'Remote', category:'Auto-Sourced', value_estimate:Number(x.salary_max||x.value||0)||0, deadline:x.deadline||null, contact_info:x.url||x.company||''})).filter(x=>x.title&&x.source_url); }catch(e){ return []; } }
+async function autoSourceFromOne(src){ try{ const text=await fetchWithFallback(src.feed_url); let items=[]; if(src.source_type==='API') items=parseJSON(text,src.name); else { items=parseRSS(text,src.name); if(!items.length) items=parseJSON(text,src.name); } log(`📡 SOURCE: ${src.name}: Fetched ${items.length} items`); if(!items.length){ log(`⚠️ SOURCE: ${src.name}: 0 items - will retry next cycle`); return 0; } let ins=0; for(const item of items.slice(0,20)){ if(opps.some(o=>(o.source_url||'').toLowerCase()===item.source_url.toLowerCase())) continue; const {error}=await sb.from('engine_opportunities').insert([{...item,status:'SOURCED',verification_status:'UNVERIFIED',verification_notes:'Waiting for verify',opportunity_score:0}]); if(!error){ ins++; opps.push({...item,status:'SOURCED',verification_status:'UNVERIFIED'}); } } await sb.from('engine_sources').update({last_run_at:new Date().toISOString(),last_found:ins}).eq('id',src.id); log(`✅ SOURCE: ${src.name}: +${ins} new UNVERIFIED`); return ins; }catch(e){ log(`⚠️ SOURCE: ${src.name}: ${e.message}`); return 0; } }
+async function runVerifyWorker(){ const q=opps.filter(o=>o.verification_status==='UNVERIFIED'||o.status==='SOURCED'); if(!q.length){ log('🔍 VERIFY: Queue empty - click 🧪 Add Test Task'); return 0; } log(`🔍 VERIFY START: ${q.length} tasks...`); let ver=0,flag=0; for(const o of q){ const v=await verifyOpportunityAuto(o); await sb.from('engine_opportunities').update({...v,updated_at:new Date().toISOString()}).eq('id',o.id); if(v.verification_status==='VERIFIED') ver++; if(v.status==='FLAGGED') flag++; log(`  ${v.verification_status} #${o.id} - ${(o.title||'').slice(0,55)} - Score ${v.opportunity_score}`); await new Promise(r=>setTimeout(r,300)); } log(`✅ VERIFY DONE: ${ver} VERIFIED, ${flag} FLAGGED`); await audit('Verify Worker',`Verified ${ver} Flagged ${flag}`); await loadAll(); return ver; }
+async function loadAll(){ try{ const s=await sb.from('engine_settings').select('*').eq('id',1).single(); if(s.data) engSettings=s.data; opps=(await sb.from('engine_opportunities').select('*').order('opportunity_score',{ascending:false})).data||[]; sources=(await sb.from('engine_sources').select('*').order('id')).data||[]; setConn(true,'🟢 LIVE • '+opps.length+' opps'); renderAll(); syncUI(); }catch(e){ setConn(false,'🔴 ERROR: '+e.message); log('❌ Load error: '+e.message); } }
+function syncUI(){ const on=!!engSettings.engine_running; el('engineBadge').innerText=on?'ENGINE: RUNNING 🟢':'ENGINE: STOPPED'; el('engineBadge').className='badge '+(on?'on':''); el('intervalLabel').innerText=engSettings.scan_interval_seconds+'s'; el('aiLabel').innerText=(AI_KEY?'AI MODE (Key Present)':'RULE-BASED (No Key = Still Works)'); el('srcCount').innerText=sources.filter(s=>s.is_active).length; el('cfgSupaUrl').value=CFG.supaUrl||''; el('cfgSupaKey').value=CFG.supaKey||''; el('cfgAiUrl').value=CFG.aiUrl||''; el('cfgAiKey').value=CFG.aiKey||''; }
+function renderAll(){ el('kTotal').innerText=opps.length; el('kVerified').innerText=opps.filter(o=>o.verification_status==='VERIFIED').length; el('kWaiting').innerText=opps.filter(o=>o.verification_status==='UNVERIFIED').length; el('kQueued').innerText=opps.filter(o=>o.opportunity_score>=60&&o.verification_status==='VERIFIED').length; el('srcBody').innerHTML=sources.map(s=>`<tr><td><b>${s.name}</b></td><td><small>${s.feed_url}</small></td><td><span class="pill ${s.is_active?'ok':'pend'}">${s.is_active?'ACTIVE':'OFF'}</span></td><td>${s.last_found||0}</td><td><small>${s.last_run_at?new Date(s.last_run_at).toLocaleString():'Never'}</small></td><td><button class="btn b" onclick="toggleSource('${s.id}',${!s.is_active})">${s.is_active?'Pause':'Resume'}</button> <button class="btn r" onclick="deleteSource('${s.id}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="6">No sources — click Reset</td></tr>'; renderOpps(); }
+function renderOpps(){ const q=(el('qOpp').value||'').toLowerCase(),fS=el('fStatus').value,fV=el('fVerify').value,fScore=Number(el('fScore').value||0); const list=opps.filter(o=>{ if(fS&&o.status!==fS) return false; if(fV&&o.verification_status!==fV) return false; if(o.opportunity_score<fScore) return false; if(q&&!((o.title||'').toLowerCase().includes(q))) return false; return true; }); el('oppBody').innerHTML=list.map(o=>`<tr><td><b>${o.title}</b><br><small><a href="${o.source_url||'#'}" target="_blank" style="color:#93C5FD">${o.source_url||'No URL'}</a></small><br><small>${o.source_type} • ${o.country||''} • ${o.category||''}</small><br><span class="pill auto">AUTO</span></td><td>${fmt$(o.value_estimate)}<br><small>${o.deadline||'—'}</small></td><td><b>${o.opportunity_score}/100</b><br><small>${scoreLabel(o.opportunity_score)}</small></td><td><span class="pill ${o.verification_status==='VERIFIED'?'ok':o.verification_status==='FAKE_SUSPECT'?'no':'pend'}">${o.verification_status}</span><br><small>${o.verification_notes||''}</small></td><td><span class="pill ${o.status==='QUEUED'?'info':o.status==='VERIFIED'||o.status==='DONE'?'ok':o.status==='FLAGGED'?'no':'pend'}">${o.status}</span></td><td><button class="btn b" onclick="reverify('${o.id}')">Re-Verify</button> <button class="btn g" onclick="markStatus('${o.id}','DONE')">Done</button> <button class="btn r" onclick="markStatus('${o.id}','REJECTED')">Reject</button></td></tr>`).join('')||'<tr><td colspan="6">No opportunities yet</td></tr>'; }
+async function addSource(){ const n=el('srcName').value.trim(),u=el('srcUrl').value.trim(),t=el('srcType').value; if(!n||!u) return el('srcRes').innerText='❌ Name + URL required'; const {error}=await sb.from('engine_sources').insert([{name:n,feed_url:u,source_type:t,is_active:true}]); if(error) return el('srcRes').innerText='❌ '+error.message; el('srcRes').innerText='✅ Added'; el('srcName').value=''; el('srcUrl').value=''; loadAll(); }
+async function resetToWorkingSources(){ if(!confirm('Delete all old sources and keep only 3 working?')) return; await sb.from('engine_sources').delete().neq('id',-1); await sb.from('engine_sources').insert([{name:'RemoteOK API',feed_url:'https://remoteok.com/api',source_type:'API',is_active:true},{name:'HackerNews Jobs',feed_url:'https://hnrss.org/jobs',source_type:'RSS',is_active:true},{name:'ReliefWeb Jobs',feed_url:'https://reliefweb.int/jobs/rss.xml',source_type:'RSS',is_active:true}]); log('♻️ Sources reset to 3 working'); loadAll(); }
+async function toggleSource(id,v){ await sb.from('engine_sources').update({is_active:v}).eq('id',id); loadAll(); }
+async function deleteSource(id){ if(!confirm('Delete?')) return; await sb.from('engine_sources').delete().eq('id',id); loadAll(); }
+async function reverify(id){ const o=opps.find(x=>String(x.id)===String(id)); if(!o) return; const v=await verifyOpportunityAuto(o); await sb.from('engine_opportunities').update({...v,updated_at:new Date().toISOString()}).eq('id',id); log(`Re-verified #${id} — ${v.verification_status} — ${v.opportunity_score}`); loadAll(); }
+async function markStatus(id,s){ await sb.from('engine_opportunities').update({status:s,updated_at:new Date().toISOString()}).eq('id',id); loadAll(); }
+async function addTestTask(){ const t={title:'Test: NGO needs proposal writing - Uganda',source_url:'https://reliefweb.int/jobs/test-'+Date.now(),source_type:'TEST',country:'Uganda',category:'Proposal Writing',value_estimate:100,deadline:new Date(Date.now()+7*86400000).toISOString().slice(0,10),contact_info:'test@ngo.org',status:'SOURCED',verification_status:'UNVERIFIED',verification_notes:'Waiting for verify',opportunity_score:0}; const {error}=await sb.from('engine_opportunities').insert([t]); if(error) return log('❌ Test failed: '+error.message); log('🧪 Test added — click 🔍 Run VERIFY Only'); loadAll(); }
+async function runOneCycle(){ if(isRunningCycle) return log('Cycle already running'); isRunningCycle=true; el('lastCycle').innerText=new Date().toLocaleTimeString(); log('🔄 CYCLE START - SOURCE → VERIFY → ELEVATE'); let total=0; sources=(await sb.from('engine_sources').select('*').eq('is_active',true)).data||[]; for(const s of sources){ total+=await autoSourceFromOne(s); await new Promise(r=>setTimeout(r,800)); } opps=(await sb.from('engine_opportunities').select('*').order('opportunity_score',{ascending:false})).data||[]; await runVerifyWorker(); log(`✅ CYCLE DONE - +${total} sourced. Next in ${engSettings.scan_interval_seconds}s`); await audit('Engine Cycle',`+${total} new`); isRunningCycle=false; loadAll(); }
+async function startEngine(){ await sb.from('engine_settings').update({engine_running:true}).eq('id',1); engSettings.engine_running=true; syncUI(); log('▶️ ENGINE STARTED — Leave tab open'); await audit('Engine Started','AUTO ON'); if(engineTimer) clearInterval(engineTimer); engineTimer=setInterval(runOneCycle, Number(engSettings.scan_interval_seconds||120)*1000); runOneCycle(); }
+async function stopEngine(){ await sb.from('engine_settings').update({engine_running:false}).eq('id',1); engSettings.engine_running=false; syncUI(); if(engineTimer) clearInterval(engineTimer); log('⏹️ ENGINE STOPPED'); }
+loadAll(); setInterval(loadAll,15000);
+setTimeout(async()=>{ if(engSettings.engine_running&&!engineTimer){ engineTimer=setInterval(runOneCycle, Number(engSettings.scan_interval_seconds||120)*1000); log('🔄 Engine auto-resumed'); } },1500);
+</script></body></html>
