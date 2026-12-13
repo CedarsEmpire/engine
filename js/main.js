@@ -1,7 +1,7 @@
 // main.js - config, state, feed, audit, init
 // DO NOT PUT REAL KEYS HERE. Use placeholders.
 const CONFIG = {
-  SUPABASE_URL: "https://YOUR-PROJECT.supabase.co",
+  SUPABASE_URL: " https://ipyvewpjtpgfuqfwizlr.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj",
   SUPABASE_SERVICE_ROLE_KEY: "",
   BRAVO_API_KEY: "",
