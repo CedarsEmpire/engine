@@ -8,9 +8,17 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,system-ui,sans-serif;background:linear-gradient(120deg,#FFFDF5,#FFF7D6,#FFE9A8,#FFFDF5);background-size:300% 300%;animation:sunshine 12s ease infinite;color:#2B2100}
 @keyframes sunshine{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);padding:12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #FDE68A}
+/* DISCO HEADER */
+.disco{overflow:hidden;white-space:nowrap;background:#111;padding:8px 0;border-bottom:3px solid #FACC15}
+.discoInner{display:inline-block;animation:discoMove 20s linear infinite;font-weight:800;font-size:13px}
+@keyframes discoMove{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.disco span{margin:0 18px}
+.up{color:#4ADE80}.down{color:#F87171}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);padding:10px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #FDE68A}
+.avatarTop{width:44px;height:44px;border-radius:50%;border:3px solid #FACC15;box-shadow:0 0 0 3px #fff,0 0 18px #FACC15;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FEF08A,#FDBA74);font-size:20px;cursor:pointer}
+.avatarTop img{width:100%;height:100%;object-fit:cover}
 .layout{max-width:1280px;margin:0 auto;display:flex;gap:14px;padding:14px}
-.side{width:240px;background:rgba(255,255,255,.95);border:1px solid #FEF3C7;border-radius:20px;padding:10px;height:fit-content;box-shadow:0 10px 30px rgba(250,204,21,.2)}
+.side{width:250px;background:rgba(255,255,255,.95);border:1px solid #FEF3C7;border-radius:20px;padding:12px;height:fit-content;box-shadow:0 10px 30px rgba(250,204,21,.2)}
 .side button{width:100%;text-align:left;background:transparent;padding:11px 10px;border-radius:12px;border:0;cursor:pointer;font-size:14px}
 .side button.on{background:linear-gradient(90deg,#FDE047,#F59E0B);color:#451A03;font-weight:800}
 .main{flex:1;min-width:0}
@@ -26,23 +34,52 @@ td{padding:11px 12px;border-bottom:1px solid #FEF3C7}
 .slide{height:8px;border-radius:999px;background:linear-gradient(90deg,#FEF08A,#FACC15,#FB923C,#FEF08A);background-size:200% 100%;animation:slide 3s linear infinite}
 @keyframes slide{to{background-position:200% 0}}
 .glow{font-size:32px;font-weight:900;background:linear-gradient(90deg,#B45309,#EAB308,#F97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.photoCircle{width:180px;height:180px;margin:0 auto;border-radius:50%;background:linear-gradient(135deg,#FEF08A,#FDBA74);display:flex;align-items:center;justify-content:center;font-size:60px;box-shadow:0 0 0 6px #fff,0 0 30px #FACC15;overflow:hidden}
+.photoCircle{width:180px;height:180px;margin:0 auto;border-radius:50%;background:linear-gradient(135deg,#FEF08A,#FDBA74);display:flex;align-items:center;justify-content:center;font-size:60px;box-shadow:0 0 0 6px #fff,0 0 0 10px #FACC15,0 0 35px #F59E0B;overflow:hidden;cursor:pointer}
 .photoCircle img{width:100%;height:100%;object-fit:cover}
+.page{display:none}.page.active{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:800px){.layout{flex-direction:column}.side{width:100%}}
 </style>
 </head>
 <body>
-<div class="top"><b>🌲 CEDARS EMPIRE</b><span>💰 <span id="headerBal">£0.00</span> | <span id="headerKyc">KYC ❌</span></span></div>
+<!-- DISCO TICKER - BINANCE LIVE -->
+<div class="disco"><div class="discoInner" id="ticker">🔴 LIVE CRYPTO • Loading Binance prices... • BTC • ETH • BNB • TRX • SOL • USDC •</div></div>
+
+<div class="top"><b>🌲 CEDARS EMPIRE</b>
+<div style="display:flex;align-items:center;gap:10px"><span>💰 <b id="headerBal">£0.00</b> | <span id="headerKyc">KYC ❌</span></span>
+<div class="avatarTop" onclick="showPage('photo')"><span id="avatarTopPreview">👤</span></div>
+</div></div>
+
 <div class="layout">
 <div class="side">
+<!-- AVATAR FRAME - SIDEBAR -->
+<div style="text-align:center;padding:6px 0 12px">
+<div class="photoCircle" style="width:110px;height:110px;font-size:36px" onclick="showPage('photo')"><span id="avatarSidePreview">👤</span></div>
+<div style="font-weight:800;margin-top:8px" id="sideUserName">Guest User</div>
+<div style="font-size:12px;color:#92400E" id="sideUserEmail">Not logged in</div>
+<div style="font-size:12px;margin-top:6px">⭐ <span id="sideContract">No Contract</span></div>
+</div>
 <div><b>MENU</b></div>
-<button class="on">📊 Dashboard</button><button>📤 Send</button><button>📥 Receive</button><button>💱 Forex / Exchange</button><button>👑 Membership</button><button>💰 Withdraw</button><button>🤝 P2P</button><button>🔗 Referral</button>
+<button class="on" onclick="showPage('dashboard',this)">📊 Dashboard</button>
+<button onclick="showPage('send',this)">📤 Send</button>
+<button onclick="showPage('receive',this)">📥 Receive</button>
+<button onclick="showPage('forex',this)">💱 Forex / Exchange</button>
+<button onclick="showPage('membership',this)">👑 Membership</button>
+<button onclick="showPage('withdraw',this)">💰 Withdraw</button>
+<button onclick="showPage('p2p',this)">🤝 P2P</button>
+<button onclick="showPage('referral',this)">🔗 Referral</button>
 <div style="margin-top:10px"><b>ACCOUNT</b></div>
-<button>📝 Register / Login</button><button>📸 My Photo</button><button>👤 Profile</button><button>🔔 Alerts</button><button>💬 Feedback</button><button>🏠 Landing</button>
-<div style="margin-top:10px"><b>Contract</b><br><small id="sideContract">No Contract</small><br><small id="sideDays">—</small></div>
+<button onclick="showPage('register',this)">📝 Register / Login</button>
+<button onclick="showPage('photo',this)">📸 My Photo</button>
+<button onclick="showPage('profile',this)">👤 Profile</button>
+<button onclick="showPage('alerts',this)">🔔 Alerts</button>
+<button onclick="showPage('feedback',this)">💬 Feedback</button>
 </div>
 
 <div class="main">
+
+<!-- DASHBOARD - ONLY ONE SHOWS -->
+<div id="page-dashboard" class="page active">
 <div class="slide"></div>
 <div class="card" style="text-align:center">
 <div style="font-size:12px;letter-spacing:2px">✨ MORNING GLORY • LIVE • 190 COUNTRIES ✨</div>
@@ -56,131 +93,81 @@ td{padding:11px 12px;border-bottom:1px solid #FEF3C7}
 </div>
 <p class="note">Contract term 1095 days. Rate shown in Membership is not guaranteed. Shareholders to note.</p>
 </div>
-
-<div class="card"><h3>📜 Contract</h3>
-<table><tr><th>Total Days</th><th>Days Passed</th><th>Days Left</th><th>Daily</th><th>Countdown</th></tr>
-<tr><td>1095</td><td id="cPassed">—</td><td id="cLeft">—</td><td id="contractDaily">£0.00</td><td id="contractCountdown">—</td></tr></table>
-<p class="note">Start: <span id="contractStart">—</span> | End: <span id="contractEnd">—</span> | <span id="contractPct">0% Complete</span></p></div>
-
+<div class="card"><h3>📜 Contract</h3><table><tr><th>Total Days</th><th>Days Passed</th><th>Days Left</th><th>Daily</th><th>Countdown</th></tr><tr><td>1095</td><td id="cPassed">—</td><td id="cLeft">—</td><td id="contractDaily">£0.00</td><td id="contractCountdown">—</td></tr></table><p class="note">Start: <span id="contractStart">—</span> | End: <span id="contractEnd">—</span> | <span id="contractPct">0% Complete</span></p></div>
 <div class="card"><h3>💱 Forex LIVE</h3><div id="forexDash">Forex rates load here</div></div>
 <div class="card"><h3>Balances - 4 Wallets Only</h3><div id="balancesBox">TRON / BNB / USDC / SOL</div></div>
-<div class="card"><h3>Quick Actions</h3><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px"><button class="btn">👑 Plans</button><button class="btn g">📤 Send</button><button class="btn">📥 Receive</button></div></div>
+<div class="card"><h3>Quick Actions</h3><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px"><button class="btn" onclick="showPage('membership')">👑 Plans</button><button class="btn g" onclick="showPage('send')">📤 Send</button><button class="btn" onclick="showPage('receive')">📥 Receive</button></div></div>
 <div class="card"><h3>🧾 History</h3><table><thead><tr><th>Type</th><th>Currency</th><th>Amount</th><th>To / From</th><th>Status</th></tr></thead><tbody id="walletTxTable"><tr><td colspan="5" class="note">No history yet</td></tr></tbody></table></div>
-
-<div class="card"><h3>📤 Send</h3>
-<label>From</label><select id="sendCoin"><option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option></select>
-<label>Recipient</label><input id="sendTo" placeholder="Address / Account">
-<label>Amount</label><input id="sendAmt" type="number" value="0">
-<label>PIN</label><input id="sendPin" placeholder="4-digit PIN" maxlength="4">
-<div id="sendCalc" class="note"></div><button class="btn g">Send Now →</button><p id="sendRes"></p></div>
-
-<div class="card"><h3>📥 Receive</h3>
-<label>Coin</label><select id="receiveCoin"><option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option></select>
-<div style="text-align:center;padding:20px;background:#FFFBEB;border-radius:16px">[ QR Placeholder ]</div>
-<button class="btn">✨ Generate My Address</button>
-<label>Tx Hash</label><input id="receiveTx" placeholder="Tx Hash">
-<button class="btn g">Notify Admin →</button><p id="receiveRes"></p></div>
-
-<div class="card"><h3>💱 Forex Board</h3><table><thead><tr><th>Pair</th><th>Buy</th><th>Sell</th><th>Spread</th><th>24H</th></tr></thead><tbody id="forexBankTable"><tr><td colspan="5" class="note">Forex data loads here</td></tr></tbody></table></div>
-<div class="card"><h3>🧮 Exchange Calculator</h3>
-<label>You Pay</label><select id="exFrom"><option>GBP</option><option>USD</option><option>EUR</option><option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option></select>
-<label>Amount</label><input id="exAmt" type="number" value="100">
-<label>You Receive</label><select id="exTo"><option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option><option>GBP</option></select>
-<div id="exCalc" class="note"></div><button class="btn g">Exchange Now →</button><p id="exRes"></p></div>
-
-<div class="card"><h3>👑 Membership</h3>
-<label>Amount £</label><input id="memAmt" type="number" value="100" min="100"><div id="memCalc" class="note"></div>
-<table><tr><th>Plan</th><th>Range</th><th>Daily</th><th>Term</th></tr>
-<tr><td>Cedars SEED</td><td>£100 — £999</td><td>1.2% Not Guaranteed</td><td>1095</td></tr>
-<tr><td>Cedars GROWTH</td><td>£1,000 — £4,999</td><td>1.2% Not Guaranteed</td><td>1095</td></tr>
-<tr><td>Cedars PROSPERITY</td><td>£5,000 — £19,999</td><td>1.2% Not Guaranteed</td><td>1095</td></tr>
-<tr><td>Cedars LEGACY</td><td>£20,000 — £49,999</td><td>1.2% Not Guaranteed</td><td>1095</td></tr>
-<tr><td>Cedars ELITE</td><td>£50,000 — £99,999</td><td>1.2% Not Guaranteed</td><td>1095</td></tr>
-<tr><td>Cedars SOVEREIGN</td><td>£100,000+</td><td>1.2% Not Guaranteed</td><td>1095</td></tr></table>
-<label>Wallet</label><select id="memWalletSelect"><option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option></select>
-<div style="text-align:center;padding:16px;background:#FFFBEB;border-radius:16px">[ QR Placeholder - Deposit Wallet ]</div>
-<label>Tx Hash</label><input id="memProof" placeholder="Tx Hash">
-<button class="btn">I Have Paid — Submit →</button><p id="memRes"></p>
-<table><thead><tr><th>Plan</th><th>Amount</th><th>Daily</th><th>Wallet</th><th>Status</th></tr></thead><tbody id="memTable"><tr><td colspan="5" class="note">No membership yet - Pick a plan above</td></tr></tbody></table></div>
-
-<div class="card"><h3>💰 Withdraw</h3>
-<label>Currency / Crypto</label><select id="wdCoin"><option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option></select>
-<label>Receiver Address</label><input id="wdAddress" placeholder="Address / Account">
-<label>Amount £</label><input id="wdAmt" type="number" value="0">
-<label>Country</label><select id="wdCountry"></select>
-<label>PIN</label><input id="wdPin" placeholder="4-digit PIN" maxlength="4">
-<div id="wdCalc" class="note"></div><button class="btn">Send Withdraw →</button><p id="wdRes"></p>
-<p class="note">Fee: 20% | Min: £100 | Max: £20,000</p>
-<table><thead><tr><th>Amount</th><th>Fee</th><th>Receive</th><th>Currency</th><th>Status</th></tr></thead><tbody id="wdTable"><tr><td colspan="5" class="note">No withdrawals yet</td></tr></tbody></table></div>
-
-<div class="card"><h3>🤝 P2P</h3>
-<label>Recipient</label><input id="p2pTo" placeholder="Username / Phone / User ID">
-<label>Amount £</label><input id="p2pAmt" type="number" value="0">
-<label>Method</label><select id="p2pMethod"><option>M-Pesa</option><option>Bank</option><option>Bravo Pay</option><option>USDT</option><option>TRON</option></select>
-<label>PIN</label><input id="p2pPin" placeholder="4-digit PIN" maxlength="4">
-<div id="p2pCalc" class="note"></div><button class="btn">Send P2P →</button><p id="p2pRes"></p>
-<p class="note">Fee: 5% | Min: £50 | Max: £25,000</p>
-<table><thead><tr><th>To</th><th>Amount</th><th>Fee</th><th>Gets</th><th>Status</th></tr></thead><tbody id="p2pTable"><tr><td colspan="5" class="note">No P2P yet</td></tr></tbody></table></div>
-
-<div class="card"><h3>🔗 Referral - 3 Generations - Automated</h3>
-<div id="myRefLink" style="background:#FFFBEB;padding:12px;border-radius:12px">Register to generate link</div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><button class="btn">📋 Copy</button><button class="btn">🔗 Share</button></div>
-<p class="note">Bonus is automatic. No need to claim. AI checks deposit, Human approves, bonus lands in your balance.</p>
-<table><tr><th>Generation</th><th>Bonus</th><th>Status</th></tr><tr><td>Generation 1</td><td>10%</td><td>Auto</td></tr><tr><td>Generation 2</td><td>3%</td><td>Auto</td></tr><tr><td>Generation 3</td><td>2%</td><td>Auto</td></tr></table>
-<table><thead><tr><th>Generation</th><th>Deposit</th><th>Reward</th><th>Date</th><th>AI + Human</th></tr></thead><tbody id="refTable"><tr><td colspan="5" class="note">No referrals yet</td></tr></tbody></table></div>
-
-<div class="card"><h3>📝 Register / Login</h3>
-<label>Full Name</label><input id="regName" placeholder="Full Name">
-<label>Email</label><input id="regEmail" placeholder="Email">
-<label>Phone</label><input id="regPhone" placeholder="+254...">
-<label>Country</label><select id="regCountry"></select>
-<label>Password</label><input id="regPass" type="password" placeholder="Min 8 chars">
-<label>Confirm Password</label><input id="regPass2" type="password" placeholder="Repeat">
-<label>Referral Code</label><input id="regRefCode" placeholder="Optional">
-<label>PIN (4 digits)</label><input id="regPin" placeholder="1234" maxlength="4">
-<label>OTP</label><input id="regOtp" placeholder="6-digit OTP" maxlength="6">
-<button class="btn">Create Account →</button><p id="regRes"></p>
-<hr><label>Login Email</label><input id="loginEmail" placeholder="Email">
-<label>Login Password</label><input id="loginPass" type="password" placeholder="Password">
-<label>Login PIN</label><input id="loginPin" placeholder="4-digit PIN" maxlength="4">
-<button class="btn">Login →</button><p id="loginRes"></p></div>
-
-<div class="card" style="text-align:center"><h3>📸 Your Photo</h3>
-<label for="userPhoto" style="display:block;cursor:pointer">
-<div class="photoCircle"><span id="photoPreview">👤</span></div>
-<p style="font-weight:800;color:#B45309">+ Tap To Upload Your Photo</p>
-<p style="font-size:12px;color:#92400E">Big • Clear • Visible To You & Admin</p>
-</label>
-<input type="file" id="userPhoto" accept="image/*" hidden>
-<button class="btn">Save My Photo →</button><p id="photoRes"></p>
-<p class="note">ID documents are handled in your private admin flow, not typed here.</p>
 </div>
 
-<div class="card"><h3>👤 Profile</h3>
-<label>Display Name</label><input id="profName" placeholder="Display Name">
-<label>Bio</label><textarea id="profBio" rows="2" placeholder="Bio"></textarea>
-<label>Country</label><select id="profCountry"></select>
-<label>City</label><input id="profCity" placeholder="City">
-<label>Language</label><select id="profLang"><option>English</option><option>Swahili</option><option>French</option><option>Arabic</option><option>Spanish</option><option>Portuguese</option></select>
-<button class="btn">Save Profile →</button><p id="profRes"></p><div id="myKycBox"></div></div>
+<!-- SEND -->
+<div id="page-send" class="page"><div class="card"><h3>📤 Send</h3><label>From</label><select id="sendCoin"><option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option></select><label>Recipient</label><input id="sendTo" placeholder="Address / Account"><label>Amount</label><input id="sendAmt" type="number" value="0"><label>PIN</label><input id="sendPin" placeholder="4-digit PIN" maxlength="4"><div id="sendCalc" class="note"></div><button class="btn g">Send Now →</button><p id="sendRes"></p></div></div>
 
-<div class="card"><h3>🔔 Alerts</h3><div id="notifList" class="note">No alerts yet</div><button class="btn">Save →</button><p id="notifRes"></p>
-<h3>Recent</h3><div id="notifFeed" class="note">No recent alerts</div><button class="btn">Mark All As Read</button></div>
+<!-- RECEIVE -->
+<div id="page-receive" class="page"><div class="card"><h3>📥 Receive</h3><label>Coin</label><select id="receiveCoin"><option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option></select><div style="text-align:center;padding:20px;background:#FFFBEB;border-radius:16px">[ QR Placeholder ]</div><button class="btn">✨ Generate My Address</button><label>Tx Hash</label><input id="receiveTx" placeholder="Tx Hash"><button class="btn g">Notify Admin →</button><p id="receiveRes"></p></div></div>
 
-<div class="card"><h3>💬 Feedback</h3>
-<label>Category</label><select id="fbCat"><option>Wallet / Money</option><option>Account / KYC</option><option>Trading</option><option>Tasks</option><option>Suggestion</option><option>Bug Report</option><option>Praise</option></select>
-<label>Rating</label><select id="fbRate"><option>5 — Excellent</option><option>4 — Good</option><option>3 — Okay</option><option>2 — Bad</option><option>1 — Very Bad</option></select>
-<label>Message</label><textarea id="fbMsg" rows="4" placeholder="Message"></textarea>
-<label>Screenshot Link</label><input id="fbImg" placeholder="Image link">
-<button class="btn">Send Feedback →</button><p id="fbRes"></p>
-<table><thead><tr><th>Category</th><th>Message</th><th>Status</th></tr></thead><tbody id="fbTable"><tr><td colspan="3" class="note">No feedback yet</td></tr></tbody></table></div>
+<!-- FOREX -->
+<div id="page-forex" class="page"><div class="card"><h3>💱 Forex Board</h3><table><thead><tr><th>Pair</th><th>Buy</th><th>Sell</th><th>Spread</th><th>24H</th></tr></thead><tbody id="forexBankTable"><tr><td colspan="5" class="note">Forex data loads here</td></tr></tbody></table></div><div class="card"><h3>🧮 Exchange Calculator</h3><label>You Pay</label><select id="exFrom"><option>GBP</option><option>USD</option><option>EUR</option><option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option></select><label>Amount</label><input id="exAmt" type="number" value="100"><label>You Receive</label><select id="exTo"><option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option><option>GBP</option></select><div id="exCalc" class="note"></div><button class="btn g">Exchange Now →</button><p id="exRes"></p></div></div>
+
+<!-- MEMBERSHIP -->
+<div id="page-membership" class="page"><div class="card"><h3>👑 Membership</h3><label>Amount £</label><input id="memAmt" type="number" value="100" min="100"><div id="memCalc" class="note"></div><table><tr><th>Plan</th><th>Range</th><th>Daily</th><th>Term</th></tr><tr><td>Cedars SEED</td><td>£100 — £999</td><td>1.2% Not Guaranteed</td><td>1095</td></tr><tr><td>Cedars GROWTH</td><td>£1,000 — £4,999</td><td>1.2% Not Guaranteed</td><td>1095</td></tr><tr><td>Cedars PROSPERITY</td><td>£5,000 — £19,999</td><td>1.2% Not Guaranteed</td><td>1095</td></tr><tr><td>Cedars LEGACY</td><td>£20,000 — £49,999</td><td>1.2% Not Guaranteed</td><td>1095</td></tr><tr><td>Cedars ELITE</td><td>£50,000 — £99,999</td><td>1.2% Not Guaranteed</td><td>1095</td></tr><tr><td>Cedars SOVEREIGN</td><td>£100,000+</td><td>1.2% Not Guaranteed</td><td>1095</td></tr></table><label>Wallet</label><select id="memWalletSelect"><option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option></select><div style="text-align:center;padding:16px;background:#FFFBEB;border-radius:16px">[ QR Placeholder - Deposit Wallet ]</div><label>Tx Hash</label><input id="memProof" placeholder="Tx Hash"><button class="btn">I Have Paid — Submit →</button><p id="memRes"></p><table><thead><tr><th>Plan</th><th>Amount</th><th>Daily</th><th>Wallet</th><th>Status</th></tr></thead><tbody id="memTable"><tr><td colspan="5" class="note">No membership yet - Pick a plan above</td></tr></tbody></table></div></div>
+
+<!-- WITHDRAW -->
+<div id="page-withdraw" class="page"><div class="card"><h3>💰 Withdraw</h3><label>Currency / Crypto</label><select id="wdCoin"><option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option></select><label>Receiver Address</label><input id="wdAddress" placeholder="Address / Account"><label>Amount £</label><input id="wdAmt" type="number" value="0"><label>Country</label><select id="wdCountry"></select><label>PIN</label><input id="wdPin" placeholder="4-digit PIN" maxlength="4"><div id="wdCalc" class="note"></div><button class="btn">Send Withdraw →</button><p id="wdRes"></p><p class="note">Fee: 20% | Min: £100 | Max: £20,000</p><table><thead><tr><th>Amount</th><th>Fee</th><th>Receive</th><th>Currency</th><th>Status</th></tr></thead><tbody id="wdTable"><tr><td colspan="5" class="note">No withdrawals yet</td></tr></tbody></table></div></div>
+
+<!-- P2P -->
+<div id="page-p2p" class="page"><div class="card"><h3>🤝 P2P</h3><label>Recipient</label><input id="p2pTo" placeholder="Username / Phone / User ID"><label>Amount £</label><input id="p2pAmt" type="number" value="0"><label>Method</label><select id="p2pMethod"><option>M-Pesa</option><option>Bank</option><option>Bravo Pay</option><option>USDT</option><option>TRON</option></select><label>PIN</label><input id="p2pPin" placeholder="4-digit PIN" maxlength="4"><div id="p2pCalc" class="note"></div><button class="btn">Send P2P →</button><p id="p2pRes"></p><p class="note">Fee: 5% | Min: £50 | Max: £25,000</p><table><thead><tr><th>To</th><th>Amount</th><th>Fee</th><th>Gets</th><th>Status</th></tr></thead><tbody id="p2pTable"><tr><td colspan="5" class="note">No P2P yet</td></tr></tbody></table></div></div>
+
+<!-- REFERRAL -->
+<div id="page-referral" class="page"><div class="card"><h3>🔗 Referral - 3 Generations - Automated</h3><div id="myRefLink" style="background:#FFFBEB;padding:12px;border-radius:12px">Register to generate link</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><button class="btn">📋 Copy</button><button class="btn">🔗 Share</button></div><p class="note">Bonus is automatic. No need to claim. AI checks deposit, Human approves, bonus lands in your balance.</p><table><tr><th>Generation</th><th>Bonus</th><th>Status</th></tr><tr><td>Generation 1</td><td>10%</td><td>Auto</td></tr><tr><td>Generation 2</td><td>3%</td><td>Auto</td></tr><tr><td>Generation 3</td><td>2%</td><td>Auto</td></tr></table><table><thead><tr><th>Generation</th><th>Deposit</th><th>Reward</th><th>Date</th><th>AI + Human</th></tr></thead><tbody id="refTable"><tr><td colspan="5" class="note">No referrals yet</td></tr></tbody></table></div></div>
+
+<!-- REGISTER -->
+<div id="page-register" class="page"><div class="card"><h3>📝 Register / Login</h3><label>Full Name</label><input id="regName" placeholder="Full Name"><label>Email</label><input id="regEmail" placeholder="Email"><label>Phone</label><input id="regPhone" placeholder="+254..."><label>Country</label><select id="regCountry"></select><label>Password</label><input id="regPass" type="password" placeholder="Min 8 chars"><label>Confirm Password</label><input id="regPass2" type="password" placeholder="Repeat"><label>Referral Code</label><input id="regRefCode" placeholder="Optional"><label>PIN (4 digits)</label><input id="regPin" placeholder="1234" maxlength="4"><label>OTP</label><input id="regOtp" placeholder="6-digit OTP" maxlength="6"><button class="btn">Create Account →</button><p id="regRes"></p><hr><label>Login Email</label><input id="loginEmail" placeholder="Email"><label>Login Password</label><input id="loginPass" type="password" placeholder="Password"><label>Login PIN</label><input id="loginPin" placeholder="4-digit PIN" maxlength="4"><button class="btn">Login →</button><p id="loginRes"></p></div></div>
+
+<!-- PHOTO - BIG AVATAR -->
+<div id="page-photo" class="page"><div class="card" style="text-align:center"><h3>📸 Your Photo</h3><label for="userPhoto" style="display:block;cursor:pointer"><div class="photoCircle"><span id="photoPreview">👤</span></div><p style="font-weight:800;color:#B45309">+ Tap To Upload Your Photo</p><p style="font-size:12px;color:#92400E">Big • Clear • Visible To You & Admin • Shows in Header + Sidebar</p></label><input type="file" id="userPhoto" accept="image/*" hidden><button class="btn">Save My Photo →</button><p id="photoRes"></p></div></div>
+
+<!-- PROFILE -->
+<div id="page-profile" class="page"><div class="card"><h3>👤 Profile</h3><label>Display Name</label><input id="profName" placeholder="Display Name"><label>Bio</label><textarea id="profBio" rows="2" placeholder="Bio"></textarea><label>Country</label><select id="profCountry"></select><label>City</label><input id="profCity" placeholder="City"><label>Language</label><select id="profLang"><option>English</option><option>Swahili</option><option>French</option><option>Arabic</option><option>Spanish</option><option>Portuguese</option></select><button class="btn">Save Profile →</button><p id="profRes"></p><div id="myKycBox"></div></div></div>
+
+<!-- ALERTS -->
+<div id="page-alerts" class="page"><div class="card"><h3>🔔 Alerts</h3><div id="notifList" class="note">No alerts yet</div><button class="btn">Save →</button><p id="notifRes"></p><h3>Recent</h3><div id="notifFeed" class="note">No recent alerts</div><button class="btn">Mark All As Read</button></div></div>
+
+<!-- FEEDBACK -->
+<div id="page-feedback" class="page"><div class="card"><h3>💬 Feedback</h3><label>Category</label><select id="fbCat"><option>Wallet / Money</option><option>Account / KYC</option><option>Trading</option><option>Tasks</option><option>Suggestion</option><option>Bug Report</option><option>Praise</option></select><label>Rating</label><select id="fbRate"><option>5 — Excellent</option><option>4 — Good</option><option>3 — Okay</option><option>2 — Bad</option><option>1 — Very Bad</option></select><label>Message</label><textarea id="fbMsg" rows="4" placeholder="Message"></textarea><label>Screenshot Link</label><input id="fbImg" placeholder="Image link"><button class="btn">Send Feedback →</button><p id="fbRes"></p><table><thead><tr><th>Category</th><th>Message</th><th>Status</th></tr></thead><tbody id="fbTable"><tr><td colspan="3" class="note">No feedback yet</td></tr></tbody></table></div></div>
 
 </div></div>
 <script>
-const CFG = { URL: "YOUR_SUPABASE_URL", KEY: "YOUR_PUBLISHABLE_KEY" };
+// ONE PAGE AT A TIME - PROFESSIONAL
+function showPage(name, btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('page-'+name);
+  if(el) el.classList.add('active');
+  if(btn){ document.querySelectorAll('.side button').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+// COUNTRIES
 const COUNTRIES = ["Uganda","Kenya","Tanzania","Rwanda","Nigeria","Ghana","South Africa","United Kingdom","United States","Canada","Australia","India","Pakistan","Bangladesh","Philippines","Indonesia","UAE","Saudi Arabia","Qatar","France","Germany","Spain","Italy","Netherlands","Turkey","Egypt","Ethiopia","DR Congo","Zambia","Zimbabwe","Malawi","Mozambique","South Sudan","Somalia","Cameroon","Senegal","Ivory Coast","Mali","Burkina Faso","Niger","Chad","Sudan","Algeria","Morocco","Tunisia","Libya","Brazil","Mexico","Argentina","Chile","Colombia","Peru","Venezuela","China","Japan","South Korea","Thailand","Vietnam","Malaysia","Singapore","New Zealand","Ireland","Portugal","Belgium","Switzerland","Austria","Sweden","Norway","Denmark","Finland","Poland","Greece","Israel","Jordan","Lebanon","Iraq","Iran","Afghanistan","Nepal","Sri Lanka","Myanmar"];
 document.querySelectorAll('select[id$="Country"]').forEach(sel=>{ sel.innerHTML = '<option value="">Select Country</option>' + COUNTRIES.map(c=>`<option>${c}</option>`).join(''); });
-document.getElementById('userPhoto')?.addEventListener('change', e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=ev=>{ document.getElementById('photoPreview').innerHTML = `<img src="${ev.target.result}">`; }; r.readAsDataURL(f); });
+// AVATAR - SHOWS EVERYWHERE
+document.getElementById('userPhoto')?.addEventListener('change', e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=ev=>{ const html=`<img src="${ev.target.result}">`; document.getElementById('photoPreview').innerHTML=html; document.getElementById('avatarTopPreview').innerHTML=html; document.getElementById('avatarSidePreview').innerHTML=html; document.getElementById('photoRes').textContent='Photo ready - Press Save My Photo'; }; r.readAsDataURL(f); });
+// BINANCE LIVE - DISCO TICKER
+async function loadTicker(){
+  try{
+    const res = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbols=["BTCUSDT","ETHUSDT","BNBUSDT","TRXUSDT","SOLUSDT","USDCUSDT"]');
+    const data = await res.json();
+    const names = {BTCUSDT:'BTC',ETHUSDT:'ETH',BNBUSDT:'BNB',TRXUSDT:'TRX',SOLUSDT:'SOL',USDCUSDT:'USDC'};
+    let html = '<span style="color:#FACC15">🔴 LIVE • BINANCE •</span>';
+    data.forEach(d=>{
+      const ch = parseFloat(d.priceChangePercent);
+      const cls = ch>=0?'up':'down';
+      const arrow = ch>=0?'▲':'▼';
+      html += `<span>✨ ${names[d.symbol]} <b style="color:#fff">$${parseFloat(d.lastPrice).toLocaleString()}</b> <span class="${cls}">${arrow} ${ch.toFixed(2)}%</span></span>`;
+    });
+    document.getElementById('ticker').innerHTML = html;
+  }catch(e){ document.getElementById('ticker').textContent = '🔴 LIVE • Binance offline - Check internet • BTC • ETH • BNB • TRX • SOL •'; }
+}
+loadTicker(); setInterval(loadTicker, 5000);
 </script>
 </body>
 </html>
