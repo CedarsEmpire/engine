@@ -1,201 +1,212 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cedars Empire - Shareholder Portal</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cedars Empire — Shareholder Portal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#EEF2F7;color:#0F172A}
+.top{position:sticky;top:0;background:#0B1220;color:#fff;padding:10px 12px;display:flex;justify-content:space-between}
+.layout{max-width:1280px;margin:0 auto;display:flex;gap:14px;padding:14px}
+.side{width:240px;background:#fff;border:1px solid #E2E8F0;border-radius:18px;padding:10px;height:fit-content}
+.side button{width:100%;text-align:left;background:transparent;padding:11px 10px;border-radius:12px;border:0;cursor:pointer}
+.side button.on{background:#0F172A;color:#fff}
+.main{flex:1;min-width:0}
+.hero{background:linear-gradient(135deg,#0F172A,#1E3A8A,#7C3AED);color:#fff;border-radius:24px;padding:14px}
+.hero h1{font-size:26px;line-height:1.1;margin:8px 0}
+.heroBalance{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.heroBalance>div{background:rgba(255,255,255,.12);border-radius:12px;padding:10px}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:16px;margin-top:12px}
+label{font-size:12px;font-weight:700;color:#64748B}
+input,select,textarea{width:100%;padding:12px;border:1px solid #E2E8F0;border-radius:14px;margin:5px 0 10px}
+.btn{width:100%;padding:14px;border-radius:999px;font-weight:800;background:#0F172A;color:#fff;border:0;cursor:pointer}
+.btn.y{background:#FACC15;color:#111}.btn.g{background:#16A34A}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:11px 12px;color:#64748B;background:#F8FAFC}
+td{padding:11px 12px;border-bottom:1px solid #F1F5F9}
+.note{font-size:12px;color:#64748B}
+</style>
 </head>
 <body>
-    <div class="container">
-        <!-- Sidebar -->
-        <div class="sidebar">
-            <button>Dashboard</button>
-            <button>Send</button>
-            <button>Receive</button>
-            <button>Forex / Exchange</button>
-            <button>Membership</button>
-            <button>Withdraw</button>
-            <button>P2P</button>
-            <button>Referral</button>
-            <button>Register / Login</button>
-            <button>KYC</button>
-            <button>Profile</button>
-            <button>Alerts</button>
-            <button>Feedback</button>
-        </div>
+<div class="top"><b>🌲 CEDARS EMPIRE</b><span>💰 <span id="headerBal">£0.00</span> | <span id="headerKyc">KYC ❌</span></span></div>
+<div class="layout">
+<!-- SIDEBAR - AS IS -->
+<div class="side">
+<div>MENU</div>
+<button>📊 Dashboard</button><button>📤 Send</button><button>📥 Receive</button>
+<button>💱 Forex / Exchange</button><button>👑 Membership</button>
+<button>💰 Withdraw</button><button>🤝 P2P</button><button>🔗 Referral</button>
+<div>ACCOUNT</div>
+<button>📝 Register / Login</button><button>🪪 KYC</button><button>👤 Profile</button>
+<button>🔔 Alerts</button><button>💬 Feedback</button><button>🏠 Landing</button>
+<div><b>Contract</b><br><small id="sideContract">No Contract</small><br><small id="sideDays">—</small></div>
+</div>
 
-        <!-- Main Content -->
-        <div class="main-content">
-            <!-- Dashboard -->
-            <div class="card">
-                <h3>Dashboard</h3>
-                <table>
-                    <tr>
-                        <th>Total Balance</th>
-                        <th>Contract</th>
-                    </tr>
-                    <tr>
-                        <td id="totalBalance">£0.00</td>
-                        <td id="contractStatus">No Contract</td>
-                    </tr>
-                </table>
-            </div>
+<div class="main">
+<!-- HERO - REDUCED BLUE AREA -->
+<div class="hero">
+<span>● LIVE • 190 Countries</span>
+<h1>Your Money.<br>Your Empire.<br>One Clean App.</h1>
+<div class="heroBalance">
+<div><small>TOTAL BALANCE</small><br><b id="dashBal">£0.00</b></div>
+<div><small>CONTRACT</small><br><b id="contractStatus">No Contract</b></div>
+<div><small>DAYS PASSED</small><br><b id="contractDaysPassed">—</b></div>
+<div><small>DAYS LEFT / 1095</small><br><b id="contractDaysLeft">—</b></div>
+</div>
+<p class="note" style="color:#CBD5E1">Contract term 1095 days guaranteed. Rate 1.2% is not guaranteed. Shareholders to note.</p>
+</div>
 
-            <!-- Register / Login -->
-            <div class="card">
-                <h3>Register / Login</h3>
-                <form id="registerForm">
-                    <label>Full Name</label>
-                    <input type="text" id="fullName" />
-                    <label>Email</label>
-                    <input type="email" id="email" />
-                    <label>Phone</label>
-                    <input type="tel" id="phone" />
-                    <label>Country</label>
-                    <select id="country">
-                        <!-- 190 countries here -->
-                    </select>
-                    <label>Password</label>
-                    <input type="password" id="password" />
-                    <label>Confirm Password</label>
-                    <input type="password" id="confirmPassword" />
-                    <label>PIN</label>
-                    <input type="number" id="pin" />
-                    <button type="submit">Create Account</button>
-                </form>
-            </div>
+<!-- DASHBOARD -->
+<div class="card"><h3>📊 Dashboard</h3>
+<table><tr><th>Balance</th><th>Rewards</th><th>Referral</th></tr>
+<tr><td id="dashBal2">£0.00</td><td id="dashRewards">£0.00</td><td id="dashRef">£0.00</td></tr></table>
+</div>
+<div class="card"><h3>📜 Contract - 1095 Days Guaranteed Term</h3>
+<table><tr><th>Total Days</th><th>Days Passed</th><th>Days Left</th><th>Daily</th><th>Countdown</th></tr>
+<tr><td>1095</td><td id="cPassed">—</td><td id="cLeft">—</td><td id="contractDaily">£0.00</td><td id="contractCountdown">—</td></tr></table>
+<p class="note">Start: <span id="contractStart">—</span> | End: <span id="contractEnd">—</span> | <span id="contractPct">0% Complete</span></p>
+</div>
+<div class="card"><h3>💱 Forex LIVE</h3><div id="forexDash"></div></div>
+<div class="card"><h3>Balances - 4 Wallets Only</h3><div id="balancesBox">TRON / BNB / USDC / SOL</div></div>
+<div class="card"><h3>Quick Actions</h3><button class="btn y">👑 Plans</button> <button class="btn g">📤 Send</button> <button class="btn">📥 Receive</button></div>
+<div class="card"><h3>🧾 History</h3><table><thead><tr><th>Type</th><th>Currency</th><th>Amount</th><th>To / From</th><th>Status</th></tr></thead><tbody id="walletTxTable"></tbody></table></div>
 
-            <!-- KYC -->
-            <div class="card">
-                <h3>KYC</h3>
-                <form id="kycForm">
-                    <label>Country</label>
-                    <select id="kycCountry">
-                        <!-- 190 countries here -->
-                    </select>
-                    <label>ID Type</label>
-                    <select id="idType">
-                        <option>National ID</option>
-                        <option>Passport</option>
-                        <option>Driver License</option>
-                        <option>Residence Permit</option>
-                    </select>
-                    <label>ID Number</label>
-                    <input type="text" id="idNumber" />
-                    <label>ID Expiry</label>
-                    <input type="date" id="idExpiry" />
-                    <label>Full Address</label>
-                    <input type="text" id="fullAddress" />
-                    <label>Proof of Address</label>
-                    <input type="file" id="proofOfAddress" />
-                    <label>ID Front</label>
-                    <input type="file" id="idFront" />
-                    <label>ID Back</label>
-                    <input type="file" id="idBack" />
-                    <label>Selfie</label>
-                    <input type="file" id="selfie" />
-                    <label>Selfie Holding ID</label>
-                    <input type="file" id="selfieHoldingId" />
-                    <button type="submit">Submit KYC</button>
-                </form>
-            </div>
+<!-- SEND -->
+<div class="card"><h3>📤 Send</h3>
+<label>From</label><select id="sendCoin"><option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option></select>
+<label>Recipient</label><input id="sendTo" placeholder="Address / Account">
+<label>Amount</label><input id="sendAmt" type="number" value="0">
+<label>PIN</label><input id="sendPin" placeholder="4-digit PIN" maxlength="4">
+<div id="sendCalc"></div><button class="btn g">Send Now →</button><p id="sendRes"></p></div>
 
-            <!-- Membership -->
-            <div class="card">
-                <h3>Membership</h3>
-                <table>
-                    <tr>
-                        <th>Plan</th>
-                        <th>Amount</th>
-                        <th>Status</th>
-                    </tr>
-                    <tr>
-                        <td id="membershipPlan">—</td>
-                        <td id="membershipAmount">—</td>
-                        <td id="membershipStatus">—</td>
-                    </tr>
-                </table>
-            </div>
+<!-- RECEIVE -->
+<div class="card"><h3>📥 Receive</h3>
+<label>Coin</label><select id="receiveCoin"><option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option></select>
+<div id="receiveBox">[ QR Placeholder ]</div>
+<button class="btn y">✨ Generate My Address</button>
+<label>Tx Hash</label><input id="receiveTx" placeholder="Tx Hash">
+<button class="btn g">Notify Admin →</button><p id="receiveRes"></p></div>
 
-            <!-- Withdraw -->
-            <div class="card">
-                <h3>Withdraw</h3>
-                <form id="withdrawForm">
-                    <label>Currency / Crypto</label>
-                    <select id="withdrawCurrency">
-                        <option>TRON</option>
-                        <option>BNB</option>
-                        <option>USDC</option>
-                        <option>SOL</option>
-                    </select>
-                    <label>Receiver Address</label>
-                    <input type="text" id="receiverAddress" />
-                    <label>Amount £</label>
-                    <input type="number" id="withdrawAmount" />
-                    <label>Country</label>
-                    <select id="withdrawCountry">
-                        <!-- 190 countries here -->
-                    </select>
-                    <label>PIN</label>
-                    <input type="number" id="withdrawPin" />
-                    <button type="submit">Send Withdraw</button>
-                </form>
-                <p>Fee: 20% | Min: £100 | Max: £20,000</p>
-            </div>
+<!-- FOREX / EXCHANGE + EXCHANGER TABLE -->
+<div class="card"><h3>💱 Forex Board</h3>
+<table><thead><tr><th>Pair</th><th>Buy</th><th>Sell</th><th>Spread</th><th>24H</th></tr></thead><tbody id="forexBankTable"></tbody></table></div>
+<div class="card"><h3>🧮 Exchange Calculator - £ → Crypto → Withdraw</h3>
+<label>You Pay</label><select id="exFrom"><option>GBP</option><option>USD</option><option>EUR</option><option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option></select>
+<label>Amount</label><input id="exAmt" type="number" value="100">
+<label>You Receive</label><select id="exTo"><option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option><option>GBP</option></select>
+<div id="exCalc"></div><button class="btn g">Exchange Now →</button><p id="exRes"></p>
+<table><thead><tr><th>From</th><th>To</th><th>Amount</th><th>Fee</th><th>Received</th></tr></thead><tbody id="exTable"></tbody></table></div>
 
-            <!-- P2P -->
-            <div class="card">
-                <h3>P2P</h3>
-                <form id="p2pForm">
-                    <label>Recipient</label>
-                    <input type="text" id="p2pRecipient" />
-                    <label>Amount</label>
-                    <input type="number" id="p2pAmount" />
-                    <label>Method</label>
-                    <select id="p2pMethod">
-                        <option>M-Pesa</option>
-                        <option>Bank</option>
-                        <option>Bravo Pay</option>
-                        <option>USDT</option>
-                        <option>TRON</option>
-                    </select>
-                    <label>PIN</label>
-                    <input type="number" id="p2pPin" />
-                    <button type="submit">Send P2P</button>
-                </form>
-                <p>Fee: 5% | Min: £50 | Max: £25,000</p>
-            </div>
+<!-- MEMBERSHIP - ALL CEDARS -->
+<div class="card"><h3>👑 Membership</h3>
+<label>Amount £</label><input id="memAmt" type="number" value="100" min="100"><div id="memCalc"></div>
+<table><tr><th>Plan</th><th>Range</th><th>Daily</th><th>Term</th></tr>
+<tr><td>Cedars SEED</td><td>£100 — £999</td><td>1.2% Not Guaranteed</td><td>1095 Guaranteed</td></tr>
+<tr><td>Cedars GROWTH</td><td>£1,000 — £4,999</td><td>1.2% Not Guaranteed</td><td>1095 Guaranteed</td></tr>
+<tr><td>Cedars PROSPERITY</td><td>£5,000 — £19,999</td><td>1.2% Not Guaranteed</td><td>1095 Guaranteed</td></tr>
+<tr><td>Cedars LEGACY</td><td>£20,000 — £49,999</td><td>1.2% Not Guaranteed</td><td>1095 Guaranteed</td></tr>
+<tr><td>Cedars ELITE</td><td>£50,000 — £99,999</td><td>1.2% Not Guaranteed</td><td>1095 Guaranteed</td></tr>
+<tr><td>Cedars SOVEREIGN</td><td>£100,000+</td><td>1.2% Not Guaranteed</td><td>1095 Guaranteed</td></tr></table>
+<label>Wallet</label><select id="memWalletSelect"><option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option></select>
+<div id="memWalletBox">[ QR Placeholder - Deposit Wallet ]</div>
+<label>Tx Hash</label><input id="memProof" placeholder="Tx Hash">
+<button class="btn y">I Have Paid — Submit →</button><p id="memRes"></p>
+<table><thead><tr><th>Plan</th><th>Amount</th><th>Daily</th><th>Wallet</th><th>Status</th></tr></thead><tbody id="memTable"></tbody></table></div>
 
-            <!-- Referral -->
-            <div class="card">
-                <h3>Referral</h3>
-                <p>Referral Link: <span id="referralLink">—</span></p>
-                <table>
-                    <tr>
-                        <th>Generation</th>
-                        <th>Bonus</th>
-                    </tr>
-                    <tr>
-                        <td>Generation 1</td>
-                        <td>10%</td>
-                    </tr>
-                    <tr>
-                        <td>Generation 2</td>
-                        <td>3%</td>
-                    </tr>
-                    <tr>
-                        <td>Generation 3</td>
-                        <td>2%</td>
-                    </tr>
-                </table>
-            </div>
-        </div>
-    </div>
+<!-- WITHDRAW - NO SENDER/RECEIVER NAMES -->
+<div class="card"><h3>💰 Withdraw</h3>
+<label>Currency / Crypto</label><select id="wdCoin"><option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option></select>
+<label>Receiver Address</label><input id="wdAddress" placeholder="Address / Account">
+<label>Amount £</label><input id="wdAmt" type="number" value="0">
+<label>Country</label><select id="wdCountry"><!-- 190 countries --></select>
+<label>PIN</label><input id="wdPin" placeholder="4-digit PIN" maxlength="4">
+<div id="wdCalc"></div><button class="btn">Send Withdraw →</button><p id="wdRes"></p>
+<p class="note">Fee: 20% | Min: £100 | Max: £20,000</p>
+<table><thead><tr><th>Amount</th><th>Fee</th><th>Receive</th><th>Currency</th><th>Status</th></tr></thead><tbody id="wdTable"></tbody></table></div>
 
-    <script>
-        // Supabase placeholder - add your private key in your private copy only
-        const CFG = { URL: "YOUR_SUPABASE_URL", KEY: "YOUR_PUBLISHABLE_KEY" };
-    </script>
+<!-- P2P -->
+<div class="card"><h3>🤝 P2P</h3>
+<label>Recipient</label><input id="p2pTo" placeholder="Username / Phone / User ID">
+<label>Amount £</label><input id="p2pAmt" type="number" value="0">
+<label>Method</label><select id="p2pMethod"><option>M-Pesa</option><option>Bank</option><option>Bravo Pay</option><option>USDT</option><option>TRON</option></select>
+<label>PIN</label><input id="p2pPin" placeholder="4-digit PIN" maxlength="4">
+<div id="p2pCalc"></div><button class="btn y">Send P2P →</button><p id="p2pRes"></p>
+<p class="note">Fee: 5% | Min: £50 | Max: £25,000</p>
+<table><thead><tr><th>To</th><th>Amount</th><th>Fee</th><th>Gets</th><th>Status</th></tr></thead><tbody id="p2pTable"></tbody></table></div>
+
+<!-- REFERRAL - 3 GENERATIONS -->
+<div class="card"><h3>🔗 Referral - 3 Generations</h3>
+<div id="myRefLink">Register to generate link</div>
+<button class="btn y">📋 Copy</button> <button class="btn">🔗 Share</button>
+<label>Friend Deposit £</label><input id="refAmt" type="number" value="100"><div id="refCalc"></div>
+<button class="btn y">Claim →</button><p id="refRes"></p>
+<table><tr><th>Generation</th><th>Bonus</th></tr><tr><td>Generation 1</td><td>10%</td></tr><tr><td>Generation 2</td><td>3%</td></tr><tr><td>Generation 3</td><td>2%</td></tr></table>
+<table><thead><tr><th>Generation</th><th>Deposit</th><th>Reward</th><th>Date</th></tr></thead><tbody id="refTable"></tbody></table></div>
+
+<!-- REGISTER / LOGIN - SIMPLE -->
+<div class="card"><h3>📝 Register / Login</h3>
+<label>Full Name</label><input id="regName" placeholder="Full Name">
+<label>Email</label><input id="regEmail" placeholder="Email">
+<label>Phone</label><input id="regPhone" placeholder="+254...">
+<label>Country</label><select id="regCountry"><!-- 190 countries --></select>
+<label>Password</label><input id="regPass" type="password" placeholder="Min 8 chars">
+<label>Confirm Password</label><input id="regPass2" type="password" placeholder="Repeat">
+<label>Referral Code</label><input id="regRefCode" placeholder="Optional">
+<label>PIN (4 digits)</label><input id="regPin" placeholder="1234" maxlength="4">
+<label>OTP</label><input id="regOtp" placeholder="6-digit OTP" maxlength="6">
+<button class="btn y">Create Account →</button><p id="regRes"></p>
+<hr><label>Login Email</label><input id="loginEmail" placeholder="Email">
+<label>Login Password</label><input id="loginPass" type="password" placeholder="Password">
+<label>Login PIN</label><input id="loginPin" placeholder="4-digit PIN" maxlength="4">
+<button class="btn">Login →</button><p id="loginRes"></p></div>
+
+<!-- KYC - VERY TIGHT -->
+<div class="card"><h3>🪪 KYC - Tight</h3>
+<div id="kycProgress"></div>
+<label>Country</label><select id="kycCountry"><!-- 190 countries --></select>
+<label>ID Type</label><select id="kycType"><option>National ID</option><option>Passport</option><option>Driver License</option><option>Residence Permit</option></select>
+<label>ID Number</label><input id="kycNum" placeholder="ID Number">
+<label>Expiry</label><input id="kycExpiry" type="date">
+<label>Address</label><input id="kycAddress" placeholder="Full Address">
+<label>Proof of Address</label><select id="kycPoa"><option>Utility Bill</option><option>Bank Statement</option><option>Government Letter</option></select>
+<label>ID Front</label><input type="file" id="kycFront">
+<label>ID Back</label><input type="file" id="kycBack">
+<label>Selfie</label><input type="file" id="kycSelfie">
+<label>Selfie Holding ID</label><input type="file" id="kycSelfieHolding">
+<label>Change PIN</label><input id="kycPin" placeholder="New 4-digit PIN" maxlength="4">
+<button class="btn y">Submit KYC →</button><p id="kycRes"></p>
+<div id="kycStatusBox"></div></div>
+
+<!-- PROFILE -->
+<div class="card"><h3>👤 Profile</h3>
+<label>Display Name</label><input id="profName" placeholder="Display Name">
+<label>Bio</label><textarea id="profBio" rows="2" placeholder="Bio"></textarea>
+<label>Country</label><select id="profCountry"><!-- 190 countries --></select>
+<label>City</label><input id="profCity" placeholder="City">
+<label>Language</label><select id="profLang"><option>English</option><option>Swahili</option><option>French</option><option>Arabic</option><option>Spanish</option><option>Portuguese</option></select>
+<button class="btn y">Save Profile →</button><p id="profRes"></p>
+<div id="myKycBox"></div></div>
+
+<!-- ALERTS -->
+<div class="card"><h3>🔔 Alerts</h3><div id="notifList"></div><button class="btn y">Save →</button><p id="notifRes"></p>
+<h3>Recent</h3><div id="notifFeed"></div><button class="btn">Mark All As Read</button></div>
+
+<!-- FEEDBACK -->
+<div class="card"><h3>💬 Feedback</h3>
+<label>Category</label><select id="fbCat"><option>Wallet / Money</option><option>Account / KYC</option><option>Trading</option><option>Tasks</option><option>Suggestion</option><option>Bug Report</option><option>Praise</option></select>
+<label>Rating</label><select id="fbRate"><option>5 — Excellent</option><option>4 — Good</option><option>3 — Okay</option><option>2 — Bad</option><option>1 — Very Bad</option></select>
+<label>Message</label><textarea id="fbMsg" rows="4" placeholder="Message"></textarea>
+<label>Screenshot Link</label><input id="fbImg" placeholder="Image link">
+<button class="btn y">Send Feedback →</button><p id="fbRes"></p>
+<table><thead><tr><th>Category</th><th>Message</th><th>Status</th></tr></thead><tbody id="fbTable"></tbody></table></div>
+
+</div></div>
+<script>
+// Supabase placeholder - add your private key in your private copy only
+const CFG = { URL: " https://ipyvewpjtpgfuqfwizlr.supabase.co", KEY: "sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj" };
+// Tables: users, memberships, withdrawals, referrals, p2p, exchanges, feedback, kyc_queue, wallet_tx
+// RLS: user can access only own user_id rows. Admin can access all.
+// Security: Password hashed by Supabase Auth. PIN for money actions. OTP 5 min expiry. Max 5 login attempts, 3 PIN attempts.
+</script>
 </body>
 </html>
