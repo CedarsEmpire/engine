@@ -1,83 +1,201 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CEDARS — User App</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>*{box-sizing:border-box}body{margin:0;background:#0F172A;color:#E2E8F0;font-family:Inter,Arial,sans-serif}.top{background:#111827;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.top b{color:#FACC15;font-size:20px}.badge{padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px;background:#EF4444;color:#fff}.badge.on{background:#22C55E;color:#000}.main{padding:18px;max-width:1100px;margin:auto}.panel{background:#1E293B;border:1px solid #334155;border-radius:16px;padding:16px;margin-top:14px}.okBox{background:#14532D;border:1px solid #22C55E;padding:12px;border-radius:12px;font-size:13px;line-height:1.6}.warn{background:#422006;border:1px solid #F59E0B;padding:12px;border-radius:12px;font-size:13px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}.kpi{background:#0F172A;border:1px solid #334155;border-radius:12px;padding:12px;text-align:center}.kpi b{font-size:22px}table{width:100%;border-collapse:collapse;font-size:13px}th{background:#0F172A;text-align:left;padding:10px;color:#94A3B8}td{padding:10px;border-bottom:1px solid #334155;vertical-align:top}input,select{width:100%;background:#0F172A;border:1px solid #334155;color:#fff;padding:10px;border-radius:10px;margin:6px 0 10px}label{font-size:12px;color:#94A3B8}.btn{background:#FACC15;border:0;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer;margin-right:6px;margin-bottom:6px}.btn.g{background:#22C55E}.btn.d{background:#334155;color:#fff}.btn.r{background:#EF4444;color:#fff}.btn.b{background:#3B82F6;color:#fff}.pill{padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#334155}.pill.ok{background:#14532D;color:#4ADE80}.pill.pend{background:#713F12;color:#FACC15}.pill.no{background:#7F1D1D;color:#FECACA}.pill.info{background:#1E3A8A;color:#93C5FD}.log{font-size:12px;line-height:1.7;background:#0F172A;border:1px solid #334155;border-radius:12px;padding:12px;max-height:200px;overflow:auto}.sync{font-size:12px;color:#4ADE80}@media(max-width:800px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}</style></head><body>
-<div class="top"><div><b>💎 CEDARS — USER APP</b><br><small style="color:#CBD5E1">Do Tasks → Mark DONE → Admin Confirms Paid → Balance Grows</small></div><div><span id="conn" class="badge">CONNECTING...</span> <span id="syncBadge" class="badge on">SYNC: OFF</span> <button class="btn d" onclick="loadAll()">↻ Refresh</button></div></div>
-<div class="main">
-<div class="panel"><h3>👤 Login — Your User ID = Your Wallet</h3><div class="grid3"><div><label>Your User ID *</label><input id="loginId" placeholder="e.g. user-001" value="user-001"></div><div><label>Your Name</label><input id="loginName" placeholder="e.g. John"></div><div><label>&nbsp;</label><button class="btn g" onclick="login()">🔓 Login / Create My Wallet</button></div></div><p id="loginRes" class="sync"></p><p style="font-size:12px;color:#94A3B8">Same ID = Same Wallet everywhere. Admin sees this same wallet in admin.html. Don't share your ID.</p></div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cedars Empire - Shareholder Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <button>Dashboard</button>
+            <button>Send</button>
+            <button>Receive</button>
+            <button>Forex / Exchange</button>
+            <button>Membership</button>
+            <button>Withdraw</button>
+            <button>P2P</button>
+            <button>Referral</button>
+            <button>Register / Login</button>
+            <button>KYC</button>
+            <button>Profile</button>
+            <button>Alerts</button>
+            <button>Feedback</button>
+        </div>
 
-<div class="panel"><h3>💰 My Wallet — Synced With Admin</h3><div class="grid4"><div class="kpi"><small>My Balance</small><br><b id="myBal" style="color:#4ADE80">—</b></div><div class="kpi"><small>Total Earned</small><br><b id="myEarned">—</b></div><div class="kpi"><small>Total Withdrawn</small><br><b id="myWd">—</b></div><div class="kpi"><small>My Tasks DONE</small><br><b id="myDone">—</b></div></div><p class="sync" id="syncInfo">Not logged in yet</p></div>
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard -->
+            <div class="card">
+                <h3>Dashboard</h3>
+                <table>
+                    <tr>
+                        <th>Total Balance</th>
+                        <th>Contract</th>
+                    </tr>
+                    <tr>
+                        <td id="totalBalance">£0.00</td>
+                        <td id="contractStatus">No Contract</td>
+                    </tr>
+                </table>
+            </div>
 
-<div class="panel"><h3>🎯 Available Tasks — From Admin Engine (06)</h3><p style="font-size:12px;color:#94A3B8">These are QUEUED tasks created by Admin Engine. Do the work, then click DONE. DONE does NOT pay you yet — Admin must Confirm Paid.</p><table><tr><th>Task</th><th>Est. Value</th><th>Score</th><th>Status</th><th>Action</th></tr><tbody id="taskBody"><tr><td colspan="5">Login first</td></tr></tbody></table></div>
+            <!-- Register / Login -->
+            <div class="card">
+                <h3>Register / Login</h3>
+                <form id="registerForm">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName" />
+                    <label>Email</label>
+                    <input type="email" id="email" />
+                    <label>Phone</label>
+                    <input type="tel" id="phone" />
+                    <label>Country</label>
+                    <select id="country">
+                        <!-- 190 countries here -->
+                    </select>
+                    <label>Password</label>
+                    <input type="password" id="password" />
+                    <label>Confirm Password</label>
+                    <input type="password" id="confirmPassword" />
+                    <label>PIN</label>
+                    <input type="number" id="pin" />
+                    <button type="submit">Create Account</button>
+                </form>
+            </div>
 
-<div class="panel"><h3>📜 My Money History — Synced With Admin</h3><table><tr><th>Date</th><th>Type</th><th>Amount</th><th>Reason</th><th>Status</th></tr><tbody id="moneyBody"><tr><td colspan="5">Login first</td></tr></tbody></table></div>
+            <!-- KYC -->
+            <div class="card">
+                <h3>KYC</h3>
+                <form id="kycForm">
+                    <label>Country</label>
+                    <select id="kycCountry">
+                        <!-- 190 countries here -->
+                    </select>
+                    <label>ID Type</label>
+                    <select id="idType">
+                        <option>National ID</option>
+                        <option>Passport</option>
+                        <option>Driver License</option>
+                        <option>Residence Permit</option>
+                    </select>
+                    <label>ID Number</label>
+                    <input type="text" id="idNumber" />
+                    <label>ID Expiry</label>
+                    <input type="date" id="idExpiry" />
+                    <label>Full Address</label>
+                    <input type="text" id="fullAddress" />
+                    <label>Proof of Address</label>
+                    <input type="file" id="proofOfAddress" />
+                    <label>ID Front</label>
+                    <input type="file" id="idFront" />
+                    <label>ID Back</label>
+                    <input type="file" id="idBack" />
+                    <label>Selfie</label>
+                    <input type="file" id="selfie" />
+                    <label>Selfie Holding ID</label>
+                    <input type="file" id="selfieHoldingId" />
+                    <button type="submit">Submit KYC</button>
+                </form>
+            </div>
 
-<div class="panel"><h3>➖ Request Withdraw — Admin Approves In admin.html</h3><div class="grid3"><div><label>Amount £ *</label><input id="wdAmt" type="number" placeholder="e.g. 50"></div><div><label>Method</label><select id="wdMethod"><option>MTN MoMo</option><option>Airtel Money</option><option>Bank</option></select></div><div><label>Phone / Account</label><input id="wdAcct" placeholder="e.g. 077..."></div></div><button class="btn r" onclick="requestWithdraw()">Request Withdraw</button><p id="wdRes"></p></div>
+            <!-- Membership -->
+            <div class="card">
+                <h3>Membership</h3>
+                <table>
+                    <tr>
+                        <th>Plan</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                    <tr>
+                        <td id="membershipPlan">—</td>
+                        <td id="membershipAmount">—</td>
+                        <td id="membershipStatus">—</td>
+                    </tr>
+                </table>
+            </div>
 
-<div class="panel"><h3>📋 Log</h3><div class="log" id="logBox">Login to start...</div></div>
-</div>
-<script>
-// ===== SYNCED SUPABASE - SAME AS ADMIN =====
-const DEFAULT_SUPA_URL="https://ipyvewpjtpgfuqfwizlr.supabase.co";
-const DEFAULT_SUPA_KEY="sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj";
-function getCfg(){ try{ return JSON.parse(localStorage.getItem('cedars_api_cfg')||'{}'); }catch(e){ return {}; } }
-const CFG=getCfg();
-const SUPA_URL=(CFG.supaUrl||DEFAULT_SUPA_URL).replace(/\/rest\/v1\/?$/,'').replace(/\/$/,'');
-const SUPA_KEY=CFG.supaKey||DEFAULT_SUPA_KEY;
-const sb=window.supabase.createClient(SUPA_URL,SUPA_KEY);
-const el=id=>document.getElementById(id);
-const fmt=n=>'£'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2});
-let currentUser=localStorage.getItem('cedars_user_id')||'', wallet=null, myTxns=[], tasks=[];
-function log(m){ el('logBox').innerHTML=`[${new Date().toLocaleTimeString()}] ${m}<br>`+el('logBox').innerHTML; }
-async function login(){
-  const id=el('loginId').value.trim(), name=el('loginName').value.trim()||id;
-  if(!id) return el('loginRes').innerText='❌ Enter User ID';
-  currentUser=id; localStorage.setItem('cedars_user_id',id); localStorage.setItem('cedars_user_name',name);
-  // Ensure wallet + app_users exist - synced tables
-  await sb.from('wallets').upsert([{user_id:id,user_name:name,balance:0,total_earned:0,total_withdrawn:0}],{onConflict:'user_id',ignoreDuplicates:true});
-  await sb.from('app_users').upsert([{user_id:id,user_name:name,role:'VIEWER'}],{onConflict:'user_id',ignoreDuplicates:true});
-  el('loginRes').innerText='✅ Logged in as '+id+' — Synced with Admin';
-  log('✅ Logged in: '+id); loadAll(); startRealtime();
-}
-async function loadAll(){
-  if(!currentUser){ el('loginId').value='user-001'; return; }
-  el('loginId').value=currentUser; el('loginName').value=localStorage.getItem('cedars_user_name')||'';
-  try{
-    const w=await sb.from('wallets').select('*').eq('user_id',currentUser).single();
-    if(w.error) throw w.error; wallet=w.data;
-    el('conn').innerText='🟢 LIVE'; el('conn').className='badge on';
-    el('myBal').innerText=fmt(wallet.balance); el('myEarned').innerText=fmt(wallet.total_earned); el('myWd').innerText=fmt(wallet.total_withdrawn);
-    el('syncInfo').innerText='✅ SYNCED — Supabase: '+SUPA_URL+' • User: '+currentUser+' • Last sync: '+new Date().toLocaleTimeString();
-    const t=await sb.from('engine_opportunities').select('*').in('status',['QUEUED','VERIFIED','DONE']).order('opportunity_score',{ascending:false}).limit(50);
-    tasks=t.data||[]; el('myDone').innerText=tasks.filter(x=>x.status==='DONE').length;
-    el('taskBody').innerHTML=tasks.map(o=>`<tr><td><b>${o.title||''}</b><br><small><a href="${o.source_url||'#'}" target="_blank" style="color:#93C5FD">${o.source_url||''}</a></small></td><td>${fmt(o.value_estimate)}<br><small>Est. only</small></td><td><b>${o.opportunity_score}/100</b></td><td><span class="pill ${o.status==='QUEUED'?'info':o.status==='DONE'?'ok':'pend'}">${o.status}</span><br><small>${o.is_paid?'✅ PAID £'+o.paid_amount:o.status==='DONE'?'⏳ Waiting Admin Paid':''}</small></td><td>${o.status!=='DONE'?`<button class="btn g" onclick="markDone('${o.id}')">✅ Mark DONE</button>`:'— Waiting Admin —'}</td></tr>`).join('')||'<tr><td colspan="5">No tasks yet — Admin Engine is sourcing</td></tr>';
-    const m=await sb.from('money_transactions').select('*').eq('user_id',currentUser).order('created_at',{ascending:false}).limit(50);
-    myTxns=m.data||[];
-    el('moneyBody').innerHTML=myTxns.map(x=>`<tr><td><small>${x.created_at?new Date(x.created_at).toLocaleString():''}</small></td><td><b>${x.type}</b></td><td>${fmt(x.amount)}</td><td><small>${x.reason||''}</small></td><td><span class="pill ${x.status==='PAID'||x.status==='APPROVED'?'ok':x.status==='PENDING'?'pend':'no'}">${x.status}</span></td></tr>`).join('')||'<tr><td colspan="5">No money yet</td></tr>';
-  }catch(e){ el('conn').innerText='🔴 ERROR: '+e.message; log('❌ '+e.message+' — Admin must run SQL in 10-settings'); }
-}
-async function markDone(id){
-  if(!currentUser) return alert('Login first');
-  if(!confirm('Mark DONE? You did the work? Admin will now check and Confirm Paid.')) return;
-  await sb.from('engine_opportunities').update({status:'DONE',updated_at:new Date().toISOString()}).eq('id',id);
-  await sb.from('engine_logs').insert([{worker_name:'User '+currentUser,action:'TASK DONE',detail:'Task '+id+' marked DONE by '+currentUser+' — Waiting Admin Paid'}]);
-  log('✅ Task DONE — Sent to Admin for payment'); loadAll();
-}
-async function requestWithdraw(){
-  if(!currentUser) return alert('Login first');
-  const amt=Number(el('wdAmt').value), method=el('wdMethod').value, acct=el('wdAcct').value.trim();
-  if(!amt||amt<=0) return el('wdRes').innerText='❌ Enter amount';
-  if(amt>Number(wallet.balance||0)) return el('wdRes').innerText='❌ Insufficient — Balance '+fmt(wallet.balance);
-  await sb.from('money_transactions').insert([{user_id:currentUser,type:'WITHDRAW',amount:amt,reason:`Withdraw via ${method} to ${acct}`,status:'PENDING'}]);
-  el('wdRes').innerText='✅ Withdraw request sent to Admin — Waiting approval'; log('⏳ Withdraw requested: '+fmt(amt)); loadAll();
-}
-let channel=null;
-function startRealtime(){
-  if(channel) return;
-  el('syncBadge').innerText='SYNC: LIVE 🟢'; el('syncBadge').className='badge on';
-  try{
-    channel=sb.channel('cedars-user-sync').on('postgres_changes',{event:'*',schema:'public',table:'wallets'},()=>{ log('🔄 SYNC: Wallet changed by Admin — Reloading'); loadAll(); }).on('postgres_changes',{event:'*',schema:'public',table:'engine_opportunities'},()=>{ log('🔄 SYNC: Tasks changed — Reloading'); loadAll(); }).on('postgres_changes',{event:'*',schema:'public',table:'money_transactions'},()=>{ log('🔄 SYNC: Money changed — Reloading'); loadAll(); }).subscribe();
-  }catch(e){ log('⚠️ Realtime not available — Using 15s polling'); }
-  setInterval(loadAll,15000);
-}
-if(currentUser){ login(); } else { el('syncInfo').innerText='Enter User ID and Login'; }
-</script></body></html>
+            <!-- Withdraw -->
+            <div class="card">
+                <h3>Withdraw</h3>
+                <form id="withdrawForm">
+                    <label>Currency / Crypto</label>
+                    <select id="withdrawCurrency">
+                        <option>TRON</option>
+                        <option>BNB</option>
+                        <option>USDC</option>
+                        <option>SOL</option>
+                    </select>
+                    <label>Receiver Address</label>
+                    <input type="text" id="receiverAddress" />
+                    <label>Amount £</label>
+                    <input type="number" id="withdrawAmount" />
+                    <label>Country</label>
+                    <select id="withdrawCountry">
+                        <!-- 190 countries here -->
+                    </select>
+                    <label>PIN</label>
+                    <input type="number" id="withdrawPin" />
+                    <button type="submit">Send Withdraw</button>
+                </form>
+                <p>Fee: 20% | Min: £100 | Max: £20,000</p>
+            </div>
+
+            <!-- P2P -->
+            <div class="card">
+                <h3>P2P</h3>
+                <form id="p2pForm">
+                    <label>Recipient</label>
+                    <input type="text" id="p2pRecipient" />
+                    <label>Amount</label>
+                    <input type="number" id="p2pAmount" />
+                    <label>Method</label>
+                    <select id="p2pMethod">
+                        <option>M-Pesa</option>
+                        <option>Bank</option>
+                        <option>Bravo Pay</option>
+                        <option>USDT</option>
+                        <option>TRON</option>
+                    </select>
+                    <label>PIN</label>
+                    <input type="number" id="p2pPin" />
+                    <button type="submit">Send P2P</button>
+                </form>
+                <p>Fee: 5% | Min: £50 | Max: £25,000</p>
+            </div>
+
+            <!-- Referral -->
+            <div class="card">
+                <h3>Referral</h3>
+                <p>Referral Link: <span id="referralLink">—</span></p>
+                <table>
+                    <tr>
+                        <th>Generation</th>
+                        <th>Bonus</th>
+                    </tr>
+                    <tr>
+                        <td>Generation 1</td>
+                        <td>10%</td>
+                    </tr>
+                    <tr>
+                        <td>Generation 2</td>
+                        <td>3%</td>
+                    </tr>
+                    <tr>
+                        <td>Generation 3</td>
+                        <td>2%</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Supabase placeholder - add your private key in your private copy only
+        const CFG = { URL: "YOUR_SUPABASE_URL", KEY: "YOUR_PUBLISHABLE_KEY" };
+    </script>
+</body>
+</html>
