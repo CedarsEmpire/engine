@@ -1,229 +1,199 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
+<html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CEDARS EMPIRE™ - Global Prosperity Network</title>
+<title>CEDARS EMPIRE™ - Global Prosperity for All, No Boundaries, No Limits</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box;margin:0;font-family:Arial,Helvetica,sans-serif}
-body{background:#050805;color:#fff}
-:root{--gold:#f5c542;--gold2:#ffe89a;--card:#0d120d;--line:#f5c54255;--green:#123d24}
-a{color:#fff;text-decoration:none;cursor:pointer}
-.topbar{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;padding:8px 18px;background:#000;border-bottom:1px solid var(--line);font-size:13px}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#070a07;position:sticky;top:0;z-index:9}
-.logo{font-weight:900;font-size:24px}.logo span{color:var(--gold)}
-.menu{display:flex;gap:22px;font-weight:700}
-.menu a:hover,.menu a.active{color:var(--gold)}
-.join{background:var(--gold);color:#000;border:0;padding:12px 20px;border-radius:30px;font-weight:900;cursor:pointer}
-.slogan{text-align:center;padding:12px;color:var(--gold2);font-weight:700;background:#0a140a}
-.page{display:none;padding:24px;max-width:1280px;margin:auto}.page.active{display:block}
-.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:22px}
-@media(max-width:850px){.hero{grid-template-columns:1fr}.menu{display:none}}
-.pill{display:inline-block;background:var(--green);padding:10px 16px;border-radius:30px;font-weight:800;font-size:13px}
-h1{font-size:56px;line-height:1.05;margin:18px 0}h1 span{color:var(--gold)}
-.card{background:radial-gradient(circle at top,#2a2105,#0d120d 60%);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 0 35px #f5c54222}
-.earth{width:170px;height:170px;margin:20px auto;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#7ee7ff 35%,#0b6b8a 70%);box-shadow:0 0 70px var(--gold);animation:pulse 2s infinite alternate}
-@keyframes pulse{to{transform:scale(1.05);box-shadow:0 0 100px var(--gold)}}
-.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin:4px;animation:blink 1s infinite alternate}
-@keyframes blink{to{opacity:.25}}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:18px}
-.btn{background:var(--gold);color:#000;border:0;padding:12px 18px;border-radius:12px;font-weight:900;cursor:pointer;margin:6px 6px 0 0}
-.btn2{background:transparent;color:var(--gold);border:1px solid var(--gold);padding:11px 17px;border-radius:12px;font-weight:900;cursor:pointer}
-input,select,textarea{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:1px solid #444;background:#111;color:#fff}
-.layout{display:grid;grid-template-columns:250px 1fr;gap:18px}
-@media(max-width:850px){.layout{grid-template-columns:1fr}}
-.side button{display:block;width:100%;text-align:left;background:#111;color:#fff;border:1px solid #333;padding:12px;border-radius:10px;margin:6px 0;cursor:pointer}
-.side button:hover{border-color:var(--gold);color:var(--gold)}
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#020604;color:#fff}
+.gold{color:#facc15}.top,.tag{padding:14px 20px;border-bottom:1px solid #333}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center}
+.logo{font-size:28px;font-weight:900}.logo span{color:#facc15}
+button{background:#0ea5e9;border:0;padding:10px 14px;border-radius:9px;font-weight:700;cursor:pointer;margin:3px}
+.join{background:#facc15;border-radius:30px}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;padding:20px}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:18px;padding:20px}
+@media(max-width:800px){.hero,.layout{grid-template-columns:1fr}h1{font-size:38px!important}}
+h1{font-size:52px;line-height:1.05}h1 span{color:#facc15}
+.card{background:#07110b;border:1px solid #facc15;border-radius:18px;padding:18px;margin-bottom:16px}
+.earth{width:150px;height:150px;margin:25px auto;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#7dd3fc,#0ea5e9,#14532d);box-shadow:0 0 60px #facc15;animation:s 8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin:3px;animation:b 1s infinite}
+@keyframes b{50%{opacity:.2}}
+.side button{display:block;width:100%;text-align:left;background:#0f172a;color:#fff;border:1px solid #334155}
 .sub{display:none}.sub.active{display:block}
-.gold{color:var(--gold)} .muted{color:#ccc;line-height:1.6}
-table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #333;text-align:left}
-</style>
-</head>
-<body>
+input,select,textarea{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:1px solid #475569;background:#020617;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.robot{border:1px solid #22c55e;border-radius:14px;padding:14px;background:#02120a;word-break:break-all}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid #334155;padding:10px}
+.pill{background:#052e16;border:1px solid #22c55e;padding:8px;border-radius:30px;font-size:13px}
+</style></head><body>
 
-<div class="topbar">
-<span id="clock">--:--:--</span><span>Kampala • All 190 Countries</span>
-<span>KYC: <b class="gold" id="kycTop">Not Done</b></span><span>Contract: Inactive</span>
-<span id="userTop">Guest</span><span>Balance: <b class="gold">£0.00</b></span>
-</div>
+<div class="top"><div class="logo">🌲 CEDARS <span>EMPIRE™</span></div>
+<nav>
+<button onclick="go('platform')">Platform</button><button onclick="go('workforce')">AI Workforce</button>
+<button onclick="go('opportunities')">Opportunities</button><button onclick="go('marketplace')">Marketplace</button>
+<button onclick="go('education')">Education</button><button onclick="go('about')">About</button>
+</nav><button class="join" onclick="showSub('register')">JOIN CEDARS EMPIRE</button></div>
 
-<header class="nav">
-<div class="logo">🌲 CEDARS <span>EMPIRE™</span></div>
-<nav class="menu">
-<a onclick="showPage('platform',this)">Platform</a>
-<a onclick="showPage('aiworkforce',this)">AI Workforce</a>
-<a onclick="showPage('opportunities',this)">Opportunities</a>
-<a onclick="showPage('marketplace',this)">Marketplace</a>
-<a onclick="showPage('education',this)">Education</a>
-<a onclick="showPage('about',this)">About</a>
-</nav>
-<button class="join" onclick="showPage('platform');showSub('register')">JOIN CEDARS EMPIRE</button>
-</header>
+<div class="tag" style="text-align:center"><b>Build Better People. Stronger Families. Thriving Communities. A Prosperous World.</b><br>
+<span id="clock"></span> • Kampala • All 190 Countries • KYC: <b id="kycTop">Not Done</b> • <span id="userTop">Guest</span> • Wallet: <b class="gold" id="balTop">£0.00</b></div>
 
-<div class="slogan">Cedars Empire: Build Better People. Stronger Families. Thriving Communities. A Prosperous World.</div>
-
-<!-- HOME / HERO -->
-<section id="home" class="page active">
-<div class="hero">
-<div>
-<span class="pill">● LIVE • GLOBAL PROSPERITY NETWORK • 190 COUNTRIES • 🤖 GIANT ROBOTS ONLINE • NO COUNTRY OWNS CEDARS</span>
+<section class="hero"><div>
+<div class="pill">● LIVE • GLOBAL PROSPERITY NETWORK • 190 COUNTRIES • 🤖 GIANT ROBOTS ONLINE • NO COUNTRY OWNS CEDARS</div>
 <h1>The World Is Full of Opportunities.<br><span>We Connect You to Them.</span></h1>
-<p class="muted"><b>CEDARS EMPIRE — The Global Prosperity Network</b><br>
-Connecting people, opportunities, businesses and intelligent technology to create measurable prosperity.<br><br>
-Discover opportunities, develop skills, build businesses, access markets and work with intelligent AI systems.</p>
-<button class="btn" onclick="showPage('platform')">Explore the Ecosystem</button>
-<button class="btn2" onclick="showPage('platform');showSub('register')">Join Cedars Empire</button>
-<div class="grid">
-<div class="card"><h2 class="gold">7</h2>Pillars</div>
-<div class="card"><h2 class="gold">6</h2>Giant Robotic Terminals</div>
-<div class="card"><h2 class="gold">190</h2>Countries</div>
+<p><b>CEDARS EMPIRE — The Global Prosperity Network</b></p>
+<p>Discover opportunities, develop skills, build businesses, access markets and work with intelligent AI systems. Earn in Pound for completed work, swap to Crypto and withdraw. Everyone is free to register.</p>
+<button class="join" onclick="go('workforce')">Explore the Ecosystem</button>
+<button onclick="showSub('membership')">View Membership</button>
 </div>
-</div>
-<div class="card" style="text-align:center">
-<b class="gold">✨ DIGITAL GOLD EARTH • RAINBOW LIGHTS ✨</b>
+<div class="card" style="text-align:center"><b class="gold">✨ DIGITAL GOLD EARTH • RAINBOW LIGHTS ✨</b>
 <div class="earth"></div><h3>Rotating Digital Earth</h3>
-<p class="muted">Connected people • Businesses • AI systems • Opportunity networks</p><br>
-<span class="pill">● AI ACTIVE</span> <span class="pill" style="background:#6b5510">● VERIFIED</span> <span class="pill" style="background:#24365e">● GLOBAL</span>
-<div><span class="dot" style="background:red"></span><span class="dot" style="background:orange"></span><span class="dot" style="background:lime"></span><span class="dot" style="background:cyan"></span><span class="dot" style="background:violet"></span><span class="dot" style="background:pink"></span></div>
-<p class="gold">● 6 Giant Robots Online • Live Indicator Lights • Regional Blinking Lights</p>
-<p class="muted">Africa • America • Asia • Oceania • Europe</p>
-</div>
-</div>
+<p>Connected people • Businesses • AI systems • Opportunity networks</p>
+<div id="lights"></div><p>● 6 Giant Robots Online</p></div></section>
 
-<h2 style="margin-top:34px">🤖 Giant AI Robots</h2>
-<div class="grid" id="robots"></div>
-
-<h2 style="margin-top:34px">Seven Pillars</h2>
-<div class="grid" id="pillars"></div>
-</section>
-
-<!-- PLATFORM = USER DASHBOARD -->
-<section id="platform" class="page">
-<h1 style="font-size:38px">Platform <span>User Dashboard</span></h1>
-<p class="muted">AI & Technology Dashboard • Vector Robotics • Cinematic Gold</p><br>
 <div class="layout">
-<aside class="side card">
-<b class="gold">AI & TECHNOLOGY</b>
-<button onclick="showSub('dashboard')">🏠 AI Command Centre</button>
-<button onclick="showSub('agents')">🤖 AI Workforce and Agents</button>
-<button onclick="showSub('automation')">⚙️ Automation and Task Processing</button>
-<button onclick="showSub('cloud')">☁️ IT Infrastructure and Cloud</button>
-<button onclick="showSub('network')">🌐 Network Operations</button>
-<button onclick="showSub('cyber')">🛡️ Cybersecurity</button>
-<button onclick="showSub('twin')">👁️ Digital Twin and Monitoring</button>
-<hr style="margin:12px 0;border-color:#333">
-<b class="gold">USER APP</b>
+<aside class="card side"><b class="gold">USER APP / SHAREHOLDER</b>
+<button onclick="showSub('wallet')">👛 Wallet & Deposit</button>
 <button onclick="showSub('learning')">🎓 Learning Robots</button>
 <button onclick="showSub('send')">📤 Send</button><button onclick="showSub('receive')">📥 Receive</button>
-<button onclick="showSub('forex')">💱 Forex / Exchange</button>
-<button onclick="showSub('membership')">👑 Membership</button>
+<button onclick="showSub('exchange')">💱 Exchange / Swap</button>
+<button onclick="showSub('membership')">👑 Membership Plans</button>
 <button onclick="showSub('withdraw')">🏧 Withdraw</button><button onclick="showSub('p2p')">🤝 P2P</button>
+<button onclick="showSub('history')">🧾 Transaction History</button>
 <button onclick="showSub('referral')">🔗 Referral</button>
+<button onclick="showSub('admin')">🛡️ Admin Dashboard Sync</button>
+<button onclick="showSub('reports')">📊 Reports & Analytics</button>
+<button onclick="showSub('support')">🎧 Customer Support</button>
+<button onclick="showSub('settings')">⚙️ Settings & 2FA</button>
 <button onclick="showSub('register')">👤 Register / Login</button>
 <button onclick="showSub('kyc')">🪪 KYC One Time</button>
 <button onclick="showSub('profile')">📸 My Photo / Profile</button>
-<button onclick="showSub('alerts')">🔔 Alerts</button>
-<button onclick="showSub('feedback')">💬 Feedback</button>
-<button onclick="showSub('settings')">⚙️ Settings / Supabase</button>
+<button onclick="showSub('alerts')">🔔 Alerts</button><button onclick="showSub('feedback')">💬 Feedback</button>
 </aside>
 
 <main>
-<div id="sub-dashboard" class="sub active card">
-<h2>AI Command Centre</h2><p class="muted" id="greet">Welcome, Guest</p>
-<div class="grid">
-<div class="card">Total Balance<h2 class="gold">£0.00</h2></div>
-<div class="card">AI Agents Online<h2 class="gold">6 / 6</h2></div>
-<div class="card">Tasks Verified<h2 class="gold">0</h2></div>
-<div class="card">Contract Progress<h2 class="gold">0%</h2></div>
-</div>
-<button class="btn" onclick="showSub('send')">Send</button><button class="btn" onclick="showSub('receive')">Receive</button>
-<button class="btn" onclick="showSub('learning')">Start Learning</button><button class="btn2" onclick="showSub('kyc')">Complete KYC</button>
-<h3 style="margin-top:20px">Wallet Balances</h3>
-<table><tr><th>Wallet</th><th>Balance</th></tr><tr><td>GBP</td><td>£0.00</td></tr><tr><td>USDT</td><td>0.00</td></tr><tr><td>BTC</td><td>0.000000</td></tr></table>
-<h3 style="margin-top:20px">History</h3><p class="muted">No transactions yet.</p>
-</div>
+<section id="platform" class="card"><h2>Platform</h2><div class="grid" id="platformGrid"></div></section>
+<section id="workforce" class="card"><h2>🤖 AI Workforce</h2><b class="gold">AI & TECHNOLOGY</b>
+<div class="grid" id="techGrid"></div><h3>Giant Robots</h3><div class="grid" id="robotGrid"></div></section>
+<section id="opportunities" class="card"><h2>Opportunities</h2><div class="grid" id="oppGrid"></div></section>
+<section id="marketplace" class="card"><h2>Marketplace</h2><div class="grid" id="marketGrid"></div></section>
+<section id="education" class="card"><h2>Education</h2><div class="grid" id="eduGrid"></div></section>
+<section id="about" class="card"><h2>About</h2><p>Cedars Empire: Global Prosperity for All, No Boundaries, No Limits. Like Bitcoin, no country owns it and all 190 countries can benefit.</p></section>
 
-<div id="sub-agents" class="sub card"><h2>AI Workforce and Agents</h2><div class="grid" id="agents"></div></div>
-<div id="sub-automation" class="sub card"><h2>Automation and Task Processing</h2><p class="muted">Discover → Verify → Match → Execute → Generate Value → Grow → Measure</p><div class="grid" id="tasks"></div></div>
-<div id="sub-cloud" class="sub card"><h2>IT Infrastructure and Cloud</h2><p class="muted">Supabase Database • Auth • Storage • API Status: <b class="gold" id="sbStatus">Not Connected</b></p></div>
-<div id="sub-network" class="sub card"><h2>Network Operations</h2><p class="muted">Africa ● America ● Asia ● Oceania ● Europe — All regions live.</p></div>
-<div id="sub-cyber" class="sub card"><h2>Cybersecurity</h2><p class="muted">PIN protection, KYC verification, session security, fraud monitoring.</p><button class="btn" onclick="showSub('kyc')">Open KYC</button></div>
-<div id="sub-twin" class="sub card"><h2>Digital Twin and System Monitoring</h2><p class="muted">Live mirror of users, robots, tasks, marketplace and prosperity impact.</p><div class="earth" style="width:120px;height:120px"></div></div>
+<div id="sub-wallet" class="sub card"><h2>👛 Wallet & Deposit</h2>
+<p>Balance: <b class="gold" id="walletBal">£0.00</b> | Plan: <b id="planTop">Free</b></p>
+<h3>Pay Membership Fee / Top Up Wallet</h3>
+<div class="grid" id="depositGrid"></div>
+<select id="depCoin"><option>TRON (TRC20)</option><option>BNB (BEP20)</option><option>USDC</option><option>SOL</option></select>
+<input id="depAmt" type="number" placeholder="Amount £ equivalent">
+<input id="depTx" placeholder="Transaction Hash / TXID after payment">
+<button class="join" onclick="submitDeposit()">I Have Paid - Submit for Admin Verification</button>
+<p>Admin verifies on-chain before wallet is credited. No automatic profit is promised.</p></div>
 
-<div id="sub-learning" class="sub card"><h2>Learning Robotic Terminals</h2><div class="grid" id="lessons"></div></div>
+<div id="sub-membership" class="sub card"><h2>👑 Membership Plans</h2><div class="grid" id="planGrid"></div></div>
+<div id="sub-learning" class="sub card"><h2>🎓 Learning Robots</h2><div class="grid" id="learnGrid"></div></div>
+<div id="sub-send" class="sub card"><h2>📤 Send £</h2><input id="sendTo" placeholder="Receiver email / ID"><input id="sendAmt" type="number" placeholder="Amount £"><button class="join" onclick="sendMoney()">Send</button></div>
+<div id="sub-receive" class="sub card"><h2>📥 Receive</h2><input id="myId" readonly><button onclick="copyText(myId.value)">Copy My ID</button></div>
 
-<div id="sub-send" class="sub card"><h2>Send Money</h2><select><option>USDT</option><option>GBP</option><option>BTC</option></select><input placeholder="Recipient address"><input placeholder="Amount" type="number"><input placeholder="Country"><input placeholder="Security PIN" type="password"><button class="btn" onclick="alert('Confirm send? KYC and balance required.')">Send</button></div>
-<div id="sub-receive" class="sub card"><h2>Receive Money</h2><select><option>USDT</option><option>BTC</option></select><input placeholder="Tx Hash"><input placeholder="Amount received"><input placeholder="Country"><div class="card" style="text-align:center;font-size:70px">▦</div><button class="btn">Submit Receive</button></div>
-<div id="sub-forex" class="sub card"><h2>Forex / Exchange</h2><p class="gold" id="fx">EUR/USD 1.0700 • GBP/USD 1.2700 • USD/UGX 3700</p><input id="fxAmt" placeholder="Amount" type="number"><select id="fxCur"><option value="3700">USD to UGX</option><option value="0.79">USD to GBP</option></select><button class="btn" onclick="fxCalc()">Calculate</button><h3 id="fxOut"></h3></div>
-<div id="sub-membership" class="sub card"><h2>Membership</h2><div class="grid"><div class="card">Starter<h2 class="gold">Free</h2></div><div class="card">Builder<h2 class="gold">£25</h2><button class="btn">Pay</button></div><div class="card">Empire<h2 class="gold">£100</h2><button class="btn">Pay</button></div></div><input placeholder="Payment Tx Hash"></div>
-<div id="sub-withdraw" class="sub card"><h2>Withdraw</h2><p class="muted">KYC required.</p><input placeholder="Currency"><input placeholder="Receiver address"><input placeholder="Amount"><input placeholder="Country"><input placeholder="PIN" type="password"><button class="btn">Withdraw</button></div>
-<div id="sub-p2p" class="sub card"><h2>P2P Transfer</h2><input placeholder="Recipient email / username"><input placeholder="Amount"><input placeholder="Method"><input placeholder="Country"><input placeholder="PIN" type="password"><button class="btn">Send P2P</button></div>
-<div id="sub-referral" class="sub card"><h2>Referral</h2><input id="refLink" value="https://cedarsempire.com/?ref=GUEST" readonly><button class="btn" onclick="navigator.clipboard.writeText(refLink.value);alert('Copied')">Copy Link</button></div>
+<div id="sub-exchange" class="sub card"><h2>💱 Exchange - Swap Only</h2>
+<table><tr><th>Asset</th><th>Rate in £</th></tr>
+<tr><td>GBP</td><td>1</td></tr><tr><td>BTC</td><td id="rBTC">67000</td></tr>
+<tr><td>ETH</td><td>2600</td></tr><tr><td>USDT</td><td>0.79</td></tr><tr><td>SOL</td><td>140</td></tr></table>
+<select id="fromA"><option>GBP</option><option>BTC</option><option>ETH</option><option>USDT</option><option>SOL</option></select>
+<select id="toA"><option>USDT</option><option>BTC</option><option>ETH</option><option>SOL</option><option>GBP</option></select>
+<input id="swapAmt" type="number" value="100" oninput="calcSwap()"><p id="swapOut"></p>
+<button class="join" onclick="doSwap()">Swap Now</button></div>
 
-<div id="sub-register" class="sub card"><h2>Register / Login</h2>
-<input id="rName" placeholder="Full name"><input id="rEmail" placeholder="Email"><input id="rPhone" placeholder="Phone"><input id="rCountry" placeholder="Country"><input id="rCity" placeholder="City">
-<input id="rPass" type="password" placeholder="Password"><input id="rPin" type="password" placeholder="PIN">
-<button class="btn" onclick="registerUser()">Register</button><button class="btn2" onclick="loginUser()">Login</button>
-<p class="muted" id="authMsg"></p></div>
+<div id="sub-withdraw" class="sub card"><h2>🏧 Withdraw</h2>
+<select id="wCoin"><option>USDT-TRC20</option><option>BNB</option><option>USDC</option><option>SOL</option></select>
+<input id="wAddr" placeholder="Your wallet address"><input id="wAmt" type="number" placeholder="Amount £">
+<button class="join" onclick="withdraw()">Request Withdrawal</button></div>
 
-<div id="sub-kyc" class="sub card"><h2>KYC One Time</h2><input placeholder="Country"><select><option>National ID</option><option>Passport</option><option>Driving Licence</option></select><input placeholder="ID number"><input type="date"><input placeholder="Address">
-<label>ID Front</label><input type="file"><label>ID Back</label><input type="file"><label>Selfie</label><input type="file">
-<button class="btn" onclick="kycTop.textContent='Pending';alert('KYC submitted for review')">Submit KYC</button></div>
+<div id="sub-p2p" class="sub card"><h2>🤝 P2P</h2><div id="p2pList"></div>
+<input id="p2pAmt" type="number" placeholder="£ amount"><button onclick="createP2P()">Create Offer</button></div>
 
-<div id="sub-profile" class="sub card"><h2>My Photo / Profile</h2><input type="file" accept="image/*" onchange="previewPhoto(event)"><img id="photo" style="width:140px;border-radius:50%;display:none;margin:10px">
-<input placeholder="Display name"><textarea placeholder="Bio"></textarea><input placeholder="Country"><input placeholder="City"><input placeholder="Language"><button class="btn">Save Profile</button></div>
-
-<div id="sub-alerts" class="sub card"><h2>Alerts</h2><p>● Welcome to Cedars Empire</p><p>● Complete KYC to unlock withdraw and P2P</p><button class="btn">Mark all as read</button></div>
-<div id="sub-feedback" class="sub card"><h2>Feedback</h2><select><option>General</option><option>Bug</option><option>Payment</option></select><select><option>5 Stars</option><option>4 Stars</option><option>3 Stars</option></select><textarea placeholder="Message"></textarea><input placeholder="Country"><input placeholder="Screenshot link"><button class="btn" onclick="alert('Feedback submitted')">Submit</button></div>
-
-<div id="sub-settings" class="sub card"><h2>Settings / Supabase</h2>
-<input id="sbUrl" placeholder="Supabase Project URL"><input id="sbKey" placeholder="Supabase Anon / Publishable Key"><input id="adminPin" placeholder="Admin PIN">
-<button class="btn" onclick="saveSettings()">Save and Connect</button><button class="btn2" onclick="localStorage.clear();alert('Cleared')">Clear</button>
-<p class="muted">Tables needed: profiles, kyc_requests, transactions, memberships, feedback, alerts</p></div>
-
+<div id="sub-history" class="sub card"><h2>🧾 Transaction History</h2><div id="history"></div></div>
+<div id="sub-referral" class="sub card"><h2>🔗 Referral</h2><input id="refLink" readonly><button onclick="copyText(refLink.value)">Copy Referral</button><p id="refCount"></p></div>
+<div id="sub-admin" class="sub card"><h2>🛡️ Admin Dashboard Sync</h2><p>Shareholder actions sync to Supabase tables: profiles, wallets, deposits, withdrawals, transactions, memberships, kyc, alerts, support_tickets.</p><div id="adminData">Login as admin to load live data.</div><button onclick="loadAdmin()">Sync Admin Data</button></div>
+<div id="sub-reports" class="sub card"><h2>📊 Reports & Analytics</h2><div id="reports"></div></div>
+<div id="sub-support" class="sub card"><h2>🎧 Customer Support</h2><textarea id="ticket" placeholder="Describe issue"></textarea><button onclick="sendTicket()">Send Ticket</button></div>
+<div id="sub-settings" class="sub card"><h2>⚙️ Settings & Security</h2><button onclick="enable2FA()">Enable 2FA</button><select><option>English</option><option>French</option><option>Spanish</option><option>Arabic</option></select><button onclick="msg('Settings saved')">Save</button></div>
+<div id="sub-register" class="sub card"><h2>👤 Register / Login</h2><input id="name" placeholder="Full name"><input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Password"><select id="country"><option>Uganda</option><option>United Kingdom</option><option>Kenya</option><option>Nigeria</option><option>United States</option><option>All 190 Countries</option></select><button class="join" onclick="register()">Register</button><button onclick="login()">Login</button><button onclick="logout()">Logout</button></div>
+<div id="sub-kyc" class="sub card"><h2>🪪 KYC One Time</h2><input id="kycName" placeholder="Legal name"><input type="file"><input type="file" accept="image/*"><button class="join" onclick="doKYC()">Submit KYC Once</button></div>
+<div id="sub-profile" class="sub card"><h2>📸 Profile</h2><img id="photo" style="width:120px;height:120px;border-radius:50%;object-fit:cover"><input type="file" accept="image/*" onchange="loadPhoto(event)"><input id="bio" placeholder="Bio"><button onclick="msg('Profile saved')">Save</button></div>
+<div id="sub-alerts" class="sub card"><h2>🔔 Alerts</h2><div id="alerts"></div></div>
+<div id="sub-feedback" class="sub card"><h2>💬 Feedback</h2><textarea id="feed"></textarea><button onclick="sendFeedback()">Send</button></div>
 </main></div>
-</section>
-
-<section id="aiworkforce" class="page"><h1>AI <span>Workforce</span></h1><div class="grid" id="robots2"></div></section>
-<section id="opportunities" class="page"><h1>Opportunities</h1><div class="grid" id="opps"></div></section>
-<section id="marketplace" class="page"><h1>Global <span>Marketplace</span></h1><div class="grid" id="market"></div></section>
-<section id="education" class="page"><h1>Education</h1><p class="muted">Africa, America, Asia, Oceania, Europe. Climate, poverty and social problems with Cedars solutions. Why joining Cedars saves the world.</p><div class="grid" id="regions"></div></section>
-<section id="about" class="page"><h1>About <span>Cedars Empire</span></h1><p class="muted">Our ambition is measurable prosperity for people, families and communities in 190 countries.</p><button class="btn" onclick="showPage('platform')">Explore Cedars Empire</button></section>
 
 <script>
-let sb=null;
-const robotData=[["🔎 Research Robot","Finds opportunities, grants and intelligence"],["📈 Forex Robot","Markets, exchange and risk learning"],["💼 Business Robot","Build and grow businesses"],["🛡️ Safety Robot","Cybersecurity and protection"],["🌍 Climate Robot","Climate and community solutions"],["🎯 Career Robot","Jobs, skills and career growth"]];
-robots.innerHTML=robots2.innerHTML=agents.innerHTML=robotData.map(r=>`<div class="card"><h3>${r[0]}</h3><p class="muted">${r[1]}</p><p class="gold">● ONLINE • Heartbeat Live</p><button class="btn" onclick="showPage('platform');showSub('learning')">Talk / Learn</button></div>`).join('');
-lessons.innerHTML=robotData.map(r=>`<div class="card"><h3>${r[0]}</h3><p class="muted">Lesson 1, 2, 3 with quizzes</p><progress value="0" max="100" style="width:100%"></progress><button class="btn" onclick="alert('Lesson started: ${r[0]}')">Start Lesson</button></div>`).join('');
-pillars.innerHTML=["Opportunity Intelligence","AI Workforce","Business Development","Global Marketplace","Education & Development","Task Execution & Verification","Global Prosperity OS"].map(p=>`<div class="card"><h3 class="gold">${p}</h3></div>`).join('');
-tasks.innerHTML=["Discover","Verify","Match","Execute","Generate Value","Grow","Measure"].map(p=>`<div class="card"><b>${p}</b><p class="gold">● Active</p></div>`).join('');
-market.innerHTML=opps.innerHTML=["Find Opportunities","Hire Professionals","Discover Services","Promote Businesses","Suppliers & Customers","Training & Development"].map(p=>`<div class="card"><h3>${p}</h3><button class="btn" onclick="showPage('platform')">Open</button></div>`).join('');
-regions.innerHTML=["Africa","America","Asia","Oceania","Europe"].map(p=>`<div class="card"><h3 class="gold">${p}</h3><p class="muted">Concept, climate, poverty, social problems and Cedars solution.</p></div>`).join('');
+const SUPABASE_URL="https://ipyvewpjtpgfuqfwizlr.supabase.co";
+const SUPABASE_KEY="sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj";
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const WALLETS={
+"TRON (TRC20)":"TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN",
+"BNB (BEP20)":"0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B",
+"USDC":"0x6DB27eE3ccB9c80990c45C7d80e98D08a8995e49",
+"SOL":"4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8"};
+const PLANS=[
+["SEED","£100 - £999","Learning robots, community, basic marketplace"],
+["GROWTH","£1,000 - £4,999","AI workforce tools, opportunities, priority support"],
+["PROSPERITY","£5,000 - £19,999","Business tools, marketplace seller, advanced robots"],
+["LEGACY","£20,000 - £49,999","Legacy builder tools, team workspace, VIP support"],
+["ELITE","£50,000 - £99,999","Elite network, dedicated robot team, events"],
+["SOVEREIGN","£100,000+","Sovereign council access, custom infrastructure"]];
+let user=JSON.parse(localStorage.user||"null"),bal=+localStorage.bal||0,plan=localStorage.plan||"Free";
+let tx=JSON.parse(localStorage.tx||"[]");
+const tech=["🏠 AI Command Centre","🤖 AI Workforce and Agents","⚙️ Automation and Task Processing","☁️ IT Infrastructure and Cloud","🌐 Network Operations","🛡️ Cybersecurity","👁️ Digital Twin and Monitoring"];
+const robots=["Research","Business","Learning","Exchange","Security","Opportunity"];
+techGrid.innerHTML=platformGrid.innerHTML=tech.map(t=>`<div class="robot">${t}<br><span class="dot" style="background:#22c55e"></span>ONLINE<br><button onclick="msg('${t} opened')">Open</button></div>`).join("");
+robotGrid.innerHTML=robots.map(r=>`<div class="robot">🤖 ${r} Robot<br>Working 24/7<br><button onclick="earn('${r}')">Run Task</button></div>`).join("");
+oppGrid.innerHTML=["Find Opportunities","Hire Professionals","Discover Services"].map(x=>`<div class="robot">🌍 ${x}</div>`).join("");
+marketGrid.innerHTML=["Digital Products","Services","Courses","Business Tools"].map(x=>`<div class="robot">🛒 ${x}</div>`).join("");
+eduGrid.innerHTML=learnGrid.innerHTML=["AI","Business","Crypto","Money","Languages","Leadership"].map(x=>`<div class="robot">🎓 ${x}<br><button onclick="earn('${x} Learning')">Start</button></div>`).join("");
+lights.innerHTML=["red","orange","yellow","green","cyan","blue","violet"].map(c=>`<span class="dot" style="background:${c}"></span>`).join("");
+depositGrid.innerHTML=Object.entries(WALLETS).map(([k,v])=>`<div class="robot"><b>${k}</b><br>${v}<br><button onclick="copyText('${v}')">Copy Address</button></div>`).join("");
+planGrid.innerHTML=PLANS.map(p=>`<div class="robot"><h3 class="gold">${p[0]}</h3><b>${p[1]}</b><p>${p[2]}</p><p>Access tier only. No guaranteed return.</p><button class="join" onclick="choosePlan('${p[0]}')">Choose ${p[0]}</button></div>`).join("");
 
-function showPage(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
-function showSub(id){document.querySelectorAll('.sub').forEach(p=>p.classList.remove('active'));document.getElementById('sub-'+id).classList.add('active')}
-setInterval(()=>clock.textContent=new Date().toLocaleTimeString(),1000);
-function fxCalc(){fxOut.textContent='Result: '+(Number(fxAmt.value||0)*Number(fxCur.value)).toLocaleString()}
-function previewPhoto(e){photo.src=URL.createObjectURL(e.target.files[0]);photo.style.display='block'}
-
-function connectSupabase(){
- const url=localStorage.getItem('sbUrl'),key=localStorage.getItem('sbKey');
- if(url&&key&&window.supabase){sb=supabase.createClient(url,key);sbStatus.textContent='Connected';sbUrl.value=url;sbKey.value=key}
-}
-function saveSettings(){localStorage.setItem('sbUrl',sbUrl.value.trim());localStorage.setItem('sbKey',sbKey.value.trim());connectSupabase();alert(sb?'Supabase connected':'Paste URL and key first')}
-async function registerUser(){
- if(!sb){authMsg.textContent='Save Supabase settings first, or demo mode: Welcome '+rName.value;userTop.textContent=rName.value||'Member';greet.textContent='Welcome, '+(rName.value||'Member');return}
- const {data,error}=await sb.auth.signUp({email:rEmail.value,password:rPass.value});
- authMsg.textContent=error?error.message:'Registered. Check email to confirm.';
- if(!error&&data.user) await sb.from('profiles').insert({id:data.user.id,full_name:rName.value,phone:rPhone.value,country:rCountry.value,city:rCity.value});
-}
-async function loginUser(){
- if(!sb){alert('Save Supabase settings first');return}
- const {data,error}=await sb.auth.signInWithPassword({email:rEmail.value,password:rPass.value});
- authMsg.textContent=error?error.message:'Login successful'; if(!error){userTop.textContent=rEmail.value;showSub('dashboard')}
-}
-connectSupabase();
-</script>
-</body>
-</html>
+function go(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
+function showSub(id){document.querySelectorAll(".sub").forEach(x=>x.classList.remove("active"));let e=document.getElementById("sub-"+id);e.classList.add("active");go("sub-"+id)}
+function copyText(t){navigator.clipboard.writeText(t);alert("Copied")}
+function saveTx(type,amt,note){tx.unshift({type,amt,note,time:new Date().toLocaleString()});localStorage.tx=JSON.stringify(tx);render()}
+async function sync(table,data){try{await sb.from(table).insert([{...data,email:user?user.email:"guest",created_at:new Date().toISOString()}])}catch(e){console.log(table,e)}}
+function msg(m){alerts.innerHTML=`<p>🤖 ${new Date().toLocaleTimeString()} - ${m}</p>`+alerts.innerHTML;alert(m);sync("alerts",{message:m})}
+function render(){balTop.textContent=walletBal.textContent="£"+bal.toFixed(2);planTop.textContent=plan;localStorage.bal=bal;localStorage.plan=plan;
+if(user){userTop.textContent=user.name;myId.value=user.email;refLink.value=location.href+"?ref="+encodeURIComponent(user.email)}
+kycTop.textContent=localStorage.kyc?"Verified ✅":"Not Done";
+history.innerHTML=tx.map(t=>`<p>${t.time} - ${t.type}: £${t.amt} - ${t.note}</p>`).join("")||"No transactions yet";
+reports.innerHTML=`<p>Wallet £${bal.toFixed(2)} | Plan ${plan} | Transactions ${tx.length}</p>`}
+function earn(n){let a=+(Math.random()*5+1).toFixed(2);bal+=a;saveTx("Earn",a,n);msg(n+" task completed. Earned £"+a)}
+function choosePlan(p){plan=p;render();showSub("wallet");msg(p+" selected. Pay membership fee to activate after admin verification")}
+async function submitDeposit(){let d={coin:depCoin.value,amount:+depAmt.value,txid:depTx.value,plan,status:"pending"};
+await sync("deposits",d);saveTx("Deposit Pending",d.amount,d.coin+" "+d.txid);msg("Deposit submitted. Admin dashboard synced for verification")}
+async function register(){let{data,error}=await sb.auth.signUp({email:email.value,password:pass.value});
+user={name:name.value||"Member",email:email.value,country:country.value};localStorage.user=JSON.stringify(user);
+await sync("profiles",user);render();msg(error?("Saved locally: "+error.message):"Welcome to Cedars Empire")}
+async function login(){let{error}=await sb.auth.signInWithPassword({email:email.value,password:pass.value});
+user={name:name.value||email.value,email:email.value};localStorage.user=JSON.stringify(user);render();msg(error?error.message:"Logged in")}
+async function logout(){await sb.auth.signOut();user=null;localStorage.removeItem("user");render();msg("Logged out")}
+async function enable2FA(){try{let{error}=await sb.auth.mfa.enroll({factorType:"totp"});msg(error?error.message:"2FA enrollment started")}catch(e){msg(e.message)}}
+async function doKYC(){localStorage.kyc=1;await sync("kyc",{legal_name:kycName.value,status:"pending"});render();msg("KYC submitted once")}
+function sendMoney(){let a=+sendAmt.value;if(a>bal)return alert("Insufficient balance");bal-=a;saveTx("Send",a,sendTo.value);sync("transactions",{type:"send",amount:a,note:sendTo.value});msg("Sent £"+a)}
+const rates={GBP:1,BTC:67000,ETH:2600,USDT:.79,SOL:140};
+function calcSwap(){swapOut.textContent="You receive: "+(swapAmt.value*rates[fromA.value]/rates[toA.value]).toFixed(6)+" "+toA.value}
+function doSwap(){calcSwap();saveTx("Swap",+swapAmt.value,fromA.value+" to "+toA.value);msg("Swap completed: "+swapOut.textContent)}
+async function withdraw(){let a=+wAmt.value;if(a>bal)return alert("Insufficient balance");
+await sync("withdrawals",{coin:wCoin.value,address:wAddr.value,amount:a,status:"pending"});
+saveTx("Withdraw Pending",a,wCoin.value);msg("Withdrawal synced to Admin for approval")}
+function createP2P(){p2pList.innerHTML+=`<p>🤝 Sell £${p2pAmt.value} - ${user?user.name:"Guest"}</p>`;sync("p2p_offers",{amount:+p2pAmt.value})}
+async function loadAdmin(){let out="";
+for(let t of ["deposits","withdrawals","profiles","support_tickets"]){
+let{data,error}=await sb.from(t).select("*").order("created_at",{ascending:false}).limit(20);
+out+=`<h3>${t}</h3><pre>${error?error.message:JSON.stringify(data,null,2)}</pre>`}
+adminData.innerHTML=out}
+async function sendTicket(){await sync("support_tickets",{message:ticket.value,status:"open"});msg("Support ticket sent to Admin")}
+async function sendFeedback(){await sync("feedback",{message:feed.value});msg("Feedback received")}
+function loadPhoto(e){let r=new FileReader();r.onload=()=>{photo.src=r.result;localStorage.photo=r.result};r.readAsDataURL(e.target.files[0])}
+setInterval(()=>{clock.textContent=new Date().toLocaleString();rBTC.textContent=(67000+Math.random()*500).toFixed(0)},1000);
+if(localStorage.photo)photo.src=localStorage.photo;
+calcSwap();render();showSub("membership");
+</script></body></html>
