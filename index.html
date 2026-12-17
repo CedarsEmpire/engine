@@ -21,18 +21,24 @@ h1{font-size:56px;line-height:1.03}h1 span,h2 span{color:var(--gold)}h2{font-siz
 @keyframes p{50%{opacity:.35}}@keyframes f{50%{transform:translateY(-14px)}}@keyframes b{50%{opacity:.15;transform:scale(1.7)}}
 @keyframes pop{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-18px) scale(1.12)}}
 @keyframes balloon{0%{transform:translateY(40px) scale(.7);opacity:0}25%{opacity:1}100%{transform:translateY(-25px) scale(1.08);opacity:1}}
+@keyframes reel{0%{transform:translateY(-8px)}50%{transform:translateY(8px)}100%{transform:translateY(-8px)}}
+@keyframes jackpot{0%,100%{box-shadow:0 0 12px #facc15}50%{box-shadow:0 0 48px #facc15,0 0 80px #ef4444}}
 .bigface{font-size:115px;text-align:center;animation:f 1.6s infinite;position:relative}
 .dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin:3px;animation:b 1s infinite;box-shadow:0 0 18px currentColor}
-#earth{width:100%;height:400px}.shaft{position:relative;height:500px;background:#020617;border:2px solid var(--gold);border-radius:18px;overflow:hidden}
-.floor{position:absolute;left:8px;color:var(--gold);font-size:12px;font-weight:800}
-.cabin{position:absolute;left:28px;right:28px;height:170px;bottom:10px;background:linear-gradient(#facc15,#b45309);color:#000;border:3px solid #fff;border-radius:20px;text-align:center;transition:bottom 2.2s}
+#earth{width:100%;height:400px}
+.shaft{position:relative;height:500px;background:#020617;border:2px solid var(--gold);border-radius:18px;overflow:hidden}
+#elevCanvas{position:absolute;inset:0;width:100%;height:100%}
+.floor{position:absolute;left:8px;color:var(--gold);font-size:12px;font-weight:800;z-index:2;text-shadow:0 0 8px #000}
+.cabin{position:absolute;left:28px;right:28px;height:170px;bottom:10px;background:linear-gradient(#facc15,#b45309);color:#000;border:3px solid #fff;border-radius:20px;text-align:center;transition:bottom 2.2s;z-index:3}
 .cabin .face{font-size:70px;animation:f 1.6s infinite}
 .barRow{display:grid;grid-template-columns:210px 1fr 55px;gap:10px;align-items:center;margin:13px 0}.track{height:32px;background:#020617;border-radius:999px;overflow:hidden}.fill{height:100%;transition:width 1s}
 input,select,textarea{width:100%;padding:12px;margin:7px 0;border-radius:12px;border:1px solid #365314;background:#020617;color:#fff}
 .qr{width:215px;height:215px;background:#fff;padding:10px;border-radius:16px}
 .region{width:100%;text-align:left;background:#052e16;color:#fff;margin:5px 0;border-radius:14px}
 canvas.wave{width:100%;height:300px;background:#020617;border-radius:16px}
-table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}td,th{border:1px solid #14532d;padding:10px;text-align:left;white-space:nowrap}th{color:var(--gold);background:#052e16}
+.tableWrap{width:100%;overflow-x:auto}
+table{width:100%;min-width:760px;border-collapse:collapse;table-layout:fixed}
+td,th{border:1px solid #14532d;padding:12px;text-align:center;word-wrap:break-word}th{color:var(--gold);background:#052e16}
 .ring{width:150px;height:150px;margin:auto;border-radius:50%;display:grid;place-items:center;position:relative;animation:pop 2.4s infinite}
 .ring:before{content:"";position:absolute;inset:14px;background:#04140b;border-radius:50%}.ring b{position:relative;font-size:26px}.ringWrap{text-align:center}
 .goldIcon{font-size:92px;animation:pop 1.8s infinite;filter:drop-shadow(0 0 22px #facc15)}
@@ -42,6 +48,11 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}td,th{bo
 .balloon{border-radius:50%;padding:34px 18px;text-align:center;font-weight:900;color:#000;animation:balloon 2.8s infinite alternate}
 .sdg{font-size:64px;animation:pop 1.6s infinite}.factory{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
 .node{background:#020617;border:2px solid var(--gold);border-radius:18px;padding:16px;text-align:center}.node b{font-size:30px;color:var(--gold)}
+.casino{background:radial-gradient(circle at 50% 0,#7f1d1d,#450a0a 45%,#052e16);border:4px solid var(--gold);border-radius:28px;padding:24px;position:relative;overflow:hidden;animation:jackpot 1.6s infinite}
+.slot{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.reel{background:#fff;color:#000;border-radius:18px;padding:22px 5px;font-size:58px;text-align:center;border:5px solid var(--gold);animation:reel .45s infinite}
+.chip{display:inline-grid;place-items:center;width:74px;height:74px;border-radius:50%;border:7px dashed #fff;font-weight:900;color:#fff;margin:5px;cursor:pointer;animation:pop 1.8s infinite}
+.wheel{width:230px;height:230px;margin:auto;border-radius:50%;border:12px solid var(--gold);background:conic-gradient(#ef4444 0 45deg,#facc15 45deg 90deg,#22c55e 90deg 135deg,#38bdf8 135deg 180deg,#a78bfa 180deg 225deg,#f472b6 225deg 270deg,#fb923c 270deg 315deg,#fff 315deg);display:grid;place-items:center;color:#000;font-weight:900;transition:transform 3s cubic-bezier(.1,.8,.2,1)}
 #portal{display:none;position:fixed;inset:0;z-index:1000;background:#020b06f5;overflow:auto;padding:18px}#portal.open{display:block}
 .portalBox{max-width:1220px;margin:auto;background:#04140b;border:2px solid var(--gold);border-radius:24px;overflow:hidden}
 .portalHead{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:#052e16;flex-wrap:wrap;gap:10px}
@@ -49,8 +60,9 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}td,th{bo
 .tabs{padding:14px;background:#020b06}.tabs button{display:block;width:100%;text-align:left;background:transparent;color:#fff;border-radius:12px;margin:4px 0}
 .tabs button.active,.tabs button:hover{background:#14532d}.panel{display:none;padding:22px}.panel.active{display:block}
 .meter{height:34px;background:#020617;border-radius:999px;overflow:hidden;border:1px solid var(--gold)}.meterFill{height:100%;background:linear-gradient(90deg,#22c55e,#facc15)}
+.warn{background:#450a0a;border:1px solid #ef4444;border-radius:14px;padding:14px}
 @media(max-width:1024px){body{padding-top:145px}.hero{grid-template-columns:1fr 1fr}h1{font-size:44px}}
-@media(max-width:700px){body{padding-top:168px}.wrap{padding:12px}.top{justify-content:center;text-align:center}.logo{width:100%;font-size:21px}nav{justify-content:center}.balanceBig{font-size:19px}.hero{grid-template-columns:1fr}h1{font-size:36px!important}h2{font-size:27px}.grid{grid-template-columns:1fr}.bigface{font-size:82px}.goldIcon{font-size:68px}.barRow{grid-template-columns:118px 1fr 42px}.circleNode{width:82px;height:82px;font-size:11px}canvas.wave{height:210px}#portal{padding:0}.portalBox{border-radius:0;min-height:100vh}.portalBody{grid-template-columns:1fr}.tabs{display:flex;overflow-x:auto;position:sticky;top:118px;z-index:4}.tabs button{width:auto;white-space:nowrap;background:#052e16;border:1px solid #14532d}input,select,button{font-size:16px}}
+@media(max-width:700px){body{padding-top:168px}.wrap{padding:12px}.top{justify-content:center;text-align:center}.logo{width:100%;font-size:21px}nav{justify-content:center}.balanceBig{font-size:19px}.hero{grid-template-columns:1fr}h1{font-size:36px!important}h2{font-size:27px}.grid{grid-template-columns:1fr}.bigface{font-size:82px}.goldIcon{font-size:68px}.barRow{grid-template-columns:118px 1fr 42px}.circleNode{width:82px;height:82px;font-size:11px}canvas.wave{height:210px}#portal{padding:0}.portalBox{border-radius:0;min-height:100vh}.portalBody{grid-template-columns:1fr}.tabs{display:flex;overflow-x:auto;position:sticky;top:118px;z-index:4}.tabs button{width:auto;white-space:nowrap;background:#052e16;border:1px solid #14532d}input,select,button{font-size:16px}.reel{font-size:42px}}
 </style></head><body>
 
 <header class="top"><div class="logo">🌲 CEDARS <span>EMPIRE™</span><div style="font-size:11px">DATA FACTORY • INVESTMENT PORTAL</div></div>
@@ -65,15 +77,20 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}td,th{bo
 <p>Raw global data enters Cedars, AI robots process it, verified opportunities come out.</p>
 <button class="join" onclick="openPortal('membership')">Become a Member</button> <button onclick="go('robots')">Explore Robots</button><div id="lights"></div></div>
 <div class="card" style="text-align:center"><b style="color:var(--gold)">✨ DIGITAL GOLD EARTH</b><canvas id="earth" width="600" height="400"></canvas><br><span class="pill">AI ACTIVE</span> <span class="pill">190 COUNTRIES</span></div>
-<div class="card" style="text-align:center"><b style="color:var(--gold)">🤖 BIG ELEVATOR ROBOT</b><p id="elevStatus">Welcome Lobby</p>
-<div class="shaft" id="shaft"><div class="cabin" id="cabin"><div id="arrow">⬆️</div><div class="face">🤖</div><b>CEDARS ELEVATOR</b></div></div>
+<div class="card" style="text-align:center"><b style="color:var(--gold)">🤖 CEDARS NETWORK ELEVATOR</b><p id="elevStatus">Welcome Lobby • <span id="elevFigure">0 nodes</span></p>
+<div class="shaft" id="shaft"><canvas id="elevCanvas" width="300" height="500"></canvas><div class="cabin" id="cabin"><div id="arrow">⬆️</div><div class="face">🤖</div><b>CEDARS ELEVATOR</b><div id="cabinFigure">DATA 0</div></div></div>
 <button onclick="moveElevator(1,true)">Lobby</button><button onclick="moveElevator(2,true)">Learning</button><button onclick="moveElevator(3,true)">Robots</button><button onclick="moveElevator(4,true)">Membership</button><button onclick="moveElevator(5,true)">Opportunities</button><button onclick="moveElevator(6,true)">Sovereign</button></div>
 </section>
 
 <section id="platform" class="card" style="margin-top:18px"><h2>🏭 Platform Command Centre <span>Data Rings</span></h2><div class="grid" id="ringGrid"></div></section>
+
 <section class="card" style="margin-top:18px"><h2>🌐 Live Global Intelligence <span>Data Tables</span></h2>
 <p>Adzuna • ReliefWeb • World Bank • TED • USAJOBS → Validation → Deduplication → Supabase.</p>
-<table><thead><tr><th>Stream</th><th>Source</th><th>Processing</th><th>Verified</th><th>Status</th><th>Feeling</th></tr></thead><tbody id="intelTable"></tbody></table></section>
+<div class="tableWrap"><table>
+<colgroup><col style="width:22%"><col style="width:18%"><col style="width:18%"><col style="width:18%"><col style="width:12%"><col style="width:12%"></colgroup>
+<thead><tr><th>Stream</th><th>Source</th><th>Processing</th><th>Verified</th><th>Status</th><th>Feeling</th></tr></thead>
+<tbody id="intelTable"></tbody></table></div></section>
+
 <section style="margin-top:22px"><h2>Seven Pillars. <span>One Golden Ecosystem.</span></h2><div class="grid" id="pillarGrid"></div></section>
 <section class="card" style="margin-top:22px;text-align:center"><h2>How It Works <span>Bouncing Circle</span></h2><p>Click a light, it talks about 60 seconds.</p><div class="circleWrap" id="circleWrap"></div><button onclick="speechSynthesis.cancel()">⏹ Stop</button></section>
 
@@ -86,11 +103,30 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}td,th{bo
 <section id="opportunities" class="card" style="margin-top:18px"><h2>🎈 Opportunities <span>Disco Balloons</span></h2><div class="grid" id="balloonGrid"></div></section>
 <section id="marketplace" class="card" style="margin-top:18px"><h2>Marketplace <span>Live Bar Graph</span></h2><div id="marketBars"></div></section>
 
-<section id="education" class="cine" style="margin-top:18px"><h2 style="position:relative">🎮 Education Fun Zone</h2>
-<div class="grid" style="position:relative">
-<div class="card"><h3>🧠 Quiz</h3><p id="quizQ">Press Start</p><div id="quizBtns"></div><p>Score <b id="score">0</b> ⭐</p><button class="join" onclick="startQuiz()">Start</button></div>
-<div class="card" style="text-align:center"><h3>🎡 Spin & Learn</h3><div id="spinFace" style="font-size:90px">🤖</div><p id="spinText">Spin</p><button class="join" onclick="spin()">SPIN</button></div>
-<div class="card"><h3>🎓 Learning Robots</h3><div id="eduGrid"></div></div></div></section>
+<section id="education" class="casino" style="margin-top:18px">
+<div id="casinoLights" style="text-align:center"></div>
+<h2 style="text-align:center">🎰 CEDARS EDUCATION CASINO 🎰</h2>
+<p style="text-align:center"><b>JACKPOT LEARNING:</b> <span id="jackpot" style="color:var(--gold);font-size:28px">10,000</span> ⭐ Points • Score <b id="score">0</b> ⭐<br>Play with learning chips. Win knowledge, stars and confidence. No money gambling.</p>
+<div class="grid">
+<div class="card" style="text-align:center"><h3>🎰 Slot Machine of Knowledge</h3>
+<div class="slot"><div class="reel" id="reel1">🤖</div><div class="reel" id="reel2">💰</div><div class="reel" id="reel3">🌍</div></div>
+<p id="slotText">Pull the lever. Match 3 to win jackpot stars.</p>
+<button class="join" style="font-size:20px" onclick="pullSlot()">🎰 PULL LEVER</button></div>
+
+<div class="card" style="text-align:center"><h3>🎡 Roulette of Lessons</h3>
+<div class="wheel" id="wheel">CEDARS</div><p id="spinText">Spin the wheel</p>
+<button class="join" onclick="spinWheel()">SPIN WHEEL</button></div>
+
+<div class="card"><h3>🧠 Jackpot Quiz Table</h3><p id="quizQ">Place your chip, then start.</p><div id="quizBtns"></div>
+<div style="text-align:center">
+<span class="chip" style="background:#dc2626" onclick="chip(10)">10⭐</span>
+<span class="chip" style="background:#2563eb" onclick="chip(25)">25⭐</span>
+<span class="chip" style="background:#16a34a" onclick="chip(50)">50⭐</span>
+<span class="chip" style="background:#111" onclick="chip(100)">100⭐</span></div>
+<p>Your chip: <b id="myChip">10</b> ⭐</p><button class="join" onclick="startQuiz()">▶ START JACKPOT QUIZ</button></div>
+</div>
+<div class="grid" style="margin-top:14px" id="eduGrid"></div>
+<div id="casinoLights2" style="text-align:center"></div></section>
 
 <section class="cine" style="margin-top:18px"><h2 style="position:relative">🌐 Climate & Poverty • Wide Oscillating Surface</h2>
 <div id="climateIcons" class="grid" style="position:relative;margin-bottom:14px"></div>
@@ -109,53 +145,69 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}td,th{bo
 <button class="join" onclick="portal.classList.remove('open')">✕ Close</button></div>
 <div class="portalBody"><aside class="tabs" id="tabs"></aside><div>
 
-<div class="panel" id="p-register"><h2>Register</h2><input id="name" placeholder="Full name"><input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Password">
-<select id="country"><option>Uganda</option><option>United Kingdom</option><option>Kenya</option><option>Nigeria</option><option>United States</option><option>All 190 Countries</option></select>
+<div class="panel" id="p-register"><h2>Register</h2>
+<input id="name" placeholder="Full name"><input id="email" placeholder="Email">
+<input id="pass" type="password" placeholder="Password (8+ chars, number, symbol)" oninput="passStrength()">
+<p id="passText"></p>
+<label>Country (190 countries + codes)</label><select id="country"></select>
+<label>Phone with country code</label><input id="phone" placeholder="+256...">
 <button class="join" onclick="register()">Register</button> <button onclick="login()">Login</button> <button onclick="logout()">Logout</button></div>
 
 <div class="panel" id="p-membership"><h2>Membership</h2>
-<p><b>All plans: 1.2% daily earning target (not guaranteed), every 24 hours, contract 1095 days, credited only after admin approval in admin.html.</b></p>
+<p><b>1.2% daily target (not guaranteed), every 24 hours, 1095 days. Starts only after admin.html approves and credits your deposit in Supabase.</b></p>
 <div class="grid"><div class="grid" id="planGrid"></div><div class="robot"><h3>Pay Membership Here</h3>
 <select id="planCoin" onchange="updatePlanQR()"><option>TRON (TRC20)</option><option>BNB (BEP20)</option><option>USDC</option><option>SOL</option></select>
 <img id="planQR" class="qr"><p id="planAddr"></p><button onclick="copyText(planAddr.textContent)">Copy Address</button>
 <p>Selected: <b id="selectedPlan">None</b></p>
-<input id="depAmt" type="number" placeholder="Approved deposit amount £" oninput="calcEarning()">
-<input id="depTx" placeholder="TXID">
+<input id="depAmt" type="number" placeholder="Amount paid £"><input id="depTx" placeholder="TXID">
 <button class="join" onclick="submitDeposit()">I Have Paid - Admin Verify</button></div></div>
-
 <h3>💰 Daily Earning Tracker - Every 24 Hours</h3>
-<table><tr><th>Approved Deposit</th><th>Daily 1.2%</th><th>Next Earning In</th><th>Status</th></tr>
-<tr><td id="earnDeposit">£0.00</td><td id="earnDaily">£0.00</td><td id="earnCountdown">--:--:--</td><td id="earnStatus">Waiting admin approval</td></tr></table>
-<p>Total approved earnings recorded: <b id="earnTotal">£0.00</b></p>
-<button onclick="requestDailyEarning()">Request Today's Earning From Admin</button></div>
+<div class="tableWrap"><table><tr><th>Approved Deposit</th><th>Daily 1.2%</th><th>Next Earning</th><th>Status</th></tr>
+<tr><td id="earnDeposit">£0.00</td><td id="earnDaily">£0.00</td><td id="earnCountdown">LOCKED</td><td id="earnStatus">Waiting admin approval</td></tr></table></div>
+<p>Accumulated approved earnings: <b id="earnTotal">£0.00</b></p>
+<button onclick="loadApprovedMoney()">🔄 Refresh From Supabase / Admin</button></div>
 
 <div class="panel" id="p-withdraw"><h2>Withdraw</h2><select id="wCoin"><option>USDT-TRC20</option><option>BNB</option><option>USDC</option><option>SOL</option></select>
 <input id="wAddr" placeholder="Your wallet"><input id="wAmt" type="number" placeholder="Amount £" oninput="calc()">
-<table><tr><th>Calculator</th><th>Amount</th></tr><tr><td>Requested</td><td id="wReq">£0.00</td></tr><tr><td>Fee</td><td id="wFee">£0.00</td></tr><tr><td>You Receive</td><td id="wNet">£0.00</td></tr></table>
+<div class="tableWrap"><table><tr><th>Calculator</th><th>Amount</th></tr><tr><td>Requested</td><td id="wReq">£0.00</td></tr><tr><td>Fee</td><td id="wFee">£0.00</td></tr><tr><td>You Receive</td><td id="wNet">£0.00</td></tr></table></div>
 <br><button class="join" onclick="withdraw()">Request Withdrawal</button></div>
 
 <div class="panel" id="p-p2p"><h2>P2P</h2><input id="sendTo" placeholder="Member email"><input id="sendAmt" type="number" placeholder="Amount £" oninput="calc()">
-<table><tr><th>Calculator</th><th>Amount</th></tr><tr><td>You Send</td><td id="pReq">£0.00</td></tr><tr><td>Fee</td><td id="pFee">£0.00</td></tr><tr><td>Receiver Gets</td><td id="pNet">£0.00</td></tr></table>
+<div class="tableWrap"><table><tr><th>Calculator</th><th>Amount</th></tr><tr><td>You Send</td><td id="pReq">£0.00</td></tr><tr><td>Fee</td><td id="pFee">£0.00</td></tr><tr><td>Receiver Gets</td><td id="pNet">£0.00</td></tr></table></div>
 <br><button class="join" onclick="sendMoney()">Send P2P</button></div>
 
 <div class="panel" id="p-referral"><h2>Referral - 10% Bonus</h2>
-<p>When your referred member's membership is approved by admin, you earn <b>10%</b> referral bonus.</p>
-<input id="refLink" readonly><button class="join" onclick="copyText(refLink.value)">Copy Referral Link</button>
-<h3>Referral Bonus Calculator</h3>
-<input id="refAmt" type="number" placeholder="Referred member approved amount £" oninput="calcReferral()">
-<table><tr><th>Referred Amount</th><th>Your 10% Bonus</th><th>Status</th></tr>
-<tr><td id="refBase">£0.00</td><td id="refBonus">£0.00</td><td>Pending admin verification</td></tr></table>
-<p>Total referral bonus recorded: <b id="refTotal">£0.00</b></p>
-<button onclick="requestReferral()">Request Referral Bonus From Admin</button></div>
+<p>10% only after referred membership is approved by admin.</p>
+<input id="refLink" readonly><button class="join" onclick="copyText(refLink.value)">Copy Link</button>
+<input id="refAmt" type="number" placeholder="Referred approved amount £" oninput="calcReferral()">
+<div class="tableWrap"><table><tr><th>Referred</th><th>Your 10%</th><th>Status</th></tr>
+<tr><td id="refBase">£0.00</td><td id="refBonus">£0.00</td><td>Pending admin</td></tr></table></div>
+<p>Accumulated approved referral bonus: <b id="refTotal">£0.00</b></p></div>
 
 <div class="panel" id="p-contract"><h2>Contract Countdown</h2><p>Plan <b id="contractPlan">None</b></p>
-<p>Start <b id="contractStart">Not started</b> • End <b id="contractEnd">-</b></p>
-<div class="meter"><div class="meterFill" id="meterFill" style="width:0%"></div></div><h3 id="countdown"></h3>
-<table><tr><th>Passed</th><th>Remaining</th><th>Progress</th><th>Daily Earning</th></tr>
-<tr><td id="daysPassed">0</td><td id="daysLeft">1095</td><td id="progressText">0%</td><td id="contractDaily">£0.00</td></tr></table></div>
+<p>Start <b id="contractStart">Locked until admin approval</b> • End <b id="contractEnd">-</b></p>
+<div class="meter"><div class="meterFill" id="meterFill" style="width:0%"></div></div><h3 id="countdown">Locked</h3>
+<div class="tableWrap"><table><tr><th>Passed</th><th>Remaining</th><th>Progress</th><th>Daily</th></tr>
+<tr><td id="daysPassed">0</td><td id="daysLeft">1095</td><td id="progressText">0%</td><td id="contractDaily">£0.00</td></tr></table></div></div>
 
-<div class="panel" id="p-kyc"><h2>KYC & 2FA</h2><input id="kycName" placeholder="Legal name"><input type="file">
-<button class="join" onclick="doKYC()">Submit KYC</button><hr><button onclick="enable2FA()">Enable 2FA</button></div>
+<div class="panel" id="p-kyc"><h2>🛡️ KYC & 2FA Security Centre</h2>
+<div class="warn"><b>Security warning:</b> Cedars will never ask for your password, PIN, seed phrase, or 2FA code by chat/email. Never share them. Check wallet address before sending.</div>
+<input id="kycName" placeholder="Legal name exactly as ID">
+<input id="kycDob" type="date">
+<select id="kycDocType"><option>Passport</option><option>National ID</option><option>Driving Licence</option></select>
+<input id="kycDocNo" placeholder="Document number">
+<label>Government ID photo</label><input type="file" accept="image/*,.pdf">
+<label>Selfie holding ID</label><input type="file" accept="image/*">
+<input id="kycAddress" placeholder="Residential address">
+<label><input type="checkbox" id="kycPep" style="width:auto"> I confirm information is true and funds are lawful</label><br>
+<label><input type="checkbox" id="kycSanction" style="width:auto"> I am not using another person's identity/account</label><br>
+<button class="join" onclick="doKYC()">Submit KYC Securely</button>
+<hr><h3>🔐 Two-Factor Authentication (2FA)</h3>
+<p>Use Google Authenticator / Authy. Save backup codes offline. 2FA protects withdrawals and account changes.</p>
+<button onclick="enable2FA()">Enable 2FA</button>
+<input id="totpCode" placeholder="Enter 6-digit authenticator code">
+<button onclick="verify2FA()">Verify 2FA Code</button>
+<p id="securityStatus">Security status: KYC pending • 2FA not verified</p></div>
 
 <div class="panel" id="p-avatar"><h2>Avatar</h2><div style="text-align:center"><img id="photo" style="width:160px;height:160px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)"></div>
 <input type="file" accept="image/*" onchange="loadPhoto(event)"></div>
@@ -165,40 +217,65 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}td,th{bo
 <script>
 const sb=supabase.createClient("https://ipyvewpjtpgfuqfwizlr.supabase.co","sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj");
 const WALLETS={"TRON (TRC20)":"TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN","BNB (BEP20)":"0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B","USDC":"0x6DB27eE3ccB9c80990c45C7d80e98D08a8995e49","SOL":"4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8"};
-let user=JSON.parse(localStorage.user||"null"),bal=+localStorage.bal||0,plan=localStorage.plan||"Free",currentRobot="",score=0;
+/* BALANCE SAFETY: always start zero, never trust localStorage money */
+localStorage.removeItem("bal");localStorage.removeItem("approvedDeposit");localStorage.removeItem("earnTotal");localStorage.removeItem("refTotal");
+let user=JSON.parse(localStorage.user||"null"),bal=0,approvedDeposit=0,approvedStart=null,earnTotal=0,refTotal=0,plan="Free",currentRobot="",score=0,myChipVal=10,wheelDeg=0;
+const COUNTRIES="Afghanistan +93|Albania +355|Algeria +213|Andorra +376|Angola +244|Antigua and Barbuda +1-268|Argentina +54|Armenia +374|Australia +61|Austria +43|Azerbaijan +994|Bahamas +1-242|Bahrain +973|Bangladesh +880|Barbados +1-246|Belarus +375|Belgium +32|Belize +501|Benin +229|Bhutan +975|Bolivia +591|Bosnia and Herzegovina +387|Botswana +267|Brazil +55|Brunei +673|Bulgaria +359|Burkina Faso +226|Burundi +257|Cambodia +855|Cameroon +237|Canada +1|Cape Verde +238|Central African Republic +236|Chad +235|Chile +56|China +86|Colombia +57|Comoros +269|Congo +242|Costa Rica +506|Croatia +385|Cuba +53|Cyprus +357|Czech Republic +420|DR Congo +243|Denmark +45|Djibouti +253|Dominica +1-767|Dominican Republic +1-809|Ecuador +593|Egypt +20|El Salvador +503|Equatorial Guinea +240|Eritrea +291|Estonia +372|Eswatini +268|Ethiopia +251|Fiji +679|Finland +358|France +33|Gabon +241|Gambia +220|Georgia +995|Germany +49|Ghana +233|Greece +30|Grenada +1-473|Guatemala +502|Guinea +224|Guinea-Bissau +245|Guyana +592|Haiti +509|Honduras +504|Hungary +36|Iceland +354|India +91|Indonesia +62|Iran +98|Iraq +964|Ireland +353|Israel +972|Italy +39|Ivory Coast +225|Jamaica +1-876|Japan +81|Jordan +962|Kazakhstan +7|Kenya +254|Kiribati +686|Kuwait +965|Kyrgyzstan +996|Laos +856|Latvia +371|Lebanon +961|Lesotho +266|Liberia +231|Libya +218|Liechtenstein +423|Lithuania +370|Luxembourg +352|Madagascar +261|Malawi +265|Malaysia +60|Maldives +960|Mali +223|Malta +356|Marshall Islands +692|Mauritania +222|Mauritius +230|Mexico +52|Micronesia +691|Moldova +373|Monaco +377|Mongolia +976|Montenegro +382|Morocco +212|Mozambique +258|Myanmar +95|Namibia +264|Nauru +674|Nepal +977|Netherlands +31|New Zealand +64|Nicaragua +505|Niger +227|Nigeria +234|North Korea +850|North Macedonia +389|Norway +47|Oman +968|Pakistan +92|Palau +680|Palestine +970|Panama +507|Papua New Guinea +675|Paraguay +595|Peru +51|Philippines +63|Poland +48|Portugal +351|Qatar +974|Romania +40|Russia +7|Rwanda +250|Saint Kitts and Nevis +1-869|Saint Lucia +1-758|Saint Vincent +1-784|Samoa +685|San Marino +378|Sao Tome and Principe +239|Saudi Arabia +966|Senegal +221|Serbia +381|Seychelles +248|Sierra Leone +232|Singapore +65|Slovakia +421|Slovenia +386|Solomon Islands +677|Somalia +252|South Africa +27|South Korea +82|South Sudan +211|Spain +34|Sri Lanka +94|Sudan +249|Suriname +597|Sweden +46|Switzerland +41|Syria +963|Taiwan +886|Tajikistan +992|Tanzania +255|Thailand +66|Timor-Leste +670|Togo +228|Tonga +676|Trinidad and Tobago +1-868|Tunisia +216|Turkey +90|Turkmenistan +993|Tuvalu +688|Uganda +256|Ukraine +380|United Arab Emirates +971|United Kingdom +44|United States +1|Uruguay +598|Uzbekistan +998|Vanuatu +678|Vatican City +379|Venezuela +58|Vietnam +84|Yemen +967|Zambia +260|Zimbabwe +263";
+country.innerHTML=COUNTRIES.split("|").map(c=>`<option>${c}</option>`).join("");
+country.value="Uganda +256";
 const TABS=[["register","Register"],["membership","Membership"],["withdraw","Withdraw"],["p2p","P2P"],["referral","Referral"],["contract","Contract Countdown"],["kyc","KYC & 2FA"],["avatar","Avatar"]];
 tabs.innerHTML=TABS.map(t=>`<button id="tab-${t[0]}" onclick="showPanel('${t[0]}')">${t[1]}</button>`).join("");
-function openPortal(id){portal.classList.add("open");showPanel(id)}
+function openPortal(id){portal.classList.add("open");showPanel(id);loadApprovedMoney()}
 function showPanel(id){document.querySelectorAll(".panel").forEach(e=>e.classList.remove("active"));document.querySelectorAll(".tabs button").forEach(e=>e.classList.remove("active"));document.getElementById("p-"+id).classList.add("active");document.getElementById("tab-"+id).classList.add("active")}
 function qr(a){return "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data="+encodeURIComponent(a)}
 function updatePlanQR(){planAddr.textContent=WALLETS[planCoin.value];planQR.src=qr(WALLETS[planCoin.value])}
 const disco=()=>["red","orange","yellow","green","cyan","blue","violet","gold"].map(c=>`<span class="dot" style="background:${c};color:${c}"></span>`).join("");
-lights.innerHTML=cineLights.innerHTML=disco();
+lights.innerHTML=cineLights.innerHTML=casinoLights.innerHTML=casinoLights2.innerHTML=disco().repeat(3);
 const RINGS=[["🏠","AI Command",92,"#facc15"],["🤖","AI Workforce",88,"#22c55e"],["⚙️","Automation",81,"#38bdf8"],["☁️","Cloud",95,"#a78bfa"],["🌐","Network",90,"#f472b6"],["🛡️","Cybersecurity",97,"#ef4444"],["👁️","Digital Twin",84,"#fb923c"]];
 function drawRings(){ringGrid.innerHTML=RINGS.map((r,i)=>{let v=Math.max(5,Math.min(100,r[2]+Math.round(Math.sin(Date.now()/800+i)*6)));return `<div class="ringWrap"><div class="ring" style="background:conic-gradient(${r[3]} ${v}%,#111827 0);box-shadow:0 0 32px ${r[3]}"><b>${v}%</b></div><div style="font-size:34px">${r[0]}</div><b>${r[1]}</b><br>${disco()}</div>`}).join("")}drawRings();setInterval(drawRings,2000);
-const INTEL=[["💛 Opportunities","Adzuna/ReliefWeb","Hopeful"],["💚 Marketplace","Supabase","Honest"],["💜 AI Workforce","Agents","Busy"],["💙 Verified Tasks","Evidence","Trusted"],["🧡 Businesses","Records","Proud"],["❤️ Impact","Outcomes","Hopeful"]];
-function drawIntel(){intelTable.innerHTML=INTEL.map((r,i)=>{let p=60+Math.round(Math.abs(Math.sin(Date.now()/1000+i))*38),v=50+Math.round(Math.abs(Math.cos(Date.now()/1200+i))*48);return `<tr><td><b>${r[0]}</b><br>${disco()}</td><td>${r[1]}</td><td>${p}%</td><td>${v}%</td><td>● LIVE</td><td>${r[2]}</td></tr>`}).join("")}drawIntel();setInterval(drawIntel,2200);
+const INTEL=[["💛 Opportunities","Adzuna / ReliefWeb","Hopeful"],["💚 Marketplace","CEDARS Supabase","Honest"],["💜 AI Workforce","Agent Registry","Busy"],["💙 Verified Tasks","Evidence Database","Trusted"],["🧡 Businesses","CEDARS Records","Proud"],["❤️ Prosperity Impact","Verified Outcomes","Hopeful"]];
+function drawIntel(){intelTable.innerHTML=INTEL.map((r,i)=>{let p=60+Math.round(Math.abs(Math.sin(Date.now()/1000+i))*38),v=50+Math.round(Math.abs(Math.cos(Date.now()/1200+i))*48);
+return `<tr><td><b>${r[0]}</b><br>${disco()}</td><td>${r[1]}</td><td><div class="track"><div class="fill" style="width:${p}%;background:#38bdf8"></div></div>${p}% processing</td><td><div class="track"><div class="fill" style="width:${v}%;background:#22c55e"></div></div>${v}% verified</td><td>● LIVE</td><td>${r[2]}</td></tr>`}).join("")}drawIntel();setInterval(drawIntel,2200);
 pillarGrid.innerHTML=[["🔍","Opportunity Intelligence"],["🤖","AI Workforce"],["🏢","Business Development"],["🛒","Marketplace"],["🎓","Education"],["✅","Verification"],["🌍","Prosperity OS"]].map((p,i)=>`<div class="pillar"><div class="goldIcon" style="animation-delay:${i*.18}s">${p[0]}</div><h3>0${i+1}<br>${p[1]}</h3>${disco()}</div>`).join("");
-const STEPS=[["DISCOVER","#facc15","Discover scans jobs, grants, tenders and contracts across 190 countries, collecting source, date and evidence into the data factory."],["VERIFY","#22c55e","Verify checks reality, removes duplicates and rejects scams, so only clean trusted data moves forward."],["MATCH","#38bdf8","Match connects person to job, business to customer, learner to course and robot to task."],["EXECUTE","#f472b6","Execute turns talk into work, tasks, deadlines, evidence and delivery."],["GENERATE VALUE","#fb923c","Generate Value turns work into income, customers, contracts and growth, measured honestly."],["GROW","#a78bfa","Grow multiplies learners into professionals and small businesses into global companies."],["MEASURE","#ef4444","Measure tracks verified impact and proves progress with evidence."]];
-circleWrap.innerHTML=STEPS.map((s,i)=>{let a=i/STEPS.length*6.283-1.57,x=50+42*Math.cos(a),y=50+42*Math.sin(a);return `<div class="circleNode" style="left:calc(${x}% - 59px);top:calc(${y}% - 59px);background:${s[1]}" onclick="talkLong(STEPS[${i}][2].repeat(3))">${s[0]}<br>▶ 60s</div>`}).join("")+`<div style="position:absolute;inset:34%;display:grid;place-items:center;text-align:center;font-size:54px">🏭</div>`;
+const STEPS=[["DISCOVER","#facc15","Discover scans jobs, grants, tenders and contracts across 190 countries."],["VERIFY","#22c55e","Verify rejects scams and duplicates."],["MATCH","#38bdf8","Match connects people, businesses and robots."],["EXECUTE","#f472b6","Execute turns plans into delivered work."],["GENERATE VALUE","#fb923c","Value becomes income and growth."],["GROW","#a78bfa","Grow multiplies skills and businesses."],["MEASURE","#ef4444","Measure proves impact with evidence."]];
+circleWrap.innerHTML=STEPS.map((s,i)=>{let a=i/STEPS.length*6.283-1.57,x=50+42*Math.cos(a),y=50+42*Math.sin(a);return `<div class="circleNode" style="left:calc(${x}% - 59px);top:calc(${y}% - 59px);background:${s[1]}" onclick="talkLong(STEPS[${i}][2].repeat(6))">${s[0]}<br>▶ 60s</div>`}).join("")+`<div style="position:absolute;inset:34%;display:grid;place-items:center;font-size:54px">🏭</div>`;
 sdgGrid.innerHTML=["🎯 No Poverty","🍲 Zero Hunger","❤️ Health","🎓 Education","⚖️ Equality","💧 Water","☀️ Energy","💼 Jobs","🏭 Industry","🌍 Climate","🕊️ Peace","🤝 Partnerships"].map((s,i)=>`<div class="robot" style="position:relative"><div class="sdg" style="animation-delay:${i*.15}s">🤖</div><b>SDG ${s}</b><br>${disco()}<br><button onclick="talkLong('Robot performing SDG ${s}')">▶ Perform</button></div>`).join("");
-robotGrid.innerHTML=[["💪","Forex Robot","I watch GBP, USD, EUR, UGX, KES."],["🧠","Business Brain","Customer, Product, Market, Growth."],["🛡️","Safety Guardian","Never share your PIN."],["🌍","Climate Robot","Climate + poverty."],["🎓","Career Robot","Skills, CV and career."]].map(r=>`<div class="robot"><div style="font-size:62px">${r[0]}</div><h3>${r[1]}</h3><p>${r[2]}</p><button class="join" onclick="openRobot('${r[1]}','${r[2]}')">Open Robot</button></div>`).join("");
-balloonGrid.innerHTML=[["💼 Jobs","#facc15"],["🎁 Grants","#f472b6"],["📜 Tenders","#38bdf8"],["🤝 Contracts","#22c55e"],["🌍 Partnerships","#a78bfa"],["🎓 Training","#fb923c"]].map((b,i)=>`<div class="balloon" style="background:${b[1]};animation-delay:${i*.55}s" onclick="talkLong('${b[0]}')"><div style="font-size:46px">🎈</div>${b[0]}<br>${disco()}</div>`).join("");
+robotGrid.innerHTML=[["💪","Forex Robot","GBP USD EUR UGX KES"],["🧠","Business Brain","Customer Product Market Growth"],["🛡️","Safety Guardian","Never share PIN"],["🌍","Climate Robot","Climate + poverty"],["🎓","Career Robot","Skills CV career"]].map(r=>`<div class="robot"><div style="font-size:62px">${r[0]}</div><h3>${r[1]}</h3><p>${r[2]}</p><button class="join" onclick="openRobot('${r[1]}','${r[2]}')">Open</button></div>`).join("");
+balloonGrid.innerHTML=[["💼 Jobs","#facc15"],["🎁 Grants","#f472b6"],["📜 Tenders","#38bdf8"],["🤝 Contracts","#22c55e"],["🌍 Partnerships","#a78bfa"],["🎓 Training","#fb923c"]].map((b,i)=>`<div class="balloon" style="background:${b[1]};animation-delay:${i*.55}s"><div style="font-size:46px">🎈</div>${b[0]}<br>${disco()}</div>`).join("");
 const MARKET=[["Find Opportunities",88,"#facc15"],["Hire Professionals",72,"#38bdf8"],["Discover Services",65,"#22c55e"],["Promote Businesses",79,"#f472b6"],["Suppliers & Customers",70,"#a78bfa"],["Training",83,"#fb923c"]];
 function bars(){marketBars.innerHTML=MARKET.map(m=>{let v=Math.max(8,Math.min(100,m[1]+Math.round(Math.sin(Date.now()/900+m[1])*8)));return `<div class="barRow"><b>${m[0]}</b><div class="track"><div class="fill" style="width:${v}%;background:${m[2]}"></div></div><b>${v}%</b></div>`}).join("")}bars();setInterval(bars,1600);
-eduGrid.innerHTML=["AI","Business","Money","Languages","Leadership","Career"].map(x=>`<p>🎓 <b>${x}</b> <button onclick="openRobot('${x} Teacher','Lesson ${x}')">Play</button></p>`).join("");
-const QUIZ=[["Never share PIN?",["True","False"],0],["Cedars countries?",["1","190"],1],["Evidence beats claims?",["Yes","No"],0]];let qi=0;
-function startQuiz(){qi=0;showQuiz()}function showQuiz(){if(qi>=QUIZ.length){quizQ.textContent="⭐ Finished";quizBtns.innerHTML="";return}quizQ.textContent=QUIZ[qi][0];quizBtns.innerHTML=QUIZ[qi][1].map((a,i)=>`<button onclick="answer(${i})">${a}</button>`).join(" ")}
-function answer(i){if(i==QUIZ[qi][2])score+=10;document.getElementById("score").textContent=score;qi++;showQuiz()}
-function spin(){let x=[["🤖","AI: Robots learn from data"],["💰","Money: Save first"],["🌍","190 countries one network"]][Math.floor(Math.random()*3)];spinFace.textContent=x[0];spinText.textContent=x[1];talkLong(x[1])}
+eduGrid.innerHTML=["🤖 AI","💼 Business","💰 Money","🌍 Languages","👑 Leadership","🚀 Career"].map(x=>`<div class="card" style="text-align:center"><div style="font-size:54px">${x.split(" ")[0]}</div><b>${x}</b><br>${disco()}<br><button class="join" onclick="openRobot('${x} Teacher','Casino lesson ${x}. Earn stars.')">▶ PLAY TABLE</button></div>`).join("");
+function chip(v){myChipVal=v;myChip.textContent=v;talkLong(v+" star chip placed")}
+function pullSlot(){let icons=["🤖","💰","🌍","🎓","💎","👑","⭐"],n=0;slotText.textContent="🎰 Spinning...";
+let iv=setInterval(()=>{reel1.textContent=icons[Math.floor(Math.random()*icons.length)];reel2.textContent=icons[Math.floor(Math.random()*icons.length)];reel3.textContent=icons[Math.floor(Math.random()*icons.length)];if(++n>14){clearInterval(iv);
+if(reel1.textContent==reel2.textContent&&reel2.textContent==reel3.textContent){score+=500;slotText.textContent="🎉 JACKPOT! +500 ⭐";talkLong("Jackpot! You matched three!")}else if(reel1.textContent==reel2.textContent||reel2.textContent==reel3.textContent){score+=50;slotText.textContent="✨ Pair! +50 ⭐ Lesson: matching skills to opportunities wins."}else{score+=10;slotText.textContent="⭐ +10 Learning: data, verify, match, execute."}
+document.getElementById("score").textContent=score;document.getElementById("jackpot").textContent=(10000+score).toLocaleString()}},90)}
+function spinWheel(){wheelDeg+=720+Math.floor(Math.random()*360);wheel.style.transform=`rotate(${wheelDeg}deg)`;
+let lessons=["🤖 AI Lesson","💰 Money Lesson","🌍 World Lesson","🧠 Evidence Lesson","🎤 English Lesson","💼 Business Lesson"];let x=lessons[Math.floor(Math.random()*lessons.length)];
+setTimeout(()=>{spinText.textContent=x;score+=25;document.getElementById("score").textContent=score;talkLong(x)},900)}
+const QUIZ=[["Never share your PIN?",["True","False"],0],["Cedars belongs to how many countries?",["1","190"],1],["Evidence beats empty claims?",["Yes","No"],0],["Balance starts at?",["£100","£0 until admin approves"],1]];let qi=0;
+function startQuiz(){qi=0;showQuiz()}function showQuiz(){if(qi>=QUIZ.length){quizQ.textContent="🎉 Jackpot table finished!";quizBtns.innerHTML="";return}quizQ.textContent=QUIZ[qi][0];quizBtns.innerHTML=QUIZ[qi][1].map((a,i)=>`<button onclick="answer(${i})">${a}</button>`).join(" ")}
+function answer(i){if(i==QUIZ[qi][2]){score+=myChipVal;talkLong("Correct! You win stars")}else talkLong("Wrong, learn and try again");document.getElementById("score").textContent=score;qi++;showQuiz()}
 climateIcons.innerHTML=[["🌡️","Temperature"],["🌧️","Rainfall"],["🍲","Food"],["💧","Water"],["🏠","Poverty"],["🌳","Forests"]].map((c,i)=>`<div class="robot" style="position:relative"><div class="sdg" style="animation-delay:${i*.2}s">${c[0]}</div><b>${c[1]}</b><br>${disco()}</div>`).join("");
 regionList.innerHTML=["🟠 AFRICA","🔵 AMERICA","🟢 OCEANIA","🟣 ASIA","🟡 EUROPE"].map(r=>`<button class="region" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display=='block'?'none':'block'">${r} ↓</button><div class="card" style="display:none">Climate + Poverty + Cedars Solution.</div>`).join("");
 function drawFactory(){factory.innerHTML=[["📥 Data In",1200],["🧹 Cleaned",980],["✅ Verified",860],["🤖 Matched",740],["💼 Value Out",620],["📈 Measured",540]].map((n,i)=>`<div class="node"><b>${(n[1]+Math.round(Math.abs(Math.sin(Date.now()/700+i))*180)).toLocaleString()}</b><br>${n[0]}<br>${disco()}</div>`).join("")}drawFactory();setInterval(drawFactory,1800);
-planGrid.innerHTML=[["SEED","£100-£999"],["GROWTH","£1,000-£4,999"],["PROSPERITY","£5,000-£19,999"],["LEGACY","£20,000-£49,999"],["ELITE","£50,000-£99,999"],["SOVEREIGN","£100,000+"]].map(p=>`<div class="robot"><h3 style="color:var(--gold)">${p[0]}</h3><b>${p[1]}</b><p>1.2% daily (not guaranteed)<br>1095 days</p><button class="join" onclick="choosePlan('${p[0]}')">Choose</button></div>`).join("");
+planGrid.innerHTML=[["SEED","£100-£999"],["GROWTH","£1,000-£4,999"],["PROSPERITY","£5,000-£19,999"],["LEGACY","£20,000-£49,999"],["ELITE","£50,000-£99,999"],["SOVEREIGN","£100,000+"]].map(p=>`<div class="robot"><h3 style="color:var(--gold)">${p[0]}</h3><b>${p[1]}</b><p>1.2% daily target (not guaranteed)<br>1095 days</p><button class="join" onclick="choosePlan('${p[0]}')">Choose</button></div>`).join("");
 const floors=["","Lobby","Learning","Robots","Membership","Opportunities","Sovereign"];
 for(let i=1;i<=6;i++){let d=document.createElement("div");d.className="floor";d.style.bottom=((i-1)*80+8)+"px";d.textContent=floors[i];shaft.appendChild(d)}
-let cur=1;function moveElevator(f,u){arrow.textContent=f>=cur?"⬆️":"⬇️";cur=f;cabin.style.bottom=((f-1)*80+10)+"px";elevStatus.textContent=floors[f];setTimeout(()=>{if(!u)return;if(f==2)go("education");if(f==3)go("robots");if(f==4)openPortal("membership");if(f==5)go("opportunities")},2200)}
+let cur=1,elevSpeed=1;
+function moveElevator(f,u){arrow.textContent=f>=cur?"⬆️":"⬇️";elevSpeed=f>=cur?3:-3;cur=f;cabin.style.bottom=((f-1)*80+10)+"px";
+elevStatus.firstChild.textContent=floors[f]+" • Moving • ";
+setTimeout(()=>{elevSpeed=1;elevStatus.firstChild.textContent=floors[f]+" • Doors Open 🔔 • ";if(!u)return;if(f==2)go("education");if(f==3)go("robots");if(f==4)openPortal("membership");if(f==5)go("opportunities")},2200)}
 setInterval(()=>moveElevator(1+Math.floor(Math.random()*6),false),12000);
+/* Elevator network waves */
+let ec=elevCanvas.getContext("2d"),et=0,nodes=Array.from({length:42},()=>({x:Math.random()*300,y:Math.random()*500,vx:(Math.random()-.5),vy:(Math.random()-.5)}));
+(function elevDraw(){ec.clearRect(0,0,300,500);ec.fillStyle="#020617";ec.fillRect(0,0,300,500);
+for(let k=0;k<4;k++){ec.beginPath();for(let x=0;x<=300;x+=5){let y=70+k*115+Math.sin(x*.035+et*(1+k*.3))*26*Math.sin(et+x*.01);x?ec.lineTo(x,y):ec.moveTo(x,y)}ec.strokeStyle=["#22c55e","#facc15","#38bdf8","#f472b6"][k];ec.lineWidth=2;ec.shadowColor=ec.strokeStyle;ec.shadowBlur=12;ec.stroke()}
+nodes.forEach(n=>{n.x+=n.vx;n.y+=n.vy*elevSpeed;if(n.x<0||n.x>300)n.vx*=-1;if(n.y<0)n.y=500;if(n.y>500)n.y=0;
+nodes.forEach(m=>{let d=Math.hypot(n.x-m.x,n.y-m.y);if(d<72){ec.beginPath();ec.moveTo(n.x,n.y);ec.lineTo(m.x,m.y);ec.strokeStyle="rgba(250,204,21,.28)";ec.lineWidth=1;ec.stroke()}});
+ec.beginPath();ec.arc(n.x,n.y,3,0,6.28);ec.fillStyle="#fff";ec.fill()});
+let fig=Math.floor(1000+Math.abs(Math.sin(et))*9000);elevFigure.textContent=fig.toLocaleString()+" nodes";cabinFigure.textContent="DATA "+fig.toLocaleString();
+et+=.035;requestAnimationFrame(elevDraw)})();
 let ctx=earth.getContext("2d"),ang=0,pts=[];for(let i=0;i<800;i++)pts.push([Math.random()*6.28,Math.acos(2*Math.random()-1)]);
 (function draw(){ctx.clearRect(0,0,600,400);let cx=300,cy=195,R=150,g=ctx.createRadialGradient(cx-50,cy-50,20,cx,cy,R);g.addColorStop(0,"#fff7cc");g.addColorStop(.4,"#facc15");g.addColorStop(.75,"#0ea5e9");g.addColorStop(1,"#052e16");ctx.beginPath();ctx.arc(cx,cy,R,0,6.28);ctx.fillStyle=g;ctx.shadowColor="#facc15";ctx.shadowBlur=50;ctx.fill();ctx.shadowBlur=0;pts.forEach(p=>{let l=p[0]+ang;if(Math.cos(l)>0){ctx.beginPath();ctx.arc(cx+R*Math.sin(p[1])*Math.sin(l),cy-R*Math.cos(p[1]),2,0,6.28);ctx.fillStyle="#fff";ctx.fill()}});["red","orange","yellow","green","cyan","blue","violet"].forEach((c,i)=>{ctx.beginPath();ctx.ellipse(cx,cy,R+14+i*6,(R+14+i*6)*.32,ang*.3+i,0,6.28);ctx.strokeStyle=c;ctx.stroke()});ang+=.012;requestAnimationFrame(draw)})();
 let w=climateWave.getContext("2d"),wt=0;(function wave(){w.clearRect(0,0,1400,300);[["#22c55e",80,.014],["#facc15",58,.022],["#ef4444",42,.031],["#38bdf8",68,.011]].forEach(a=>{w.beginPath();for(let x=0;x<1400;x+=4){let y=150+Math.sin(x*a[2]+wt)*a[1]*Math.sin(wt*.7+x*.0015);x?w.lineTo(x,y):w.moveTo(x,y)}w.strokeStyle=a[0];w.lineWidth=5;w.shadowColor=a[0];w.shadowBlur=20;w.stroke()});climateText.textContent="🟢 Solution rising • 🟡 Poverty watch • 🔴 Climate urgency • 🔵 Water";wt+=.06;requestAnimationFrame(wave)})();
@@ -209,30 +286,51 @@ function talkLong(t){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance
 function openRobot(n,t){currentRobot=n;robotChat.style.display="block";rcTitle.textContent="🤖 "+n;rcText.textContent=t;go("robotChat");talkLong(t)}
 function robotReply(){rcText.textContent=currentRobot+": "+rcInput.value}
 function robotQuiz(){rcText.textContent="Never share PIN. True or false?"}
-function render(){balTop.textContent=balPortal.textContent="£"+bal.toFixed(2);planTop.textContent=plan;localStorage.bal=bal;localStorage.plan=plan;if(user){userTop.textContent=user.name;refLink.value=location.href+"?ref="+encodeURIComponent(user.email)}kycTop.textContent=localStorage.kyc?"✅":"❌";calcEarning();calcReferral();updateContract()}
-function choosePlan(p){plan=p;selectedPlan.textContent=p;if(!localStorage.contractStart)localStorage.contractStart=new Date().toISOString();render();sync("memberships",{plan:p,daily_rate:0.012,contract_days:1095,contract_start:localStorage.contractStart,status:"selected"})}
-function calcEarning(){let a=+localStorage.approvedDeposit||+depAmt.value||0;earnDeposit.textContent="£"+a.toFixed(2);earnDaily.textContent=contractDaily.textContent="£"+(a*0.012).toFixed(2);earnTotal.textContent="£"+(+localStorage.earnTotal||0).toFixed(2)}
-function calcReferral(){let a=+refAmt.value||0;refBase.textContent="£"+a.toFixed(2);refBonus.textContent="£"+(a*0.10).toFixed(2);refTotal.textContent="£"+(+localStorage.refTotal||0).toFixed(2)}
-async function requestDailyEarning(){let a=+localStorage.approvedDeposit||+depAmt.value||0;await sync("daily_earnings",{deposit:a,rate:0.012,amount:a*0.012,plan,status:"pending_admin"});earnStatus.textContent="Requested - waiting admin.html approval";alert("Daily earning request sent to admin")}
-async function requestReferral(){let a=+refAmt.value||0;await sync("referral_bonuses",{referred_amount:a,rate:0.10,bonus:a*0.10,status:"pending_admin"});alert("Referral bonus request sent to admin")}
-function updateContract(){contractPlan.textContent=plan;let s=localStorage.contractStart;
-if(s){let start=new Date(s),end=new Date(start.getTime()+1095*864e5),now=new Date(),passed=Math.max(0,Math.floor((now-start)/864e5)),left=Math.max(0,1095-passed),pct=Math.min(100,passed/1095*100);
+function render(){balTop.textContent=balPortal.textContent="£"+bal.toFixed(2);planTop.textContent=plan;
+if(user){userTop.textContent=user.name;refLink.value=location.href+"?ref="+encodeURIComponent(user.email)}
+kycTop.textContent=localStorage.kyc?"✅":"❌";
+earnDeposit.textContent="£"+approvedDeposit.toFixed(2);
+earnDaily.textContent=contractDaily.textContent="£"+(approvedDeposit*0.012).toFixed(2);
+earnTotalEl();calcReferral();updateContract()}
+function earnTotalEl(){document.getElementById("earnTotal").textContent="£"+earnTotal.toFixed(2);document.getElementById("refTotal").textContent="£"+refTotal.toFixed(2)}
+/* ONLY admin-approved Supabase rows create money */
+async function loadApprovedMoney(){bal=0;approvedDeposit=0;approvedStart=null;earnTotal=0;refTotal=0;
+if(!user){render();return}
+try{
+let dep=await sb.from("deposits").select("*").eq("email",user.email).in("status",["approved","credited","confirmed"]);
+if(dep.data&&dep.data.length){approvedDeposit=dep.data.reduce((s,r)=>s+(+r.amount||0),0);approvedStart=dep.data[0].approved_at||dep.data[0].created_at;plan=dep.data[0].plan||plan;selectedPlan.textContent=plan}
+let earn=await sb.from("daily_earnings").select("*").eq("email",user.email).in("status",["approved","credited","confirmed"]);
+if(earn.data)earnTotal=earn.data.reduce((s,r)=>s+(+r.amount||0),0);
+let ref=await sb.from("referral_bonuses").select("*").eq("email",user.email).in("status",["approved","credited","confirmed"]);
+if(ref.data)refTotal=ref.data.reduce((s,r)=>s+(+r.bonus||+r.amount||0),0);
+bal=earnTotal+refTotal;
+earnStatus.textContent=approvedDeposit>0?"✅ Admin approved - earning active":"Waiting admin approval - balance locked at £0";
+}catch(e){earnStatus.textContent="Waiting admin approval"}
+render()}
+function choosePlan(p){plan=p;selectedPlan.textContent=p;render();sync("memberships",{plan:p,daily_rate:0.012,contract_days:1095,status:"selected_pending_admin"})}
+function calcReferral(){let a=+refAmt.value||0;refBase.textContent="£"+a.toFixed(2);refBonus.textContent="£"+(a*0.10).toFixed(2)}
+function updateContract(){contractPlan.textContent=plan;
+if(!approvedStart||approvedDeposit<=0){contractStart.textContent="Locked until admin approval";countdown.textContent="🔒 Daily earning locked";earnCountdown.textContent="LOCKED";return}
+let start=new Date(approvedStart),end=new Date(start.getTime()+1095*864e5),now=new Date(),passed=Math.max(0,Math.floor((now-start)/864e5)),left=Math.max(0,1095-passed),pct=Math.min(100,passed/1095*100);
 contractStart.textContent=start.toDateString();contractEnd.textContent=end.toDateString();daysPassed.textContent=passed;daysLeft.textContent=left;progressText.textContent=pct.toFixed(2)+"%";meterFill.style.width=pct+"%";
-let ms=end-now;countdown.textContent=ms>0?Math.floor(ms/864e5)+" days remaining":"Completed";
-let next=start.getTime()+Math.ceil((now-start)/864e5)*864e5,rem=Math.max(0,next-now);
-earnCountdown.textContent=String(Math.floor(rem/36e5)).padStart(2,"0")+":"+String(Math.floor(rem/6e4)%60).padStart(2,"0")+":"+String(Math.floor(rem/1e3)%60).padStart(2,"0")}}
+countdown.textContent=Math.max(0,Math.floor((end-now)/864e5))+" days remaining";
+let next=start.getTime()+(passed+1)*864e5,rem=Math.max(0,next-now);
+earnCountdown.textContent=String(Math.floor(rem/36e5)).padStart(2,"0")+":"+String(Math.floor(rem/6e4)%60).padStart(2,"0")+":"+String(Math.floor(rem/1e3)%60).padStart(2,"0")}
 setInterval(updateContract,1000);
-async function submitDeposit(){localStorage.approvedDeposit=depAmt.value;await sync("deposits",{coin:planCoin.value,amount:+depAmt.value,txid:depTx.value,plan,daily_rate:0.012,status:"pending"});calcEarning();alert("Submitted. Admin must approve in admin.html before earning starts.")}
-async function register(){let{error}=await sb.auth.signUp({email:email.value,password:pass.value});user={name:name.value||"Member",email:email.value,country:country.value};localStorage.user=JSON.stringify(user);await sync("profiles",{...user,referrer:new URLSearchParams(location.search).get("ref")||""});render();alert(error?error.message:"Welcome")}
-async function login(){let{error}=await sb.auth.signInWithPassword({email:email.value,password:pass.value});user={name:name.value||email.value,email:email.value};localStorage.user=JSON.stringify(user);render();alert(error?error.message:"Logged in")}
-async function logout(){await sb.auth.signOut();user=null;localStorage.removeItem("user");render();alert("Logged out")}
-async function enable2FA(){let{error}=await sb.auth.mfa.enroll({factorType:"totp"});alert(error?error.message:"2FA started")}
-async function doKYC(){localStorage.kyc=1;await sync("kyc",{legal_name:kycName.value,status:"pending"});render();alert("KYC submitted")}
+async function submitDeposit(){await sync("deposits",{coin:planCoin.value,amount:+depAmt.value,txid:depTx.value,plan,daily_rate:0.012,status:"pending"});alert("Submitted. Balance stays £0 until admin approves in admin.html");loadApprovedMoney()}
+function passStrength(){let v=pass.value,s=(v.length>=8)+( /\d/.test(v))+(/[^A-Za-z0-9]/.test(v))+(/[A-Z]/.test(v));passText.textContent="Password strength: "+["Weak","Weak","Medium","Strong","Very Strong"][s]}
+async function register(){let{error}=await sb.auth.signUp({email:email.value,password:pass.value});user={name:name.value||"Member",email:email.value,country:country.value,phone:phone.value};localStorage.user=JSON.stringify(user);await sync("profiles",{...user,referrer:new URLSearchParams(location.search).get("ref")||""});bal=0;render();loadApprovedMoney();alert(error?error.message:"Welcome. Balance £0 until admin approves membership.")}
+async function login(){let{error}=await sb.auth.signInWithPassword({email:email.value,password:pass.value});user={name:name.value||email.value,email:email.value};localStorage.user=JSON.stringify(user);bal=0;render();loadApprovedMoney();alert(error?error.message:"Logged in")}
+async function logout(){await sb.auth.signOut();user=null;bal=0;approvedDeposit=0;localStorage.removeItem("user");render();alert("Logged out. Balance £0.")}
+async function enable2FA(){let{data,error}=await sb.auth.mfa.enroll({factorType:"totp"});securityStatus.textContent=error?error.message:"2FA enrollment started. Scan QR in authenticator, then verify code.";if(data)window._factorId=data.id}
+async function verify2FA(){if(!window._factorId)return alert("Enable 2FA first");let ch=await sb.auth.mfa.challenge({factorId:window._factorId});if(ch.error)return alert(ch.error.message);
+let v=await sb.auth.mfa.verify({factorId:window._factorId,challengeId:ch.data.id,code:totpCode.value});securityStatus.textContent=v.error?v.error.message:"✅ 2FA verified";alert(securityStatus.textContent)}
+async function doKYC(){if(!kycPep.checked||!kycSanction.checked)return alert("Confirm security declarations");localStorage.kyc=1;await sync("kyc",{legal_name:kycName.value,dob:kycDob.value,doc_type:kycDocType.value,doc_no:kycDocNo.value,address:kycAddress.value,status:"pending"});render();alert("KYC submitted securely for admin review")}
 function calc(){let a=+wAmt.value||0,b=+sendAmt.value||0;wReq.textContent="£"+a.toFixed(2);wFee.textContent="£"+(a*.2).toFixed(2);wNet.textContent="£"+(a*.8).toFixed(2);pReq.textContent="£"+b.toFixed(2);pFee.textContent="£"+(b*.05).toFixed(2);pNet.textContent="£"+(b*.95).toFixed(2)}
-function sendMoney(){let a=+sendAmt.value;if(a>bal)return alert("Insufficient balance");bal-=a;render();sync("transactions",{type:"p2p",amount:a,fee:a*.05,net:a*.95,note:sendTo.value});alert("P2P sent")}
-async function withdraw(){let a=+wAmt.value;await sync("withdrawals",{coin:wCoin.value,address:wAddr.value,amount:a,fee:a*.2,net:a*.8,status:"pending"});alert("Withdrawal requested")}
+function sendMoney(){let a=+sendAmt.value;if(a>bal)return alert("Insufficient approved balance");sync("transactions",{type:"p2p_pending_admin",amount:a,fee:a*.05,net:a*.95,note:sendTo.value});alert("P2P request sent to admin")}
+async function withdraw(){let a=+wAmt.value;if(a>bal)return alert("Insufficient approved balance");await sync("withdrawals",{coin:wCoin.value,address:wAddr.value,amount:a,fee:a*.2,net:a*.8,status:"pending"});alert("Withdrawal requested")}
 function loadPhoto(e){let r=new FileReader();r.onload=()=>{localStorage.photo=r.result;avatar.src=photo.src=r.result};r.readAsDataURL(e.target.files[0])}
 if(localStorage.photo)avatar.src=photo.src=localStorage.photo;
-if(localStorage.approvedDeposit)depAmt.value=localStorage.approvedDeposit;
-setInterval(()=>clock.textContent=new Date().toLocaleString(),1000);updatePlanQR();render();calc();
+setInterval(()=>clock.textContent=new Date().toLocaleString(),1000);
+updatePlanQR();render();calc();loadApprovedMoney();setInterval(loadApprovedMoney,30000);
 </script></body></html>
