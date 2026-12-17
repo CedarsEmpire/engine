@@ -1,356 +1,229 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CEDARS EMPIRE™ — Global Prosperity Network — LIVE — FULL FILE WITH HEADER</title>
+<title>CEDARS EMPIRE™ - Global Prosperity Network</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#080808;color:#fff;font:14px/1.5 Arial,sans-serif}
-.wrap{display:grid;grid-template-columns:290px 1fr;min-height:100vh}
-.side{background:linear-gradient(180deg,#141414,#080808);padding:18px 14px;position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid #222}
-.logo{font-size:20px;font-weight:900;color:#ffd700;text-align:center}.logo small{display:block;color:#aaa;font-size:11px;font-weight:400}
-.nav{display:flex;flex-direction:column;gap:9px;margin-top:16px}
-.nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#1a1a1a;border:2px solid #262626;color:#fff;padding:14px 12px;border-radius:18px;cursor:pointer;font-size:15px;font-weight:700}
-.nav button .ic{font-size:24px;width:34px;text-align:center}
-.nav button small{display:block;font-size:11px;font-weight:400;opacity:.7}
-.nav button:hover{border-color:#ffd700;transform:translateX(3px)}
-.nav button.on{background:linear-gradient(90deg,#ffd700,#ffcc00);color:#000;border-color:#ffd700;box-shadow:0 8px 22px rgba(255,215,0,.4)}
-.side-card{background:#111;border:1px solid #2a2a2a;border-radius:16px;padding:14px;margin-top:14px}
-main{padding:0 20px 20px;min-width:0}
-/* ===== NEW HEADER ===== */
-.header{position:sticky;top:0;z-index:99;background:#0a0a0a;border-bottom:2px solid #ffd700;margin:0 -20px 16px;padding:0 20px}
-.h-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #222;font-size:12px;flex-wrap:wrap}
-.h-logo{font-weight:900;color:#ffd700;font-size:16px}
-.ticker{overflow:hidden;flex:1;white-space:nowrap;color:#9dffb0}
-.ticker span{display:inline-block;animation:tick 22s linear infinite}
-@keyframes tick{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-.h-main{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
-.h-nav{display:flex;gap:8px;flex-wrap:wrap}
-.h-nav button{background:#1a1a1a;color:#fff;border:1px solid #333;padding:10px 14px;border-radius:20px;cursor:pointer;font-weight:700}
-.h-nav button:hover,.h-nav button.on{background:#ffd700;color:#000;border-color:#ffd700}
-.h-search{display:flex;gap:8px;align-items:center;flex:1;min-width:220px}
-.h-search input{flex:1;padding:12px 14px;border-radius:20px;border:1px solid #333;background:#161616;color:#fff}
-.h-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.icon-btn{background:#1a1a1a;border:1px solid #333;color:#fff;width:42px;height:42px;border-radius:50%;cursor:pointer;position:relative;font-size:18px}
-.icon-btn i{position:absolute;top:-4px;right:-4px;background:#ff5252;color:#fff;font-size:10px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal}
-.avatar{display:flex;align-items:center;gap:8px;background:#1a1a1a;border:1px solid #333;padding:6px 12px 6px 6px;border-radius:20px;cursor:pointer}
-.avatar b{width:32px;height:32px;border-radius:50%;background:#ffd700;color:#000;display:flex;align-items:center;justify-content:center}
-.pill{background:#ffd700;color:#000;padding:11px 18px;border-radius:20px;font-weight:900;border:0;cursor:pointer}
-.pill-outline{background:transparent;color:#fff;padding:11px 18px;border-radius:20px;font-weight:900;border:2px solid #ffd700;cursor:pointer}
-.card{background:#111;border:1px solid #2a2a2a;border-radius:18px;padding:18px;margin-top:14px}
-.grid2{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.form{background:#fff;color:#000;border-radius:22px;padding:24px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
-.form h2{margin:0;font-size:26px}.form .sub{color:#555;margin:6px 0 16px}
-label{font-weight:800;font-size:13px;margin:14px 0 5px;display:block}
-input,select,textarea{width:100%;padding:15px;border-radius:13px;border:2px solid #e0e0e0;background:#fafafa;color:#000;font-size:15px}
-input:focus,select:focus,textarea:focus{border-color:#ffd700;outline:none;background:#fff}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-.btn{background:#ffd700;color:#000;border:0;padding:16px;border-radius:14px;font-weight:900;width:100%;cursor:pointer;font-size:15px;margin-top:14px}
-.btn2{background:#1db954;color:#fff;border:0;padding:16px;border-radius:14px;font-weight:900;width:100%;cursor:pointer;font-size:15px;margin-top:14px}
-.btn3{background:#111;color:#fff;border:0;padding:16px;border-radius:14px;font-weight:900;width:100%;cursor:pointer;font-size:15px;margin-top:14px}
-.badge{display:inline-block;background:#1db954;color:#fff;padding:5px 10px;border-radius:20px;font-size:11px}
-.small{color:#aaa;font-size:12px}.wallet{word-break:break-all;background:#000;color:#fff;padding:12px;border-radius:12px}
-.page{display:none}.page.on{display:block}
-#chart{height:430px;background:#0a0f14;border-radius:12px}
-.hero{display:grid;grid-template-columns:1.1fr 0.9fr;gap:0;background:#0a0a0a;border:1px solid #2a2a2a;border-radius:18px;overflow:hidden;margin-top:14px}
-.hero-left{padding:24px}.hero-left h1{font-size:42px;line-height:1.05;margin:14px 0}.hero-left h1 span{color:#ffd700}
-.earth-card{background:radial-gradient(circle at 50% 30%,#1a3a2a,#0a1a12 60%,#050a07);padding:28px 18px;text-align:center}
-.earth{font-size:110px;animation:spin 14s linear infinite}@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-.dots{display:flex;gap:6px;justify-content:center;margin:10px 0}.dots i{width:10px;height:10px;border-radius:50%;display:block;animation:blink 1.2s infinite}
-.dots i:nth-child(1){background:#1db954}.dots i:nth-child(2){background:#ffd700}.dots i:nth-child(3){background:#ff5252}.dots i:nth-child(4){background:#29b6f6}.dots i:nth-child(5){background:#ff9800}.dots i:nth-child(6){background:#9dffb0}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
-.robot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.robot-card{background:#0a0a0a;border:2px solid #ffd700;border-radius:22px;padding:22px 16px;text-align:center;cursor:pointer}
-.robot-card .icon{font-size:84px}.robot-card h3{font-size:22px;margin:10px 0}.robot-card p{color:#ddd;min-height:44px}
-.robot-btn{display:inline-block;background:#ffd700;color:#000;font-weight:800;padding:12px 18px;border-radius:25px;border:0;cursor:pointer}
-.intel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.intel-card{background:#141414;border:1px solid #2a2a2a;border-radius:16px;padding:18px;min-height:160px}
-.pillars-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.pillar{background:linear-gradient(135deg,#fff,#e8e8e8,#fff,#cfcfcf,#fff);color:#000;border-radius:22px;padding:20px;min-height:200px;position:relative;overflow:hidden}
-.pillar .p-num{font-size:42px;font-weight:900}.pillar p{color:#333}
-.how-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
-.how-card{background:#0d0d0d;border:1px solid #222;border-radius:16px;padding:16px 12px;text-align:center}
-.how-card .n{font-size:36px;font-weight:900;color:#000;-webkit-text-stroke:1.5px #ffd700}
-.how-card h4{font-size:13px;margin:8px 0 6px}.how-card p{color:#bbb;font-size:11px;margin:0}
-.ai-wrap{margin-top:16px;background:linear-gradient(90deg,#0a0a2e,#1e3a8a,#2563eb,#0f7a4a,#22c55e);border-radius:22px;padding:22px}
-.ai-wrap h2{font-size:32px;margin:0}.ai-wrap h2 span{color:#fef08a}
-.ai-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.ai-panel{background:rgba(0,0,0,.75);border-radius:16px;padding:18px}
-.mp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.mp-card{background:#181818;border:1px solid #222;border-radius:16px;padding:20px 18px;min-height:120px}
-.world-wrap{margin-top:16px;background:linear-gradient(135deg,#0a1a3a,#0f2a5a,#0a4a3a,#1db954);border-radius:22px;padding:22px}
-.rainbow-bar{height:10px;border-radius:20px;background:linear-gradient(90deg,#ff5252,#ff9800,#ffd700,#1db954,#29b6f6,#b388ff,#ff8fab);margin:10px 0}
-.region-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.region{border-radius:16px;padding:18px 12px;text-align:center;cursor:pointer;min-height:110px;color:#fff}
-.region h3{margin:8px 0 4px}.region p{margin:0;font-size:12px}
-.r-africa{background:linear-gradient(135deg,#ff7a00,#e85d00)}.r-america{background:linear-gradient(135deg,#29b6f6,#2196f3)}.r-oceania{background:linear-gradient(135deg,#4ade80,#22c55e)}.r-asia{background:linear-gradient(135deg,#f9a8d4,#f472b6)}.r-europe{background:linear-gradient(135deg,#facc15,#fbbf24);color:#000}
-.region-detail{display:none;background:rgba(0,0,0,.75);border-radius:14px;padding:16px;margin-top:14px}.region-detail.on{display:block}
-.ambition{margin-top:16px;background:linear-gradient(90deg,#15803d,#22c55e,#a3b81e,#d4c11e);border-radius:28px;padding:34px 22px;text-align:center}
-.ambition h2{font-size:32px;margin:0}
-.guest-strip{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center;margin-top:16px}
-.guest-avatar{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#fde68a,#facc15);border:4px solid #fff;display:flex;align-items:center;justify-content:center;font-size:48px;margin:0 auto}
-.receive-strip{background:#fff;color:#000;border-radius:20px;padding:0 0 16px;overflow:hidden}
-.receive-head{background:linear-gradient(90deg,#fef3c7,#fde68a,#fbbf24);padding:16px;text-align:center}
-.receive-body{padding:16px}
-footer{background:#0a0a0a;border-top:2px solid #ffd700;margin:24px -20px -20px;padding:24px 20px}
-@media(max-width:900px){.how-grid{grid-template-columns:repeat(3,1fr)}.ai-two{grid-template-columns:1fr}.region-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:800px){.wrap{grid-template-columns:1fr}.side{position:static;height:auto}.grid2,.robot-grid,.intel-grid,.pillars-grid,.mp-grid,.row2,.row3{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr}.guest-strip{grid-template-columns:1fr}}
-@media(max-width:520px){.grid2,.robot-grid,.intel-grid,.pillars-grid,.how-grid,.region-grid,.mp-grid,.row2,.row3{grid-template-columns:1fr}}
-</style></head><body>
-<div class="wrap">
-<aside class="side">
-<div class="logo">🌲 CEDARS EMPIRE™<small>Global Prosperity Network • LIVE • Kampala</small></div>
-<div class="side-card" style="text-align:center"><b id="userLine">Guest User</b><br><span class="small">KYC ❌ • No Contract • Balance £0.00</span><br><span class="badge">● LIVE</span></div>
-<nav class="nav" id="menu">
-<button data-p="home" class="on"><span class="ic">🏠</span><span>Dashboard<small>Home • Hero • Robots</small></span><span>›</span></button>
-<button data-p="learn"><span class="ic">🤖</span><span>Learning<small>6 Robots • Full Form</small></span><span>›</span></button>
-<button data-p="send"><span class="ic">📤</span><span>Send<small>Send Money • Full Form</small></span><span>›</span></button>
-<button data-p="receive"><span class="ic">📥</span><span>Receive<small>QR • Wallet • Full Form</small></span><span>›</span></button>
-<button data-p="forex"><span class="ic">💱</span><span>Forex / Exchange<small>Live Chart • Calculator</small></span><span>›</span></button>
-<button data-p="member"><span class="ic">👑</span><span>Membership<small>SEED → LEGACY • Full Form</small></span><span>›</span></button>
-<button data-p="withdraw"><span class="ic">🏧</span><span>Withdraw<small>Withdraw • Full Form</small></span><span>›</span></button>
-<button data-p="p2p"><span class="ic">🤝</span><span>P2P<small>Buy / Sell • Full Form</small></span><span>›</span></button>
-<button data-p="referral"><span class="ic">🎁</span><span>Referral<small>10% / 5% / 2% • Full Form</small></span><span>›</span></button>
-<button data-p="account"><span class="ic">👤</span><span>Account<small>Register • KYC • Full Form</small></span><span>›</span></button>
-<button data-p="admin"><span class="ic">🛡️</span><span>Admin<small>Approve • Reject • Full Form</small></span><span>›</span></button>
-<button data-p="settings"><span class="ic">⚙️</span><span>Settings<small>Supabase + MT5 • Full Form</small></span><span>›</span></button>
+*{box-sizing:border-box;margin:0;font-family:Arial,Helvetica,sans-serif}
+body{background:#050805;color:#fff}
+:root{--gold:#f5c542;--gold2:#ffe89a;--card:#0d120d;--line:#f5c54255;--green:#123d24}
+a{color:#fff;text-decoration:none;cursor:pointer}
+.topbar{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;padding:8px 18px;background:#000;border-bottom:1px solid var(--line);font-size:13px}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#070a07;position:sticky;top:0;z-index:9}
+.logo{font-weight:900;font-size:24px}.logo span{color:var(--gold)}
+.menu{display:flex;gap:22px;font-weight:700}
+.menu a:hover,.menu a.active{color:var(--gold)}
+.join{background:var(--gold);color:#000;border:0;padding:12px 20px;border-radius:30px;font-weight:900;cursor:pointer}
+.slogan{text-align:center;padding:12px;color:var(--gold2);font-weight:700;background:#0a140a}
+.page{display:none;padding:24px;max-width:1280px;margin:auto}.page.active{display:block}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:22px}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.menu{display:none}}
+.pill{display:inline-block;background:var(--green);padding:10px 16px;border-radius:30px;font-weight:800;font-size:13px}
+h1{font-size:56px;line-height:1.05;margin:18px 0}h1 span{color:var(--gold)}
+.card{background:radial-gradient(circle at top,#2a2105,#0d120d 60%);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 0 35px #f5c54222}
+.earth{width:170px;height:170px;margin:20px auto;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#7ee7ff 35%,#0b6b8a 70%);box-shadow:0 0 70px var(--gold);animation:pulse 2s infinite alternate}
+@keyframes pulse{to{transform:scale(1.05);box-shadow:0 0 100px var(--gold)}}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin:4px;animation:blink 1s infinite alternate}
+@keyframes blink{to{opacity:.25}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:18px}
+.btn{background:var(--gold);color:#000;border:0;padding:12px 18px;border-radius:12px;font-weight:900;cursor:pointer;margin:6px 6px 0 0}
+.btn2{background:transparent;color:var(--gold);border:1px solid var(--gold);padding:11px 17px;border-radius:12px;font-weight:900;cursor:pointer}
+input,select,textarea{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:1px solid #444;background:#111;color:#fff}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:18px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}}
+.side button{display:block;width:100%;text-align:left;background:#111;color:#fff;border:1px solid #333;padding:12px;border-radius:10px;margin:6px 0;cursor:pointer}
+.side button:hover{border-color:var(--gold);color:var(--gold)}
+.sub{display:none}.sub.active{display:block}
+.gold{color:var(--gold)} .muted{color:#ccc;line-height:1.6}
+table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #333;text-align:left}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+<span id="clock">--:--:--</span><span>Kampala • All 190 Countries</span>
+<span>KYC: <b class="gold" id="kycTop">Not Done</b></span><span>Contract: Inactive</span>
+<span id="userTop">Guest</span><span>Balance: <b class="gold">£0.00</b></span>
+</div>
+
+<header class="nav">
+<div class="logo">🌲 CEDARS <span>EMPIRE™</span></div>
+<nav class="menu">
+<a onclick="showPage('platform',this)">Platform</a>
+<a onclick="showPage('aiworkforce',this)">AI Workforce</a>
+<a onclick="showPage('opportunities',this)">Opportunities</a>
+<a onclick="showPage('marketplace',this)">Marketplace</a>
+<a onclick="showPage('education',this)">Education</a>
+<a onclick="showPage('about',this)">About</a>
 </nav>
-<div class="side-card"><b>Balances — LIVE</b><br><span class="small">TRON / BNB / USDC / SOL<br>Learning: 3% • 6/18 Lessons</span><br><button class="btn" style="margin-top:8px" onclick="refreshAdmin()">↻ Refresh Live</button></div>
+<button class="join" onclick="showPage('platform');showSub('register')">JOIN CEDARS EMPIRE</button>
+</header>
+
+<div class="slogan">Cedars Empire: Build Better People. Stronger Families. Thriving Communities. A Prosperous World.</div>
+
+<!-- HOME / HERO -->
+<section id="home" class="page active">
+<div class="hero">
+<div>
+<span class="pill">● LIVE • GLOBAL PROSPERITY NETWORK • 190 COUNTRIES • 🤖 GIANT ROBOTS ONLINE • NO COUNTRY OWNS CEDARS</span>
+<h1>The World Is Full of Opportunities.<br><span>We Connect You to Them.</span></h1>
+<p class="muted"><b>CEDARS EMPIRE — The Global Prosperity Network</b><br>
+Connecting people, opportunities, businesses and intelligent technology to create measurable prosperity.<br><br>
+Discover opportunities, develop skills, build businesses, access markets and work with intelligent AI systems.</p>
+<button class="btn" onclick="showPage('platform')">Explore the Ecosystem</button>
+<button class="btn2" onclick="showPage('platform');showSub('register')">Join Cedars Empire</button>
+<div class="grid">
+<div class="card"><h2 class="gold">7</h2>Pillars</div>
+<div class="card"><h2 class="gold">6</h2>Giant Robotic Terminals</div>
+<div class="card"><h2 class="gold">190</h2>Countries</div>
+</div>
+</div>
+<div class="card" style="text-align:center">
+<b class="gold">✨ DIGITAL GOLD EARTH • RAINBOW LIGHTS ✨</b>
+<div class="earth"></div><h3>Rotating Digital Earth</h3>
+<p class="muted">Connected people • Businesses • AI systems • Opportunity networks</p><br>
+<span class="pill">● AI ACTIVE</span> <span class="pill" style="background:#6b5510">● VERIFIED</span> <span class="pill" style="background:#24365e">● GLOBAL</span>
+<div><span class="dot" style="background:red"></span><span class="dot" style="background:orange"></span><span class="dot" style="background:lime"></span><span class="dot" style="background:cyan"></span><span class="dot" style="background:violet"></span><span class="dot" style="background:pink"></span></div>
+<p class="gold">● 6 Giant Robots Online • Live Indicator Lights • Regional Blinking Lights</p>
+<p class="muted">Africa • America • Asia • Oceania • Europe</p>
+</div>
+</div>
+
+<h2 style="margin-top:34px">🤖 Giant AI Robots</h2>
+<div class="grid" id="robots"></div>
+
+<h2 style="margin-top:34px">Seven Pillars</h2>
+<div class="grid" id="pillars"></div>
+</section>
+
+<!-- PLATFORM = USER DASHBOARD -->
+<section id="platform" class="page">
+<h1 style="font-size:38px">Platform <span>User Dashboard</span></h1>
+<p class="muted">AI & Technology Dashboard • Vector Robotics • Cinematic Gold</p><br>
+<div class="layout">
+<aside class="side card">
+<b class="gold">AI & TECHNOLOGY</b>
+<button onclick="showSub('dashboard')">🏠 AI Command Centre</button>
+<button onclick="showSub('agents')">🤖 AI Workforce and Agents</button>
+<button onclick="showSub('automation')">⚙️ Automation and Task Processing</button>
+<button onclick="showSub('cloud')">☁️ IT Infrastructure and Cloud</button>
+<button onclick="showSub('network')">🌐 Network Operations</button>
+<button onclick="showSub('cyber')">🛡️ Cybersecurity</button>
+<button onclick="showSub('twin')">👁️ Digital Twin and Monitoring</button>
+<hr style="margin:12px 0;border-color:#333">
+<b class="gold">USER APP</b>
+<button onclick="showSub('learning')">🎓 Learning Robots</button>
+<button onclick="showSub('send')">📤 Send</button><button onclick="showSub('receive')">📥 Receive</button>
+<button onclick="showSub('forex')">💱 Forex / Exchange</button>
+<button onclick="showSub('membership')">👑 Membership</button>
+<button onclick="showSub('withdraw')">🏧 Withdraw</button><button onclick="showSub('p2p')">🤝 P2P</button>
+<button onclick="showSub('referral')">🔗 Referral</button>
+<button onclick="showSub('register')">👤 Register / Login</button>
+<button onclick="showSub('kyc')">🪪 KYC One Time</button>
+<button onclick="showSub('profile')">📸 My Photo / Profile</button>
+<button onclick="showSub('alerts')">🔔 Alerts</button>
+<button onclick="showSub('feedback')">💬 Feedback</button>
+<button onclick="showSub('settings')">⚙️ Settings / Supabase</button>
 </aside>
 
 <main>
-<!-- ===== NEW HEADER - FIXED ===== -->
-<header class="header">
-<div class="h-top">
-<div class="h-logo">🌲 CEDARS EMPIRE™ <span class="badge">● LIVE</span></div>
-<div class="ticker"><span id="ticker">GBP/USD LIVE • GBP/UGX LIVE • BTC/USDT LIVE • ETH/USDT LIVE • GOLD LIVE • 190 COUNTRIES • 6 GIANT ROBOTS ONLINE • AI INTELLIGENCE CENTRE LIVE •</span></div>
-<div>🕐 Kampala <b id="clock">--:--:--</b></div>
-<div><select id="lang" style="width:auto;padding:6px 10px;border-radius:20px;background:#161616;color:#fff;border:1px solid #333"><option>EN English</option><option>Luganda</option><option>Swahili</option><option>Français</option></select></div>
+<div id="sub-dashboard" class="sub active card">
+<h2>AI Command Centre</h2><p class="muted" id="greet">Welcome, Guest</p>
+<div class="grid">
+<div class="card">Total Balance<h2 class="gold">£0.00</h2></div>
+<div class="card">AI Agents Online<h2 class="gold">6 / 6</h2></div>
+<div class="card">Tasks Verified<h2 class="gold">0</h2></div>
+<div class="card">Contract Progress<h2 class="gold">0%</h2></div>
 </div>
-<div class="h-main">
-<nav class="h-nav">
-<button class="on" onclick="hNav(this,'home')">Platform</button>
-<button onclick="hNav(this,'learn')">AI Workforce</button>
-<button onclick="hNav(this,'p2p')">Opportunities</button>
-<button onclick="hNav(this,'p2p')">Marketplace</button>
-<button onclick="hNav(this,'learn')">Education</button>
-<button onclick="hNav(this,'home')">About</button>
-</nav>
-<div class="h-search"><input id="searchBox" placeholder="🔍 Search jobs, grants, robots, coins, P2P..."><button class="pill" onclick="doSearch()">Search</button></div>
-<div class="h-right">
-<button class="icon-btn" title="Notifications" onclick="alert('🔔 3 Notifications:\n1. CEDAR-02 Forex Robot ONLINE\n2. Complete KYC to unlock Referral\n3. Membership SEED £100 available')">🔔<i>3</i></button>
-<button class="icon-btn" title="Messages" onclick="alert('💬 Messages: No new messages. Register to chat.')">💬<i>1</i></button>
-<div class="avatar" onclick="go('account')"><b>👤</b><span>Guest User<br><small class="small">KYC ❌ • £0.00</small></span></div>
-<button class="pill" onclick="go('member')">JOIN CEDARS EMPIRE</button>
-<button class="pill-outline" onclick="go('account')">MY ACCOUNT</button>
-</div>
-</div>
-</header>
-
-<section class="page on" id="home">
-<div class="form"><h2>🏠 Dashboard — Welcome, Guest User</h2><p class="sub">Use the quick form below to go anywhere — every menu has a full form.</p>
-<div class="row3"><div><label>I Want To *</label><select id="dashWant"><option>Learn With Robots</option><option>Send Money</option><option>Receive Money</option><option>See Forex</option><option>Join Membership</option><option>Withdraw</option><option>Post P2P</option><option>Get Referral Link</option><option>Register / KYC</option></select></div><div><label>Your Name</label><input id="dashName" placeholder="Full Name"></div><div><label>Your Country</label><select id="dashCountry"><option>Uganda</option><option>Kenya</option><option>Nigeria</option><option>UK</option><option>USA</option></select></div></div>
-<label>What is your goal today?</label><textarea id="dashGoal" rows="2" placeholder="e.g. I want to learn, earn, and grow..."></textarea>
-<button class="btn2" onclick="dashGo()">GO TO MY CHOICE →</button><p id="dashOut" class="small"></p></div>
-
-<div class="hero"><div class="hero-left"><span class="badge">● LIVE • GLOBAL PROSPERITY NETWORK • 190 COUNTRIES • 🤖 GIANT ROBOTS ONLINE</span><h1>The World Is Full of<br>Opportunities.<br><span>We Connect You to Them.</span></h1><p><b>CEDARS EMPIRE — The Global Prosperity Network</b><br>Connecting people, opportunities, businesses and intelligent technology to create measurable prosperity.</p><p>Discover opportunities, develop skills, build businesses, access markets and work with intelligent AI systems.</p><p><button class="pill" onclick="go('learn')">▶ Explore Robots</button> <button class="pill" onclick="go('forex')">💱 Live Forex</button> <button class="pill" onclick="go('member')">👑 Join — £100</button></p></div><div class="earth-card"><div class="earth">🌍</div><h3>Rotating Digital Earth</h3><p>Connected people • Businesses • AI systems • Opportunity networks</p><p><span class="badge">● AI ACTIVE</span> <span class="badge" style="background:#ffd700;color:#000">● VERIFIED</span> <span class="badge" style="background:#6a8cff">● GLOBAL</span></p><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="small">● 6 Giant Robots Online • Live Indicator Lights</p></div></div>
-
-<h2 style="font-size:32px">🤖 Giant AI Robots. <span style="color:#ffd700">Big. Large. Entertaining. Alive.</span></h2><p>Tap a robot - it talks, teaches, and lights up.</p>
-<div class="robot-grid">
-<div class="robot-card" onclick="speak('I am CEDAR 01 Research. I find real opportunities - jobs, grants, tenders.')"><div class="icon">🤖</div><b style="color:#1db954">● CEDAR-01 ONLINE</b><h3>Research Robot</h3><p>"I find real opportunities for you - jobs, grants, tenders. I never sleep."</p><button class="robot-btn" onclick="event.stopPropagation();go('learn')">LEARN WITH ME →</button></div>
-<div class="robot-card" onclick="speak('I am CEDAR 02 Forex. Green UP, Red DOWN.')"><div class="icon">💪</div><b style="color:#ffd700">● CEDAR-02 ONLINE</b><h3>Forex Robot</h3><p>"I watch GBP → USD, EUR, UGX, KES every second. Green UP, Red DOWN."</p><button class="robot-btn" onclick="event.stopPropagation();go('forex')">SEE LIVE FOREX →</button></div>
-<div class="robot-card" onclick="speak('I am CEDAR 03 Business Brain.')"><div class="icon">🧠</div><b style="color:#b388ff">● CEDAR-03 ONLINE</b><h3>Business Brain</h3><p>"I help you build a business: Customer → Product → Market → Growth."</p><button class="robot-btn" onclick="event.stopPropagation();go('learn')">BUILD WITH ME →</button></div>
-</div>
-<div class="robot-grid" style="margin-top:14px">
-<div class="robot-card" onclick="speak('I am CEDAR 04 Safety. If anyone asks for PIN - it is a SCAM.')"><div class="icon">🛡️</div><b style="color:#ff5252">● CEDAR-04 ALERT</b><h3>Safety Guardian</h3><p>"I protect your PIN, KYC, Wallet. If anyone asks for PIN - it is a SCAM."</p><button class="robot-btn" onclick="event.stopPropagation();go('learn')">STAY SAFE →</button></div>
-<div class="robot-card" onclick="speak('I am CEDAR 05 Climate.')"><div class="icon">🌍</div><b style="color:#ff8fab">● CEDAR-05 RAINBOW</b><h3>Climate Robot</h3><p>"I show how climate + poverty affect Nature and People in every region."</p><button class="robot-btn" onclick="event.stopPropagation();go('learn')">SEE WORLD MAP →</button></div>
-<div class="robot-card" onclick="speak('I am CEDAR 06 Career. Evidence beats empty claims.')"><div class="icon">🎓</div><b style="color:#29b6f6">● CEDAR-06 ONLINE</b><h3>Career Robot</h3><p>"I build your skills, CV, and career. Evidence beats empty claims."</p><button class="robot-btn" onclick="event.stopPropagation();go('learn')">GROW CAREER →</button></div>
+<button class="btn" onclick="showSub('send')">Send</button><button class="btn" onclick="showSub('receive')">Receive</button>
+<button class="btn" onclick="showSub('learning')">Start Learning</button><button class="btn2" onclick="showSub('kyc')">Complete KYC</button>
+<h3 style="margin-top:20px">Wallet Balances</h3>
+<table><tr><th>Wallet</th><th>Balance</th></tr><tr><td>GBP</td><td>£0.00</td></tr><tr><td>USDT</td><td>0.00</td></tr><tr><td>BTC</td><td>0.000000</td></tr></table>
+<h3 style="margin-top:20px">History</h3><p class="muted">No transactions yet.</p>
 </div>
 
-<h2 style="font-size:32px">🌐 Live Global <span style="color:#ffd700">Intelligence</span> • Verified Only</h2>
-<p style="background:#0f0f0f;border:1px solid #2a2a2a;border-radius:12px;padding:14px"><b>Architecture:</b> Adzuna • ReliefWeb • World Bank • TED • USAJOBS → Secure Integration Layer → CEDARS Supabase → Dashboard. <b>Never display a number as LIVE until source + last update + coverage + verification are known.</b></p>
-<div class="intel-grid">
-<div class="intel-card"><div>🔵 Global Opportunities</div><p class="small">AWAITING API KEY • Adzuna + ReliefWeb + World Bank + TED</p></div>
-<div class="intel-card"><div>🛒 Marketplace Listings</div><p class="small">CEDARS SUPABASE • Actual listings only. No fake counts.</p></div>
-<div class="intel-card"><div>🤖 AI Workforce</div><p class="small">CEDARS AI BACKEND • Connected • Active • Idle • Under Development</p></div>
-<div class="intel-card"><div>✅ Verified Tasks</div><p class="small">CEDARS VERIFICATION DB • Evidence-approved only</p></div>
-<div class="intel-card"><div>🏢 Businesses Supported</div><p class="small">CEDARS BUSINESS DB • Only CEDARS records can prove this</p></div>
-<div class="intel-card"><div>⬜ Prosperity Impact</div><p class="small">CEDARS IMPACT DB • No number until verified</p></div>
-</div>
+<div id="sub-agents" class="sub card"><h2>AI Workforce and Agents</h2><div class="grid" id="agents"></div></div>
+<div id="sub-automation" class="sub card"><h2>Automation and Task Processing</h2><p class="muted">Discover → Verify → Match → Execute → Generate Value → Grow → Measure</p><div class="grid" id="tasks"></div></div>
+<div id="sub-cloud" class="sub card"><h2>IT Infrastructure and Cloud</h2><p class="muted">Supabase Database • Auth • Storage • API Status: <b class="gold" id="sbStatus">Not Connected</b></p></div>
+<div id="sub-network" class="sub card"><h2>Network Operations</h2><p class="muted">Africa ● America ● Asia ● Oceania ● Europe — All regions live.</p></div>
+<div id="sub-cyber" class="sub card"><h2>Cybersecurity</h2><p class="muted">PIN protection, KYC verification, session security, fraud monitoring.</p><button class="btn" onclick="showSub('kyc')">Open KYC</button></div>
+<div id="sub-twin" class="sub card"><h2>Digital Twin and System Monitoring</h2><p class="muted">Live mirror of users, robots, tasks, marketplace and prosperity impact.</p><div class="earth" style="width:120px;height:120px"></div></div>
 
-<h2 style="font-size:32px">Seven Pillars. <span style="color:#ffd700">One Powerful Ecosystem.</span> ✨ Glittering Silver Like Mirror</h2>
-<div class="pillars-grid">
-<div class="pillar"><div>🔍</div><div class="p-num">01</div><h3>Opportunity Intelligence</h3><p>Discover jobs, grants, tenders, contracts and partnerships.</p><span class="badge">● ACTIVE</span></div>
-<div class="pillar"><div>🤖</div><div class="p-num">02</div><h3>AI Workforce</h3><p>Intelligent agents that research, analyze and deliver services.</p><span class="badge">● ACTIVE</span></div>
-<div class="pillar"><div>🏢</div><div class="p-num">03</div><h3>Business Development</h3><p>Build businesses, find customers and access markets.</p><span class="badge" style="background:#ffd700;color:#000">● GROWING</span></div>
-<div class="pillar"><div>🛒</div><div class="p-num">04</div><h3>Global Marketplace</h3><p>Hire, sell, promote and trade globally.</p><span class="badge">● ACTIVE</span></div>
-<div class="pillar"><div>🎓</div><div class="p-num">05</div><h3>Education & Development</h3><p>Learn, grow, earn — skills, lessons, certificates.</p><span class="badge" style="background:#ffd700;color:#000">● GROWING</span></div>
-<div class="pillar"><div>✅</div><div class="p-num">06</div><h3>Task Execution & Verification</h3><p>Do work, prove work with evidence.</p><span class="badge" style="background:#6a8cff">● VERIFIED</span></div>
-<div class="pillar"><div>🌍</div><div class="p-num">07</div><h3>Global Prosperity OS</h3><p>One system for all — Dashboard, Wallets, Robots, Grids, Admin.</p><span class="badge">● ACTIVE</span></div>
-</div>
+<div id="sub-learning" class="sub card"><h2>Learning Robotic Terminals</h2><div class="grid" id="lessons"></div></div>
 
-<h2 style="font-size:32px">How The Ecosystem <span style="color:#ffd700">Works</span></h2>
-<div class="how-grid">
-<div class="how-card"><div class="n">01</div><h4>DISCOVER</h4><p>Find real opportunities.</p></div>
-<div class="how-card"><div class="n">02</div><h4>VERIFY</h4><p>Validate information and evidence.</p></div>
-<div class="how-card"><div class="n">03</div><h4>MATCH</h4><p>Connect opportunities with the right people and AI.</p></div>
-<div class="how-card"><div class="n">04</div><h4>EXECUTE</h4><p>Deliver actual work and services.</p></div>
-<div class="how-card"><div class="n">05</div><h4>GENERATE VALUE</h4><p>Create measurable economic value.</p></div>
-<div class="how-card"><div class="n">06</div><h4>GROW</h4><p>Support businesses and individuals.</p></div>
-<div class="how-card"><div class="n">07</div><h4>MEASURE PROSPERITY</h4><p>Track verified improvements.</p></div>
-</div>
+<div id="sub-send" class="sub card"><h2>Send Money</h2><select><option>USDT</option><option>GBP</option><option>BTC</option></select><input placeholder="Recipient address"><input placeholder="Amount" type="number"><input placeholder="Country"><input placeholder="Security PIN" type="password"><button class="btn" onclick="alert('Confirm send? KYC and balance required.')">Send</button></div>
+<div id="sub-receive" class="sub card"><h2>Receive Money</h2><select><option>USDT</option><option>BTC</option></select><input placeholder="Tx Hash"><input placeholder="Amount received"><input placeholder="Country"><div class="card" style="text-align:center;font-size:70px">▦</div><button class="btn">Submit Receive</button></div>
+<div id="sub-forex" class="sub card"><h2>Forex / Exchange</h2><p class="gold" id="fx">EUR/USD 1.0700 • GBP/USD 1.2700 • USD/UGX 3700</p><input id="fxAmt" placeholder="Amount" type="number"><select id="fxCur"><option value="3700">USD to UGX</option><option value="0.79">USD to GBP</option></select><button class="btn" onclick="fxCalc()">Calculate</button><h3 id="fxOut"></h3></div>
+<div id="sub-membership" class="sub card"><h2>Membership</h2><div class="grid"><div class="card">Starter<h2 class="gold">Free</h2></div><div class="card">Builder<h2 class="gold">£25</h2><button class="btn">Pay</button></div><div class="card">Empire<h2 class="gold">£100</h2><button class="btn">Pay</button></div></div><input placeholder="Payment Tx Hash"></div>
+<div id="sub-withdraw" class="sub card"><h2>Withdraw</h2><p class="muted">KYC required.</p><input placeholder="Currency"><input placeholder="Receiver address"><input placeholder="Amount"><input placeholder="Country"><input placeholder="PIN" type="password"><button class="btn">Withdraw</button></div>
+<div id="sub-p2p" class="sub card"><h2>P2P Transfer</h2><input placeholder="Recipient email / username"><input placeholder="Amount"><input placeholder="Method"><input placeholder="Country"><input placeholder="PIN" type="password"><button class="btn">Send P2P</button></div>
+<div id="sub-referral" class="sub card"><h2>Referral</h2><input id="refLink" value="https://cedarsempire.com/?ref=GUEST" readonly><button class="btn" onclick="navigator.clipboard.writeText(refLink.value);alert('Copied')">Copy Link</button></div>
 
-<div class="ai-wrap"><h2>🧠 🤖 AI Intelligence Centre • <span>GIANT • LIVE • ENDLESS</span></h2><p>The brain of CEDARS EMPIRE. Watch the lights. Every agent has a heartbeat.</p><div class="ai-two"><div class="ai-panel"><h3>🤖 AI Agents</h3><p>Research Agent • CONNECTED • ACTIVE<br>Business Intelligence • ACTIVE<br>Proposal Agent • IDLE<br>Partner Discovery • UNDER DEVELOPMENT<br>Verification Agent • ACTIVE<br>Performance Monitor • ACTIVE<br>Climate Robot • RAINBOW<br>Safety Guardian • ALERT MODE</p></div><div class="ai-panel"><h3>✨ What AI Does</h3><p>🔍 Research • 📊 Market Analysis • 📝 Proposals • 💛 Partner Discovery • ✅ Verification • 📈 Monitoring • 🌍 Climate + Poverty • 🛡️ Safety</p></div></div></div>
+<div id="sub-register" class="sub card"><h2>Register / Login</h2>
+<input id="rName" placeholder="Full name"><input id="rEmail" placeholder="Email"><input id="rPhone" placeholder="Phone"><input id="rCountry" placeholder="Country"><input id="rCity" placeholder="City">
+<input id="rPass" type="password" placeholder="Password"><input id="rPin" type="password" placeholder="PIN">
+<button class="btn" onclick="registerUser()">Register</button><button class="btn2" onclick="loginUser()">Login</button>
+<p class="muted" id="authMsg"></p></div>
 
-<h2 style="font-size:32px">Global Marketplace <span style="color:#ffd700">Preview</span></h2>
-<div class="mp-grid"><div class="mp-card"><h3>🔍 Find Opportunities</h3><p>Jobs, grants, tenders, contracts.</p></div><div class="mp-card"><h3>👤 Hire Professionals</h3><p>Verified workers and experts.</p></div><div class="mp-card"><h3>🔔 Discover Services</h3><p>Services from trusted providers.</p></div><div class="mp-card"><h3>🔔 Promote Businesses</h3><p>Reach global customers.</p></div><div class="mp-card"><h3>🤍 Suppliers & Customers</h3><p>Find suppliers and buyers.</p></div><div class="mp-card"><h3>🎓 Training & Development</h3><p>Skills, careers, growth.</p></div></div>
+<div id="sub-kyc" class="sub card"><h2>KYC One Time</h2><input placeholder="Country"><select><option>National ID</option><option>Passport</option><option>Driving Licence</option></select><input placeholder="ID number"><input type="date"><input placeholder="Address">
+<label>ID Front</label><input type="file"><label>ID Back</label><input type="file"><label>Selfie</label><input type="file">
+<button class="btn" onclick="kycTop.textContent='Pending';alert('KYC submitted for review')">Submit KYC</button></div>
 
-<div class="world-wrap"><h2>🌍 World • Climate & Poverty • Live Indicators</h2><p>Tap a region to expand.</p><div class="rainbow-bar"></div><p><span class="badge" style="background:#ff5252">Climate Risk High</span> <span class="badge" style="background:#c084fc">Poverty Alert</span> <span class="badge">Climate Rainbow</span></p>
-<div class="region-grid">
-<div class="region r-africa" onclick="tapRegion(this,'africa','Africa: Drought and floods hit farmers first.')"><div>🔵</div><h3>AFRICA</h3><p>Tap to Expand ↓</p></div>
-<div class="region r-america" onclick="tapRegion(this,'america','America: Hurricanes, wildfires and heatwaves hit homes and jobs.')"><div>🔵</div><h3>AMERICA</h3><p>Tap to Expand ↓</p></div>
-<div class="region r-oceania" onclick="tapRegion(this,'oceania','Oceania: Sea level rise threatens islands.')"><div>🔵</div><h3>OCEANIA</h3><p>Tap to Expand ↓</p></div>
-<div class="region r-asia" onclick="tapRegion(this,'asia','Asia: Floods, heat and air pollution hit cities and farms.')"><div>🔵</div><h3>ASIA</h3><p>Tap to Expand ↓</p></div>
-<div class="region r-europe" onclick="tapRegion(this,'europe','Europe: Heatwaves, droughts and floods hit food and energy.')"><div>🔵</div><h3>EUROPE</h3><p>Tap to Expand ↓</p></div>
-</div><div class="region-detail" id="regionDetail"><h3 id="regionTitle">Tap a region</h3><p id="regionText"></p></div></div>
+<div id="sub-profile" class="sub card"><h2>My Photo / Profile</h2><input type="file" accept="image/*" onchange="previewPhoto(event)"><img id="photo" style="width:140px;border-radius:50%;display:none;margin:10px">
+<input placeholder="Display name"><textarea placeholder="Bio"></textarea><input placeholder="Country"><input placeholder="City"><input placeholder="Language"><button class="btn">Save Profile</button></div>
 
-<div class="ambition"><h2>Our ambition is bigger than connecting people to technology.</h2><p>We want to connect people to opportunities that can improve their economic lives.</p><p><b>One Global Network. Many Opportunities. Shared Prosperity.</b></p><p><button class="pill" onclick="go('learn')">EXPLORE CEDARS EMPIRE</button> <button class="pill" onclick="go('member')">BECOME A MEMBER</button></p></div>
+<div id="sub-alerts" class="sub card"><h2>Alerts</h2><p>● Welcome to Cedars Empire</p><p>● Complete KYC to unlock withdraw and P2P</p><button class="btn">Mark all as read</button></div>
+<div id="sub-feedback" class="sub card"><h2>Feedback</h2><select><option>General</option><option>Bug</option><option>Payment</option></select><select><option>5 Stars</option><option>4 Stars</option><option>3 Stars</option></select><textarea placeholder="Message"></textarea><input placeholder="Country"><input placeholder="Screenshot link"><button class="btn" onclick="alert('Feedback submitted')">Submit</button></div>
 
-<div class="guest-strip"><div style="text-align:center"><div class="guest-avatar">👤</div><b>Guest User</b></div><div class="receive-strip"><div class="receive-head"><b>📥 Receive Money • Scan & Pay • Verified Wallets Only</b><p>Choose Coin → Copy Address → Share QR • Only these 4 wallets are real</p></div><div class="receive-body"><label>Coin *</label><select id="rCoin2" onchange="showWallet2()"><option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option></select><p class="wallet" id="walletOut2"></p><button class="btn" onclick="copyWallet2()">Copy Address</button> <button class="btn2" onclick="go('receive')">Open Receive Page →</button></div></div></div>
+<div id="sub-settings" class="sub card"><h2>Settings / Supabase</h2>
+<input id="sbUrl" placeholder="Supabase Project URL"><input id="sbKey" placeholder="Supabase Anon / Publishable Key"><input id="adminPin" placeholder="Admin PIN">
+<button class="btn" onclick="saveSettings()">Save and Connect</button><button class="btn2" onclick="localStorage.clear();alert('Cleared')">Clear</button>
+<p class="muted">Tables needed: profiles, kyc_requests, transactions, memberships, feedback, alerts</p></div>
 
-<div class="card"><h2>📊 Daily Forex Live • <span id="fxTime">Loading…</span></h2><p class="small">Source: open.er-api.com — Live feed.</p><div class="grid2" id="fxGrid"></div></div>
+</main></div>
 </section>
 
-<section class="page" id="learn"><div class="form"><h2>🤖 Learning / Robotic Terminals — FULL FORM</h2><p class="sub">Progress: 33% • 6 / 18 Lessons</p>
-<div class="row2"><div><label>Choose Robot *</label><select id="learnRobot"><option>CEDAR-01 Research Robot</option><option>CEDAR-02 Forex Robot</option><option>CEDAR-03 Business Brain</option><option>CEDAR-04 Safety Guardian — ALERT</option><option>CEDAR-05 Climate Robot — RAINBOW</option><option>CEDAR-06 Career Robot</option></select></div><div><label>Choose Lesson *</label><select id="learnLesson"><option>Lesson 1: Verify Source, Date, Official Link</option><option>Lesson 2: Forex — Green UP, Red DOWN</option><option>Lesson 3: Business — Customer → Product → Market → Growth</option><option>Lesson 4: Safety — Never Share PIN</option><option>Lesson 5: Climate + Poverty</option><option>Lesson 6: Career — Evidence Beats Empty Claims</option></select></div></div>
-<div class="row3"><div><label>Your Name *</label><input id="learnName" placeholder="Full Name"></div><div><label>Your Email *</label><input id="learnEmail" placeholder="Email"></div><div><label>Your Level *</label><select id="learnLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div></div>
-<label>Your Goal *</label><textarea id="learnWant" rows="3" placeholder="What do you want to learn?"></textarea>
-<label>Time Per Day *</label><select id="learnTime"><option>30 minutes</option><option>1 hour</option><option>2 hours</option><option>3+ hours</option></select>
-<button class="btn2" onclick="doLearn()">▶ START LESSON — Robot Will Talk</button><button class="btn" onclick="go('forex')">SEE LIVE FOREX →</button><p id="learnOut" class="small"></p></div></section>
+<section id="aiworkforce" class="page"><h1>AI <span>Workforce</span></h1><div class="grid" id="robots2"></div></section>
+<section id="opportunities" class="page"><h1>Opportunities</h1><div class="grid" id="opps"></div></section>
+<section id="marketplace" class="page"><h1>Global <span>Marketplace</span></h1><div class="grid" id="market"></div></section>
+<section id="education" class="page"><h1>Education</h1><p class="muted">Africa, America, Asia, Oceania, Europe. Climate, poverty and social problems with Cedars solutions. Why joining Cedars saves the world.</p><div class="grid" id="regions"></div></section>
+<section id="about" class="page"><h1>About <span>Cedars Empire</span></h1><p class="muted">Our ambition is measurable prosperity for people, families and communities in 190 countries.</p><button class="btn" onclick="showPage('platform')">Explore Cedars Empire</button></section>
 
-<section class="page" id="send"><div class="form"><h2>📤 Send Money — FULL FORM</h2><p class="sub">Check address twice. Never send to a stranger who asks for PIN.</p>
-<div class="row2"><div><label>Your Name *</label><input id="sName" placeholder="Your Full Name"></div><div><label>Coin *</label><select id="sCoin"><option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option></select></div></div>
-<label>Recipient Address *</label><input id="sTo" placeholder="Paste FULL recipient address">
-<div class="row3"><div><label>Amount *</label><input id="sAmt" type="number" placeholder="Min 1"></div><div><label>Security PIN *</label><input id="sPin" type="password" placeholder="4-digit PIN"></div><div><label>Recipient Name</label><input id="sRecName" placeholder="Optional"></div></div>
-<label>Note / Reason *</label><input id="sNote" placeholder="e.g. Payment for services">
-<label>Confirm Address Again *</label><input id="sTo2" placeholder="Paste address AGAIN">
-<label><input type="checkbox" id="sCheck" style="width:auto"> ✅ I checked the address TWICE</label>
-<button class="btn2" onclick="doSend()">Send Now → Save LIVE to Supabase</button><p id="sendOut" class="small"></p></div></section>
-
-<section class="page" id="receive"><div class="form"><h2>📥 Receive Money — FULL FORM</h2><p class="sub">Verified Wallets Only • Only these 4 wallets are real</p>
-<div class="row2"><div><label>Your Name *</label><input id="rName" placeholder="Your Full Name"></div><div><label>Coin *</label><select id="rCoin" onchange="showWallet()"><option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option></select></div></div>
-<div class="row2"><div><label>Amount You Expect *</label><input id="rAmt" placeholder="e.g. 100"></div><div><label>Sender Name</label><input id="rSender" placeholder="Optional"></div></div>
-<label>Note For Sender</label><input id="rNote" placeholder="e.g. Membership SEED">
-<div style="background:#000;color:#fff;padding:16px;border-radius:12px;text-align:center;margin-top:12px"><b>QR — Scan To Pay</b><br><span style="font-size:40px">⬛⬜⬛</span><br><span id="walletOut" class="small"></span></div>
-<button class="btn" onclick="copyWallet()">Copy Address</button><button class="btn2" onclick="alert('QR copied')">Share QR / WhatsApp</button></div></section>
-
-<section class="page" id="forex"><div class="form"><h2>💱 Forex / Exchange • LIVE Chart — FULL FORM</h2><p class="sub"><span class="badge" id="liveBadge">● LIVE</span> <span id="livePrice">—</span> • <span id="mt5Status">MT5: Checking…</span></p>
-<label>Choose Pair *</label><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pill" onclick="loadChart('BTCUSDT','BTC / USDT')">BTC/USDT</button><button class="pill" onclick="loadChart('ETHUSDT','ETH / USDT')">ETH/USDT</button><button class="pill" onclick="loadChart('BNBUSDT','BNB / USDT')">BNB/USDT</button><button class="pill" onclick="loadChart('SOLUSDT','SOL / USDT')">SOL/USDT</button><button class="pill" onclick="loadMT5()">MT5 — GBPUSD</button></div>
-<div id="chart" style="margin-top:12px"></div>
-<div class="row3"><div><label>You Pay *</label><select id="fromC"><option>GBP</option><option>USD</option><option>EUR</option></select></div><div><label>You Receive *</label><select id="toC"><option>UGX</option><option>USD</option><option>EUR</option><option>KES</option><option>NGN</option></select></div><div><label>Amount *</label><input id="amt" type="number" value="100"></div></div>
-<button class="btn2" onclick="calc()">CALCULATE LIVE RATE</button><p id="calcOut"></p>
-<label>MT5 Order Form</label><div class="row2"><div><label>MT5 Symbol</label><input value="GBPUSD" readonly></div><div><label>Volume</label><input id="mt5Vol" value="0.01"></div></div>
-<div class="grid2" style="margin-top:10px"><div class="card"><b>MT5 Signal</b><br><span id="mt5Signal">Waiting…</span></div><div class="card"><b>MT5 Equity</b><br><span id="mt5Equity">—</span></div><div class="card"><b>Open Trades</b><br><span id="mt5Trades">—</span></div><div class="card"><b>Action</b><br><button class="btn2" onclick="sendMT5Order()">Send MT5 Order</button></div></div></div></section>
-
-<section class="page" id="member"><div class="form"><h2>👑 Membership — FULL FORM</h2><p class="sub">Daily 1.2% Not Guaranteed • Term 1095 Days</p>
-<div class="row2"><div><label>Full Name *</label><input id="mName" placeholder="Full Name"></div><div><label>Email *</label><input id="mEmail" placeholder="Email"></div></div>
-<div class="row2"><div><label>Phone *</label><input id="mPhone" placeholder="Phone / WhatsApp"></div><div><label>Country *</label><select id="mCountry"><option>Uganda</option><option>Kenya</option><option>Nigeria</option><option>UK</option><option>USA</option></select></div></div>
-<label>Choose Plan *</label><select id="mPlan"><option>SEED • £100 – £999</option><option>GROWTH • £1,000 – £4,999</option><option>PROSPERITY • £5,000 – £19,999</option><option>LEGACY • £20,000 – £49,999</option></select>
-<div class="row2"><div><label>Amount £ *</label><input id="planAmt" type="number" value="100" oninput="plan()"></div><div><label>Pay With Wallet *</label><select id="payCoin" onchange="showWallet()"><option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option></select></div></div>
-<p id="planOut"></p><p class="wallet" id="payWallet"></p><button class="btn" onclick="copyWallet()">Copy Wallet Address</button>
-<label>Tx Hash *</label><input id="txHash" placeholder="Tx Hash">
-<div class="row2"><div><label>Amount Received *</label><input id="txAmt" placeholder="Amount Received"></div><div><label>Referral Code</label><input id="mRef" placeholder="e.g. CEDAR-1234"></div></div>
-<button class="btn2" onclick="notifyAdmin()">Notify Admin → Save LIVE</button><p id="depOut" class="small"></p></div></section>
-
-<section class="page" id="withdraw"><div class="form"><h2>🏧 Withdraw — FULL FORM</h2><p class="sub">Min £5.00 • Check address twice</p>
-<div class="row2"><div><label>Full Name *</label><input id="wName" placeholder="Full Name"></div><div><label>Coin *</label><select id="wCoin"><option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option></select></div></div>
-<label>Receive Address *</label><input id="wTo" placeholder="Your wallet address">
-<label>Confirm Address Again *</label><input id="wTo2" placeholder="Paste address AGAIN">
-<div class="row3"><div><label>Amount £ *</label><input id="wAmt" placeholder="Min 5.00"></div><div><label>Country *</label><select id="wCountry"><option>Uganda</option><option>Kenya</option><option>Nigeria</option><option>UK</option><option>USA</option></select></div><div><label>Method *</label><select id="wMethod"><option>Crypto Wallet</option><option>MTN MoMo</option><option>Airtel Money</option><option>Bank Transfer</option></select></div></div>
-<div class="row2"><div><label>Phone / Account *</label><input id="wPhone" placeholder="Phone / Account"></div><div><label>Security PIN *</label><input id="wPin" type="password" placeholder="4-digit PIN"></div></div>
-<button class="btn2" onclick="doWithdraw()">Request Withdraw → Save LIVE</button><p id="wOut" class="small"></p></div></section>
-
-<section class="page" id="p2p"><div class="form"><h2>🤝 P2P Marketplace — FULL FORM</h2><p class="sub">Post a Buy / Sell listing. Real people, verified only.</p>
-<div class="row3"><div><label>I Want To *</label><select id="p2pType"><option>Buy</option><option>Sell</option></select></div><div><label>Coin *</label><select id="p2pCoin"><option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option></select></div><div><label>Your Name *</label><input id="p2pName" placeholder="Full Name"></div></div>
-<div class="row3"><div><label>Amount *</label><input id="p2pAmt" placeholder="Amount"></div><div><label>Price Per Coin *</label><input id="p2pPrice" placeholder="e.g. 3800 UGX"></div><div><label>Location *</label><input id="p2pLoc" placeholder="e.g. Kampala"></div></div>
-<div class="row2"><div><label>Phone / WhatsApp *</label><input id="p2pPhone" placeholder="Phone / WhatsApp"></div><div><label>Payment Method *</label><select id="p2pPay"><option>MTN MoMo</option><option>Airtel Money</option><option>Bank Transfer</option><option>Cash</option><option>Crypto</option></select></div></div>
-<label>Note / Description *</label><input id="p2pWant" placeholder="e.g. I want to buy 100 USDT in Kampala">
-<button class="btn2" onclick="doP2P()">Post P2P Listing — Save LIVE</button><p id="p2pOut" class="small"></p></div></section>
-
-<section class="page" id="referral"><div class="form"><h2>🎁 Referral — FULL FORM</h2><p class="sub">Gen 1: 10% • Gen 2: 5% • Gen 3: 2%</p>
-<div class="row2"><div><label>Your Name *</label><input id="refName" placeholder="Full Name"></div><div><label>Your Email *</label><input id="refEmail" placeholder="Email"></div></div>
-<label>Your Referral Code</label><input id="refCode" placeholder="e.g. CEDAR-1234">
-<label>Your Referral Link</label><p class="wallet" id="refLink">Register first in Account</p>
-<label>Friend To Invite</label><input id="refFriend" placeholder="Friend Name / Phone / Email">
-<button class="btn" onclick="copyRef()">Copy Referral Link</button><button class="btn2" onclick="go('account')">Register To Get Link →</button></div></section>
-
-<section class="page" id="account"><div class="form"><h2>👤 Account • Register / Login — FULL FORM</h2><p class="sub">KYC protects you. Never share PIN.</p>
-<div class="row2"><div><label>Full Name *</label><input id="uName" placeholder="Full Name"></div><div><label>Email *</label><input id="uEmail" placeholder="Email"></div></div>
-<div class="row3"><div><label>Phone *</label><input id="uPhone" placeholder="Phone"></div><div><label>Password *</label><input id="uPass" type="password" placeholder="Password"></div><div><label>Date Of Birth *</label><input id="uDob" type="date"></div></div>
-<div class="row2"><div><label>Country *</label><select id="uCountry"><option>Uganda</option><option>Kenya</option><option>Nigeria</option><option>UK</option><option>USA</option></select></div><div><label>City *</label><input id="uCity" placeholder="e.g. Kampala"></div></div>
-<div class="row2"><div><label>KYC — ID Type *</label><select id="uIdType"><option>National ID</option><option>Passport</option><option>Driving Licence</option></select></div><div><label>KYC — ID Number *</label><input id="uIdNum" placeholder="ID Number"></div></div>
-<label>KYC — Upload ID Photo *</label><input type="file" accept="image/*">
-<label>KYC — Upload Selfie With ID *</label><input type="file" accept="image/*">
-<label><input type="checkbox" id="uAgree" style="width:auto"> I agree — I will never share my PIN.</label>
-<button class="btn2" onclick="saveUser()">Register / Login → Save LIVE</button><p id="accOut" class="small"></p></div></section>
-
-<section class="page" id="admin"><div class="form"><h2>🛡️ Admin — Shareholder Sync — FULL FORM</h2><p class="sub">Same Supabase tables: profiles, deposits, withdrawals, p2p_listings, grid_data.</p>
-<div class="row3"><div><label>Search *</label><input id="adminSearch" placeholder="Search name / email / Tx Hash"></div><div><label>Filter Status</label><select id="adminFilter"><option>All</option><option>Pending</option><option>Approved</option><option>Rejected</option></select></div><div><label>Filter Type</label><select id="adminType"><option>All Types</option><option>Deposits</option><option>Withdrawals</option><option>P2P</option><option>Profiles</option></select></div></div>
-<label>Admin Note</label><input id="adminNote" placeholder="Verified on-chain...">
-<button class="btn" onclick="refreshAdmin()">↻ Refresh Admin Live</button>
-<label>Deposit / Withdrawal ID *</label><input id="adminId" placeholder="ID from list below">
-<div class="row2"><button class="btn2" onclick="adminAction('Approved')">✅ Approve</button><button class="btn" style="background:#ff5252;color:#fff" onclick="adminAction('Rejected')">❌ Reject</button></div>
-<p id="adminOut" class="small">Click Refresh to load live rows.</p><div id="adminTables"></div></div></section>
-
-<section class="page" id="settings"><div class="form"><h2>⚙️ Settings • Supabase + MT5 + Grids — FULL FORM</h2><p class="sub">Private keys NEVER in HTML.</p>
-<label>Your Name</label><input id="setName" placeholder="Admin / User Name">
-<label>Supabase URL *</label><input value="https://ipyvewpjtpgfuqfwizlr.supabase.co/rest/v1/" readonly>
-<label>MT5 Bridge URL *</label><input id="mt5Url" value="http://127.0.0.1:5000">
-<div class="row2"><div><label>Grid To Test *</label><select id="gridTest"><option>Forex Grid — MT5 + open.er-api.com</option><option>Market Grid — Binance Public</option><option>Global Economy Grid — World Bank API</option><option>Money Grid — IMF Data</option></select></div><div><label>Language</label><select id="setLang"><option>English</option><option>Luganda</option><option>Swahili</option><option>French</option></select></div></div>
-<label>Notifications</label><select id="setNotif"><option>All — Email + WhatsApp + In-App</option><option>Email Only</option><option>WhatsApp Only</option><option>Off</option></select>
-<button class="btn" onclick="testSupabase()">Test Supabase Connection — LIVE</button><p id="sbOut" class="small"></p>
-<h3>47 Grids — One API Per Purpose</h3><p class="small">Money: IMF • Market: Binance + Twelve Data • Economy: World Bank • Trade: UN Comtrade • Agriculture: FAOSTAT • Energy: US EIA • Health: WHO GHO • Education: UNESCO UIS • Technology: World Bank Digital • Climate: NASA POWER • Forex: MT5 Bridge + open.er-api.com</p>
-<h3>Official Wallets</h3><p class="wallet">TRON: TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN<br>BNB: 0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B<br>USDC: 0x6DB27eE3ccB9c80990c45C7d80e98D08a8995e49<br>SOL: 4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8</p></div></section>
-
-<footer><b style="color:#ffd700">🌲 CEDARS EMPIRE™</b> — Global Prosperity Network<br><span class="small">Platform • AI Workforce • Opportunities • Marketplace • Education • About<br>© CEDARS EMPIRE™ • One Global Network. Many Opportunities. Shared Prosperity.<br>Never share your PIN. CEDARS will never ask for it.</span></footer>
-</main></div>
-<script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <script>
-const WALLETS={TRON:"TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN",BNB:"0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B",USDC:"0x6DB27eE3ccB9c80990c45C7d80e98D08a8995e49",SOL:"4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8"};
-const SUPABASE_URL="https://ipyvewpjtpgfuqfwizlr.supabase.co/rest/v1/";
-const SUPABASE_KEY="sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj";
-const SB_H={apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,"Content-Type":"application/json",Prefer:"return=representation"};
-let FX={},OPEN_REGION=null;
-function go(p){document.querySelectorAll('.page').forEach(e=>e.classList.remove('on'));document.getElementById(p).classList.add('on');document.querySelectorAll('#menu button').forEach(e=>e.classList.toggle('on',e.dataset.p===p));window.scrollTo(0,0);if(p==='forex')loadChart('BTCUSDT','BTC / USDT');if(p==='receive'||p==='member')showWallet();if(p==='admin')refreshAdmin();}
-document.querySelectorAll('#menu button').forEach(e=>e.onclick=()=>go(e.dataset.p));
-function hNav(el,p){document.querySelectorAll('.h-nav button').forEach(b=>b.classList.remove('on'));el.classList.add('on');go(p);}
-function doSearch(){const q=document.getElementById('searchBox').value.toLowerCase();if(q.includes('forex')||q.includes('btc')||q.includes('usd'))go('forex');else if(q.includes('robot')||q.includes('learn'))go('learn');else if(q.includes('p2p')||q.includes('buy')||q.includes('sell')||q.includes('market'))go('p2p');else if(q.includes('send'))go('send');else if(q.includes('receive'))go('receive');else if(q.includes('join')||q.includes('member'))go('member');else alert('🔍 Search: "'+q+'" — Try: forex, robot, p2p, send, receive, join');}
-function tickClock(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Africa/Kampala'});}tickClock();setInterval(tickClock,1000);
-function speak(t){try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}catch(e){alert(t)}}
-function tapRegion(el,key,text){const d=document.getElementById('regionDetail');if(OPEN_REGION===key){d.classList.remove('on');OPEN_REGION=null;return}document.querySelectorAll('.region').forEach(r=>r.classList.remove('active'));el.classList.add('active');document.getElementById('regionTitle').textContent=key.toUpperCase()+" — Climate & Poverty";document.getElementById('regionText').textContent=text;d.classList.add('on');OPEN_REGION=key;speak(text);}
-function dashGo(){const w=document.getElementById('dashWant').value;const map={'Learn With Robots':'learn','Send Money':'send','Receive Money':'receive','See Forex':'forex','Join Membership':'member','Withdraw':'withdraw','Post P2P':'p2p','Get Referral Link':'referral','Register / KYC':'account'};go(map[w]||'home');}
-function showWallet(){const c=(document.getElementById('rCoin')?.value||document.getElementById('payCoin')?.value||'TRON');const el=document.getElementById('walletOut')||document.getElementById('payWallet');if(el)el.textContent=c+": "+WALLETS[c];}
-function showWallet2(){const c=document.getElementById('rCoin2').value;document.getElementById('walletOut2').textContent=c+": "+WALLETS[c];}
-function copyWallet(){const c=document.getElementById('rCoin')?.value||document.getElementById('payCoin')?.value||'TRON';navigator.clipboard.writeText(WALLETS[c]);alert(c+" copied")}
-function copyWallet2(){const c=document.getElementById('rCoin2').value;navigator.clipboard.writeText(WALLETS[c]);alert(c+" copied")}
-function copyRef(){navigator.clipboard.writeText(document.getElementById('refLink').textContent);alert("Referral link copied")}
-function plan(){const v=parseFloat(document.getElementById('planAmt').value||0);let n=v<1000?'SEED':v<5000?'GROWTH':v<20000?'PROSPERITY':'LEGACY';document.getElementById('planOut').innerHTML="<b>Your Plan: "+n+" • Daily 1.2% Not Guaranteed • Term 1095 Days</b>";showWallet();}
-plan();showWallet();showWallet2();
-async function sb(table,method,body){const r=await fetch(SUPABASE_URL+table,{method,headers:SB_H,body:body?JSON.stringify(body):undefined});const t=await r.text();let j;try{j=JSON.parse(t)}catch(e){j=t}if(!r.ok)throw new Error(table+" "+r.status+" "+JSON.stringify(j).slice(0,300));return j;}
-async function loadFX(){try{const r=await fetch('https://open.er-api.com/v6/latest/GBP');const j=await r.json();FX=j.rates;document.getElementById('fxTime').textContent="Updated "+new Date().toLocaleTimeString();document.getElementById('ticker').textContent="GBP/USD "+(FX.USD||'')+" • GBP/UGX "+(FX.UGX?FX.UGX.toLocaleString():'')+" • GBP/KES "+(FX.KES||'')+" • GBP/EUR "+(FX.EUR||'')+" • BTC/USDT LIVE • 190 COUNTRIES • 6 GIANT ROBOTS ONLINE •";const pairs=[['GBP / USD','USD'],['GBP / EUR','EUR'],['GBP / UGX','UGX'],['GBP / KES','KES'],['GBP / NGN','NGN'],['GBP / ZAR','ZAR'],['GBP / AED','AED'],['GBP / INR','INR']];document.getElementById('fxGrid').innerHTML=pairs.map(p=>`<div style="background:#fff;color:#000;border-radius:12px;padding:12px;text-align:center"><small>${p[0]}</small><br><b style="font-size:20px">${FX[p[1]]?FX[p[1]].toLocaleString():'—'}</b><br><small>▲ LIVE TODAY</small></div>`).join('')}catch(e){}}
-loadFX();setInterval(loadFX,60000);
-function calc(){const a=parseFloat(document.getElementById('amt').value||0);const f=document.getElementById('fromC').value;const t=document.getElementById('toC').value;if(!FX.USD){document.getElementById('calcOut').textContent="Forex still loading";return}let gbp=a;if(f==='USD')gbp=a/FX.USD;if(f==='EUR')gbp=a/FX.EUR;let out=gbp*(FX[t]||1);document.getElementById('calcOut').innerHTML="<b>"+a+" "+f+" = "+out.toLocaleString(undefined,{maximumFractionDigits:2})+" "+t+"</b> • Live rate";}
-async function testSupabase(){try{const j=await sb("grid_data?select=*&limit=1","GET");document.getElementById('sbOut').textContent="✅ Supabase LIVE — "+(Array.isArray(j)?j.length:0)+" rows."}catch(e){document.getElementById('sbOut').textContent="❌ "+e.message}}
-function doLearn(){const r=document.getElementById('learnRobot').value,l=document.getElementById('learnLesson').value,n=document.getElementById('learnName').value||"Student";document.getElementById('learnOut').textContent="✅ "+n+", starting "+r+" — "+l;speak("Hello "+n+". "+r+". "+l);}
-async function saveUser(){const name=document.getElementById('uName').value,email=document.getElementById('uEmail').value,phone=document.getElementById('uPhone').value;if(!name||!email){document.getElementById('accOut').textContent="Fill Name + Email";return}try{const u=await sb("profiles","POST",[{full_name:name,email,phone,country:document.getElementById('uCountry').value,city:document.getElementById('uCity').value}]);document.getElementById('accOut').textContent="✅ Saved LIVE. ID: "+(u[0]?.id||"");document.getElementById('userLine').textContent=name+" • LIVE";document.getElementById('refLink').textContent=location.href.split('#')[0]+"?ref="+(u[0]?.id||email);}catch(e){document.getElementById('accOut').textContent="❌ "+e.message}}
-async function doSend(){if(!document.getElementById('sCheck').checked){document.getElementById('sendOut').textContent="Tick 'I checked address TWICE'";return}if(document.getElementById('sTo').value!==document.getElementById('sTo2').value){document.getElementById('sendOut').textContent="❌ Addresses do not match!";return}try{await sb("deposits","POST",[{type:"send",coin:document.getElementById('sCoin').value,to_address:document.getElementById('sTo').value,amount:document.getElementById('sAmt').value,note:document.getElementById('sNote').value,status:"pending"}]);document.getElementById('sendOut').textContent="✅ Send saved LIVE — Admin sees it now."}catch(e){document.getElementById('sendOut').textContent="❌ "+e.message}}
-async function notifyAdmin(){try{await sb("deposits","POST",[{type:"deposit",coin:document.getElementById('payCoin').value,tx_hash:document.getElementById('txHash').value,amount:document.getElementById('txAmt').value,plan_amount:document.getElementById('planAmt').value,plan:document.getElementById('mPlan').value,status:"pending"}]);document.getElementById('depOut').textContent="✅ Deposit saved LIVE."}catch(e){document.getElementById('depOut').textContent="❌ "+e.message}}
-async function doWithdraw(){if(document.getElementById('wTo').value!==document.getElementById('wTo2').value){document.getElementById('wOut').textContent="❌ Addresses do not match!";return}try{await sb("withdrawals","POST",[{coin:document.getElementById('wCoin').value,to_address:document.getElementById('wTo').value,amount:document.getElementById('wAmt').value,country:document.getElementById('wCountry').value,method:document.getElementById('wMethod').value,status:"pending"}]);document.getElementById('wOut').textContent="✅ Withdraw saved LIVE."}catch(e){document.getElementById('wOut').textContent="❌ "+e.message}}
-async function doP2P(){try{await sb("p2p_listings","POST",[{want:document.getElementById('p2pWant').value,amount:document.getElementById('p2pAmt').value,price:document.getElementById('p2pPrice').value,phone:document.getElementById('p2pPhone').value,status:"open"}]);document.getElementById('p2pOut').textContent="✅ P2P saved LIVE."}catch(e){document.getElementById('p2pOut').textContent="❌ "+e.message}}
-function adminAction(st){const id=document.getElementById('adminId').value;document.getElementById('adminOut').textContent=id?("Admin: "+id+" → "+st):"Enter ID first";}
-async function refreshAdmin(){try{const [dep,wd,p2p,prof]=await Promise.all([sb("deposits?select=*&order=created_at.desc&limit=20","GET").catch(()=>[]),sb("withdrawals?select=*&order=created_at.desc&limit=20","GET").catch(()=>[]),sb("p2p_listings?select=*&order=created_at.desc&limit=20","GET").catch(()=>[]),sb("profiles?select=*&order=created_at.desc&limit=20","GET").catch(()=>[])]);document.getElementById('adminOut').textContent="✅ LIVE — Deposits: "+dep.length+" • Withdrawals: "+wd.length+" • P2P: "+p2p.length+" • Profiles: "+prof.length;document.getElementById('adminTables').innerHTML="<div class='card'><b>Deposits</b><pre style='white-space:pre-wrap'>"+JSON.stringify(dep,null,2).slice(0,2500)+"</pre></div>"}catch(e){document.getElementById('adminOut').textContent="❌ "+e.message}}
-function mt5Base(){return (document.getElementById('mt5Url').value||"http://127.0.0.1:5000").replace(/\/$/,"")}
-async function loadMT5(){try{const r=await fetch(mt5Base()+"/status");const j=await r.json();document.getElementById('mt5Status').textContent="MT5 LIVE — Equity "+j.equity;document.getElementById('mt5Equity').textContent=j.equity;document.getElementById('mt5Trades').textContent=j.open_trades;document.getElementById('mt5Signal').textContent="Bridge connected";}catch(e){document.getElementById('mt5Status').textContent="MT5: Bridge offline — run bridge.py";document.getElementById('mt5Signal').textContent="Bridge offline"}}
-async function sendMT5Order(){try{const r=await fetch(mt5Base()+"/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({symbol:"GBPUSD",volume:parseFloat(document.getElementById('mt5Vol').value||0.01),side:"BUY"})});alert("MT5: "+JSON.stringify(await r.json()))}catch(e){alert("Bridge offline")}}
-let chart,candleSeries,volSeries,ma1,ma2;
-async function loadChart(symbol,label){try{document.getElementById('liveBadge').textContent="● LIVE — "+label;const el=document.getElementById('chart');el.innerHTML="";chart=LightweightCharts.createChart(el,{layout:{background:{color:'#0a0f14'},textColor:'#ddd'},grid:{vertLines:{color:'#1a1a1a'},horzLines:{color:'#1a1a1a'}},width:el.clientWidth||800,height:430});candleSeries=chart.addCandlestickSeries({upColor:'#26a69a',downColor:'#ef5350',wickUpColor:'#26a69a',wickDownColor:'#ef5350'});volSeries=chart.addHistogramSeries({priceFormat:{type:'volume'},priceScaleId:'vol'});chart.priceScale('vol').applyOptions({scaleMargins:{top:0.85,bottom:0}});ma1=chart.addLineSeries({color:'#ff9800',lineWidth:2});ma2=chart.addLineSeries({color:'#29b6f6',lineWidth:2});const r=await fetch('https://api.binance.com/api/v3/klines?symbol='+symbol+'&interval=1h&limit=100');const j=await r.json();const data=j.map(k=>({time:k[0]/1000,open:+k[1],high:+k[2],low:+k[3],close:+k[4]}));const vols=j.map(k=>({time:k[0]/1000,value:+k[5],color:+k[4]>=+k[1]?'rgba(38,166,154,0.5)':'rgba(239,83,80,0.5)'}));candleSeries.setData(data);volSeries.setData(vols);function ma(n,arr){return arr.map((_,i)=>{if(i<n-1)return null;let s=0;for(let x=0;x<n;x++)s+=arr[i-x].close;return{time:arr[i].time,value:s/n}}).filter(Boolean)}ma1.setData(ma(7,data));ma2.setData(ma(20,data));let low=data.reduce((a,b)=>a.low<b.low?a:b);candleSeries.setMarkers([{time:low.time,position:'belowBar',color:'#1db954',shape:'arrowUp',text:'BUY — Potential reversal'}]);document.getElementById('livePrice').textContent=label+" : "+data[data.length-1].close.toLocaleString();}catch(e){document.getElementById('chart').innerHTML="<p style='padding:20px'>Chart needs internet.</p>"}}
-loadChart('BTCUSDT','BTC / USDT');loadMT5();
-</script></body></html>
+let sb=null;
+const robotData=[["🔎 Research Robot","Finds opportunities, grants and intelligence"],["📈 Forex Robot","Markets, exchange and risk learning"],["💼 Business Robot","Build and grow businesses"],["🛡️ Safety Robot","Cybersecurity and protection"],["🌍 Climate Robot","Climate and community solutions"],["🎯 Career Robot","Jobs, skills and career growth"]];
+robots.innerHTML=robots2.innerHTML=agents.innerHTML=robotData.map(r=>`<div class="card"><h3>${r[0]}</h3><p class="muted">${r[1]}</p><p class="gold">● ONLINE • Heartbeat Live</p><button class="btn" onclick="showPage('platform');showSub('learning')">Talk / Learn</button></div>`).join('');
+lessons.innerHTML=robotData.map(r=>`<div class="card"><h3>${r[0]}</h3><p class="muted">Lesson 1, 2, 3 with quizzes</p><progress value="0" max="100" style="width:100%"></progress><button class="btn" onclick="alert('Lesson started: ${r[0]}')">Start Lesson</button></div>`).join('');
+pillars.innerHTML=["Opportunity Intelligence","AI Workforce","Business Development","Global Marketplace","Education & Development","Task Execution & Verification","Global Prosperity OS"].map(p=>`<div class="card"><h3 class="gold">${p}</h3></div>`).join('');
+tasks.innerHTML=["Discover","Verify","Match","Execute","Generate Value","Grow","Measure"].map(p=>`<div class="card"><b>${p}</b><p class="gold">● Active</p></div>`).join('');
+market.innerHTML=opps.innerHTML=["Find Opportunities","Hire Professionals","Discover Services","Promote Businesses","Suppliers & Customers","Training & Development"].map(p=>`<div class="card"><h3>${p}</h3><button class="btn" onclick="showPage('platform')">Open</button></div>`).join('');
+regions.innerHTML=["Africa","America","Asia","Oceania","Europe"].map(p=>`<div class="card"><h3 class="gold">${p}</h3><p class="muted">Concept, climate, poverty, social problems and Cedars solution.</p></div>`).join('');
+
+function showPage(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function showSub(id){document.querySelectorAll('.sub').forEach(p=>p.classList.remove('active'));document.getElementById('sub-'+id).classList.add('active')}
+setInterval(()=>clock.textContent=new Date().toLocaleTimeString(),1000);
+function fxCalc(){fxOut.textContent='Result: '+(Number(fxAmt.value||0)*Number(fxCur.value)).toLocaleString()}
+function previewPhoto(e){photo.src=URL.createObjectURL(e.target.files[0]);photo.style.display='block'}
+
+function connectSupabase(){
+ const url=localStorage.getItem('sbUrl'),key=localStorage.getItem('sbKey');
+ if(url&&key&&window.supabase){sb=supabase.createClient(url,key);sbStatus.textContent='Connected';sbUrl.value=url;sbKey.value=key}
+}
+function saveSettings(){localStorage.setItem('sbUrl',sbUrl.value.trim());localStorage.setItem('sbKey',sbKey.value.trim());connectSupabase();alert(sb?'Supabase connected':'Paste URL and key first')}
+async function registerUser(){
+ if(!sb){authMsg.textContent='Save Supabase settings first, or demo mode: Welcome '+rName.value;userTop.textContent=rName.value||'Member';greet.textContent='Welcome, '+(rName.value||'Member');return}
+ const {data,error}=await sb.auth.signUp({email:rEmail.value,password:rPass.value});
+ authMsg.textContent=error?error.message:'Registered. Check email to confirm.';
+ if(!error&&data.user) await sb.from('profiles').insert({id:data.user.id,full_name:rName.value,phone:rPhone.value,country:rCountry.value,city:rCity.value});
+}
+async function loginUser(){
+ if(!sb){alert('Save Supabase settings first');return}
+ const {data,error}=await sb.auth.signInWithPassword({email:rEmail.value,password:rPass.value});
+ authMsg.textContent=error?error.message:'Login successful'; if(!error){userTop.textContent=rEmail.value;showSub('dashboard')}
+}
+connectSupabase();
+</script>
+</body>
+</html>
