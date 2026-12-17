@@ -1,216 +1,238 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CEDARS EMPIRE™</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<title>CEDARS EMPIRE™ Data Factory</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#03120a;color:#fff;padding-top:72px}
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#020a05;color:#fff;padding-top:86px;overflow-x:hidden}
 :root{--gold:#facc15;--green:#22c55e}
-.top{position:fixed;inset:0 0 auto 0;z-index:999;background:#020b06ee;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-bottom:2px solid var(--gold);flex-wrap:wrap}
-.logo{font-weight:900;font-size:24px}.logo span{color:var(--gold)}nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.top{position:fixed;inset:0 0 auto 0;z-index:999;background:linear-gradient(90deg,#021207,#052e16,#713f12,#052e16);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-bottom:3px solid var(--gold);flex-wrap:wrap}
+.logo{font-weight:900;font-size:26px}.logo span{color:var(--gold)}nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 button{background:#0ea5e9;border:0;padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer}
-nav button{background:transparent;color:#fff}.join{background:var(--gold)!important;color:#000!important}
+nav button{background:#ffffff14;color:#fff;border:1px solid #ffffff33}.join{background:var(--gold)!important;color:#000!important}
+.balanceBig{font-size:24px;font-weight:900;color:#000;background:linear-gradient(90deg,#facc15,#fff7cc,#facc15);padding:10px 18px;border-radius:999px;box-shadow:0 0 25px #facc15}
 .pill{border:1px solid var(--green);background:#052e16;padding:7px 12px;border-radius:999px}
-#avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#111}
-.wrap{max-width:1280px;margin:auto;padding:20px}.hero{display:grid;grid-template-columns:1.15fr 1fr 300px;gap:18px}
-@media(max-width:1000px){.hero{grid-template-columns:1fr}body{padding-top:132px}h1{font-size:42px!important}.portalBody{grid-template-columns:1fr!important}}
+#avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);background:#111}
+.wrap{max-width:1320px;margin:auto;padding:20px}.hero{display:grid;grid-template-columns:1.15fr 1fr 300px;gap:18px}
 .card{background:linear-gradient(160deg,#0a2415,#04140b);border:1px solid #14532d;border-radius:22px;padding:20px}
 h1{font-size:56px;line-height:1.03}h1 span,h2 span{color:var(--gold)}h2{font-size:34px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.robot{background:#020b06;border:1px solid #854d0e;border-radius:18px;padding:18px;word-break:break-all}
-.silver{background:linear-gradient(145deg,#fff,#cbd5e1);color:#000;border-radius:18px;padding:18px}.pastel{border-radius:18px;padding:18px;color:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.robot{background:#020b06;border:1px solid #854d0e;border-radius:18px;padding:18px;word-break:break-all;text-align:center}
 .cine{background:linear-gradient(135deg,#0284c7,#16a34a);border-radius:26px;padding:24px;position:relative;overflow:hidden}
 .cine:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#ffffff66,transparent 55%);animation:p 2s infinite}
-@keyframes p{50%{opacity:.35}}@keyframes f{50%{transform:translateY(-12px)}}@keyframes b{50%{opacity:.2;transform:scale(1.6)}}
-.bigface{font-size:120px;text-align:center;animation:f 1.6s infinite;position:relative}.dot{display:inline-block;width:13px;height:13px;border-radius:50%;margin:3px;animation:b 1s infinite}
+@keyframes p{50%{opacity:.35}}@keyframes f{50%{transform:translateY(-14px)}}@keyframes b{50%{opacity:.15;transform:scale(1.7)}}
+@keyframes pop{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-18px) scale(1.12)}}
+@keyframes balloon{0%{transform:translateY(40px) scale(.7);opacity:0}25%{opacity:1}100%{transform:translateY(-25px) scale(1.08);opacity:1}}
+.bigface{font-size:115px;text-align:center;animation:f 1.6s infinite;position:relative}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin:3px;animation:b 1s infinite;box-shadow:0 0 18px currentColor}
 #earth{width:100%;height:400px}.shaft{position:relative;height:500px;background:#020617;border:2px solid var(--gold);border-radius:18px;overflow:hidden}
 .floor{position:absolute;left:8px;color:var(--gold);font-size:12px;font-weight:800}
 .cabin{position:absolute;left:28px;right:28px;height:170px;bottom:10px;background:linear-gradient(#facc15,#b45309);color:#000;border:3px solid #fff;border-radius:20px;text-align:center;transition:bottom 2.2s}
-.cabin .face{font-size:70px;animation:f 1.6s infinite}.banner{background:linear-gradient(90deg,#16a34a,#facc15);color:#052e16;text-align:center;padding:42px;border-radius:24px}
+.cabin .face{font-size:70px;animation:f 1.6s infinite}
 .barRow{display:grid;grid-template-columns:210px 1fr 55px;gap:10px;align-items:center;margin:13px 0}.track{height:32px;background:#020617;border-radius:999px;overflow:hidden}.fill{height:100%;transition:width 1s}
 input,select,textarea{width:100%;padding:12px;margin:7px 0;border-radius:12px;border:1px solid #365314;background:#020617;color:#fff}
 .qr{width:215px;height:215px;background:#fff;padding:10px;border-radius:16px}
-.region{width:100%;text-align:left;background:#052e16;color:#fff;margin:5px 0;border-radius:14px}canvas.wave{width:100%;height:175px;background:#020617;border-radius:16px}
-table{width:100%;border-collapse:collapse;margin-top:12px}td,th{border:1px solid #14532d;padding:12px;text-align:left}th{color:var(--gold)}
+.region{width:100%;text-align:left;background:#052e16;color:#fff;margin:5px 0;border-radius:14px}
+canvas.wave{width:100%;height:300px;background:#020617;border-radius:16px}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}td,th{border:1px solid #14532d;padding:10px;text-align:left;white-space:nowrap}th{color:var(--gold);background:#052e16}
+.ring{width:150px;height:150px;margin:auto;border-radius:50%;display:grid;place-items:center;position:relative;animation:pop 2.4s infinite}
+.ring:before{content:"";position:absolute;inset:14px;background:#04140b;border-radius:50%}.ring b{position:relative;font-size:26px}.ringWrap{text-align:center}
+.goldIcon{font-size:92px;animation:pop 1.8s infinite;filter:drop-shadow(0 0 22px #facc15)}
+.pillar{background:linear-gradient(145deg,#713f12,#facc15,#fff7cc,#b45309);color:#000;border-radius:22px;padding:20px;text-align:center}
+.circleWrap{position:relative;width:520px;height:520px;max-width:92vw;aspect-ratio:1;margin:auto}
+.circleNode{position:absolute;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:900;color:#000;cursor:pointer;animation:pop 1.7s infinite}
+.balloon{border-radius:50%;padding:34px 18px;text-align:center;font-weight:900;color:#000;animation:balloon 2.8s infinite alternate}
+.sdg{font-size:64px;animation:pop 1.6s infinite}.factory{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.node{background:#020617;border:2px solid var(--gold);border-radius:18px;padding:16px;text-align:center}.node b{font-size:30px;color:var(--gold)}
 #portal{display:none;position:fixed;inset:0;z-index:1000;background:#020b06f5;overflow:auto;padding:18px}#portal.open{display:block}
 .portalBox{max-width:1220px;margin:auto;background:#04140b;border:2px solid var(--gold);border-radius:24px;overflow:hidden}
 .portalHead{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:#052e16;flex-wrap:wrap;gap:10px}
 .portalBody{display:grid;grid-template-columns:250px 1fr;min-height:70vh}
 .tabs{padding:14px;background:#020b06}.tabs button{display:block;width:100%;text-align:left;background:transparent;color:#fff;border-radius:12px;margin:4px 0}
 .tabs button.active,.tabs button:hover{background:#14532d}.panel{display:none;padding:22px}.panel.active{display:block}
-.meter{height:34px;background:#020617;border-radius:999px;overflow:hidden;border:1px solid var(--gold)}
-.meterFill{height:100%;background:linear-gradient(90deg,#22c55e,#facc15);transition:width 1s}
+.meter{height:34px;background:#020617;border-radius:999px;overflow:hidden;border:1px solid var(--gold)}.meterFill{height:100%;background:linear-gradient(90deg,#22c55e,#facc15)}
+@media(max-width:1024px){body{padding-top:145px}.hero{grid-template-columns:1fr 1fr}h1{font-size:44px}}
+@media(max-width:700px){body{padding-top:168px}.wrap{padding:12px}.top{justify-content:center;text-align:center}.logo{width:100%;font-size:21px}nav{justify-content:center}.balanceBig{font-size:19px}.hero{grid-template-columns:1fr}h1{font-size:36px!important}h2{font-size:27px}.grid{grid-template-columns:1fr}.bigface{font-size:82px}.goldIcon{font-size:68px}.barRow{grid-template-columns:118px 1fr 42px}.circleNode{width:82px;height:82px;font-size:11px}canvas.wave{height:210px}#portal{padding:0}.portalBox{border-radius:0;min-height:100vh}.portalBody{grid-template-columns:1fr}.tabs{display:flex;overflow-x:auto;position:sticky;top:118px;z-index:4}.tabs button{width:auto;white-space:nowrap;background:#052e16;border:1px solid #14532d}input,select,button{font-size:16px}}
 </style></head><body>
 
-<header class="top"><div class="logo">🌲 CEDARS <span>EMPIRE™</span></div>
+<header class="top"><div class="logo">🌲 CEDARS <span>EMPIRE™</span><div style="font-size:11px">DATA FACTORY • INVESTMENT PORTAL</div></div>
 <nav><button onclick="go('platform')">Platform</button><button onclick="go('robots')">AI Robots</button><button onclick="go('opportunities')">Opportunities</button><button onclick="go('marketplace')">Marketplace</button><button onclick="go('education')">Education</button><button onclick="go('about')">About</button>
-<span class="pill">Balance <b id="balTop">£0.00</b></span><img id="avatar"><button class="join" onclick="openPortal('register')">👤 User Menu</button></nav></header>
+<span class="balanceBig">Balance <span id="balTop">£0.00</span></span><img id="avatar"><button class="join" onclick="openPortal('register')">👤 User Menu</button></nav></header>
 
 <main class="wrap">
 <p style="text-align:center">Kampala • 190 Countries • <span id="clock"></span><br><b>Build Better People. Stronger Families. Thriving Communities. A Prosperous World.</b></p>
 <section class="hero">
-<div class="card"><span class="pill">● GLOBAL PROSPERITY NETWORK • NO COUNTRY OWNS CEDARS</span>
+<div class="card"><span class="pill">● DATA FACTORY ONLINE • NO COUNTRY OWNS CEDARS</span>
 <h1>The World Is Full of Opportunities. <span>We Connect You to Them.</span></h1>
-<p>Discover opportunities, develop skills, build businesses, access markets and work with intelligent AI systems.</p>
+<p>Raw global data enters Cedars, AI robots process it, verified opportunities come out.</p>
 <button class="join" onclick="openPortal('membership')">Become a Member</button> <button onclick="go('robots')">Explore Robots</button><div id="lights"></div></div>
-<div class="card" style="text-align:center"><b style="color:var(--gold)">✨ DIGITAL GOLD EARTH • RAINBOW LIGHTS</b><canvas id="earth" width="600" height="400"></canvas><br>
-<span class="pill">AI ACTIVE</span> <span class="pill">VERIFIED</span> <span class="pill">190 COUNTRIES</span></div>
+<div class="card" style="text-align:center"><b style="color:var(--gold)">✨ DIGITAL GOLD EARTH</b><canvas id="earth" width="600" height="400"></canvas><br><span class="pill">AI ACTIVE</span> <span class="pill">190 COUNTRIES</span></div>
 <div class="card" style="text-align:center"><b style="color:var(--gold)">🤖 BIG ELEVATOR ROBOT</b><p id="elevStatus">Welcome Lobby</p>
 <div class="shaft" id="shaft"><div class="cabin" id="cabin"><div id="arrow">⬆️</div><div class="face">🤖</div><b>CEDARS ELEVATOR</b></div></div>
 <button onclick="moveElevator(1,true)">Lobby</button><button onclick="moveElevator(2,true)">Learning</button><button onclick="moveElevator(3,true)">Robots</button><button onclick="moveElevator(4,true)">Membership</button><button onclick="moveElevator(5,true)">Opportunities</button><button onclick="moveElevator(6,true)">Sovereign</button></div>
 </section>
 
-<section id="platform" class="card" style="margin-top:18px"><h2>Platform <span>Command Centre</span></h2><div class="grid" id="platformGrid"></div></section>
-<section class="card" style="margin-top:18px"><h2>🌐 Live Global <span>Intelligence</span></h2><p>Adzuna • ReliefWeb • World Bank • TED • USAJOBS → Validation → Deduplication → Supabase. No LIVE number until source, update, coverage and verification are known.</p><div class="grid" id="intelGrid"></div></section>
-<section style="margin-top:22px"><h2>Seven Pillars. <span>One Ecosystem.</span></h2><div class="grid" id="pillarGrid"></div></section>
-<section style="margin-top:22px"><h2>How It Works</h2><div class="grid" id="stepsGrid"></div></section>
+<section id="platform" class="card" style="margin-top:18px"><h2>🏭 Platform Command Centre <span>Data Rings</span></h2><div class="grid" id="ringGrid"></div></section>
+<section class="card" style="margin-top:18px"><h2>🌐 Live Global Intelligence <span>Data Tables</span></h2>
+<p>Adzuna • ReliefWeb • World Bank • TED • USAJOBS → Validation → Deduplication → Supabase.</p>
+<table><thead><tr><th>Stream</th><th>Source</th><th>Processing</th><th>Verified</th><th>Status</th><th>Feeling</th></tr></thead><tbody id="intelTable"></tbody></table></section>
+<section style="margin-top:22px"><h2>Seven Pillars. <span>One Golden Ecosystem.</span></h2><div class="grid" id="pillarGrid"></div></section>
+<section class="card" style="margin-top:22px;text-align:center"><h2>How It Works <span>Bouncing Circle</span></h2><p>Click a light, it talks about 60 seconds.</p><div class="circleWrap" id="circleWrap"></div><button onclick="speechSynthesis.cancel()">⏹ Stop</button></section>
 
-<section class="cine" style="margin-top:22px"><h2 style="position:relative">🤖 Cinematic AI Intelligence Centre • LIVE</h2>
-<p style="position:relative">The brain of CEDARS EMPIRE. Every agent has a heartbeat. Click and talk.</p><div id="cineLights" style="text-align:center;position:relative"></div>
-<div class="bigface">🤖</div><div style="text-align:center;position:relative">
-<button class="join" onclick="talk('Cedars Empire connects people to opportunities, learning, business and AI workforce in 190 countries.')">Click & Talk: Explain Cedars</button>
-<button onclick="talk('Technology: Supabase, AI agents, validation, deduplication, verified evidence only.')">Explain Technology</button></div>
-<div class="grid" id="agentGrid" style="position:relative;margin-top:16px"></div></section>
+<section class="cine" style="margin-top:22px"><h2 style="position:relative">🤖 Cinematic AI Centre • SDG Engines LIVE</h2><div id="cineLights" style="text-align:center;position:relative"></div><div class="bigface">🤖</div>
+<div class="grid" id="sdgGrid" style="position:relative"></div></section>
 
 <section id="robots" style="margin-top:22px"><h2>Giant AI Robots. <span>Alive & Talking.</span></h2><div class="grid" id="robotGrid"></div>
-<div id="robotChat" class="card" style="display:none;margin-top:14px"><h3 id="rcTitle"></h3><p id="rcText"></p><input id="rcInput" placeholder="Chat with robot"><button class="join" onclick="robotReply()">Send</button> <button onclick="robotQuiz()">Quiz Me</button></div></section>
+<div id="robotChat" class="card" style="display:none;margin-top:14px"><h3 id="rcTitle"></h3><p id="rcText"></p><input id="rcInput" placeholder="Chat"><button class="join" onclick="robotReply()">Send</button> <button onclick="robotQuiz()">Quiz</button></div></section>
 
-<section id="opportunities" class="card" style="margin-top:18px"><h2>Opportunities</h2><div class="grid" id="oppGrid"></div></section>
-<section id="marketplace" class="card" style="margin-top:18px"><h2>Global Marketplace <span>Live Bar Graph</span></h2><div id="marketBars"></div></section>
-<section id="education" class="card" style="margin-top:18px"><h2>Education</h2><div class="grid" id="eduGrid"></div></section>
+<section id="opportunities" class="card" style="margin-top:18px"><h2>🎈 Opportunities <span>Disco Balloons</span></h2><div class="grid" id="balloonGrid"></div></section>
+<section id="marketplace" class="card" style="margin-top:18px"><h2>Marketplace <span>Live Bar Graph</span></h2><div id="marketBars"></div></section>
 
-<section class="cine" style="margin-top:18px"><h2 style="position:relative">🌐 World Climate & Poverty • Live Oscillating Indicators</h2>
-<p style="position:relative">🟢 Improving • 🟡 Watch • 🔴 Urgent • 🌈 Cedars solution active</p>
-<canvas class="wave" id="climateWave" width="1100" height="175" style="position:relative"></canvas><p id="climateText" style="position:relative;font-weight:800"></p><div id="regionList" style="position:relative"></div></section>
+<section id="education" class="cine" style="margin-top:18px"><h2 style="position:relative">🎮 Education Fun Zone</h2>
+<div class="grid" style="position:relative">
+<div class="card"><h3>🧠 Quiz</h3><p id="quizQ">Press Start</p><div id="quizBtns"></div><p>Score <b id="score">0</b> ⭐</p><button class="join" onclick="startQuiz()">Start</button></div>
+<div class="card" style="text-align:center"><h3>🎡 Spin & Learn</h3><div id="spinFace" style="font-size:90px">🤖</div><p id="spinText">Spin</p><button class="join" onclick="spin()">SPIN</button></div>
+<div class="card"><h3>🎓 Learning Robots</h3><div id="eduGrid"></div></div></div></section>
 
-<section class="banner" style="margin-top:18px"><h2>Our ambition is bigger than connecting people to technology.</h2>
-<p>We connect people to opportunities that improve economic lives. No country owns Cedars Empire. Cedars belongs to the world, all 190 countries.</p>
-<h3>One Global Network. Many Opportunities. Shared Prosperity.</h3>
+<section class="cine" style="margin-top:18px"><h2 style="position:relative">🌐 Climate & Poverty • Wide Oscillating Surface</h2>
+<div id="climateIcons" class="grid" style="position:relative;margin-bottom:14px"></div>
+<canvas class="wave" id="climateWave" width="1400" height="300" style="position:relative"></canvas>
+<p id="climateText" style="position:relative;font-weight:800"></p><div id="regionList" style="position:relative"></div></section>
+
+<section class="card" style="margin-top:18px;text-align:center"><h2>Our ambition is bigger than connecting people to technology.</h2>
+<div class="factory" id="factory"></div><h3>One Global Network. Many Opportunities. Shared Prosperity.</h3>
 <button class="join" onclick="go('platform')">Explore</button> <button onclick="openPortal('membership')">Become a Member</button></section>
-<section id="about" class="card" style="margin-top:18px"><h2>About</h2><p>Global Prosperity for All, No Boundaries, No Limits. Like Bitcoin, no country owns Cedars.</p></section>
+<section id="about" class="card" style="margin-top:18px"><h2>About</h2><p>Global Prosperity for All. Like Bitcoin, no country owns Cedars.</p></section>
 </main>
 
-<!-- USER PORTAL: ONLY 8 MENUS -->
 <div id="portal"><div class="portalBox">
 <div class="portalHead"><div><h2 style="margin:0">👤 <span id="userTop">Guest</span></h2>
-<span class="pill">Balance <b id="balPortal">£0.00</b></span> <span class="pill">Plan <b id="planTop">Free</b></span> <span class="pill">KYC <b id="kycTop">❌</b></span></div>
+<span class="balanceBig">Balance <span id="balPortal">£0.00</span></span> <span class="pill">Plan <b id="planTop">Free</b></span> <span class="pill">KYC <b id="kycTop">❌</b></span></div>
 <button class="join" onclick="portal.classList.remove('open')">✕ Close</button></div>
-
 <div class="portalBody"><aside class="tabs" id="tabs"></aside><div>
 
-<div class="panel" id="p-register"><h2>Register</h2>
-<input id="name" placeholder="Full name"><input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Password">
+<div class="panel" id="p-register"><h2>Register</h2><input id="name" placeholder="Full name"><input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Password">
 <select id="country"><option>Uganda</option><option>United Kingdom</option><option>Kenya</option><option>Nigeria</option><option>United States</option><option>All 190 Countries</option></select>
 <button class="join" onclick="register()">Register</button> <button onclick="login()">Login</button> <button onclick="logout()">Logout</button></div>
 
 <div class="panel" id="p-membership"><h2>Membership</h2>
-<p><b>All plans: 1.2% daily target (not guaranteed) • Contract period 1095 days</b></p>
-<div class="grid"><div class="grid" id="planGrid"></div>
-<div class="robot" style="text-align:center"><h3>Pay Membership Here</h3>
+<p><b>All plans: 1.2% daily earning target (not guaranteed), every 24 hours, contract 1095 days, credited only after admin approval in admin.html.</b></p>
+<div class="grid"><div class="grid" id="planGrid"></div><div class="robot"><h3>Pay Membership Here</h3>
 <select id="planCoin" onchange="updatePlanQR()"><option>TRON (TRC20)</option><option>BNB (BEP20)</option><option>USDC</option><option>SOL</option></select>
 <img id="planQR" class="qr"><p id="planAddr"></p><button onclick="copyText(planAddr.textContent)">Copy Address</button>
 <p>Selected: <b id="selectedPlan">None</b></p>
-<input id="depAmt" type="number" placeholder="Amount paid £"><input id="depTx" placeholder="TXID">
-<button class="join" onclick="submitDeposit()">I Have Paid - Admin Verify</button></div></div></div>
+<input id="depAmt" type="number" placeholder="Approved deposit amount £" oninput="calcEarning()">
+<input id="depTx" placeholder="TXID">
+<button class="join" onclick="submitDeposit()">I Have Paid - Admin Verify</button></div></div>
 
-<div class="panel" id="p-withdraw"><h2>Withdraw</h2>
-<select id="wCoin"><option>USDT-TRC20</option><option>BNB</option><option>USDC</option><option>SOL</option></select>
-<input id="wAddr" placeholder="Your wallet address"><input id="wAmt" type="number" placeholder="Amount £" oninput="calc()">
-<table><tr><th>Calculator</th><th>Amount</th></tr>
-<tr><td>Requested</td><td id="wReq">£0.00</td></tr><tr><td>Fee</td><td id="wFee">£0.00</td></tr><tr><td>You Receive</td><td id="wNet">£0.00</td></tr></table>
+<h3>💰 Daily Earning Tracker - Every 24 Hours</h3>
+<table><tr><th>Approved Deposit</th><th>Daily 1.2%</th><th>Next Earning In</th><th>Status</th></tr>
+<tr><td id="earnDeposit">£0.00</td><td id="earnDaily">£0.00</td><td id="earnCountdown">--:--:--</td><td id="earnStatus">Waiting admin approval</td></tr></table>
+<p>Total approved earnings recorded: <b id="earnTotal">£0.00</b></p>
+<button onclick="requestDailyEarning()">Request Today's Earning From Admin</button></div>
+
+<div class="panel" id="p-withdraw"><h2>Withdraw</h2><select id="wCoin"><option>USDT-TRC20</option><option>BNB</option><option>USDC</option><option>SOL</option></select>
+<input id="wAddr" placeholder="Your wallet"><input id="wAmt" type="number" placeholder="Amount £" oninput="calc()">
+<table><tr><th>Calculator</th><th>Amount</th></tr><tr><td>Requested</td><td id="wReq">£0.00</td></tr><tr><td>Fee</td><td id="wFee">£0.00</td></tr><tr><td>You Receive</td><td id="wNet">£0.00</td></tr></table>
 <br><button class="join" onclick="withdraw()">Request Withdrawal</button></div>
 
-<div class="panel" id="p-p2p"><h2>P2P</h2>
-<input id="sendTo" placeholder="Member email"><input id="sendAmt" type="number" placeholder="Amount £" oninput="calc()">
-<table><tr><th>Calculator</th><th>Amount</th></tr>
-<tr><td>You Send</td><td id="pReq">£0.00</td></tr><tr><td>Fee</td><td id="pFee">£0.00</td></tr><tr><td>Receiver Gets</td><td id="pNet">£0.00</td></tr></table>
+<div class="panel" id="p-p2p"><h2>P2P</h2><input id="sendTo" placeholder="Member email"><input id="sendAmt" type="number" placeholder="Amount £" oninput="calc()">
+<table><tr><th>Calculator</th><th>Amount</th></tr><tr><td>You Send</td><td id="pReq">£0.00</td></tr><tr><td>Fee</td><td id="pFee">£0.00</td></tr><tr><td>Receiver Gets</td><td id="pNet">£0.00</td></tr></table>
 <br><button class="join" onclick="sendMoney()">Send P2P</button></div>
 
-<div class="panel" id="p-referral"><h2>Referral</h2>
-<p>Share your link. Referral reward is calculated automatically after admin verification.</p>
-<input id="refLink" readonly><button class="join" onclick="copyText(refLink.value)">Copy Referral Link</button></div>
+<div class="panel" id="p-referral"><h2>Referral - 10% Bonus</h2>
+<p>When your referred member's membership is approved by admin, you earn <b>10%</b> referral bonus.</p>
+<input id="refLink" readonly><button class="join" onclick="copyText(refLink.value)">Copy Referral Link</button>
+<h3>Referral Bonus Calculator</h3>
+<input id="refAmt" type="number" placeholder="Referred member approved amount £" oninput="calcReferral()">
+<table><tr><th>Referred Amount</th><th>Your 10% Bonus</th><th>Status</th></tr>
+<tr><td id="refBase">£0.00</td><td id="refBonus">£0.00</td><td>Pending admin verification</td></tr></table>
+<p>Total referral bonus recorded: <b id="refTotal">£0.00</b></p>
+<button onclick="requestReferral()">Request Referral Bonus From Admin</button></div>
 
-<div class="panel" id="p-contract"><h2>Contract Agreement Countdown</h2>
-<p>Plan: <b id="contractPlan">None</b></p><p>Start: <b id="contractStart">Not started</b></p><p>End: <b id="contractEnd">-</b></p>
-<div class="meter"><div class="meterFill" id="meterFill" style="width:0%"></div></div>
-<h3 id="countdown">Choose a membership plan to start your 1095-day contract.</h3>
-<table><tr><th>Days Passed</th><th>Days Remaining</th><th>Progress</th></tr>
-<tr><td id="daysPassed">0</td><td id="daysLeft">1095</td><td id="progressText">0%</td></tr></table></div>
+<div class="panel" id="p-contract"><h2>Contract Countdown</h2><p>Plan <b id="contractPlan">None</b></p>
+<p>Start <b id="contractStart">Not started</b> • End <b id="contractEnd">-</b></p>
+<div class="meter"><div class="meterFill" id="meterFill" style="width:0%"></div></div><h3 id="countdown"></h3>
+<table><tr><th>Passed</th><th>Remaining</th><th>Progress</th><th>Daily Earning</th></tr>
+<tr><td id="daysPassed">0</td><td id="daysLeft">1095</td><td id="progressText">0%</td><td id="contractDaily">£0.00</td></tr></table></div>
 
-<div class="panel" id="p-kyc"><h2>KYC & 2FA</h2>
-<input id="kycName" placeholder="Legal name"><label>ID document</label><input type="file">
-<button class="join" onclick="doKYC()">Submit KYC Once</button>
-<hr><h3>Two-Factor Authentication</h3><p>Protect your account with an authenticator app.</p>
-<button onclick="enable2FA()">Enable 2FA</button></div>
+<div class="panel" id="p-kyc"><h2>KYC & 2FA</h2><input id="kycName" placeholder="Legal name"><input type="file">
+<button class="join" onclick="doKYC()">Submit KYC</button><hr><button onclick="enable2FA()">Enable 2FA</button></div>
 
-<div class="panel" id="p-avatar"><h2>Avatar</h2>
-<div style="text-align:center"><img id="photo" style="width:160px;height:160px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)"></div>
-<label>Upload your photo</label><input type="file" accept="image/*" onchange="loadPhoto(event)">
-<p>Your avatar appears in the locked header.</p></div>
+<div class="panel" id="p-avatar"><h2>Avatar</h2><div style="text-align:center"><img id="photo" style="width:160px;height:160px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)"></div>
+<input type="file" accept="image/*" onchange="loadPhoto(event)"></div>
 
 </div></div></div></div>
 
 <script>
 const sb=supabase.createClient("https://ipyvewpjtpgfuqfwizlr.supabase.co","sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj");
 const WALLETS={"TRON (TRC20)":"TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN","BNB (BEP20)":"0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B","USDC":"0x6DB27eE3ccB9c80990c45C7d80e98D08a8995e49","SOL":"4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8"};
-let user=JSON.parse(localStorage.user||"null"),bal=+localStorage.bal||0,plan=localStorage.plan||"Free",currentRobot="";
+let user=JSON.parse(localStorage.user||"null"),bal=+localStorage.bal||0,plan=localStorage.plan||"Free",currentRobot="",score=0;
 const TABS=[["register","Register"],["membership","Membership"],["withdraw","Withdraw"],["p2p","P2P"],["referral","Referral"],["contract","Contract Countdown"],["kyc","KYC & 2FA"],["avatar","Avatar"]];
 tabs.innerHTML=TABS.map(t=>`<button id="tab-${t[0]}" onclick="showPanel('${t[0]}')">${t[1]}</button>`).join("");
 function openPortal(id){portal.classList.add("open");showPanel(id)}
-function showPanel(id){document.querySelectorAll(".panel").forEach(e=>e.classList.remove("active"));document.querySelectorAll(".tabs button").forEach(e=>e.classList.remove("active"));document.getElementById("p-"+id).classList.add("active");document.getElementById("tab-"+id).classList.add("active");if(id=="contract")updateContract()}
+function showPanel(id){document.querySelectorAll(".panel").forEach(e=>e.classList.remove("active"));document.querySelectorAll(".tabs button").forEach(e=>e.classList.remove("active"));document.getElementById("p-"+id).classList.add("active");document.getElementById("tab-"+id).classList.add("active")}
 function qr(a){return "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data="+encodeURIComponent(a)}
 function updatePlanQR(){planAddr.textContent=WALLETS[planCoin.value];planQR.src=qr(WALLETS[planCoin.value])}
-platformGrid.innerHTML=["🏠 AI Command Centre","🤖 AI Workforce","⚙️ Automation","☁️ Cloud","🌐 Network","🛡️ Cybersecurity","👁️ Digital Twin"].map(t=>`<div class="robot">${t}<br>● ONLINE</div>`).join("");
-intelGrid.innerHTML=[["💛 Opportunities","#fef9c3","Awaiting API key"],["💚 Marketplace","#dcfce7","Awaiting listings"],["💜 AI Workforce","#f3e8ff","Active"],["💙 Verified Tasks","#dbeafe","Evidence only"],["🧡 Businesses","#ffedd5","Records only"],["❤️ Impact","#ffe4e6","Verified only"]].map(i=>`<div class="pastel" style="background:${i[1]}"><b>${i[0]}</b><p>${i[2]}</p></div>`).join("");
-pillarGrid.innerHTML=[["🔍","Opportunity Intelligence"],["🤖","AI Workforce"],["🏢","Business Development"],["🛒","Marketplace"],["🎓","Education"],["✅","Verification"],["🌍","Prosperity OS"]].map((p,i)=>`<div class="silver"><div style="font-size:38px">${p[0]}</div><h3>0${i+1} ${p[1]}</h3></div>`).join("");
-stepsGrid.innerHTML=["DISCOVER","VERIFY","MATCH","EXECUTE","GENERATE VALUE","GROW","MEASURE"].map((s,i)=>`<div class="robot"><b style="color:var(--gold)">0${i+1} ${s}</b></div>`).join("");
-agentGrid.innerHTML=["Research 🟢","Business Intelligence 🟢","Proposal 🟡","Partner Discovery ⚪","Verification 🟢","Performance 🟢","Climate 🌈","Safety Guardian 🔴"].map(a=>`<div class="robot" style="text-align:center;position:relative"><div style="font-size:50px">🤖</div><b>${a}</b><br><button onclick="talk('${a} Agent online')">▶ Talk</button></div>`).join("");
-robotGrid.innerHTML=[["🤖","Research Robot","I find jobs, grants, tenders."],["💪","Forex Robot","I watch GBP, USD, EUR, UGX, KES."],["🧠","Business Brain","Customer, Product, Market, Growth."],["🛡️","Safety Guardian","Never share your PIN."],["🌍","Climate Robot","Climate + poverty in every region."],["🎓","Career Robot","Skills, CV and career."]].map(r=>`<div class="robot"><div style="font-size:62px">${r[0]}</div><h3>${r[1]}</h3><p>${r[2]}</p><button class="join" onclick="openRobot('${r[1]}','${r[2]}')">Open Robot</button></div>`).join("");
-oppGrid.innerHTML=["Jobs","Grants","Tenders","Contracts","Partnerships"].map(x=>`<div class="robot">🌍 ${x}</div>`).join("");
-eduGrid.innerHTML=["AI","Business","Money","Languages","Leadership","Career Skills"].map(x=>`<div class="robot">🎓 ${x} Robot<br><br><button onclick="openRobot('${x} Teacher','Lesson started: ${x}')">Start Lesson</button></div>`).join("");
+const disco=()=>["red","orange","yellow","green","cyan","blue","violet","gold"].map(c=>`<span class="dot" style="background:${c};color:${c}"></span>`).join("");
+lights.innerHTML=cineLights.innerHTML=disco();
+const RINGS=[["🏠","AI Command",92,"#facc15"],["🤖","AI Workforce",88,"#22c55e"],["⚙️","Automation",81,"#38bdf8"],["☁️","Cloud",95,"#a78bfa"],["🌐","Network",90,"#f472b6"],["🛡️","Cybersecurity",97,"#ef4444"],["👁️","Digital Twin",84,"#fb923c"]];
+function drawRings(){ringGrid.innerHTML=RINGS.map((r,i)=>{let v=Math.max(5,Math.min(100,r[2]+Math.round(Math.sin(Date.now()/800+i)*6)));return `<div class="ringWrap"><div class="ring" style="background:conic-gradient(${r[3]} ${v}%,#111827 0);box-shadow:0 0 32px ${r[3]}"><b>${v}%</b></div><div style="font-size:34px">${r[0]}</div><b>${r[1]}</b><br>${disco()}</div>`}).join("")}drawRings();setInterval(drawRings,2000);
+const INTEL=[["💛 Opportunities","Adzuna/ReliefWeb","Hopeful"],["💚 Marketplace","Supabase","Honest"],["💜 AI Workforce","Agents","Busy"],["💙 Verified Tasks","Evidence","Trusted"],["🧡 Businesses","Records","Proud"],["❤️ Impact","Outcomes","Hopeful"]];
+function drawIntel(){intelTable.innerHTML=INTEL.map((r,i)=>{let p=60+Math.round(Math.abs(Math.sin(Date.now()/1000+i))*38),v=50+Math.round(Math.abs(Math.cos(Date.now()/1200+i))*48);return `<tr><td><b>${r[0]}</b><br>${disco()}</td><td>${r[1]}</td><td>${p}%</td><td>${v}%</td><td>● LIVE</td><td>${r[2]}</td></tr>`}).join("")}drawIntel();setInterval(drawIntel,2200);
+pillarGrid.innerHTML=[["🔍","Opportunity Intelligence"],["🤖","AI Workforce"],["🏢","Business Development"],["🛒","Marketplace"],["🎓","Education"],["✅","Verification"],["🌍","Prosperity OS"]].map((p,i)=>`<div class="pillar"><div class="goldIcon" style="animation-delay:${i*.18}s">${p[0]}</div><h3>0${i+1}<br>${p[1]}</h3>${disco()}</div>`).join("");
+const STEPS=[["DISCOVER","#facc15","Discover scans jobs, grants, tenders and contracts across 190 countries, collecting source, date and evidence into the data factory."],["VERIFY","#22c55e","Verify checks reality, removes duplicates and rejects scams, so only clean trusted data moves forward."],["MATCH","#38bdf8","Match connects person to job, business to customer, learner to course and robot to task."],["EXECUTE","#f472b6","Execute turns talk into work, tasks, deadlines, evidence and delivery."],["GENERATE VALUE","#fb923c","Generate Value turns work into income, customers, contracts and growth, measured honestly."],["GROW","#a78bfa","Grow multiplies learners into professionals and small businesses into global companies."],["MEASURE","#ef4444","Measure tracks verified impact and proves progress with evidence."]];
+circleWrap.innerHTML=STEPS.map((s,i)=>{let a=i/STEPS.length*6.283-1.57,x=50+42*Math.cos(a),y=50+42*Math.sin(a);return `<div class="circleNode" style="left:calc(${x}% - 59px);top:calc(${y}% - 59px);background:${s[1]}" onclick="talkLong(STEPS[${i}][2].repeat(3))">${s[0]}<br>▶ 60s</div>`}).join("")+`<div style="position:absolute;inset:34%;display:grid;place-items:center;text-align:center;font-size:54px">🏭</div>`;
+sdgGrid.innerHTML=["🎯 No Poverty","🍲 Zero Hunger","❤️ Health","🎓 Education","⚖️ Equality","💧 Water","☀️ Energy","💼 Jobs","🏭 Industry","🌍 Climate","🕊️ Peace","🤝 Partnerships"].map((s,i)=>`<div class="robot" style="position:relative"><div class="sdg" style="animation-delay:${i*.15}s">🤖</div><b>SDG ${s}</b><br>${disco()}<br><button onclick="talkLong('Robot performing SDG ${s}')">▶ Perform</button></div>`).join("");
+robotGrid.innerHTML=[["💪","Forex Robot","I watch GBP, USD, EUR, UGX, KES."],["🧠","Business Brain","Customer, Product, Market, Growth."],["🛡️","Safety Guardian","Never share your PIN."],["🌍","Climate Robot","Climate + poverty."],["🎓","Career Robot","Skills, CV and career."]].map(r=>`<div class="robot"><div style="font-size:62px">${r[0]}</div><h3>${r[1]}</h3><p>${r[2]}</p><button class="join" onclick="openRobot('${r[1]}','${r[2]}')">Open Robot</button></div>`).join("");
+balloonGrid.innerHTML=[["💼 Jobs","#facc15"],["🎁 Grants","#f472b6"],["📜 Tenders","#38bdf8"],["🤝 Contracts","#22c55e"],["🌍 Partnerships","#a78bfa"],["🎓 Training","#fb923c"]].map((b,i)=>`<div class="balloon" style="background:${b[1]};animation-delay:${i*.55}s" onclick="talkLong('${b[0]}')"><div style="font-size:46px">🎈</div>${b[0]}<br>${disco()}</div>`).join("");
 const MARKET=[["Find Opportunities",88,"#facc15"],["Hire Professionals",72,"#38bdf8"],["Discover Services",65,"#22c55e"],["Promote Businesses",79,"#f472b6"],["Suppliers & Customers",70,"#a78bfa"],["Training",83,"#fb923c"]];
 function bars(){marketBars.innerHTML=MARKET.map(m=>{let v=Math.max(8,Math.min(100,m[1]+Math.round(Math.sin(Date.now()/900+m[1])*8)));return `<div class="barRow"><b>${m[0]}</b><div class="track"><div class="fill" style="width:${v}%;background:${m[2]}"></div></div><b>${v}%</b></div>`}).join("")}bars();setInterval(bars,1600);
+eduGrid.innerHTML=["AI","Business","Money","Languages","Leadership","Career"].map(x=>`<p>🎓 <b>${x}</b> <button onclick="openRobot('${x} Teacher','Lesson ${x}')">Play</button></p>`).join("");
+const QUIZ=[["Never share PIN?",["True","False"],0],["Cedars countries?",["1","190"],1],["Evidence beats claims?",["Yes","No"],0]];let qi=0;
+function startQuiz(){qi=0;showQuiz()}function showQuiz(){if(qi>=QUIZ.length){quizQ.textContent="⭐ Finished";quizBtns.innerHTML="";return}quizQ.textContent=QUIZ[qi][0];quizBtns.innerHTML=QUIZ[qi][1].map((a,i)=>`<button onclick="answer(${i})">${a}</button>`).join(" ")}
+function answer(i){if(i==QUIZ[qi][2])score+=10;document.getElementById("score").textContent=score;qi++;showQuiz()}
+function spin(){let x=[["🤖","AI: Robots learn from data"],["💰","Money: Save first"],["🌍","190 countries one network"]][Math.floor(Math.random()*3)];spinFace.textContent=x[0];spinText.textContent=x[1];talkLong(x[1])}
+climateIcons.innerHTML=[["🌡️","Temperature"],["🌧️","Rainfall"],["🍲","Food"],["💧","Water"],["🏠","Poverty"],["🌳","Forests"]].map((c,i)=>`<div class="robot" style="position:relative"><div class="sdg" style="animation-delay:${i*.2}s">${c[0]}</div><b>${c[1]}</b><br>${disco()}</div>`).join("");
 regionList.innerHTML=["🟠 AFRICA","🔵 AMERICA","🟢 OCEANIA","🟣 ASIA","🟡 EUROPE"].map(r=>`<button class="region" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display=='block'?'none':'block'">${r} ↓</button><div class="card" style="display:none">Climate + Poverty + Cedars Solution.</div>`).join("");
-lights.innerHTML=cineLights.innerHTML=["red","orange","yellow","green","cyan","blue","violet","gold"].map(c=>`<span class="dot" style="background:${c}"></span>`).join("");
-planGrid.innerHTML=[["SEED","£100-£999"],["GROWTH","£1,000-£4,999"],["PROSPERITY","£5,000-£19,999"],["LEGACY","£20,000-£49,999"],["ELITE","£50,000-£99,999"],["SOVEREIGN","£100,000+"]].map(p=>`<div class="robot"><h3 style="color:var(--gold)">${p[0]}</h3><b>${p[1]}</b><p>1.2% daily target (not guaranteed)<br>1095 days</p><button class="join" onclick="choosePlan('${p[0]}')">Choose</button></div>`).join("");
-const floors=["","Welcome Lobby","Learning","Robots","Membership","Opportunities","Sovereign"];
+function drawFactory(){factory.innerHTML=[["📥 Data In",1200],["🧹 Cleaned",980],["✅ Verified",860],["🤖 Matched",740],["💼 Value Out",620],["📈 Measured",540]].map((n,i)=>`<div class="node"><b>${(n[1]+Math.round(Math.abs(Math.sin(Date.now()/700+i))*180)).toLocaleString()}</b><br>${n[0]}<br>${disco()}</div>`).join("")}drawFactory();setInterval(drawFactory,1800);
+planGrid.innerHTML=[["SEED","£100-£999"],["GROWTH","£1,000-£4,999"],["PROSPERITY","£5,000-£19,999"],["LEGACY","£20,000-£49,999"],["ELITE","£50,000-£99,999"],["SOVEREIGN","£100,000+"]].map(p=>`<div class="robot"><h3 style="color:var(--gold)">${p[0]}</h3><b>${p[1]}</b><p>1.2% daily (not guaranteed)<br>1095 days</p><button class="join" onclick="choosePlan('${p[0]}')">Choose</button></div>`).join("");
+const floors=["","Lobby","Learning","Robots","Membership","Opportunities","Sovereign"];
 for(let i=1;i<=6;i++){let d=document.createElement("div");d.className="floor";d.style.bottom=((i-1)*80+8)+"px";d.textContent=floors[i];shaft.appendChild(d)}
-let cur=1;function moveElevator(f,fromUser){arrow.textContent=f>=cur?"⬆️":"⬇️";cur=f;cabin.style.bottom=((f-1)*80+10)+"px";elevStatus.textContent=floors[f]+" • Moving...";
-setTimeout(()=>{elevStatus.textContent=floors[f]+" • Doors Open 🔔";if(!fromUser)return;if(f==3)go("robots");if(f==4)openPortal("membership");if(f==5)go("opportunities");if(f==2)go("education")},2200)}
+let cur=1;function moveElevator(f,u){arrow.textContent=f>=cur?"⬆️":"⬇️";cur=f;cabin.style.bottom=((f-1)*80+10)+"px";elevStatus.textContent=floors[f];setTimeout(()=>{if(!u)return;if(f==2)go("education");if(f==3)go("robots");if(f==4)openPortal("membership");if(f==5)go("opportunities")},2200)}
 setInterval(()=>moveElevator(1+Math.floor(Math.random()*6),false),12000);
 let ctx=earth.getContext("2d"),ang=0,pts=[];for(let i=0;i<800;i++)pts.push([Math.random()*6.28,Math.acos(2*Math.random()-1)]);
-(function draw(){ctx.clearRect(0,0,600,400);let cx=300,cy=195,R=150,g=ctx.createRadialGradient(cx-50,cy-50,20,cx,cy,R);g.addColorStop(0,"#fff7cc");g.addColorStop(.4,"#facc15");g.addColorStop(.75,"#0ea5e9");g.addColorStop(1,"#052e16");ctx.beginPath();ctx.arc(cx,cy,R,0,6.28);ctx.fillStyle=g;ctx.shadowColor="#facc15";ctx.shadowBlur=50;ctx.fill();ctx.shadowBlur=0;
-pts.forEach(p=>{let l=p[0]+ang;if(Math.cos(l)>0){ctx.beginPath();ctx.arc(cx+R*Math.sin(p[1])*Math.sin(l),cy-R*Math.cos(p[1]),2,0,6.28);ctx.fillStyle="#fff";ctx.fill()}});
-["red","orange","yellow","green","cyan","blue","violet"].forEach((c,i)=>{ctx.beginPath();ctx.ellipse(cx,cy,R+14+i*6,(R+14+i*6)*.32,ang*.3+i,0,6.28);ctx.strokeStyle=c;ctx.stroke()});ang+=.012;requestAnimationFrame(draw)})();
-let w=climateWave.getContext("2d"),wt=0;(function wave(){w.clearRect(0,0,1100,175);[["#22c55e",42,.02],["#facc15",30,.031],["#ef4444",22,.043],["#38bdf8",36,.017]].forEach(a=>{w.beginPath();for(let x=0;x<1100;x+=4){let y=88+Math.sin(x*a[2]+wt)*a[1]*Math.sin(wt*.7+x*.002);x?w.lineTo(x,y):w.moveTo(x,y)}w.strokeStyle=a[0];w.lineWidth=4;w.shadowColor=a[0];w.shadowBlur=16;w.stroke()});
-climateText.textContent="🟢 Solution rising • 🟡 Poverty watch • 🔴 Climate urgency • 🔵 Stability";wt+=.06;requestAnimationFrame(wave)})();
+(function draw(){ctx.clearRect(0,0,600,400);let cx=300,cy=195,R=150,g=ctx.createRadialGradient(cx-50,cy-50,20,cx,cy,R);g.addColorStop(0,"#fff7cc");g.addColorStop(.4,"#facc15");g.addColorStop(.75,"#0ea5e9");g.addColorStop(1,"#052e16");ctx.beginPath();ctx.arc(cx,cy,R,0,6.28);ctx.fillStyle=g;ctx.shadowColor="#facc15";ctx.shadowBlur=50;ctx.fill();ctx.shadowBlur=0;pts.forEach(p=>{let l=p[0]+ang;if(Math.cos(l)>0){ctx.beginPath();ctx.arc(cx+R*Math.sin(p[1])*Math.sin(l),cy-R*Math.cos(p[1]),2,0,6.28);ctx.fillStyle="#fff";ctx.fill()}});["red","orange","yellow","green","cyan","blue","violet"].forEach((c,i)=>{ctx.beginPath();ctx.ellipse(cx,cy,R+14+i*6,(R+14+i*6)*.32,ang*.3+i,0,6.28);ctx.strokeStyle=c;ctx.stroke()});ang+=.012;requestAnimationFrame(draw)})();
+let w=climateWave.getContext("2d"),wt=0;(function wave(){w.clearRect(0,0,1400,300);[["#22c55e",80,.014],["#facc15",58,.022],["#ef4444",42,.031],["#38bdf8",68,.011]].forEach(a=>{w.beginPath();for(let x=0;x<1400;x+=4){let y=150+Math.sin(x*a[2]+wt)*a[1]*Math.sin(wt*.7+x*.0015);x?w.lineTo(x,y):w.moveTo(x,y)}w.strokeStyle=a[0];w.lineWidth=5;w.shadowColor=a[0];w.shadowBlur=20;w.stroke()});climateText.textContent="🟢 Solution rising • 🟡 Poverty watch • 🔴 Climate urgency • 🔵 Water";wt+=.06;requestAnimationFrame(wave)})();
 function go(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
 function copyText(t){navigator.clipboard.writeText(t);alert("Copied")}
 async function sync(t,d){try{await sb.from(t).insert([{...d,email:user?user.email:"guest"}])}catch(e){}}
-function talk(t){try{speechSynthesis.speak(new SpeechSynthesisUtterance(t))}catch(e){}alert(t)}
-function openRobot(n,t){currentRobot=n;robotChat.style.display="block";rcTitle.textContent="🤖 "+n;rcText.textContent=t;go("robotChat");talk(t)}
+function talkLong(t){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.rate=.92;speechSynthesis.speak(u)}
+function openRobot(n,t){currentRobot=n;robotChat.style.display="block";rcTitle.textContent="🤖 "+n;rcText.textContent=t;go("robotChat");talkLong(t)}
 function robotReply(){rcText.textContent=currentRobot+": "+rcInput.value}
-function robotQuiz(){rcText.textContent="Quiz: Never share your PIN. True or false?"}
-function render(){balTop.textContent=balPortal.textContent="£"+bal.toFixed(2);planTop.textContent=plan;localStorage.bal=bal;localStorage.plan=plan;
-if(user){userTop.textContent=user.name;refLink.value=location.href+"?ref="+encodeURIComponent(user.email)}
-kycTop.textContent=localStorage.kyc?"✅":"❌";updateContract()}
-function choosePlan(p){plan=p;selectedPlan.textContent=p;if(!localStorage.contractStart)localStorage.contractStart=new Date().toISOString();render();sync("memberships",{plan:p,daily_target:"1.2% not guaranteed",contract_days:1095,contract_start:localStorage.contractStart,status:"selected"});alert(p+" selected. Scan QR to pay.")}
-function updateContract(){contractPlan.textContent=plan;let s=localStorage.contractStart;if(!s)return;let start=new Date(s),end=new Date(start.getTime()+1095*864e5),now=new Date();
-let passed=Math.max(0,Math.floor((now-start)/864e5)),left=Math.max(0,1095-passed),pct=Math.min(100,passed/1095*100);
+function robotQuiz(){rcText.textContent="Never share PIN. True or false?"}
+function render(){balTop.textContent=balPortal.textContent="£"+bal.toFixed(2);planTop.textContent=plan;localStorage.bal=bal;localStorage.plan=plan;if(user){userTop.textContent=user.name;refLink.value=location.href+"?ref="+encodeURIComponent(user.email)}kycTop.textContent=localStorage.kyc?"✅":"❌";calcEarning();calcReferral();updateContract()}
+function choosePlan(p){plan=p;selectedPlan.textContent=p;if(!localStorage.contractStart)localStorage.contractStart=new Date().toISOString();render();sync("memberships",{plan:p,daily_rate:0.012,contract_days:1095,contract_start:localStorage.contractStart,status:"selected"})}
+function calcEarning(){let a=+localStorage.approvedDeposit||+depAmt.value||0;earnDeposit.textContent="£"+a.toFixed(2);earnDaily.textContent=contractDaily.textContent="£"+(a*0.012).toFixed(2);earnTotal.textContent="£"+(+localStorage.earnTotal||0).toFixed(2)}
+function calcReferral(){let a=+refAmt.value||0;refBase.textContent="£"+a.toFixed(2);refBonus.textContent="£"+(a*0.10).toFixed(2);refTotal.textContent="£"+(+localStorage.refTotal||0).toFixed(2)}
+async function requestDailyEarning(){let a=+localStorage.approvedDeposit||+depAmt.value||0;await sync("daily_earnings",{deposit:a,rate:0.012,amount:a*0.012,plan,status:"pending_admin"});earnStatus.textContent="Requested - waiting admin.html approval";alert("Daily earning request sent to admin")}
+async function requestReferral(){let a=+refAmt.value||0;await sync("referral_bonuses",{referred_amount:a,rate:0.10,bonus:a*0.10,status:"pending_admin"});alert("Referral bonus request sent to admin")}
+function updateContract(){contractPlan.textContent=plan;let s=localStorage.contractStart;
+if(s){let start=new Date(s),end=new Date(start.getTime()+1095*864e5),now=new Date(),passed=Math.max(0,Math.floor((now-start)/864e5)),left=Math.max(0,1095-passed),pct=Math.min(100,passed/1095*100);
 contractStart.textContent=start.toDateString();contractEnd.textContent=end.toDateString();daysPassed.textContent=passed;daysLeft.textContent=left;progressText.textContent=pct.toFixed(2)+"%";meterFill.style.width=pct+"%";
-let ms=end-now,d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sec=Math.floor(ms/1e3)%60;
-countdown.textContent=ms>0?`${d} days ${h}h ${m}m ${sec}s remaining`:"Contract completed"}
+let ms=end-now;countdown.textContent=ms>0?Math.floor(ms/864e5)+" days remaining":"Completed";
+let next=start.getTime()+Math.ceil((now-start)/864e5)*864e5,rem=Math.max(0,next-now);
+earnCountdown.textContent=String(Math.floor(rem/36e5)).padStart(2,"0")+":"+String(Math.floor(rem/6e4)%60).padStart(2,"0")+":"+String(Math.floor(rem/1e3)%60).padStart(2,"0")}}
 setInterval(updateContract,1000);
-async function submitDeposit(){await sync("deposits",{coin:planCoin.value,amount:+depAmt.value,txid:depTx.value,plan,status:"pending"});alert("Submitted for admin verification")}
-async function register(){let{error}=await sb.auth.signUp({email:email.value,password:pass.value});user={name:name.value||"Member",email:email.value,country:country.value};localStorage.user=JSON.stringify(user);await sync("profiles",user);render();alert(error?error.message:"Welcome to Cedars Empire")}
+async function submitDeposit(){localStorage.approvedDeposit=depAmt.value;await sync("deposits",{coin:planCoin.value,amount:+depAmt.value,txid:depTx.value,plan,daily_rate:0.012,status:"pending"});calcEarning();alert("Submitted. Admin must approve in admin.html before earning starts.")}
+async function register(){let{error}=await sb.auth.signUp({email:email.value,password:pass.value});user={name:name.value||"Member",email:email.value,country:country.value};localStorage.user=JSON.stringify(user);await sync("profiles",{...user,referrer:new URLSearchParams(location.search).get("ref")||""});render();alert(error?error.message:"Welcome")}
 async function login(){let{error}=await sb.auth.signInWithPassword({email:email.value,password:pass.value});user={name:name.value||email.value,email:email.value};localStorage.user=JSON.stringify(user);render();alert(error?error.message:"Logged in")}
 async function logout(){await sb.auth.signOut();user=null;localStorage.removeItem("user");render();alert("Logged out")}
-async function enable2FA(){let{error}=await sb.auth.mfa.enroll({factorType:"totp"});alert(error?error.message:"2FA enrollment started")}
+async function enable2FA(){let{error}=await sb.auth.mfa.enroll({factorType:"totp"});alert(error?error.message:"2FA started")}
 async function doKYC(){localStorage.kyc=1;await sync("kyc",{legal_name:kycName.value,status:"pending"});render();alert("KYC submitted")}
-function calc(){let a=+wAmt.value||0,b=+sendAmt.value||0;
-wReq.textContent="£"+a.toFixed(2);wFee.textContent="£"+(a*0.20).toFixed(2);wNet.textContent="£"+(a*0.80).toFixed(2);
-pReq.textContent="£"+b.toFixed(2);pFee.textContent="£"+(b*0.05).toFixed(2);pNet.textContent="£"+(b*0.95).toFixed(2)}
-function sendMoney(){let a=+sendAmt.value;if(a>bal)return alert("Insufficient balance");bal-=a;render();sync("transactions",{type:"p2p",amount:a,fee:a*0.05,net:a*0.95,note:sendTo.value});alert("P2P sent")}
-async function withdraw(){let a=+wAmt.value;await sync("withdrawals",{coin:wCoin.value,address:wAddr.value,amount:a,fee:a*0.20,net:a*0.80,status:"pending"});alert("Withdrawal requested")}
+function calc(){let a=+wAmt.value||0,b=+sendAmt.value||0;wReq.textContent="£"+a.toFixed(2);wFee.textContent="£"+(a*.2).toFixed(2);wNet.textContent="£"+(a*.8).toFixed(2);pReq.textContent="£"+b.toFixed(2);pFee.textContent="£"+(b*.05).toFixed(2);pNet.textContent="£"+(b*.95).toFixed(2)}
+function sendMoney(){let a=+sendAmt.value;if(a>bal)return alert("Insufficient balance");bal-=a;render();sync("transactions",{type:"p2p",amount:a,fee:a*.05,net:a*.95,note:sendTo.value});alert("P2P sent")}
+async function withdraw(){let a=+wAmt.value;await sync("withdrawals",{coin:wCoin.value,address:wAddr.value,amount:a,fee:a*.2,net:a*.8,status:"pending"});alert("Withdrawal requested")}
 function loadPhoto(e){let r=new FileReader();r.onload=()=>{localStorage.photo=r.result;avatar.src=photo.src=r.result};r.readAsDataURL(e.target.files[0])}
 if(localStorage.photo)avatar.src=photo.src=localStorage.photo;
+if(localStorage.approvedDeposit)depAmt.value=localStorage.approvedDeposit;
 setInterval(()=>clock.textContent=new Date().toLocaleString(),1000);updatePlanQR();render();calc();
 </script></body></html>
