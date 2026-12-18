@@ -1,431 +1,276 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CEDARS EMPIRE™ Data Factory</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box;font-family:Inter,Arial,sans-serif}
-:root{--gold:#facc15;--green:#22c55e;--bg:#020a05;--card:#0a2415dd;--line:#14532d}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:#fff;padding-top:92px;overflow-x:hidden}
-#bgWave{position:fixed;inset:0;width:100%;height:100%;z-index:-2;background:#020617}
-#bgShade{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 50% 0,#14532d88,transparent 60%),linear-gradient(#020a05aa,#020a05cc)}
-h1,h2,h3{font-family:"Playfair Display",serif}
-.top{position:fixed;inset:0 0 auto 0;z-index:999;background:linear-gradient(90deg,#021207f2,#052e16f2,#713f12f2,#052e16f2);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-bottom:3px solid var(--gold);flex-wrap:wrap}
-.logoWrap{display:flex;align-items:center;gap:12px;min-width:0}
-#companyLogo{width:56px;height:56px;border-radius:14px;object-fit:contain;background:#fff2;border:2px solid var(--gold)}
-.logo{font-weight:900;font-size:24px;line-height:1.05}.logo span{color:var(--gold)}
-.logo small{font-size:11px;letter-spacing:.08em}
+*{box-sizing:border-box;font-family:Inter,Arial,sans-serif}:root{--gold:#facc15;--green:#22c55e;--line:#14532d}
+body{margin:0;background:#020a05;color:#fff;padding-top:96px;overflow-x:hidden}
+#bgWave{position:fixed;inset:0;width:100%;height:100%;z-index:-2}#bgShade{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 50% 0,#14532d88,transparent 60%),linear-gradient(#020a05aa,#020a05cc)}
+h1,h2,h3{font-family:"Playfair Display",serif}h1{font-size:52px;line-height:1.03}h1 span,h2 span{color:var(--gold)}h2{font-size:34px}
+.top{position:fixed;inset:0 0 auto 0;z-index:999;background:linear-gradient(90deg,#021207f2,#052e16f2,#713f12f2);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-bottom:3px solid var(--gold);flex-wrap:wrap}
+.logoWrap{display:flex;align-items:center;gap:12px}#companyLogo{width:56px;height:56px;border-radius:14px;object-fit:contain;background:#fff2;border:2px solid var(--gold)}
+.logo{font-weight:900;font-size:24px}.logo span{color:var(--gold)}.logo small{font-size:11px}
 nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
 button{background:#0ea5e9;color:#fff;border:0;padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
-nav button{background:#ffffff14;border:1px solid #ffffff33}
-.join{background:var(--gold)!important;color:#000!important}
-.pointsBig{font-size:18px;font-weight:900;color:#000;background:linear-gradient(90deg,#facc15,#fff7cc,#facc15);padding:9px 16px;border-radius:999px;box-shadow:0 0 25px #facc15;white-space:nowrap}
+nav button{background:#ffffff14;border:1px solid #ffffff33}.join{background:var(--gold)!important;color:#000!important}
+.pointsBig{font-weight:900;color:#000;background:linear-gradient(90deg,#facc15,#fff7cc,#facc15);padding:9px 16px;border-radius:999px;box-shadow:0 0 25px #facc15;white-space:nowrap}
 .pill{border:1px solid var(--green);background:#052e16;padding:7px 12px;border-radius:999px;display:inline-block;margin:3px}
-#avatar,#avatarBig,#photo{border-radius:50%;object-fit:cover;border:4px solid var(--gold);background:#111}
-#avatar{width:52px;height:52px;box-shadow:0 0 22px #facc15}
-.wrap{max-width:1320px;margin:auto;padding:20px}
-.hero{display:grid;grid-template-columns:1.15fr 1fr 300px;gap:18px;align-items:start}
-.card{background:linear-gradient(160deg,var(--card),#04140bdd);border:1px solid var(--line);border-radius:22px;padding:20px}
-h1{font-size:52px;line-height:1.03;margin:14px 0}h1 span,h2 span{color:var(--gold)}h2{font-size:34px}
+#avatar,#avatarBig,#photo{border-radius:50%;object-fit:cover;border:4px solid var(--gold);background:#111}#avatar{width:52px;height:52px}
+.wrap{max-width:1320px;margin:auto;padding:20px}.hero{display:grid;grid-template-columns:1.15fr 1fr 300px;gap:18px;align-items:start}
+.card{background:linear-gradient(160deg,#0a2415dd,#04140bdd);border:1px solid var(--line);border-radius:22px;padding:20px}
 .slogan{height:118px;border-radius:24px;overflow:hidden;position:relative;margin:14px 0;border:3px solid #fff3}
-.slide{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:clamp(28px,5vw,54px);font-weight:900;opacity:0;transition:.8s;padding:10px;text-shadow:0 3px 12px #000}
-.slide.on{opacity:1}
+.slide{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:clamp(28px,5vw,54px);font-weight:900;opacity:0;transition:.8s;text-shadow:0 3px 12px #000}.slide.on{opacity:1}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .robot{background:#020b06cc;border:1px solid #854d0e;border-radius:18px;padding:18px;text-align:center;overflow-wrap:anywhere}
-.cine{background:linear-gradient(135deg,#0284c7cc,#16a34acc);border-radius:26px;padding:24px;position:relative;overflow:hidden}
+.cine{background:linear-gradient(135deg,#0284c7cc,#16a34acc);border-radius:26px;padding:24px}
 @keyframes f{50%{transform:translateY(-14px)}}@keyframes b{50%{opacity:.15;transform:scale(1.7)}}
 @keyframes pop{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-18px) scale(1.12)}}
 @keyframes balloon{0%{transform:translateY(40px) scale(.7);opacity:0}25%{opacity:1}100%{transform:translateY(-25px) scale(1.08);opacity:1}}
 @keyframes reel{0%{transform:translateY(-8px)}50%{transform:translateY(8px)}100%{transform:translateY(-8px)}}
 @keyframes jackpot{0%,100%{box-shadow:0 0 12px #facc15}50%{box-shadow:0 0 48px #facc15,0 0 80px #ef4444}}
-@keyframes toastIn{from{transform:translateY(40px) scale(.8);opacity:0}to{transform:none;opacity:1}}
 .bigface{font-size:115px;text-align:center;animation:f 1.6s infinite}
 .dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin:3px;animation:b 1s infinite;box-shadow:0 0 18px currentColor}
-#earth{width:100%;max-width:420px;aspect-ratio:1;height:auto;display:block;margin:auto}
+#earth{width:100%;max-width:420px;aspect-ratio:1;display:block;margin:auto}
 .shaft{position:relative;height:500px;background:#020617;border:2px solid var(--gold);border-radius:18px;overflow:hidden}
-#elevCanvas{position:absolute;inset:0;width:100%;height:100%}
-.floor{position:absolute;left:8px;color:var(--gold);font-size:12px;font-weight:800;z-index:2}
+#elevCanvas{position:absolute;inset:0;width:100%;height:100%}.floor{position:absolute;left:8px;color:var(--gold);font-size:12px;font-weight:800;z-index:2}
 .cabin{position:absolute;left:28px;right:28px;height:170px;bottom:10px;background:linear-gradient(#facc15,#b45309);color:#000;border:3px solid #fff;border-radius:20px;text-align:center;transition:bottom 2.2s;z-index:3}
 .cabin .face{font-size:62px;animation:f 1.6s infinite}
 .barRow{display:grid;grid-template-columns:210px 1fr 55px;gap:10px;align-items:center;margin:13px 0}
-.track{height:32px;background:#020617;border-radius:999px;overflow:hidden}
-.fill{height:100%;transition:width 1s}
+.track{height:32px;background:#020617;border-radius:999px;overflow:hidden}.fill{height:100%;transition:width 1s}
 input,select{width:100%;padding:12px;margin:7px 0;border-radius:12px;border:1px solid #365314;background:#020617;color:#fff}
 .region{width:100%;text-align:left;background:#052e16;color:#fff;margin:5px 0;border-radius:14px}
 canvas.wave{width:100%;height:300px;background:#020617aa;border-radius:16px}
-.tableWrap{width:100%;overflow-x:auto}
-table{width:100%;min-width:760px;border-collapse:collapse}
-td,th{border:1px solid var(--line);padding:12px;text-align:center}th{color:var(--gold);background:#052e16}
+.tableWrap{overflow-x:auto}table{width:100%;min-width:760px;border-collapse:collapse}td,th{border:1px solid var(--line);padding:12px;text-align:center}th{color:var(--gold);background:#052e16}
 .ring{width:150px;height:150px;margin:auto;border-radius:50%;display:grid;place-items:center;position:relative;animation:pop 2.4s infinite}
-.ring:before{content:"";position:absolute;inset:14px;background:#04140b;border-radius:50%}
-.ring b{position:relative;font-size:26px}.ringWrap{text-align:center}
-.goldIcon{font-size:92px;animation:pop 1.8s infinite;filter:drop-shadow(0 0 22px #facc15)}
-.pillar{background:linear-gradient(145deg,#713f12,#facc15,#fff7cc,#b45309);color:#000;border-radius:22px;padding:20px;text-align:center}
+.ring:before{content:"";position:absolute;inset:14px;background:#04140b;border-radius:50%}.ring b{position:relative;font-size:26px}.ringWrap{text-align:center}
+.goldIcon{font-size:92px;animation:pop 1.8s infinite}.pillar{background:linear-gradient(145deg,#713f12,#facc15,#fff7cc,#b45309);color:#000;border-radius:22px;padding:20px;text-align:center}
 .circleWrap{position:relative;width:520px;height:520px;max-width:92vw;aspect-ratio:1;margin:auto}
 .circleNode{position:absolute;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:900;color:#000;cursor:pointer;animation:pop 1.7s infinite;border:0}
-.balloon{border-radius:50%;padding:34px 18px;text-align:center;font-weight:900;color:#000;animation:balloon 2.8s infinite alternate}
-.sdg{font-size:64px;animation:pop 1.6s infinite}
-.factory{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.balloon{border-radius:50%;padding:34px 18px;text-align:center;font-weight:900;color:#000;animation:balloon 2.8s infinite alternate;cursor:pointer}
+.sdg{font-size:64px;animation:pop 1.6s infinite}.factory{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
 .node{background:#020617cc;border:2px solid var(--gold);border-radius:18px;padding:16px;text-align:center}.node b{font-size:30px;color:var(--gold)}
 .casino{background:radial-gradient(circle at 50% 0,#7f1d1dcc,#450a0acc 45%,#052e16cc);border:4px solid var(--gold);border-radius:28px;padding:24px;animation:jackpot 1.6s infinite}
-.slot{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.reel{background:#fff;color:#000;border-radius:18px;padding:22px 5px;font-size:58px;text-align:center;border:5px solid var(--gold);animation:reel .45s infinite}
+.slot{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.reel{background:#fff;color:#000;border-radius:18px;padding:22px 5px;font-size:58px;text-align:center;border:5px solid var(--gold);animation:reel .45s infinite}
 .chip{display:inline-grid;place-items:center;width:74px;height:74px;border-radius:50%;border:7px dashed #fff;font-weight:900;color:#fff;margin:5px;cursor:pointer;animation:pop 1.8s infinite}
 .wheel{width:230px;height:230px;margin:auto;border-radius:50%;border:12px solid var(--gold);background:conic-gradient(#ef4444 0 21deg,#facc15 21deg 42deg,#22c55e 42deg 63deg,#38bdf8 63deg 84deg,#a78bfa 84deg 105deg,#f472b6 105deg 126deg,#fb923c 126deg 147deg,#fff 147deg 168deg,#ef4444 168deg 189deg,#facc15 189deg 210deg,#22c55e 210deg 231deg,#38bdf8 231deg 252deg,#a78bfa 252deg 273deg,#f472b6 273deg 294deg,#fb923c 294deg 315deg,#fff 315deg 336deg,#111 336deg);display:grid;place-items:center;color:#000;font-weight:900;transition:transform 3s}
 .sdgCard{cursor:pointer}.sdgCard.locked{opacity:.45;filter:grayscale(1)}
-.learnBar{height:34px;background:#020617;border:2px solid var(--gold);border-radius:999px;overflow:hidden}
-.learnFill{height:100%;background:linear-gradient(90deg,#22c55e,#facc15,#ef4444);width:0%}
+.learnBar,.meter{height:34px;background:#020617;border:2px solid var(--gold);border-radius:999px;overflow:hidden}
+.learnFill,.meterFill{height:100%;background:linear-gradient(90deg,#22c55e,#facc15,#ef4444);width:0%}
 #toasts{position:fixed;right:14px;bottom:14px;z-index:2000;display:flex;flex-direction:column;gap:10px;max-width:92vw}
-.toast{background:linear-gradient(90deg,#713f12,#facc15,#22c55e);color:#000;font-weight:900;padding:16px 18px;border-radius:18px;border:3px solid #fff;box-shadow:0 0 35px #facc15;animation:toastIn .4s}
+.toast{background:linear-gradient(90deg,#713f12,#facc15,#22c55e);color:#000;font-weight:900;padding:16px;border-radius:18px;border:3px solid #fff;box-shadow:0 0 35px #facc15}
 .faq{background:#04140bdd;border:1px solid #854d0e;border-radius:20px;padding:20px;margin:14px 0;line-height:1.65}
-#portal{display:none;position:fixed;inset:0;z-index:1000;background:#020b06f2;overflow:auto;padding:18px}
-#portal.open{display:block}
+#portal{display:none;position:fixed;inset:0;z-index:1000;background:#020b06f2;overflow:auto;padding:18px}#portal.open{display:block}
 .portalBox{max-width:1220px;margin:auto;background:#04140b;border:2px solid var(--gold);border-radius:24px;overflow:hidden}
 .portalHead{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:#052e16;flex-wrap:wrap;gap:10px}
-.portalBody{display:grid;grid-template-columns:250px 1fr;min-height:70vh}
-.tabs{padding:14px;background:#020b06}
+.portalBody{display:grid;grid-template-columns:250px 1fr;min-height:70vh}.tabs{padding:14px;background:#020b06}
 .tabs button{display:block;width:100%;text-align:left;background:transparent;color:#fff;border-radius:12px;margin:4px 0}
-.tabs button.active,.tabs button:hover{background:#14532d}
-.panel{display:none;padding:22px}.panel.active{display:block}
-.meter{height:34px;background:#020617;border-radius:999px;overflow:hidden;border:1px solid var(--gold)}
-.meterFill{height:100%;background:linear-gradient(90deg,#22c55e,#facc15)}
+.tabs button.active,.tabs button:hover{background:#14532d}.panel{display:none;padding:22px}.panel.active{display:block}
 .warn{background:#450a0a;border:1px solid #ef4444;border-radius:14px;padding:14px}
 @media(max-width:1024px){body{padding-top:150px}.hero{grid-template-columns:1fr 1fr}h1{font-size:44px}}
-@media(max-width:700px){body{padding-top:185px}.wrap{padding:12px}.top{justify-content:center;text-align:center}.logoWrap{width:100%;justify-content:center}nav{justify-content:center}.hero{grid-template-columns:1fr}h1{font-size:36px}h2{font-size:27px}.grid{grid-template-columns:1fr}.bigface{font-size:82px}.goldIcon{font-size:68px}.barRow{grid-template-columns:118px 1fr 42px}.circleNode{width:82px;height:82px;font-size:11px}.slogan{height:96px}#portal{padding:0}.portalBox{border-radius:0;min-height:100vh}.portalBody{grid-template-columns:1fr}.tabs{display:flex;overflow-x:auto}.tabs button{width:auto;white-space:nowrap;background:#052e16;border:1px solid var(--line)}input,select,button{font-size:16px}.reel{font-size:42px}}
+@media(max-width:700px){body{padding-top:185px}.wrap{padding:12px}.top{justify-content:center}.logoWrap{width:100%;justify-content:center}nav{justify-content:center}.hero{grid-template-columns:1fr}h1{font-size:36px}h2{font-size:27px}.grid{grid-template-columns:1fr}.bigface{font-size:82px}.barRow{grid-template-columns:118px 1fr 42px}.circleNode{width:82px;height:82px;font-size:11px}#portal{padding:0}.portalBox{border-radius:0;min-height:100vh}.portalBody{grid-template-columns:1fr}.tabs{display:flex;overflow-x:auto}.tabs button{width:auto;white-space:nowrap;background:#052e16}input,select,button{font-size:16px}.reel{font-size:42px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<canvas id="bgWave"></canvas><div id="bgShade"></div><div id="toasts" aria-live="polite"></div><header class="top">
-  <div class="logoWrap">
-    <img id="companyLogo" alt="Cedars Empire logo">
-    <div class="logo">🌲 CEDARS <span>EMPIRE™</span><br><small>DATA FACTORY • LEARNING PORTAL</small></div>
-  </div>
-  <nav aria-label="Main">
-    <button onclick="go('platform')">Platform</button>
-    <button onclick="go('robots')">AI Robots</button>
-    <button onclick="go('opportunities')">Opportunities</button>
-    <button onclick="go('marketplace')">Marketplace</button>
-    <button onclick="go('education')">Education Casino</button>
-    <button onclick="go('about')">About</button>
-    <span class="pointsBig">⭐ <span id="pointsTop">0</span> Points</span>
-    <img id="avatar" alt="Your avatar">
-    <button class="join" onclick="openPortal('register')">👤 User Menu</button>
-  </nav>
-</header>
+</style></head><body>
+<canvas id="bgWave"></canvas><div id="bgShade"></div><div id="toasts"></div>
+
+<header class="top">
+<div class="logoWrap"><img id="companyLogo" alt="Cedars Empire logo"><div class="logo">🌲 CEDARS <span>EMPIRE™</span><br><small>DATA FACTORY • LEARNING PORTAL</small></div></div>
+<nav>
+<button onclick="go('platform')">Platform</button><button onclick="go('robots')">AI Robots</button>
+<button onclick="go('opportunities')">Opportunities</button><button onclick="go('marketplace')">Marketplace</button>
+<button onclick="go('education')">Education Casino</button><button onclick="go('about')">About</button>
+<span class="pointsBig">⭐ Released <span id="pointsTop">0</span> • ⏳ Pending <span id="pendingTop">0</span></span>
+<img id="avatar" alt="Your avatar"><button class="join" onclick="openPortal('register')">👤 User Menu</button>
+</nav></header>
 
 <main class="wrap">
 <p style="text-align:center">Kampala • 190 Countries • <span id="clock"></span> • <span class="pill">🟢 Online now: <b id="onlineCount">1</b></span></p>
-
-<div class="slogan" aria-label="Cedars slogans">
-  <div class="slide on" style="background:linear-gradient(90deg,#dc2626,#facc15)">Build Better People.</div>
-  <div class="slide" style="background:linear-gradient(90deg,#2563eb,#06b6d4)">Stronger Families.</div>
-  <div class="slide" style="background:linear-gradient(90deg,#16a34a,#84cc16)">Thriving Communities.</div>
-  <div class="slide" style="background:linear-gradient(90deg,#7c3aed,#ec4899,#facc15)">A Prosperous World.</div>
-</div>
+<div class="slogan">
+<div class="slide on" style="background:linear-gradient(90deg,#dc2626,#facc15)">Build Better People.</div>
+<div class="slide" style="background:linear-gradient(90deg,#2563eb,#06b6d4)">Stronger Families.</div>
+<div class="slide" style="background:linear-gradient(90deg,#16a34a,#84cc16)">Thriving Communities.</div>
+<div class="slide" style="background:linear-gradient(90deg,#7c3aed,#ec4899,#facc15)">A Prosperous World.</div></div>
 
 <section class="hero">
-  <div class="card">
-    <span class="pill">● DATA FACTORY ONLINE • NO COUNTRY OWNS CEDARS</span>
-    <h1>The World Is Full of Opportunities. <span>We Connect You to Them.</span></h1>
-    <p>Raw global data enters Cedars, AI robots process it, verified opportunities come out.</p>
-    <button class="join" onclick="openPortal('levels')">Start Learning</button>
-    <button onclick="go('education')">🎰 Play SDG Casino</button>
-    <div id="lights"></div>
-  </div>
+<div class="card"><span class="pill">● DATA FACTORY ONLINE • NO COUNTRY OWNS CEDARS</span>
+<h1>The World Is Full of Opportunities. <span>We Connect You to Them.</span></h1>
+<p>Raw global data enters Cedars, AI robots process it, verified opportunities come out.</p>
+<button class="join" onclick="openPortal('levels')">Start Learning</button> <button onclick="go('education')">🎰 Play SDG Casino</button>
+<div id="lights"></div></div>
 
-  <div class="card" style="text-align:center">
-    <b style="color:var(--gold)">✨ DIGITAL GOLD EARTH</b>
-    <canvas id="earth" width="600" height="600"></canvas>
-    <span class="pill">AI ACTIVE</span><span class="pill">190 COUNTRIES</span>
-  </div>
+<div class="card" style="text-align:center"><b style="color:var(--gold)">✨ DIGITAL GOLD EARTH</b>
+<canvas id="earth" width="600" height="600"></canvas><span class="pill">AI ACTIVE</span><span class="pill">190 COUNTRIES</span></div>
 
-  <div class="card" style="text-align:center">
-    <b style="color:var(--gold)">🤖 CEDARS NETWORK ELEVATOR</b>
-    <p id="elevStatus">Welcome Lobby</p>
-    <p><b style="color:var(--gold);font-size:22px" id="elevFigure">DATA 100</b><br><small id="elevNext"></small></p>
-    <div class="shaft" id="shaft">
-      <canvas id="elevCanvas" width="300" height="500"></canvas>
-      <div class="cabin" id="cabin"><div id="arrow">⬆️</div><div class="face">🤖</div><b>CEDARS ELEVATOR</b><div id="cabinFigure">DATA 100</div></div>
-    </div>
-    <button onclick="moveElevator(1,true)">Lobby</button>
-    <button onclick="moveElevator(2,true)">Learning</button>
-    <button onclick="moveElevator(3,true)">Robots</button>
-    <button onclick="moveElevator(4,true)">Levels</button>
-    <button onclick="moveElevator(5,true)">Opportunities</button>
-    <button onclick="moveElevator(6,true)">Sovereign</button>
-  </div>
+<div class="card" style="text-align:center"><b style="color:var(--gold)">🤖 CEDARS NETWORK ELEVATOR</b>
+<p id="elevStatus">Welcome Lobby</p><p><b style="color:var(--gold);font-size:22px" id="elevFigure">DATA 100</b><br><small id="elevNext"></small></p>
+<div class="shaft" id="shaft"><canvas id="elevCanvas" width="300" height="500"></canvas>
+<div class="cabin" id="cabin"><div id="arrow">⬆️</div><div class="face">🤖</div><b>CEDARS ELEVATOR</b><div id="cabinFigure">DATA 100</div></div></div>
+<button onclick="moveElevator(1,true)">Lobby</button><button onclick="moveElevator(2,true)">Learning</button>
+<button onclick="moveElevator(3,true)">Robots</button><button onclick="moveElevator(4,true)">Levels</button>
+<button onclick="moveElevator(5,true)">Opportunities</button><button onclick="moveElevator(6,true)">Sovereign</button></div>
 </section>
 
-<section id="platform" class="card" style="margin-top:18px">
-  <h2>🏭 Platform Command Centre <span>Data Rings</span></h2>
-  <div class="grid" id="ringGrid"></div>
-</section>
+<section id="platform" class="card" style="margin-top:18px"><h2>🏭 Platform Command Centre <span>Data Rings</span></h2><div class="grid" id="ringGrid"></div></section>
 
-<section class="card" style="margin-top:18px">
-  <h2>🌐 Live Global Intelligence <span>Data Tables</span></h2>
-  <p>Adzuna • ReliefWeb • World Bank • TED • USAJOBS → Validation → Supabase.</p>
-  <div class="tableWrap"><table>
-    <thead><tr><th>Stream</th><th>Source</th><th>Processing</th><th>Verified</th><th>Status</th><th>Feeling</th></tr></thead>
-    <tbody id="intelTable"></tbody>
-  </table></div>
-</section>
+<section class="card" style="margin-top:18px"><h2>🌐 Live Global Intelligence <span>Data Tables</span></h2>
+<p>Adzuna • ReliefWeb • World Bank • TED • USAJOBS → Validation → Supabase.</p>
+<div class="tableWrap"><table><thead><tr><th>Stream</th><th>Source</th><th>Processing</th><th>Verified</th><th>Status</th><th>Feeling</th></tr></thead>
+<tbody id="intelTable"></tbody></table></div></section>
 
-<section style="margin-top:22px">
-  <h2>Seven Pillars. <span>One Golden Ecosystem.</span></h2>
-  <div class="grid" id="pillarGrid"></div>
-</section>
+<section style="margin-top:22px"><h2>Seven Pillars. <span>One Golden Ecosystem.</span></h2><div class="grid" id="pillarGrid"></div></section>
 
-<section class="card" style="margin-top:22px;text-align:center">
-  <h2>How It Works <span>Bouncing Circle</span></h2>
-  <div class="circleWrap" id="circleWrap"></div>
-  <button onclick="stopVoice()">⏹ Stop Voice</button>
-</section>
+<section class="card" style="margin-top:22px;text-align:center"><h2>How It Works <span>Bouncing Circle</span></h2>
+<div class="circleWrap" id="circleWrap"></div><button onclick="stopVoice()">⏹ Stop Voice</button></section>
 
-<section class="cine" style="margin-top:22px">
-  <h2>🤖 Cinematic AI Centre • SDG Engines LIVE</h2>
-  <div id="cineLights" style="text-align:center"></div>
-  <div class="bigface">🤖</div>
-  <div class="grid" id="sdgGrid"></div>
-</section>
+<section class="cine" style="margin-top:22px"><h2>🤖 Cinematic AI Centre • SDG Engines LIVE</h2>
+<div id="cineLights" style="text-align:center"></div><div class="bigface">🤖</div><div class="grid" id="sdgGrid"></div></section>
 
-<section id="robots" style="margin-top:22px">
-  <h2>Giant AI Robots. <span>Alive &amp; Talking.</span></h2>
-  <div class="grid" id="robotGrid"></div>
-  <div id="robotChat" class="card" style="display:none;margin-top:14px">
-    <h3 id="rcTitle"></h3><p id="rcText"></p>
-    <input id="rcInput" placeholder="Chat" aria-label="Chat with robot">
-    <button class="join" onclick="robotReply()">Send</button>
-    <button onclick="robotQuiz()">Quiz</button>
-  </div>
-</section>
+<section id="robots" style="margin-top:22px"><h2>Giant AI Robots. <span>Alive &amp; Talking.</span></h2><div class="grid" id="robotGrid"></div>
+<div id="robotChat" class="card" style="display:none;margin-top:14px"><h3 id="rcTitle"></h3><p id="rcText"></p>
+<input id="rcInput" placeholder="Chat"><button class="join" onclick="robotReply()">Send</button> <button onclick="robotQuiz()">Quiz</button></div></section>
 
-<section id="opportunities" class="card" style="margin-top:18px">
-  <h2>🎈 Opportunities <span>Disco Balloons</span></h2>
-  <div class="grid" id="balloonGrid"></div>
-</section>
-
-<section id="marketplace" class="card" style="margin-top:18px">
-  <h2>Marketplace <span>Live Bar Graph</span></h2>
-  <div id="marketBars"></div>
-</section>
+<section id="opportunities" class="card" style="margin-top:18px"><h2>🎈 Opportunities <span>Disco Balloons</span></h2><div class="grid" id="balloonGrid"></div></section>
+<section id="marketplace" class="card" style="margin-top:18px"><h2>Marketplace <span>Live Bar Graph</span></h2><div id="marketBars"></div></section>
 
 <section id="education" class="casino" style="margin-top:18px">
-  <div id="casinoLights" style="text-align:center"></div>
-  <h2 style="text-align:center">🎰 CEDARS SDG EDUCATION CASINO 🎰</h2>
-  <p style="text-align:center">
-    <b>JACKPOT LEARNING:</b> <span id="jackpot" style="color:var(--gold);font-size:28px">10,000</span> ⭐ • Score <b id="score">0</b> ⭐<br>
-    Your Level: <b id="casinoPlan">Free</b> • Unlocked SDGs: <b id="unlockedText">1-3</b> • Chip Multiplier: <b id="multiplierText">x1</b><br>
-    Learning chips only. Points only, no money gambling. Moderator voice is LOUD 🔊
-  </p>
+<div id="casinoLights" style="text-align:center"></div>
+<h2 style="text-align:center">🎰 CEDARS SDG EDUCATION CASINO 🎰</h2>
+<p style="text-align:center"><b>JACKPOT LEARNING:</b> <span id="jackpot" style="color:var(--gold);font-size:28px">10,000</span> ⭐<br>
+Released: <b id="score">0</b> ⭐ • Pending admin release: <b id="pendingScore">0</b> ⭐<br>
+Your Level: <b id="casinoPlan">Free</b> • Unlocked SDGs: <b id="unlockedText">1-3</b> • Multiplier: <b id="multiplierText">x1</b><br>
+Learning chips only. Points only, no money gambling. Points are released by admin once every 24 hours.</p>
 
-  <div class="card" style="margin-bottom:14px">
-    <h3>📚 Daily Learning Target: 10 Minutes</h3>
-    <div class="learnBar"><div class="learnFill" id="learnFill"></div></div>
-    <p><b id="learnText">0:00 / 10:00 learned today</b> • <span id="learnStatus">Press any SDG / Slot / Wheel to start learning.</span></p>
-    <button class="join" onclick="startLearning('manual')">▶ Start Learning Timer</button>
-    <button onclick="stopLearning()">⏸ Pause</button>
-    <button onclick="testApplause()">👏 Test Applause + Voice</button>
-  </div>
+<div class="card" style="margin-bottom:14px"><h3>📚 Daily Learning Target: 10 Minutes</h3>
+<div class="learnBar"><div class="learnFill" id="learnFill"></div></div>
+<p><b id="learnText">0:00 / 10:00 learned today</b> • <span id="learnStatus">Press any SDG / Slot / Wheel to start.</span></p>
+<button class="join" onclick="startLearning('manual')">▶ Start Learning Timer</button>
+<button onclick="stopLearning()">⏸ Pause</button> <button onclick="testApplause()">👏 Test Applause + Voice</button></div>
 
-  <div class="tableWrap" style="margin-bottom:14px"><table>
-    <tr><th>Learning Level</th><th>SDGs Unlocked</th><th>Multiplier</th><th>Daily Target</th><th>How to Unlock</th></tr>
-    <tr><td>Free</td><td>SDG 1-3</td><td>x1</td><td>10 min</td><td>Start</td></tr>
-    <tr><td>SEED</td><td>SDG 1-5</td><td>x2</td><td>10 min</td><td>Complete SDG 1-3</td></tr>
-    <tr><td>GROWTH</td><td>SDG 1-8</td><td>x3</td><td>10 min</td><td>Complete SDG 1-5</td></tr>
-    <tr><td>PROSPERITY</td><td>SDG 1-11</td><td>x5</td><td>10 min</td><td>Complete SDG 1-8</td></tr>
-    <tr><td>LEGACY</td><td>SDG 1-14</td><td>x7</td><td>10 min</td><td>Complete SDG 1-11</td></tr>
-    <tr><td>ELITE</td><td>SDG 1-16</td><td>x10</td><td>10 min</td><td>Complete SDG 1-14</td></tr>
-    <tr><td>SOVEREIGN</td><td>All 17 SDGs</td><td>x20</td><td>10 min</td><td>Complete SDG 1-16</td></tr>
-  </table></div>
+<div class="tableWrap" style="margin-bottom:14px"><table>
+<tr><th>Learning Level</th><th>SDGs Unlocked</th><th>Multiplier</th><th>Daily Target</th><th>How to Unlock</th></tr>
+<tr><td>Free</td><td>SDG 1-3</td><td>x1</td><td>10 min</td><td>Start</td></tr>
+<tr><td>SEED</td><td>SDG 1-5</td><td>x2</td><td>10 min</td><td>Complete SDG 1-3</td></tr>
+<tr><td>GROWTH</td><td>SDG 1-8</td><td>x3</td><td>10 min</td><td>Complete SDG 1-5</td></tr>
+<tr><td>PROSPERITY</td><td>SDG 1-11</td><td>x5</td><td>10 min</td><td>Complete SDG 1-8</td></tr>
+<tr><td>LEGACY</td><td>SDG 1-14</td><td>x7</td><td>10 min</td><td>Complete SDG 1-11</td></tr>
+<tr><td>ELITE</td><td>SDG 1-16</td><td>x10</td><td>10 min</td><td>Complete SDG 1-14</td></tr>
+<tr><td>SOVEREIGN</td><td>All 17 SDGs</td><td>x20</td><td>10 min</td><td>Complete SDG 1-16</td></tr></table></div>
 
-  <div class="grid">
-    <div class="card" style="text-align:center">
-      <h3>🎰 SDG Slot Machine</h3>
-      <div class="slot"><div class="reel" id="reel1">🎯</div><div class="reel" id="reel2">🌍</div><div class="reel" id="reel3">🤖</div></div>
-      <p id="slotText">Pull lever, win an SDG lesson.</p>
-      <button class="join" style="font-size:20px" onclick="pullSlot()">🎰 PULL LEVER</button>
-    </div>
-    <div class="card" style="text-align:center">
-      <h3>🎡 SDG Roulette Wheel (17 SDGs)</h3>
-      <div class="wheel" id="wheel">17 SDGs</div>
-      <p id="spinText">Spin to land on an SDG</p>
-      <button class="join" onclick="spinWheel()">🎡 SPIN WHEEL</button>
-    </div>
-    <div class="card">
-      <h3>🧠 Jackpot SDG Quiz</h3>
-      <p id="quizQ">Place chip, start.</p><div id="quizBtns"></div>
-      <div style="text-align:center">
-        <span class="chip" style="background:#dc2626" onclick="chip(10)">10⭐</span>
-        <span class="chip" style="background:#2563eb" onclick="chip(25)">25⭐</span>
-        <span class="chip" style="background:#16a34a" onclick="chip(50)">50⭐</span>
-        <span class="chip" style="background:#111" onclick="chip(100)">100⭐</span>
-      </div>
-      <p>Chip: <b id="myChip">10</b> ⭐</p>
-      <button class="join" onclick="startQuiz()">▶ START QUIZ</button>
-    </div>
-  </div>
+<div class="grid">
+<div class="card" style="text-align:center"><h3>🎰 SDG Slot Machine</h3>
+<div class="slot"><div class="reel" id="reel1">🎯</div><div class="reel" id="reel2">🌍</div><div class="reel" id="reel3">🤖</div></div>
+<p id="slotText">Pull lever, win an SDG lesson.</p><button class="join" style="font-size:20px" onclick="pullSlot()">🎰 PULL LEVER</button></div>
 
-  <h3 style="text-align:center">👇 Click any unlocked SDG: Moderator explains it 👇</h3>
-  <div class="grid" id="casinoSdgGrid"></div>
+<div class="card" style="text-align:center"><h3>🎡 SDG Roulette Wheel (17 SDGs)</h3>
+<div class="wheel" id="wheel">17 SDGs</div><p id="spinText">Spin to land on an SDG</p>
+<button class="join" onclick="spinWheel()">🎡 SPIN WHEEL</button></div>
 
-  <div class="card" style="margin-top:14px">
-    <h3 id="sdgLessonTitle">🎤 Moderator Lesson Room</h3>
-    <p id="sdgLessonText">Choose an SDG above. The moderator will applaud you and teach.</p>
-    <button onclick="stopVoice()">⏹ Stop Lesson</button>
-    <button class="join" onclick="completeCurrentSDG()">✅ Mark Lesson Complete</button>
-  </div>
-  <div id="casinoLights2" style="text-align:center"></div>
-</section>
+<div class="card"><h3>🧠 Jackpot SDG Quiz</h3><p id="quizQ">Place chip, start.</p><div id="quizBtns"></div>
+<div style="text-align:center">
+<span class="chip" style="background:#dc2626" onclick="chip(10)">10⭐</span>
+<span class="chip" style="background:#2563eb" onclick="chip(25)">25⭐</span>
+<span class="chip" style="background:#16a34a" onclick="chip(50)">50⭐</span>
+<span class="chip" style="background:#111" onclick="chip(100)">100⭐</span></div>
+<p>Chip: <b id="myChip">10</b> ⭐</p><button class="join" onclick="startQuiz()">▶ START QUIZ</button></div>
+</div>
 
-<section class="cine" style="margin-top:18px">
-  <h2>🌐 Climate &amp; Poverty • Wide Oscillating Surface</h2>
-  <div id="climateIcons" class="grid"></div>
-  <canvas class="wave" id="climateWave" width="1400" height="300"></canvas>
-  <p id="climateText"></p>
-  <div id="regionList"></div>
-</section>
+<h3 style="text-align:center">👇 Click any unlocked SDG: Moderator explains it 👇</h3>
+<div class="grid" id="casinoSdgGrid"></div>
+<div class="card" style="margin-top:14px"><h3 id="sdgLessonTitle">🎤 Moderator Lesson Room</h3>
+<p id="sdgLessonText">Choose an SDG above. The moderator will applaud you and teach.</p>
+<button onclick="stopVoice()">⏹ Stop Lesson</button>
+<button class="join" onclick="completeCurrentSDG()">✅ Mark Lesson Complete</button></div>
+<div id="casinoLights2" style="text-align:center"></div></section>
+
+<section class="cine" style="margin-top:18px"><h2>🌐 Climate &amp; Poverty • Wide Oscillating Surface</h2>
+<div id="climateIcons" class="grid"></div><canvas class="wave" id="climateWave" width="1400" height="300"></canvas>
+<p id="climateText"></p><div id="regionList"></div></section>
 
 <section class="card" style="margin-top:18px;text-align:center">
-  <h2>Our ambition is bigger than connecting people to technology.</h2>
-  <div class="factory" id="factory"></div>
-  <h3>One Global Network. Many Opportunities. Shared Prosperity.</h3>
-  <button class="join" onclick="go('platform')">Explore</button>
-  <button onclick="openPortal('levels')">Start Learning</button>
-</section>
+<h2>Our ambition is bigger than connecting people to technology.</h2><div class="factory" id="factory"></div>
+<h3>One Global Network. Many Opportunities. Shared Prosperity.</h3>
+<button class="join" onclick="go('platform')">Explore</button> <button onclick="openPortal('levels')">Start Learning</button></section>
 
-<section id="about" class="card" style="margin-top:18px">
-  <h2>About Us — CEDARS EMPIRE™</h2>
-  <h3>HOW FAR CAN CEDARS EMPIRE TAKE YOU?</h3>
-  <div class="faq"><h3>FAQ 1: WHO ARE WE?</h3>
-    <p>Global Prosperity Operating System connecting people, businesses, opportunities, technology, education and economic activities.</p>
-    <ol><li>Global Opportunity Intelligence</li><li>AI Workforce</li><li>Global Business Development</li><li>Global Marketplace</li><li>Education and Human Development</li><li>Task Execution and Verification</li><li>Global Prosperity Operating System</li></ol>
-    <p><b>We connect people to opportunities and turn opportunities into productive activities.</b></p></div>
-  <div class="faq"><h3>FAQ 2: WHAT DO WE DO?</h3>
-    <ul><li>Discover jobs, grants, contracts, partnerships</li><li>Businesses find customers and markets</li><li>Workers find opportunities</li><li>AI-powered services</li><li>Skills development</li><li>Task coordination and verification</li><li>Global marketplace</li></ul></div>
-  <div class="faq"><h3>FAQ 3: HOW DOES CEDARS GENERATE INCOME?</h3>
-    <ol><li>Marketplace fees</li><li>AI workforce fees</li><li>Business development</li><li>Opportunity intelligence</li><li>Education services</li><li>Task verification</li></ol>
-    <p><b>Real customers + real services + delivered value = business revenue.</b> Intended channels, not a claim all are operational.</p></div>
-  <div class="faq"><h3>FAQ 4: WHY TRUST?</h3>
-    <p>Evidence, not promises: verifiable transactions, documented payments, transparent records, delivered services, clear policies, controls, honest reporting.</p>
-    <ul><li>Revenue is not profit</li><li>Profit is not cash</li><li>Projections are not earnings</li><li>Participation does not guarantee income</li></ul></div>
-  <div class="faq"><h3>FAQ 5: HOW FAR CAN CEDARS TAKE YOU?</h3>
-    <p><b>Personal, Business, Professional, Marketplace, AI Productivity, Leadership.</b> Progress depends on ability, effort, decisions, opportunities and actual platform performance.</p>
-    <p style="text-align:center"><b>CEDARS EMPIRE™</b><br><b style="color:var(--gold)">CONNECTING OPPORTUNITIES. EMPOWERING PEOPLE. BUILDING GLOBAL PROSPERITY.</b></p></div>
-</section>
-</main>
+<section id="about" class="card" style="margin-top:18px"><h2>About Us — CEDARS EMPIRE™</h2>
+<h3>HOW FAR CAN CEDARS EMPIRE TAKE YOU?</h3>
+<div class="faq"><h3>FAQ 1: WHO ARE WE?</h3><p>Global Prosperity Operating System connecting people, businesses, opportunities, technology, education and economic activities.</p>
+<ol><li>Global Opportunity Intelligence</li><li>AI Workforce</li><li>Global Business Development</li><li>Global Marketplace</li><li>Education and Human Development</li><li>Task Execution and Verification</li><li>Global Prosperity Operating System</li></ol>
+<p><b>We connect people to opportunities and turn opportunities into productive activities.</b></p></div>
+<div class="faq"><h3>FAQ 2: WHAT DO WE DO?</h3><ul><li>Discover jobs, grants, contracts, partnerships</li><li>Businesses find customers and markets</li><li>Workers find opportunities</li><li>AI-powered services</li><li>Skills development</li><li>Task coordination and verification</li><li>Global marketplace</li></ul></div>
+<div class="faq"><h3>FAQ 3: HOW DOES CEDARS GENERATE INCOME?</h3><ol><li>Marketplace fees</li><li>AI workforce fees</li><li>Business development</li><li>Opportunity intelligence</li><li>Education services</li><li>Task verification</li></ol>
+<p><b>Real customers + real services + delivered value = business revenue.</b> Intended channels, not a claim all are operational.</p></div>
+<div class="faq"><h3>FAQ 4: WHY TRUST?</h3><p>Evidence, not promises: verifiable transactions, documented payments, transparent records, delivered services, clear policies, controls, honest reporting.</p>
+<ul><li>Revenue is not profit</li><li>Profit is not cash</li><li>Projections are not earnings</li><li>Participation does not guarantee income</li></ul></div>
+<div class="faq"><h3>FAQ 5: HOW FAR CAN CEDARS TAKE YOU?</h3>
+<p><b>Personal, Business, Professional, Marketplace, AI Productivity, Leadership.</b> Progress depends on ability, effort, decisions, opportunities and actual platform performance.</p>
+<p style="text-align:center"><b>CEDARS EMPIRE™</b><br><b style="color:var(--gold)">CONNECTING OPPORTUNITIES. EMPOWERING PEOPLE. BUILDING GLOBAL PROSPERITY.</b></p></div>
+</section></main>
 
-<div id="portal" role="dialog" aria-modal="true" aria-label="User portal">
-  <div class="portalBox">
-    <div class="portalHead">
-      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
-        <img id="avatarBig" alt="Your avatar" style="width:92px;height:92px">
-        <div>
-          <h2 style="margin:0">👤 <span id="userTop">Guest</span></h2>
-          <span class="pointsBig">⭐ <span id="pointsPortal">0</span> Points</span>
-          <span class="pill">Level <b id="planTop">Free</b></span>
-          <span class="pill">KYC <b id="kycTop">❌</b></span>
-          <span class="pill">Streak <b id="streakTop">0</b> days</span>
-        </div>
-      </div>
-      <button class="join" onclick="portal.classList.remove('open')">✕ Close</button>
-    </div>
+<div id="portal"><div class="portalBox">
+<div class="portalHead"><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+<img id="avatarBig" alt="Your avatar" style="width:92px;height:92px"><div>
+<h2 style="margin:0">👤 <span id="userTop">Guest</span></h2>
+<span class="pointsBig">⭐ Released <span id="pointsPortal">0</span></span>
+<span class="pill">⏳ Pending <b id="pendingPortal">0</b></span>
+<span class="pill">Level <b id="planTop">Free</b></span><span class="pill">KYC <b id="kycTop">❌</b></span>
+<span class="pill">Next release: <b id="nextRelease">admin daily</b></span></div></div>
+<button class="join" onclick="portal.classList.remove('open')">✕ Close</button></div>
 
-    <div class="portalBody">
-      <aside class="tabs" id="tabs"></aside>
-      <div>
-        <div class="panel" id="p-register">
-          <h2>Register</h2>
-          <input id="name" placeholder="Full name" autocomplete="name">
-          <input id="email" placeholder="Email" type="email" autocomplete="email">
-          <input id="pass" type="password" placeholder="Password" autocomplete="current-password" oninput="passStrength()">
-          <p id="passText"></p>
-          <select id="country" aria-label="Country"></select>
-          <input id="phone" placeholder="Phone +256..." autocomplete="tel">
-          <button class="join" onclick="register()">Register</button>
-          <button onclick="login()">Login</button>
-          <button onclick="logout()">Logout</button>
-          <button onclick="resetPassword()">Forgot Password</button>
-        </div>
+<div class="portalBody"><aside class="tabs" id="tabs"></aside><div>
+<div class="panel" id="p-register"><h2>Register</h2>
+<input id="name" placeholder="Full name"><input id="email" placeholder="Email" type="email">
+<input id="pass" type="password" placeholder="Password" oninput="passStrength()"><p id="passText"></p>
+<select id="country"></select><input id="phone" placeholder="Phone +256...">
+<button class="join" onclick="register()">Register</button> <button onclick="login()">Login</button>
+<button onclick="logout()">Logout</button> <button onclick="resetPassword()">Forgot Password</button></div>
 
-        <div class="panel" id="p-levels">
-          <h2>Learning Levels</h2>
-          <p><b>Unlock SDGs by completing lessons. No payment needed to learn.</b></p>
-          <div class="grid" id="planGrid"></div>
-          <h3>📚 Your Progress</h3>
-          <div class="tableWrap"><table>
-            <tr><th>Level</th><th>SDGs Unlocked</th><th>Completed</th><th>Next Unlock</th></tr>
-            <tr><td id="levelName">Free</td><td id="levelUnlocked">1-3</td><td id="levelCompleted">0</td><td id="levelNext">Complete SDG 1-3</td></tr>
-          </table></div>
-        </div>
+<div class="panel" id="p-levels"><h2>Learning Levels</h2><p><b>Unlock SDGs by completing lessons. No payment needed to learn.</b></p>
+<div class="grid" id="planGrid"></div><h3>📚 Your Progress</h3>
+<div class="tableWrap"><table><tr><th>Level</th><th>SDGs Unlocked</th><th>Completed</th><th>Next Unlock</th></tr>
+<tr><td id="levelName">Free</td><td id="levelUnlocked">1-3</td><td id="levelCompleted">0</td><td id="levelNext"></td></tr></table></div></div>
 
-        <div class="panel" id="p-progress">
-          <h2>My Progress</h2>
-          <p>Today: <b id="progressToday">0:00 / 10:00</b></p>
-          <div class="meter"><div class="meterFill" id="progressFill"></div></div>
-          <p>Points: <b id="progressPoints">0</b> ⭐ • Completed SDGs: <b id="progressSDGs">None yet</b></p>
-          <button class="join" onclick="portal.classList.remove('open');go('education')">Continue Learning</button>
-        </div>
+<div class="panel" id="p-progress"><h2>My Progress</h2><p>Today: <b id="progressToday">0:00 / 10:00</b></p>
+<div class="meter"><div class="meterFill" id="progressFill"></div></div>
+<p>Released points: <b id="progressPoints">0</b> ⭐ • Pending: <b id="progressPending">0</b> ⭐<br>
+Completed SDGs: <b id="progressSDGs">None yet</b></p>
+<p>Pending points are reviewed in admin.html and released once every 24 hours.</p>
+<button class="join" onclick="portal.classList.remove('open');go('education')">Continue Learning</button></div>
 
-        <div class="panel" id="p-saved">
-          <h2>Saved Opportunities</h2>
-          <div class="grid" id="savedGrid"></div>
-          <p id="savedEmpty">Tap a balloon on the Opportunities section to save it here.</p>
-        </div>
+<div class="panel" id="p-saved"><h2>Saved Opportunities</h2><div class="grid" id="savedGrid"></div>
+<p id="savedEmpty">Tap a balloon on the Opportunities section to save it here.</p></div>
 
-        <div class="panel" id="p-invite">
-          <h2>Invite Friends</h2>
-          <p>Share your learning link. Friends join free and learn with you.</p>
-          <input id="refLink" readonly>
-          <button class="join" onclick="copyText(refLink.value)">Copy Invite Link</button>
-        </div>
+<div class="panel" id="p-invite"><h2>Invite Friends</h2><p>Share your learning link. Friends join free and learn with you.</p>
+<input id="refLink" readonly><button class="join" onclick="copyText(refLink.value)">Copy Invite Link</button></div>
 
-        <div class="panel" id="p-certificates">
-          <h2>Certificates</h2>
-          <div class="grid" id="certGrid"></div>
-          <p>Complete all SDGs in a level to earn its certificate.</p>
-        </div>
+<div class="panel" id="p-certificates"><h2>Certificates</h2><div class="grid" id="certGrid"></div>
+<p>Complete all SDGs in a level to earn its certificate.</p></div>
 
-        <div class="panel" id="p-kyc">
-          <h2>🛡️ KYC &amp; 2FA</h2>
-          <div class="warn">Never share password, PIN, seed phrase or 2FA code. Do not upload ID photos unless this is on your official secure site.</div>
-          <input id="kycName" placeholder="Legal name">
-          <input id="kycDob" type="date" aria-label="Date of birth">
-          <select id="kycDocType"><option>Passport</option><option>National ID</option><option>Driving Licence</option></select>
-          <input id="kycAddress" placeholder="Address">
-          <label><input type="checkbox" id="kycPep" style="width:auto"> Information is true &amp; lawful</label><br>
-          <label><input type="checkbox" id="kycSanction" style="width:auto"> This is my own identity</label><br>
-          <button class="join" onclick="doKYC()">Submit KYC</button>
-          <hr>
-          <button onclick="enable2FA()">Enable 2FA</button>
-          <input id="totpCode" placeholder="6-digit code" inputmode="numeric">
-          <button onclick="verify2FA()">Verify</button>
-          <p id="securityStatus"></p>
-        </div>
+<div class="panel" id="p-kyc"><h2>🛡️ KYC &amp; 2FA</h2>
+<div class="warn">Never share password, PIN, seed phrase or 2FA code. Do not upload ID photos unless this is on your official secure site.</div>
+<input id="kycName" placeholder="Legal name"><input id="kycDob" type="date">
+<select id="kycDocType"><option>Passport</option><option>National ID</option><option>Driving Licence</option></select>
+<input id="kycAddress" placeholder="Address">
+<label><input type="checkbox" id="kycPep" style="width:auto"> Information is true &amp; lawful</label><br>
+<label><input type="checkbox" id="kycSanction" style="width:auto"> This is my own identity</label><br>
+<button class="join" onclick="doKYC()">Submit KYC</button><hr>
+<button onclick="enable2FA()">Enable 2FA</button><input id="totpCode" placeholder="6-digit code">
+<button onclick="verify2FA()">Verify</button><p id="securityStatus"></p></div>
 
-        <div class="panel" id="p-avatar">
-          <h2>Avatar</h2>
-          <div style="text-align:center"><img id="photo" alt="Your photo" style="width:220px;height:220px"></div>
-          <input type="file" accept="image/*" onchange="loadPhoto(event)">
-        </div>
-      </div>
-    </div>
-  </div>
-</div><script>
-const SUPABASE_URL="YOUR_SUPABASE_URL", SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_KEY";
-const sb=(window.supabase && SUPABASE_URL.startsWith("http")) ? supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
+<div class="panel" id="p-avatar"><h2>Avatar</h2>
+<div style="text-align:center"><img id="photo" alt="Your photo" style="width:220px;height:220px"></div>
+<input type="file" accept="image/*" onchange="loadPhoto(event)"></div>
+</div></div></div></div>
 
-let user=JSON.parse(localStorage.user||"null"), score=+localStorage.score||0, myChipVal=10, wheelDeg=0, currentRobot="", currentSDG=1;
-let completed=new Set(JSON.parse(localStorage.completed||"[]")), saved=new Set(JSON.parse(localStorage.saved||"[]"));
-let learnSec=+localStorage["learn_"+new Date().toDateString()]||0, learnTimer=null;
-
-const SDGS=[
-[1,"🎯","No Poverty","End poverty in all its forms everywhere","income, protection, access to resources, and dignity for every family"],
+<script>
+const SUPABASE_URL="YOUR_SUPABASE_URL",SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_KEY";
+const sb=(window.supabase&&SUPABASE_URL.startsWith("http"))?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+let user=JSON.parse(localStorage.user||"null"),released=+localStorage.released||0,pending=+localStorage.pending||0;
+let myChipVal=10,wheelDeg=0,currentRobot="",currentSDG=1;
+let completed=new Set(JSON.parse(localStorage.completed||"[]")),saved=new Set(JSON.parse(localStorage.saved||"[]"));
+let learnSec=+localStorage["learn_"+new Date().toDateString()]||0,learnTimer=null;
+const $=id=>document.getElementById(id);
+const SDGS=[[1,"🎯","No Poverty","End poverty in all its forms everywhere","income, protection, access to resources, and dignity"],
 [2,"🍲","Zero Hunger","End hunger, food security and sustainable agriculture","food, farming, nutrition, seeds, water and fair markets"],
 [3,"❤️","Good Health","Healthy lives and well-being for all ages","clinics, prevention, clean water, mental health and safe medicine"],
 [4,"🎓","Quality Education","Inclusive quality education and lifelong learning","reading, skills, teachers, technology and opportunity"],
@@ -442,75 +287,88 @@ const SDGS=[
 [15,"🌳","Life On Land","Protect land, forests and biodiversity","forests, animals, soil, farming and stopping desertification"],
 [16,"🕊️","Peace & Justice","Peace, justice and strong institutions","truth, courts, safety, anti-corruption and human rights"],
 [17,"🤝","Partnerships","Partnerships for the goals","cooperation, finance, technology, data and global teamwork"]];
-
 const LEVELS=[["Free",3,1],["SEED",5,2],["GROWTH",8,3],["PROSPERITY",11,5],["LEGACY",14,7],["ELITE",16,10],["SOVEREIGN",17,20]];
-function level(){let l=LEVELS[0];for(const x of LEVELS){if([...Array(x[1]).keys()].every(i=>completed.has(i+1))||x===LEVELS[0])l=x;else break} 
- // unlock next level when current range complete
- let idx=LEVELS.indexOf(l); if(idx<LEVELS.length-1 && [...Array(l[1]).keys()].every(i=>completed.has(i+1))) l=LEVELS[idx+1]; return l}
+function level(){let l=LEVELS[0];for(const x of LEVELS){if(x===LEVELS[0]||[...Array(LEVELS[LEVELS.indexOf(x)-1][1]).keys()].every(i=>completed.has(i+1)))l=x;else break}return l}
 function access(){let l=level();return[l[1],l[2],l[0]]}
-const $=id=>document.getElementById(id);
 function toast(t){let d=document.createElement("div");d.className="toast";d.textContent=t;toasts.appendChild(d);setTimeout(()=>d.remove(),6000)}
 function go(id){$(id).scrollIntoView({behavior:"smooth"});logActivity("go",id)}
 function copyText(t){navigator.clipboard?.writeText(t);toast("Copied")}
 function myEmail(){return user?.email||"guest"}
 async function logActivity(a,d){try{if(sb)await sb.from("activity").insert([{email:myEmail(),action:a,detail:String(d)}])}catch(e){}}
-async function sync(t,d){try{if(sb)await sb.from(t).insert([{...d,email:myEmail()}])}catch(e){}logActivity("insert",t)}
+async function sync(t,d){try{if(sb)await sb.from(t).insert([{...d,email:myEmail()}])}catch(e){}}
 async function learningEvent(type,msg){toast("🎉 "+(user?.name||"Champion")+" "+msg);try{if(sb)await sb.from("learning_events").insert([{email:myEmail(),type,message:msg}])}catch(e){}}
+
+/* POINTS: pending only. Admin approves + releases in admin.html every 24h. */
+async function addPoints(points,reason){
+ pending+=points;localStorage.pending=pending;updateScore();
+ toast(`⏳ +${points} pending points (${reason}). Released by admin within 24 hours.`);
+ try{if(sb)await sb.from("points_ledger").insert([{email:myEmail(),points,reason,status:"pending"}])}catch(e){}
+}
+async function refreshPoints(){
+ if(!sb)return;
+ try{
+  let r=await sb.from("points_ledger").select("points,status").eq("email",myEmail());
+  if(r.data){released=r.data.filter(x=>x.status==="released").reduce((a,x)=>a+x.points,0);
+   pending=r.data.filter(x=>x.status==="pending"||x.status==="approved").reduce((a,x)=>a+x.points,0);
+   localStorage.released=released;localStorage.pending=pending;updateScore()}
+ }catch(e){}
+}
+function updateScore(){
+ pointsTop.textContent=released;pendingTop.textContent=pending;
+ pointsPortal.textContent=released;pendingPortal.textContent=pending;
+ $("score").textContent=released;pendingScore.textContent=pending;
+ progressPoints.textContent=released;progressPending.textContent=pending;
+ jackpot.textContent=(10000+released+pending).toLocaleString();
+}
+if(sb)sb.channel("points").on("postgres_changes",{event:"*",schema:"public",table:"points_ledger"},refreshPoints).subscribe();
 
 function moderator(t){stopVoice();if(!("speechSynthesis" in window))return;let u=new SpeechSynthesisUtterance(t);u.rate=.95;u.volume=1;speechSynthesis.speak(u)}
 function stopVoice(){speechSynthesis?.cancel()}
 function applause(n=3){try{let c=new(window.AudioContext||webkitAudioContext)();for(let i=0;i<n*12;i++){let o=c.createOscillator(),g=c.createGain();o.type="triangle";o.frequency.value=180+Math.random()*500;g.gain.setValueAtTime(.12,c.currentTime+i*.07);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+i*.07+.18);o.connect(g).connect(c.destination);o.start(c.currentTime+i*.07);o.stop(c.currentTime+i*.07+.2)}}catch(e){}}
 function praise(){applause(3);moderator("Well done champion!")}
 function testApplause(){applause(5);moderator("Applause for our champion! Welcome to Cedars Empire.")}
-
 function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
 function drawLearn(){let p=Math.min(100,learnSec/600*100);learnFill.style.width=p+"%";learnText.textContent=fmt(learnSec)+" / 10:00 learned today";
- progressToday.textContent=fmt(learnSec)+" / 10:00";progressFill.style.width=p+"%";
- localStorage["learn_"+new Date().toDateString()]=learnSec;
+ progressToday.textContent=fmt(learnSec)+" / 10:00";progressFill.style.width=p+"%";localStorage["learn_"+new Date().toDateString()]=learnSec;
  if(learnSec>=600)learnStatus.textContent="🎉 Daily 10 minutes complete!"}
 function startLearning(src){if(learnTimer)return;learnStatus.textContent="Learning now: "+src;learnTimer=setInterval(()=>{learnSec++;drawLearn()},1000);drawLearn()}
 function stopLearning(){clearInterval(learnTimer);learnTimer=null;learnStatus.textContent="Paused. Press start to continue."}
-
-function sdgLesson(s){
- let core=`Welcome champion, to SDG ${s[0]}, ${s[2]}. The goal is: ${s[3]}. This SDG is about ${s[4]}. `;
+function sdgLesson(s){let core=`Welcome champion, to SDG ${s[0]}, ${s[2]}. The goal is: ${s[3]}. This SDG is about ${s[4]}. `;
  let body=`Why does this matter to you, your family, your community, and Cedars Empire? Prosperity is people who are healthy, skilled, trusted, and connected to real opportunities. When we understand SDG ${s[0]}, we can discover problems, verify evidence, match people to solutions, execute tasks, generate value, grow together, and measure impact honestly. `;
  let action=`What can you do today? Learn one fact. Teach one person. Start one small action. Support one local business. Protect one resource. Record evidence. Share your progress. Remember, revenue is not profit, projections are not earnings, and participation does not guarantee income. `;
  let closing=`Repeat in your heart: I am a builder. I learn every day for ten minutes. I connect opportunities, empower people, and build global prosperity. That is SDG ${s[0]}, ${s[2]}. Well done champion. `;
  return core+body.repeat(2)+action.repeat(2)+closing.repeat(2)}
-
 function playSDG(n){let s=SDGS[n-1],acc=access();currentSDG=n;
- if(n>acc[0]){moderator(`SDG ${n} is locked. Complete SDG 1 to ${acc[0]} to unlock more.`);toast(`🔒 SDG ${n} locked. ${acc[2]} unlocks SDG 1-${acc[0]}`);openPortal("levels");return}
- startLearning("SDG "+n);applause(5);
- sdgLessonTitle.textContent=`🎤 SDG ${s[0]} ${s[1]} ${s[2]} - Lesson`;
+ if(n>acc[0]){moderator(`SDG ${n} is locked. Complete SDG 1 to ${acc[0]} to unlock more.`);toast(`🔒 SDG ${n} locked`);openPortal("levels");return}
+ startLearning("SDG "+n);applause(5);sdgLessonTitle.textContent=`🎤 SDG ${s[0]} ${s[1]} ${s[2]} - Lesson`;
  let lesson=sdgLesson(s);sdgLessonText.textContent=lesson;moderator("Applause for our player! "+lesson);
- score+=25*acc[1];updateScore();learningEvent("play_sdg",`is learning SDG ${n} ${s[2]} ${s[1]}`)}
-function completeCurrentSDG(){completed.add(currentSDG);localStorage.completed=JSON.stringify([...completed]);
- score+=50*access()[1];updateScore();render();praise();toast(`✅ SDG ${currentSDG} complete. Level: ${access()[2]}`)}
-
+ addPoints(25*acc[1],"sdg_lesson_"+n);learningEvent("play_sdg",`is learning SDG ${n} ${s[2]} ${s[1]}`)}
+function completeCurrentSDG(){if(completed.has(currentSDG)){toast("Already completed");return}
+ completed.add(currentSDG);localStorage.completed=JSON.stringify([...completed]);
+ addPoints(50*access()[1],"sdg_complete_"+currentSDG);render();praise();toast(`✅ SDG ${currentSDG} complete. Level: ${access()[2]}`)}
 function renderCasinoSDGs(){let acc=access();casinoPlan.textContent=acc[2];unlockedText.textContent="1-"+acc[0];multiplierText.textContent="x"+acc[1];
  casinoSdgGrid.innerHTML=SDGS.map(s=>`<div class="robot sdgCard ${s[0]>acc[0]?"locked":""}" onclick="playSDG(${s[0]})"><div class="sdg">${s[1]}</div><b>SDG ${s[0]}<br>${s[2]} ${completed.has(s[0])?"✅":""}</b><p>${s[3]}</p><button class="join">${s[0]>acc[0]?"🔒 Complete earlier SDGs":"▶ Play + Learn"}</button></div>`).join("");
  sdgGrid.innerHTML=SDGS.slice(0,12).map(s=>`<div class="robot"><div class="sdg">${s[1]}</div><b>SDG ${s[0]} ${s[2]}</b><br><button onclick="playSDG(${s[0]});go('education')">▶ Perform</button></div>`).join("")}
-function updateScore(){localStorage.score=score;scoreEl(); }
-function scoreEl(){$("score").textContent=score;jackpot.textContent=(10000+score).toLocaleString();pointsTop.textContent=score;pointsPortal.textContent=score;progressPoints.textContent=score}
 function chip(v){myChipVal=v;myChip.textContent=v;applause(2)}
-function pullSlot(){startLearning("slot");let icons=SDGS.slice(0,access()[0]).map(s=>s[1]),n=0;slotText.textContent="🎰 Spinning SDG reels...";
+function pullSlot(){startLearning("slot");let icons=SDGS.slice(0,access()[0]).map(s=>s[1]),n=0;slotText.textContent="🎰 Spinning...";
  let iv=setInterval(()=>{[reel1,reel2,reel3].forEach(r=>r.textContent=icons[Math.floor(Math.random()*icons.length)]);
   if(++n>14){clearInterval(iv);let win=reel1.textContent==reel2.textContent&&reel2.textContent==reel3.textContent;
-   score+=(win?500:50)*access()[1];updateScore();praise();let sdg=1+Math.floor(Math.random()*access()[0]);
-   slotText.textContent=(win?"🎉 JACKPOT! ":"✨ You won SDG lesson ")+sdg;learningEvent("casino_slot",`played SDG Slot and won SDG ${sdg}! 🎰`);setTimeout(()=>playSDG(sdg),1800)}},90)}
+   addPoints((win?500:50)*access()[1],"casino_slot");praise();let sdg=1+Math.floor(Math.random()*access()[0]);
+   slotText.textContent=(win?"🎉 JACKPOT! ":"✨ You won SDG lesson ")+sdg;
+   learningEvent("casino_slot",`played SDG Slot and won SDG ${sdg}! 🎰`);setTimeout(()=>playSDG(sdg),1800)}},90)}
 function spinWheel(){startLearning("wheel");wheelDeg+=720+Math.floor(Math.random()*360);wheel.style.transform=`rotate(${wheelDeg}deg)`;applause(3);
  let sdg=1+Math.floor(Math.random()*access()[0]);
- setTimeout(()=>{spinText.textContent=`SDG ${sdg} ${SDGS[sdg-1][2]}`;score+=25*access()[1];updateScore();learningEvent("casino_wheel",`spun the wheel and landed on SDG ${sdg}! 🎡`);playSDG(sdg)},1200)}
-
-const QUIZ=[["SDG 1 is?",["No Poverty","Space Travel"],0],["SDG 4 is?",["Quality Education","No School"],0],["Daily learning target?",["10 minutes","0 minutes"],0],["Points are?",["Learning points only","Money"],0],
+ setTimeout(()=>{spinText.textContent=`SDG ${sdg} ${SDGS[sdg-1][2]}`;addPoints(25*access()[1],"casino_wheel");
+ learningEvent("casino_wheel",`spun the wheel and landed on SDG ${sdg}! 🎡`);playSDG(sdg)},1200)}
+const QUIZ=[["SDG 1 is?",["No Poverty","Space Travel"],0],["SDG 4 is?",["Quality Education","No School"],0],
+["Daily learning target?",["10 minutes","0 minutes"],0],["Points are?",["Learning points only","Money"],0],
 ["SDG 6 is?",["Clean Water","Clean Cars"],0],["SDG 13 is?",["Climate Action","No Action"],0],["SDG 17 is?",["Partnerships","Isolation"],0]];
 let qi=0;
 function startQuiz(){startLearning("quiz");qi=0;showQuiz();praise()}
 function showQuiz(){if(qi>=QUIZ.length){quizQ.textContent="🎉 Quiz finished!";quizBtns.innerHTML="";learningEvent("casino_quiz","finished SDG Jackpot Quiz! 🧠");return}
  quizQ.textContent=QUIZ[qi][0];quizBtns.innerHTML=QUIZ[qi][1].map((a,i)=>`<button onclick="answer(${i})">${a}</button>`).join(" ")}
-function answer(i){if(i==QUIZ[qi][2]){score+=myChipVal*access()[1];praise()}else moderator("Not correct champion, learn and try again.");updateScore();qi++;showQuiz()}
+function answer(i){if(i==QUIZ[qi][2]){addPoints(myChipVal*access()[1],"casino_quiz");praise()}else moderator("Not correct champion, learn and try again.");qi++;showQuiz()}
 
-/* Logo + slogan */
 async function loadLogo(){try{if(!sb)return;let{data}=await sb.from("site_settings").select("*").eq("key","logo_url").single();if(data)companyLogo.src=data.value}catch(e){}}
 if(sb)sb.channel("settings").on("postgres_changes",{event:"*",schema:"public",table:"site_settings"},loadLogo).subscribe();loadLogo();
 let si=0;setInterval(()=>{let s=document.querySelectorAll(".slide");s[si].classList.remove("on");si=(si+1)%s.length;s[si].classList.add("on")},2600);
@@ -520,13 +378,11 @@ country.innerHTML=COUNTRIES.split("|").map(c=>`<option>${c}</option>`).join("");
 
 const TABS=[["register","Register"],["levels","Learning Levels"],["progress","My Progress"],["saved","Saved Opportunities"],["invite","Invite"],["certificates","Certificates"],["kyc","KYC & 2FA"],["avatar","Avatar"]];
 tabs.innerHTML=TABS.map(t=>`<button id="tab-${t[0]}" onclick="showPanel('${t[0]}')">${t[1]}</button>`).join("");
-function openPortal(id){portal.classList.add("open");showPanel(id);render()}
-function showPanel(id){document.querySelectorAll(".panel").forEach(e=>e.classList.remove("active"));document.querySelectorAll(".tabs button").forEach(e=>e.classList.remove("active"));$("p-"+id).classList.add("active");$("tab-"+id).classList.add("active");logActivity("open_panel",id)}
-
+function openPortal(id){portal.classList.add("open");showPanel(id);render();refreshPoints()}
+function showPanel(id){document.querySelectorAll(".panel").forEach(e=>e.classList.remove("active"));document.querySelectorAll(".tabs button").forEach(e=>e.classList.remove("active"));$("p-"+id).classList.add("active");$("tab-"+id).classList.add("active")}
 const disco=()=>["red","orange","yellow","green","cyan","blue","violet","gold"].map(c=>`<span class="dot" style="background:${c};color:${c}"></span>`).join("");
 lights.innerHTML=cineLights.innerHTML=casinoLights.innerHTML=casinoLights2.innerHTML=disco().repeat(3);
 
-/* Background waves */
 let bg=bgWave.getContext("2d"),bt=0,bgNodes=[];
 function resizeBg(){bgWave.width=innerWidth;bgWave.height=innerHeight;bgNodes=Array.from({length:70},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6}))}
 addEventListener("resize",resizeBg);resizeBg();
@@ -539,43 +395,33 @@ addEventListener("resize",resizeBg);resizeBg();
 const RINGS=[["🏠","AI Command",92,"#facc15"],["🤖","AI Workforce",88,"#22c55e"],["⚙️","Automation",81,"#38bdf8"],["☁️","Cloud",95,"#a78bfa"],["🌐","Network",90,"#f472b6"],["🛡️","Cybersecurity",97,"#ef4444"],["👁️","Digital Twin",84,"#fb923c"]];
 function drawRings(){ringGrid.innerHTML=RINGS.map((r,i)=>{let v=Math.max(5,Math.min(100,r[2]+Math.round(Math.sin(Date.now()/800+i)*6)));return `<div class="ringWrap"><div class="ring" style="background:conic-gradient(${r[3]} ${v}%,#111827 0)"><b>${v}%</b></div><div style="font-size:34px">${r[0]}</div><b>${r[1]}</b><br>${disco()}</div>`}).join("")}
 drawRings();setInterval(drawRings,2000);
-
 const INTEL=[["💛 Opportunities","Adzuna / ReliefWeb","Hopeful"],["💚 Marketplace","Supabase","Honest"],["💜 AI Workforce","Agents","Busy"],["💙 Verified Tasks","Evidence","Trusted"],["🧡 Businesses","Records","Proud"],["❤️ Impact","Outcomes","Hopeful"]];
 function drawIntel(){intelTable.innerHTML=INTEL.map((r,i)=>{let p=60+Math.round(Math.abs(Math.sin(Date.now()/1000+i))*38),v=50+Math.round(Math.abs(Math.cos(Date.now()/1200+i))*48);
  return `<tr><td><b>${r[0]}</b><br>${disco()}</td><td>${r[1]}</td><td><div class="track"><div class="fill" style="width:${p}%;background:#38bdf8"></div></div>${p}%</td><td><div class="track"><div class="fill" style="width:${v}%;background:#22c55e"></div></div>${v}%</td><td>● LIVE</td><td>${r[2]}</td></tr>`}).join("")}
 drawIntel();setInterval(drawIntel,2200);
-
 pillarGrid.innerHTML=[["🔍","Opportunity Intelligence"],["🤖","AI Workforce"],["🏢","Business Development"],["🛒","Marketplace"],["🎓","Education"],["✅","Verification"],["🌍","Prosperity OS"]].map((p,i)=>`<div class="pillar"><div class="goldIcon">${p[0]}</div><h3>0${i+1}<br>${p[1]}</h3>${disco()}</div>`).join("");
-
 const STEPS=[["DISCOVER","#facc15","Discover opportunities."],["VERIFY","#22c55e","Verify evidence."],["MATCH","#38bdf8","Match people."],["EXECUTE","#f472b6","Execute work."],["VALUE","#fb923c","Generate value."],["GROW","#a78bfa","Grow together."],["MEASURE","#ef4444","Measure impact."]];
 circleWrap.innerHTML=STEPS.map((s,i)=>{let a=i/STEPS.length*6.283-1.57,x=50+42*Math.cos(a),y=50+42*Math.sin(a);return `<button class="circleNode" style="left:calc(${x}% - 59px);top:calc(${y}% - 59px);background:${s[1]}" onclick="moderator(STEPS[${i}][2].repeat(4))">${s[0]}</button>`}).join("")+`<div style="position:absolute;inset:34%;display:grid;place-items:center;font-size:54px">🏭</div>`;
-
 robotGrid.innerHTML=[["💪","Business Brain"],["🧠","Learning Robot"],["🛡️","Safety Guardian"],["🌍","Climate Robot"],["🎓","Career Robot"]].map(r=>`<div class="robot"><div style="font-size:62px">${r[0]}</div><h3>${r[1]}</h3><button class="join" onclick="openRobot('${r[1]}')">Open</button></div>`).join("");
 function openRobot(n){currentRobot=n;robotChat.style.display="block";rcTitle.textContent="🤖 "+n;rcText.textContent=n+" ready. Ask about SDGs, learning, careers or safety.";moderator(n+" ready champion")}
 function robotReply(){rcText.textContent=currentRobot+": Champion, about '"+rcInput.value+"' - learn one fact, verify evidence, take one small action today.";moderator(rcText.textContent)}
 function robotQuiz(){rcText.textContent="SDG 4 is Quality Education. True?";moderator(rcText.textContent)}
-
 const BALLOONS=[["💼 Jobs","#facc15"],["🎁 Grants","#f472b6"],["📜 Tenders","#38bdf8"],["🤝 Contracts","#22c55e"],["🌍 Partnerships","#a78bfa"],["🎓 Training","#fb923c"]];
-balloonGrid.innerHTML=BALLOONS.map((b,i)=>`<div class="balloon" style="background:${b[1]};animation-delay:${i*.55}s;cursor:pointer" onclick="saveOpp('${b[0]}')">🎈<br>${b[0]}<br>${disco()}<br><small>Tap to save</small></div>`).join("");
+balloonGrid.innerHTML=BALLOONS.map((b,i)=>`<div class="balloon" style="background:${b[1]};animation-delay:${i*.55}s" onclick="saveOpp('${b[0]}')">🎈<br>${b[0]}<br>${disco()}<br><small>Tap to save</small></div>`).join("");
 function saveOpp(x){saved.add(x);localStorage.saved=JSON.stringify([...saved]);toast("Saved "+x);render()}
-
 const MARKET=[["Opportunities",88,"#facc15"],["Professionals",72,"#38bdf8"],["Services",65,"#22c55e"],["Businesses",79,"#f472b6"],["Suppliers",70,"#a78bfa"],["Training",83,"#fb923c"]];
 function bars(){marketBars.innerHTML=MARKET.map(m=>{let v=Math.max(8,Math.min(100,m[1]+Math.round(Math.sin(Date.now()/900+m[1])*8)));return `<div class="barRow"><b>${m[0]}</b><div class="track"><div class="fill" style="width:${v}%;background:${m[2]}"></div></div><b>${v}%</b></div>`}).join("")}
 bars();setInterval(bars,1600);
-
 climateIcons.innerHTML=[["🌡️","Temperature"],["🌧️","Rainfall"],["🍲","Food"],["💧","Water"],["🏠","Poverty"],["🌳","Forests"]].map(c=>`<div class="robot"><div class="sdg">${c[0]}</div><b>${c[1]}</b><br>${disco()}</div>`).join("");
 regionList.innerHTML=["🟠 AFRICA","🔵 AMERICA","🟢 OCEANIA","🟣 ASIA","🟡 EUROPE"].map(r=>`<button class="region" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display=='block'?'none':'block'">${r} ↓</button><div class="card" style="display:none">Climate + Poverty + Cedars Solution: discover, verify, match, execute, measure.</div>`).join("");
-
 function drawFactory(){factory.innerHTML=[["📥 Data In",1200],["🧹 Cleaned",980],["✅ Verified",860],["🤖 Matched",740],["💼 Value Out",620],["📈 Measured",540]].map((n,i)=>`<div class="node"><b>${(n[1]+Math.round(Math.abs(Math.sin(Date.now()/700+i))*180)).toLocaleString()}</b><br>${n[0]}</div>`).join("")}
 drawFactory();setInterval(drawFactory,1800);
-
 function renderLevels(){let acc=access();
  planGrid.innerHTML=LEVELS.map(l=>`<div class="robot"><h3 style="color:var(--gold)">${l[0]}</h3><b>SDG 1-${l[1]}</b><p>Multiplier x${l[2]}<br>${acc[2]==l[0]?"✅ Current level":acc[0]>=l[1]?"Unlocked":"Complete earlier SDGs"}</p><button class="join" onclick="portal.classList.remove('open');go('education')">Learn</button></div>`).join("");
  levelName.textContent=acc[2];levelUnlocked.textContent="1-"+acc[0];levelCompleted.textContent=completed.size;
  levelNext.textContent=acc[0]>=17?"All 17 SDGs unlocked":`Complete SDG 1-${acc[0]} to unlock more`;
  certGrid.innerHTML=LEVELS.map(l=>{let done=[...Array(l[1]).keys()].every(i=>completed.has(i+1));return `<div class="robot"><div class="sdg">${done?"🏆":"🔒"}</div><b>${l[0]} Certificate</b><p>SDG 1-${l[1]}</p></div>`}).join("")}
 
-/* Elevator data counter: illustrative learning counter only */
 const DATA_START=new Date("2026-12-17T00:00:00Z").getTime(),HALF_DAY=43200000,TOTAL_PERIODS=7305;
 function elevatorData(){let periods=Math.min(TOTAL_PERIODS,Math.max(0,Math.floor((Date.now()-DATA_START)/HALF_DAY)));
  let value=Math.floor(100*Math.pow(500000000,periods/TOTAL_PERIODS)),rem=DATA_START+(periods+1)*HALF_DAY-Date.now();
@@ -588,7 +434,6 @@ let cur=1,elevSpeed=1;
 function moveElevator(f,u){arrow.textContent=f>=cur?"⬆️":"⬇️";elevSpeed=f>=cur?3:-3;cur=f;cabin.style.bottom=((f-1)*80+10)+"px";elevStatus.textContent=floors[f]+" • Moving";
  setTimeout(()=>{elevSpeed=1;elevStatus.textContent=floors[f]+" • Doors Open 🔔";if(u){if(f==2)go("education");if(f==3)go("robots");if(f==4)openPortal("levels");if(f==5)go("opportunities")}},2200)}
 setInterval(()=>moveElevator(1+Math.floor(Math.random()*6),false),12000);
-
 let ec=elevCanvas.getContext("2d"),et=0,nodes=Array.from({length:42},()=>({x:Math.random()*300,y:Math.random()*500,vx:(Math.random()-.5),vy:(Math.random()-.5)}));
 (function elevDraw(){ec.clearRect(0,0,300,500);ec.fillStyle="#020617";ec.fillRect(0,0,300,500);
  for(let k=0;k<4;k++){ec.beginPath();for(let x=0;x<=300;x+=5){let y=70+k*115+Math.sin(x*.035+et*(1+k*.3))*26*Math.sin(et+x*.01);x?ec.lineTo(x,y):ec.moveTo(x,y)}ec.strokeStyle=["#22c55e","#facc15","#38bdf8","#f472b6"][k];ec.lineWidth=2;ec.shadowColor=ec.strokeStyle;ec.shadowBlur=12;ec.stroke()}
@@ -603,22 +448,21 @@ let ctx=earth.getContext("2d"),ang=0,pts=Array.from({length:800},()=>[Math.rando
  pts.forEach(p=>{let l=p[0]+ang;if(Math.cos(l)>0){ctx.beginPath();ctx.arc(cx+R*Math.sin(p[1])*Math.sin(l),cy-R*Math.cos(p[1]),2,0,6.28);ctx.fillStyle="#fff";ctx.fill()}});
  ["red","orange","yellow","green","cyan","blue","violet"].forEach((c,i)=>{ctx.beginPath();ctx.ellipse(cx,cy,R+16+i*7,(R+16+i*7)*.32,ang*.3+i,0,6.28);ctx.strokeStyle=c;ctx.stroke()});
  ang+=.012;requestAnimationFrame(draw)})();
-
 let w=climateWave.getContext("2d"),wt=0;
 (function wave(){w.clearRect(0,0,1400,300);[["#22c55e",80,.014],["#facc15",58,.022],["#ef4444",42,.031],["#38bdf8",68,.011]].forEach(a=>{
  w.beginPath();for(let x=0;x<1400;x+=4){let y=150+Math.sin(x*a[2]+wt)*a[1]*Math.sin(wt*.7+x*.0015);x?w.lineTo(x,y):w.moveTo(x,y)}
  w.strokeStyle=a[0];w.lineWidth=5;w.shadowColor=a[0];w.shadowBlur=20;w.stroke()});
  climateText.textContent="🟢 Solution • 🟡 Poverty • 🔴 Climate • 🔵 Water";wt+=.06;requestAnimationFrame(wave)})();
 
-function render(){let acc=access();planTop.textContent=acc[2];
- userTop.textContent=user?.name||"Guest";
+function render(){planTop.textContent=access()[2];userTop.textContent=user?.name||"Guest";
  refLink.value=location.href.split("?")[0]+"?ref="+encodeURIComponent(myEmail());
  kycTop.textContent=localStorage.kyc?"✅":"❌";
  progressSDGs.textContent=completed.size?[...completed].sort((a,b)=>a-b).join(", "):"None yet";
  savedGrid.innerHTML=[...saved].map(x=>`<div class="robot"><h3>${x}</h3><button onclick="saved.delete('${x}');localStorage.saved=JSON.stringify([...saved]);render()">Remove</button></div>`).join("");
- savedEmpty.style.display=saved.size?"none":"block";
- renderCasinoSDGs();renderLevels();scoreEl();drawLearn();heartbeat()}
-async function heartbeat(){try{if(sb&&user){await sb.from("presence").upsert([{email:user.email,name:user.name,last_seen:new Date().toISOString()}]);let{count}=await sb.from("presence").select("*",{count:"exact",head:true}).gte("last_seen",new Date(Date.now()-120000).toISOString());if(count)onlineCount.textContent=count}}catch(e){}}
+ savedEmpty.style.display=saved.size?"none":"block";renderCasinoSDGs();renderLevels();updateScore();drawLearn();heartbeat()}
+async function heartbeat(){try{if(sb&&user){await sb.from("presence").upsert([{email:user.email,name:user.name,last_seen:new Date().toISOString()}]);
+ let{count}=await sb.from("presence").select("*",{count:"exact",head:true}).gte("last_seen",new Date(Date.now()-120000).toISOString());
+ if(count)onlineCount.textContent=count}}catch(e){}}
 setInterval(heartbeat,30000);
 if(sb)sb.channel("learning").on("postgres_changes",{event:"INSERT",schema:"public",table:"learning_events"},p=>{if(p.new.email!==myEmail())toast("🎉 "+p.new.message)}).subscribe();
 
@@ -626,21 +470,19 @@ function passStrength(){passText.textContent="Password length "+pass.value.lengt
 async function register(){let error=null;if(sb){let r=await sb.auth.signUp({email:email.value,password:pass.value});error=r.error}
  user={name:name.value||"Member",email:email.value,country:country.value,phone:phone.value};localStorage.user=JSON.stringify(user);
  await sync("profiles",{...user,referrer:new URLSearchParams(location.search).get("ref")||""});
- render();learningEvent("register","joined Cedars Empire! 🎉");alert(error?error.message:"Welcome champion")}
+ render();refreshPoints();learningEvent("register","joined Cedars Empire! 🎉");alert(error?error.message:"Welcome champion")}
 async function login(){let error=null;if(sb){let r=await sb.auth.signInWithPassword({email:email.value,password:pass.value});error=r.error}
  if(!error){user={name:name.value||email.value,email:email.value};localStorage.user=JSON.stringify(user)}
- render();alert(error?error.message:"Logged in")}
+ render();refreshPoints();alert(error?error.message:"Logged in")}
 async function logout(){if(sb)await sb.auth.signOut();user=null;localStorage.removeItem("user");render();alert("Logged out")}
 async function resetPassword(){if(!sb||!email.value)return alert("Enter email first");let{error}=await sb.auth.resetPasswordForEmail(email.value);alert(error?error.message:"Reset email sent")}
-async function enable2FA(){if(!sb)return securityStatus.textContent="Add Supabase keys first";let{data,error}=await sb.auth.mfa.enroll({factorType:"totp"});securityStatus.textContent=error?error.message:"2FA started. Scan QR in your authenticator app setup.";if(data)window._factorId=data.id}
-async function verify2FA(){if(!sb||!window._factorId)return alert("Enable first");let ch=await sb.auth.mfa.challenge({factorId:window._factorId});let v=await sb.auth.mfa.verify({factorId:window._factorId,challengeId:ch.data.id,code:totpCode.value});securityStatus.textContent=v.error?v.error.message:"✅ 2FA verified"}
+async function enable2FA(){if(!sb)return securityStatus.textContent="Add Supabase keys first";let{data,error}=await sb.auth.mfa.enroll({factorType:"totp"});securityStatus.textContent=error?error.message:"2FA started";if(data)window._factorId=data.id}
+async function verify2FA(){if(!sb||!window._factorId)return alert("Enable first");let ch=await sb.auth.mfa.challenge({factorId:window._factorId});
+ let v=await sb.auth.mfa.verify({factorId:window._factorId,challengeId:ch.data.id,code:totpCode.value});securityStatus.textContent=v.error?v.error.message:"✅ 2FA verified"}
 async function doKYC(){if(!kycPep.checked||!kycSanction.checked)return alert("Confirm both boxes");localStorage.kyc=1;
  await sync("kyc",{legal_name:kycName.value,dob:kycDob.value,doc_type:kycDocType.value,address:kycAddress.value,status:"pending"});render();alert("KYC submitted for review")}
 function loadPhoto(e){let r=new FileReader();r.onload=()=>{localStorage.photo=r.result;avatar.src=avatarBig.src=photo.src=r.result};r.readAsDataURL(e.target.files[0])}
 if(localStorage.photo)avatar.src=avatarBig.src=photo.src=localStorage.photo;
-
 setInterval(()=>clock.textContent=new Date().toLocaleString(),1000);
-render();logActivity("page_view","index");
-</script>
-</body>
-</html>
+render();refreshPoints();logActivity("page_view","index");
+</script></body></html>
