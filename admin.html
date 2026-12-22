@@ -1,609 +1,434 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CEDARS EMPIRE — PILOT LIVE — FARM</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CEDARS EMPIRE ADMIN — Holographic</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#FFF7ED,#FEF3C7,#FFFFFF);color:#1E293B;font-family:Arial,sans-serif}
-.top{position:fixed;top:0;left:0;right:0;z-index:90;background:linear-gradient(90deg,#FFF7ED,#FDE68A,#FBCFE8,#FFF7ED);border-bottom:3px solid #F59E0B;padding:8px 10px}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row h1{font-size:22px;margin:0;color:#7C2D12}
-.pill{background:#fff;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid #FDBA74}
-.flash{width:14px;height:14px;border-radius:50%;background:#22C55E;display:inline-block;animation:b 1s infinite}@keyframes b{50%{opacity:.2}}
-.miniDash{width:100%;border-collapse:collapse;margin-top:8px;background:#fff;border-radius:14px;overflow:hidden;table-layout:fixed}.miniDash th{background:#7C2D12;color:#FEF3C7;padding:7px;font-size:11px}.miniDash td{padding:8px;text-align:center;font-weight:900;font-size:13px;border:1px solid #FDE68A;word-break:break-all;line-height:1.2}.miniDash td small{display:block;font-size:10px;color:#9A3412}
-.headerMeters{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:8px}.headerMeters div{background:#0F172A;color:#fff;border-radius:10px;padding:6px 4px;text-align:center;border:1px solid #F59E0B}.headerMeters small{display:block;color:#FDE68A;font-size:9px}.headerMeters b{font-size:13px}.headerMeters b.up{color:#4ADE80}.headerMeters b.down{color:#F87171}.headerMeters span{font-size:9px;font-weight:800}
-.toast{position:fixed;top:200px;right:14px;z-index:200;background:#059669;color:#fff;padding:10px 16px;border-radius:999px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.2);display:none}
-.side{position:fixed;top:232px;left:0;bottom:110px;width:268px;background:#fff;border-right:1px solid #FDBA74;padding:10px;overflow-y:auto}
-.menuTable{display:grid;grid-template-columns:1fr 1fr;gap:8px}.menuTable button{background:#fff;border:1px solid #FDBA74;border-radius:16px;padding:12px 6px;cursor:pointer;font-weight:800;font-size:12px;line-height:1.2;min-height:72px}.menuTable button.active{background:#7C2D12;color:#FEF3C7}.menuTable button .ic{font-size:24px;display:block}.menuTable button .lb{display:block;font-size:12px;margin-top:4px}.menuTable button .sub{display:block;font-size:10px;color:#9A3412;font-weight:600}
-.main{margin:242px 0 115px 280px;padding:12px;max-width:1150px}
-.card{background:#fff;border:1px solid #FDBA74;border-radius:20px;padding:15px;margin:10px 0;box-shadow:0 8px 24px rgba(0,0,0,.06)}
-button{border:0;padding:12px 18px;border-radius:999px;cursor:pointer;font-weight:800;color:#fff;background:#EA580C;margin:3px 2px}button.g{background:#059669}button.r{background:#DC2626}button.gr{background:#64748B}button.silver{background:#FEF3C7;color:#7C2D12;border:1px solid #FDBA74}
-input,select,textarea{width:100%;padding:11px;border-radius:12px;border:1px solid #FDBA74;font-size:14px}
-table{width:100%;border-collapse:collapse;font-size:13px}th{background:#7C2D12;color:#FEF3C7;padding:9px;text-align:left}td{padding:8px;border-bottom:1px solid #FDE68A}
-.hidden{display:none}.flex{display:flex;gap:8px;flex-wrap:wrap}
-.farm{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.farmCard{background:#0F172A;color:#fff;border-radius:16px;padding:12px;border:2px solid #F59E0B}.farmCard small{color:#FDE68A}.farmCard b{font-size:22px;display:block}.farmCard b.up{color:#4ADE80}.farmCard b.down{color:#F87171}
-.meterGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.meter{background:#0F172A;color:#fff;border-radius:16px;padding:12px;border:2px solid #F59E0B}.meter b{font-size:22px;display:block}.meter b.up{color:#4ADE80}.meter b.down{color:#F87171}
-.grid47{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.g47{border:2px solid #FDBA74;border-radius:12px;padding:10px;cursor:pointer}.g47.live{border-color:#22C55E}.g47.off{border-color:#EF4444}
-canvas{width:100%;background:#0F172A;border-radius:12px}
-.glass{position:fixed;bottom:64px;left:50%;transform:translateX(-50%);z-index:95;background:rgba(255,255,255,.85);border:1px solid #FDBA74;border-radius:999px;padding:6px;display:flex;gap:4px}.glass button{padding:10px 14px;font-size:12px}
-.foot{position:fixed;bottom:0;left:0;right:0;z-index:90;background:#1E293B;border-top:3px solid #F59E0B;height:56px;display:flex;align-items:center;justify-content:center;color:#FEF3C7;font-weight:800}
-.vault{background:#ECFDF5;border:2px solid #059669;border-radius:14px;padding:10px}
-.syncGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
-.syncCard{background:#052E16;color:#fff;border:2px solid #F59E0B;border-radius:16px;padding:14px}
-.syncCard small{color:#FDE68A}.syncCard b{font-size:24px;display:block}
-.tableWrap{width:100%;overflow-x:auto}
-.status{font-weight:900;padding:4px 9px;border-radius:999px;background:#FEF3C7;color:#7C2D12}
-@media(max-width:860px){.side{position:static;width:100%}.main{margin:242px 0 115px}.headerMeters{grid-template-columns:repeat(4,1fr)}}
-</style></head><body><div class="top"><div class="row"><h1>CEDARS EMPIRE</h1><span class="pill">LIVE PILOT</span><span class="pill"><span class="flash"></span> LIVE FOREX EXCHANGE</span><span class="pill">EXECUTION: <b id="execTop">ON — PILOT</b></span><span class="pill">WORLDWIDE</span><span class="pill">AI WORKERS 24/7</span><span class="pill" id="clock">--:--:--</span><span class="pill">INDEX SYNC: <b id="syncTop">CHECKING</b></span></div>
-<table class="miniDash"><tr><th>TREASURY — FULL — PILOT LOCAL</th><th>EARNINGS — PILOT</th><th>MEMBERSHIP — PILOT</th><th>PENDING — PILOT</th><th>USERS — PILOT</th><th>FILLS</th></tr><tr><td id="tT">£590,000,000,000,000.00</td><td id="tE">£0.00</td><td id="tM">£0.00</td><td id="tP">£0.00</td><td id="tU">0</td><td id="tF">0</td></tr></table>
-<div class="headerMeters" id="headerMeters"></div><div style="font-size:11px;font-weight:800;margin-top:4px" id="headerTicker">STARTING LIVE…</div></div>
-<div class="toast" id="toast"></div>
-<div class="side"><div class="menuTable">
-<button onclick="show('overview')"><span class="ic">🏠</span><span class="lb">Dashboard</span><span class="sub">Home • Live</span></button>
-<button onclick="show('sync')"><span class="ic">🌐</span><span class="lb">Index Sync 360°</span><span class="sub">Users • Money • Live</span></button>
-<button onclick="show('catalogue')"><span class="ic">📚</span><span class="lb">174 Catalogue</span><span class="sub">14 Modules • Status</span></button>
-<button onclick="show('forex')"><span class="ic">💱</span><span class="lb">FOREX</span><span class="sub">Full Page Farm</span></button>
-<button onclick="show('crypto')"><span class="ic">₿</span><span class="lb">CRYPTO</span><span class="sub">Meter + Candles</span></button>
-<button onclick="show('grids')"><span class="ic">🗺️</span><span class="lb">47 Grids</span><span class="sub">World Grids</span></button>
-<button onclick="show('users')"><span class="ic">👥</span><span class="lb">Users + KYC</span><span class="sub">Members</span></button>
-<button onclick="show('money')"><span class="ic">💸</span><span class="lb">Money</span><span class="sub">Wallet • Payouts</span></button>
-<button onclick="show('membership')"><span class="ic">👑</span><span class="lb">Membership</span><span class="sub">1.2%* • 1095 Days</span></button>
-<button onclick="show('grid')"><span class="ic">🔲</span><span class="lb">Grid Engine</span><span class="sub">Auto Grid</span></button>
-<button onclick="show('tasks')"><span class="ic">✅</span><span class="lb">Tasks</span><span class="sub">AI Workers</span></button>
-<button onclick="show('copy')"><span class="ic">👥</span><span class="lb">Copy Trading</span><span class="sub">Follow Masters</span></button>
-<button onclick="show('earn')"><span class="ic">💎</span><span class="lb">Earn</span><span class="sub">Stake • Mine</span></button>
-<button onclick="show('forms')"><span class="ic">📝</span><span class="lb">Forms — 139</span><span class="sub">All Cases</span></button>
-<button onclick="show('support')"><span class="ic">🎧</span><span class="lb">Support</span><span class="sub">Tickets</span></button>
-<button onclick="show('control')"><span class="ic">🛡️</span><span class="lb">Control</span><span class="sub">Access • Security</span></button>
-<button onclick="show('integrations')"><span class="ic">🔌</span><span class="lb">APIs</span><span class="sub">All Live</span></button>
-<button onclick="show('settings')"><span class="ic">⚙️</span><span class="lb">Settings</span><span class="sub">Balance Vault</span></button>
-</div>
-<div class="vault" style="margin-top:10px"><b>Balance Vault — Auto-Save ON</b><div style="font-size:12px">Last Saved: <b id="lastSaved">Never</b></div><div style="font-size:12px">Treasury Full: <span id="vaultFull">—</span></div><div class="flex"><button class="g" onclick="forceSave()">Save Now</button><button class="gr" onclick="exportBackup()">Export Backup</button></div><div id="vaultMsg" style="font-size:12px;color:#059669"></div></div>
-<div class="flex" style="margin-top:8px"><button class="g" onclick="startAll()">Start All</button><button class="r" onclick="stopAll()">Stop All</button><button class="silver" onclick="toggleExecution()">Toggle Execution</button><button class="g" onclick="fixAll()">Fix All</button></div>
-<div id="engines" style="font-size:12px;margin-top:8px"></div></div>
-<div class="main"><div id="view-overview"><div class="card"><h2>Dashboard — Live Pilot — Happy & Engaging</h2><div class="flex"><button onclick="fetchLive()">Forex Now — No Popup</button><button class="g" onclick="verifyAll()">Verify All NOW</button><button class="silver" onclick="show('forex')">FOREX Farm</button><button class="silver" onclick="show('crypto')">CRYPTO Meter Box</button><button class="g" onclick="testBalance()">Test Balance +£10 — Auto-Save</button><button class="g" onclick="show('sync');loadSync()">🌐 Index Sync 360°</button></div><div id="tickers" style="font-weight:800;margin-top:8px;font-size:16px"></div><canvas id="chart" width="900" height="160"></canvas><div style="font-size:12px">AI Workers 24/7 — Sourcing • Verifying • Performing — Global • Balances persist, no popups</div></div>
-<div class="card"><h2>Live Forex Farm — Tap BUY / SELL on Any Card</h2><div class="farm" id="farmTop"></div></div>
-<div class="card"><h2>47 Grids</h2><div class="grid47" id="grid47top"></div></div><div class="card"><h2>Feed</h2><div id="feed"></div></div></div>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#020617;color:#fff;overflow-x:hidden}
+button{background:#FACC15;color:#111;border:0;border-radius:999px;padding:10px 16px;font-weight:900;cursor:pointer;margin:3px}
+.g{background:#22C55E}.r{background:#EF4444;color:#fff}.b{background:#38BDF8}
+input,select{width:100%;padding:12px;margin:5px 0;border-radius:12px;border:1px solid #854D0E;background:#020617;color:#fff}
+.card{background:linear-gradient(160deg,#0a2415dd,#04140bdd);border:1px solid #FACC15;border-radius:22px;padding:18px;margin:10px;box-shadow:0 0 35px #facc1544}
+.hidden{display:none}.flex{display:flex;gap:8px;flex-wrap:wrap}.flex>*{flex:1}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #14532D;padding:8px;text-align:left}th{color:#FACC15}
+#nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px;background:#020617;position:sticky;top:0;z-index:99;border-bottom:3px solid #FACC15}
+#balances{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;padding:10px;background:#052E16}
+#balances div{background:#000;border:1px solid #FACC15;border-radius:14px;padding:10px}
+#balances b{color:#FACC15;font-size:18px;display:block;word-break:break-all}
+#hero{display:grid;grid-template-columns:1.1fr 1fr .85fr;background:radial-gradient(circle at 50% 40%,#3a2f05,#050505 70%);border:2px solid #FACC15;border-radius:24px;overflow:hidden;margin:10px}
+#hero>div{padding:26px;border-right:1px solid #facc1555}
+#hero h1{font-family:Georgia,serif;font-size:50px;line-height:1.02;margin:0}
+#hero h1 span{color:#EAB308;font-family:Arial}
+.pill{display:inline-block;border:2px solid #22C55E;color:#BBF7D0;border-radius:999px;padding:8px 18px;font-weight:900;margin:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+/* 2.5D isometric holographic grid tiles */
+.iso{perspective:700px;cursor:pointer}
+.cube{transform:rotateX(38deg) rotateZ(-18deg);transform-style:preserve-3d;transition:.4s;
+background:linear-gradient(135deg,#22C55E,#0EA5E9 55%,#FACC15);border:2px solid #fff;
+border-radius:16px;padding:20px 12px;min-height:130px;color:#000;box-shadow:18px 24px 35px #000c,0 0 28px #38bdf888}
+.iso:hover .cube{transform:rotateX(18deg) rotateZ(-6deg) translateY(-12px) scale(1.05)}
+.cube small{display:block;font-weight:800}.cube .face{font-size:34px}
+@keyframes pop{50%{transform:translateY(-10px) scale(1.08)}}
+.robot{font-size:64px;text-align:center;animation:pop 1.6s infinite;filter:drop-shadow(0 0 22px #FACC15)}
+.reel{background:#fff;color:#000;border-radius:18px;padding:22px;font-size:54px;text-align:center;border:5px solid #FACC15}
+.slot{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#FACC15;color:#000;
+padding:12px 20px;border-radius:999px;font-weight:900;display:none;z-index:999}
+canvas{width:100%}
+@media(max-width:900px){#hero{grid-template-columns:1fr}#hero h1{font-size:38px}}
+</style></head><body>
+<div id="nav"></div>
+<div id="balances"></div>
+<div id="toast"></div>
 
-<div id="view-sync" class="card hidden"><h2>🌐 INDEX.HTML SYNC 360° — LIVE SUPABASE CONTROL</h2>
-<p><b>Real member data only.</b> Pilot Treasury above is separate local pilot. Approving here changes index.html: plan, SDG unlock, contract, balance.</p>
-<div class="flex"><button class="g" onclick="loadSync()">🔄 Refresh All Sync</button><button onclick="syncLogin()">Admin Login</button><button class="gr" onclick="syncLogout()">Admin Logout</button><span class="pill" id="syncAdmin">Admin: checking</span></div>
-<input id="syncEmail" placeholder="Admin email"><input id="syncPass" type="password" placeholder="Admin password — never share">
-<div class="syncGrid" id="syncCards"></div>
-<h2>👥 Members — profiles</h2><input id="memberSearch" placeholder="Search name, email, referral code" oninput="renderSyncMembers()"><div class="tableWrap"><table><thead><tr><th>Member</th><th>Country / Phone</th><th>Referral Code</th><th>Referred By</th><th>Joined</th></tr></thead><tbody id="syncMembers"></tbody></table></div>
-<h2>💰 Deposits — Approve = Unlock Plan + SDG + Contract</h2><div class="tableWrap"><table><thead><tr><th>Member</th><th>Plan</th><th>Amount</th><th>Coin / TXID</th><th>Status</th><th>Action</th></tr></thead><tbody id="syncDeposits"></tbody></table></div>
-<h2>📈 Daily Earnings 1.2% — Credit Approved Members</h2><div class="flex"><button class="g" onclick="creditDailyAll()">Credit Today 1.2% — Approved Only, No Duplicates</button></div><div class="tableWrap"><table><thead><tr><th>Member</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead><tbody id="syncEarnings"></tbody></table></div>
-<h2>🎁 Referral Bonuses 10%</h2><div class="tableWrap"><table><thead><tr><th>Referrer</th><th>Bonus</th><th>Status</th><th>Action</th></tr></thead><tbody id="syncReferrals"></tbody></table></div>
-<h2>💸 Withdrawals + P2P</h2><div class="tableWrap"><table><thead><tr><th>Type</th><th>Member</th><th>Amount</th><th>Wallet / Note</th><th>Status</th><th>Action</th></tr></thead><tbody id="syncWithdrawals"></tbody></table></div>
-<h2>🛡️ KYC Queue — Live</h2><div class="tableWrap"><table><thead><tr><th>Member</th><th>Legal Name</th><th>Document</th><th>Status</th><th>Action</th></tr></thead><tbody id="syncKyc"></tbody></table></div>
-<h2>🟢 Online Now + 🎓 Learning 10 Minutes Today</h2><div class="tableWrap"><table><thead><tr><th>Member</th><th>Plan</th><th>Online</th><th>Learning</th><th>Complete</th></tr></thead><tbody id="syncLearning"></tbody></table></div>
-<h2>🎉 Live Activity + Learning Events</h2><div id="syncActivity"></div>
-<h2>⚙️ Index Settings — Logo</h2><input id="logoUrl" placeholder="Logo image URL"><button class="g" onclick="saveLogo()">Save Logo to Index</button><div id="syncMsg"></div>
+<div id="view-overview">
+ <div id="hero">
+  <div><h1>The World Is Full of Opportunities.<br><span>We Connect You to Them.</span></h1>
+  <p>Raw global data enters Cedars, AI robots process it, verified opportunities come out.</p>
+  <button onclick="show('users');trackAccounts()">Become a Member</button>
+  <button class="b" onclick="show('casino')">🎰 Play SDG Casino</button>
+  <div class="robot">🤖</div><p style="text-align:center">Digital Twin Robot • Holographic • Volumetric Particles</p></div>
+  <div style="text-align:center"><canvas id="globe" width="520" height="520"></canvas>
+  <br><span class="pill">AI ACTIVE</span><span class="pill">190 COUNTRIES</span></div>
+  <div><p style="text-align:right">Membership • Doors Open 🔔</p>
+  <h2 style="color:#FACC15;text-align:center;font-size:34px" id="dataFig">DATA 102</h2>
+  <p style="text-align:center" id="dataNext">100 → 50 Billion in 10 years</p>
+  <div style="border:2px solid #FACC15;border-radius:18px;padding:12px">
+  <div style="background:linear-gradient(#FACC15,#B45309);border-radius:16px;padding:16px;text-align:center;color:#000;font-weight:900">
+  <div style="font-size:56px">🤖</div>CEDARS ELEVATOR<br><span id="cabinFig">DATA 102</span></div>
+  <canvas id="net" width="420" height="330"></canvas></div></div>
+ </div>
+ <div class="card"><h2>🤖 AI Workers — Task Sourcing + Verification + Casino</h2>
+ <canvas id="motion" width="1000" height="220"></canvas>
+ <div class="flex"><button class="g" onclick="aiCycle()">Run AI Worker Now</button>
+ <button onclick="loadSync();trackAccounts()">Sync Index + Admin</button>
+ <button class="b" onclick="show('grids')">Build All 47 Grids</button></div>
+ <div id="feed"></div></div>
 </div>
 
-<div id="view-catalogue" class="card hidden"><h2>📚 Complete Feature Catalogue — 174 Components — 14 Modules</h2>
-<p>Status rule: NOT IMPLEMENTED → IN DEVELOPMENT → TESTING → CONNECTED → LIVE. No fabricated LIVE.</p>
-<input id="catSearch" placeholder="Search 174 components" oninput="renderCatalogue()">
-<select id="catModule" onchange="renderCatalogue()"><option value="all">All 14 Modules</option></select>
-<select id="catStatus" onchange="renderCatalogue()"><option value="all">All Status</option><option>NOT IMPLEMENTED</option><option>IN DEVELOPMENT</option><option>TESTING</option><option>CONNECTED</option><option>LIVE</option></select>
-<div id="catSummary"></div><div class="tableWrap"><table><thead><tr><th>#</th><th>Component</th><th>Module</th><th>Status</th><th>Change Status</th></tr></thead><tbody id="catBody"></tbody></table></div></div><div id="view-crypto" class="card hidden"><h2>CRYPTO — Meter Box + Candles + Live Trading</h2><div class="meterGrid" id="meterCrypto"></div><div class="flex"><label style="flex:1">Pair<select id="cryptoPair" onchange="cryptoPair=this.value;buildCandles();drawCrypto()"><option>BTC/USD</option><option>ETH/USD</option><option>SOL/USD</option><option>BNB/USD</option><option>XRP/USD</option></select></label><label style="flex:1">Candle Type<select id="candleType" onchange="drawCrypto()"><option>Line</option><option>Candle</option><option>Area</option><option>Bars</option></select></label><label style="flex:1">Timeframe<select id="tf" onchange="buildCandles();drawCrypto()"><option>1m</option><option>5m</option><option>15m</option><option>1H</option><option>4H</option><option>1D</option></select></label><label style="flex:1">Leverage<select id="lev"><option>1x</option><option>5x</option><option>10x</option><option>20x</option><option>50x</option><option>100x</option></select></label></div><canvas id="chartCrypto" width="900" height="260"></canvas><div id="cryptoTick" style="font-weight:800;font-size:16px;margin:8px 0"></div><table><thead><tr><th>Coin</th><th>Spot Price</th><th>Change</th><th>Signal</th><th>Action</th></tr></thead><tbody id="cryptoTable"></tbody></table><h2>Live Crypto Trading</h2><input id="cryptoAmt" type="number" value="100" placeholder="Amount £"><input id="cryptoSL" placeholder="Stop Loss"><input id="cryptoTP" placeholder="Take Profit"><div class="flex"><button class="g" onclick="cryptoTrade('BUY')">BUY Crypto</button><button class="r" onclick="cryptoTrade('SELL')">SELL Crypto</button><button onclick="cryptoTrade('LONG')">LONG</button><button onclick="cryptoTrade('SHORT')">SHORT</button><button class="gr" onclick="closeCryptoTrades()">Close All Crypto</button></div><div id="cryptoTradeFeed"></div><h2>Crypto Trades — Live P/L</h2><table><thead><tr><th>Pair</th><th>Side</th><th>Entry</th><th>Live Price</th><th>Lev</th><th>P/L — Live</th><th>Action</th></tr></thead><tbody id="cryptoTradesBody"></tbody></table><h2>Crypto Settings</h2><div class="flex"><label><input type="checkbox" id="autoCrypto" checked> Auto-Trade 24/7</label><label><input type="checkbox" id="alertCrypto" checked> Price Alerts</label><button class="g" onclick="saveCryptoSettings()">Save Crypto Settings</button></div><div id="cryptoSetRes"></div></div><div id="view-forex" class="card hidden"><h2>FOREX — Live Farm — MT5 — Real Live P/L, No Popups</h2><div class="flex"><span class="flash"></span><b>LIVE FOREX EXCHANGE</b><span id="fxSrc">Tick + REST</span><button onclick="fetchLive()">Refresh — Silent</button><span id="fxToastInline" style="color:#059669;font-weight:800"></span></div><div id="fxTick" style="font-weight:800;margin:10px 0;font-size:16px"></div><canvas id="chartForex" width="900" height="220"></canvas>
-<h2>Live Forex Farm — All Pairs Live</h2><div class="farm" id="farmForex"></div>
-<h2>Trade Panel</h2><label>Pair</label><select id="tradePair"><option>EUR/USD</option><option>GBP/USD</option><option>BTC/USD</option><option>ETH/USD</option><option>SOL/USD</option><option>XAU/USD</option><option>BNB/USD</option><option>XRP/USD</option></select><label>Amount £</label><input id="tradeAmt" type="number" value="100"><label>SL</label><input id="sl" placeholder="SL"><label>TP</label><input id="tp" placeholder="TP"><div class="flex"><button class="g" onclick="trade('BUY')">BUY</button><button class="r" onclick="trade('SELL')">SELL</button><button onclick="runEA()">Run EA Robot</button><button class="gr" onclick="closeTrades()">Close All</button></div>
-<h2>Open Trades — Live P/L Auto-Updates, No Refresh Needed</h2><table><thead><tr><th>Pair</th><th>Side</th><th>Entry</th><th>Live Price</th><th>SL / TP</th><th>P/L — Live</th><th>Action</th></tr></thead><tbody id="tradesBody"></tbody></table>
-<h2>Economic Calendar</h2><table><thead><tr><th>Time</th><th>Event</th><th>Impact</th><th>Pair</th></tr></thead><tbody><tr><td>08:30</td><td>CPI — Pilot</td><td>High</td><td>EUR/USD</td></tr><tr><td>10:00</td><td>GDP — Pilot</td><td>Medium</td><td>GBP/USD</td></tr><tr><td>14:00</td><td>Central Bank Speech — Pilot</td><td>Medium</td><td>EUR/USD</td></tr></tbody></table></div><div id="view-grids" class="card hidden"><h2>All 47 Grids</h2><div class="flex"><button class="g" onclick="buildAll47()">Build All 47</button><button onclick="fillRandom()">Fill Random</button><button class="r" onclick="pauseAllGrids()">Pause All</button><button class="g" onclick="resumeAllGrids()">Resume All</button></div><div class="grid47" id="grid47"></div><div id="gridPage"></div></div>
-<div id="view-users" class="card hidden"><h2>Users + KYC</h2><div class="flex"><button class="gr" onclick="exportUsers()">Export CSV</button><button class="g" onclick="bulkKYC()">Approve All KYC</button><button class="g" onclick="seedUsers()">Add 6 Users</button><button class="g" onclick="show('sync');loadSync()">🌐 Live Index Members</button></div><table><thead><tr><th>User</th><th>KYC</th><th>Status</th><th>Balance</th><th>Actions</th></tr></thead><tbody id="usersBody"></tbody></table><h2>Add User</h2><input id="nuName" placeholder="Full name"><input id="nuEmail" placeholder="user@email.com"><button class="g" onclick="addUser()">Add User</button><h2>KYC Queue</h2><table><thead><tr><th>User</th><th>Status</th><th>Actions</th></tr></thead><tbody id="kycBody"></tbody></table></div>
-<div id="view-money" class="card hidden"><h2>Money</h2><input id="hashInput" placeholder="Hash 0x..."><input id="hashAmt" type="number" placeholder="Amount £"><input id="hashUser" placeholder="user@email.com"><div class="flex"><button class="g" onclick="verifyHash()">Verify Hash</button><button class="r" onclick="rejectHash()">Reject</button><button class="g" onclick="show('sync');loadSync()">🌐 Live Deposits / Withdrawals</button></div><div id="hashRes"></div><h2>Transactions</h2><table><thead><tr><th>Type</th><th>User</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody id="moneyBody"></tbody></table><h2>Payouts</h2><input id="payUser" placeholder="user@email.com"><input id="payAmt" type="number" placeholder="Amount £"><button class="g" onclick="createPayout()">Create Payout</button><button class="a" onclick="approvePayouts()">Approve All Payouts</button></div>
-<div id="view-membership" class="card hidden"><h2>Membership — 1.2%* — 1095 Days</h2><input id="memUser" placeholder="user@email.com"><select id="memPlan"><option>Basic — £100</option><option>Gold — £500</option><option>VIP — £1000</option><option>Platinum — £5000</option><option>SEED</option><option>GROWTH</option><option>PROSPERITY</option><option>LEGACY</option><option>ELITE</option><option>SOVEREIGN</option></select><input id="memAmt" type="number" value="100"><div class="flex"><button class="g" onclick="createMem()">Create Contract</button><button class="a" onclick="payDaily()">Pay All 1.2% NOW</button><button class="g" onclick="show('sync');loadSync()">🌐 Live Index Membership</button></div><div id="memRes"></div><table><thead><tr><th>User</th><th>Plan</th><th>Principal</th><th>Daily</th><th>Action</th></tr></thead><tbody id="memBody"></tbody></table></div><div id="view-tasks" class="card hidden"><h2>Tasks — AI Workers 24/7</h2><input id="taskTitle" placeholder="Task title"><input id="taskReward" type="number" value="5"><div class="flex"><button class="g" onclick="createTask()">Create Task</button><button onclick="sourceTask()">Source Live API</button><button class="a" onclick="verifyAllTasks()">Verify All + Pay</button></div><table><thead><tr><th>Title</th><th>Reward</th><th>Status</th><th>Action</th></tr></thead><tbody id="tasksBody"></tbody></table></div>
-<div id="view-forms" class="card hidden"><h2>Forms — 139 — All Restored</h2><input id="formSearch" placeholder="Search form…" oninput="renderForms()"><select id="formCat" onchange="renderForms()"><option value="all">All A–K</option><option value="A">A Member</option><option value="B">B Wallet</option><option value="C">C Referral</option><option value="D">D Support</option><option value="E">E Company</option><option value="F">F Treasury</option><option value="G">G Compliance</option><option value="H">H System</option><option value="I">I HR</option><option value="J">J Grids</option><option value="K">K Partners</option></select><table><thead><tr><th>#</th><th>Form</th><th>Cat</th><th>Action</th></tr></thead><tbody id="formsBody"></tbody></table><h2>Submit Form</h2><input id="selForm" readonly placeholder="Click Open on any form"><input id="formUser" placeholder="user@email.com"><select id="formPri"><option>Medium</option><option>High</option><option>Urgent</option><option>Low</option></select><input id="formEvidence" placeholder="Details + evidence"><button class="g" onclick="submitCase()">Submit Case</button><div id="formRes"></div><h2>Cases</h2><table><thead><tr><th>Ref</th><th>Form</th><th>Member</th><th>Status</th><th>Action</th></tr></thead><tbody id="casesBody"></tbody></table><h2>Deliverables — 47</h2><div id="deliverables"></div></div>
-<div id="view-settings" class="card hidden"><h2>Settings — Auth + Supabase + Balance Vault</h2><input id="authEmail" value="admin@cedars.com"><input id="authPass" type="password" placeholder="Admin password — type it, never hardcode it"><input id="supaUrl" value="https://ipyvewpjtpgfuqfwizlr.supabase.co"><input id="supaKey" value="sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj"><div class="flex"><button onclick="loginAdmin()">Login</button><button class="gr" onclick="logoutAdmin()">Logout</button><button class="g" onclick="saveSupa()">Save + Connect</button><button class="a" onclick="forceSave()">Force Save Balance</button></div><div id="authRes"></div><h2>Balance Vault</h2><div class="vault"><div>Last Saved: <b id="lastSaved2">—</b></div><div>Treasury Full: <b id="vaultFull2">—</b></div><div>Earnings: <b id="vaultEarn">—</b></div><div class="flex"><button class="g" onclick="forceSave()">Save Now</button><button class="gr" onclick="exportBackup()">Export Backup JSON</button><button class="r" onclick="resetBalances()">Reset Pilot</button></div></div></div><div id="view-activity" class="card hidden"><h2>Activity + Audit</h2><table><thead><tr><th>User</th><th>KYC</th><th>Balance</th><th>Status</th></tr></thead><tbody id="activityBody"></tbody></table><div id="auditBody"></div></div>
-<div id="view-grid" class="card hidden"><h2>Grid Engine</h2><select id="gridPair"><option>BTC/USD</option><option>ETH/USD</option><option>SOL/USD</option><option>EUR/USD</option><option>XAU/USD</option></select><input id="gridCap" type="number" value="1000"><div class="flex"><button class="g" onclick="buildGrid()">Build Grid</button><button onclick="simFill()">Sim Fill</button></div><table><thead><tr><th>Level</th><th>Side</th><th>Price</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody id="gridBody"></tbody></table><div id="gridLog"></div></div>
-<div id="view-copy" class="card hidden"><h2>Copy Trading</h2><table><thead><tr><th>Master</th><th>Win %</th><th>Profit</th><th>Action</th></tr></thead><tbody id="copyBody"></tbody></table><input id="masterName" placeholder="Master name"><button onclick="addMaster()">Add Master</button></div>
-<div id="view-earn" class="card hidden"><h2>Earn</h2><input id="stakePlan" placeholder="Staking plan"><input id="stakeAmt" type="number" placeholder="Amount £"><div class="flex"><button onclick="createStake()">Create Stake</button><button onclick="createMining()">Start Mining</button></div><div id="earnRes"></div></div>
-<div id="view-support" class="card hidden"><h2>Support</h2><input id="tkSubject" placeholder="Subject"><input id="tkMsg" placeholder="Message"><button onclick="createTicket()">Create Ticket</button><table><thead><tr><th>Subject</th><th>Status</th><th>Action</th></tr></thead><tbody id="ticketBody"></tbody></table></div>
-<div id="view-control" class="card hidden"><h2>Access + Control</h2><input id="roleName" placeholder="Role name"><button onclick="addRole()">Add Role</button><table><thead><tr><th>Role</th><th>Action</th></tr></thead><tbody id="roleBody"></tbody></table><div class="flex"><button class="r" onclick="maintenance(true)">Maintenance ON</button><button class="g" onclick="maintenance(false)">Maintenance OFF</button></div><div id="ctrlRes"></div></div>
-<div id="view-integrations" class="card hidden"><h2>APIs — ALL LIVE</h2><p>Supabase = Central • MT5 = Forex • IMF / World Bank / FAO / NASA / EIA / WHO / UNESCO = Grids</p><div class="flex"><button onclick="saveKeys()">Save Keys</button><button class="g" onclick="testApis()">Test All</button></div><div id="apiRes"></div></div>
-</div>
-<div class="glass"><button onclick="show('overview')">Dashboard</button><button onclick="show('sync');loadSync()">Index Sync</button><button onclick="show('catalogue')">174</button><button onclick="show('forex')">FOREX</button><button onclick="show('crypto')">CRYPTO</button><button onclick="show('grids')">47 Grids</button><button onclick="show('users')">Users</button><button onclick="show('money')">Money</button><button onclick="show('forms')">Forms</button><button onclick="show('settings')">Settings</button></div>
-<div class="foot"><span>CEDARS EMPIRE • LIVE PILOT • AI WORKERS 24/7 • WORLDWIDE • <span id="footClock">--:--:--</span> • BALANCE AUTO-SAVE ON • NO POPUPS</span></div>
+<div id="view-sync" class="card hidden"><h2>Index Sync</h2><div id="syncRes">Login in Settings</div>
+<div id="syncCards" class="grid"></div>
+<table><thead><tr><th>Date</th><th>Table/Type</th><th>Amount</th><th>Status</th><th>Reference</th></tr></thead>
+<tbody id="syncTx"></tbody></table></div>
+
+<div id="view-catalogue" class="card hidden"><h2>Catalogue 174</h2>
+<input id="catQ" placeholder="Search 47 grids + 139 forms" oninput="renderCat()">
+<div id="catCount"></div><table><tbody id="catBody"></tbody></table></div>
+
+<div id="view-crypto" class="card hidden"><h2>CRYPTO</h2><div class="grid" id="meters"></div>
+<button onclick="fetchCrypto()">Refresh Live Crypto</button></div>
+
+<div id="view-grids" class="card hidden"><h2>47 Grids — 3D / 2.5 Isometric Holographic</h2>
+<canvas id="grid3d" width="1000" height="340"></canvas>
+<div class="flex"><button class="g" onclick="allGrids(1)">Build All 47</button>
+<button class="r" onclick="allGrids(0)">Pause All</button></div>
+<div class="grid" id="grid47"></div><div id="gridPage"></div></div>
+
+<div id="view-users" class="card hidden"><h2>👁 Users — Every Account Created on Index</h2>
+<input id="trackQ" placeholder="Search email, plan, KYC" oninput="renderTracked()">
+<div class="flex"><button class="g" onclick="trackAccounts()">Refresh Accounts</button>
+<button onclick="exportAccounts()">Export CSV</button></div><div id="trackRes"></div>
+<table><thead><tr><th>Account</th><th>Plan/KYC/Role</th><th>Wallet</th><th>Deposits/Withdrawals</th><th>Tasks/Refs/Casino</th><th>Created</th></tr></thead>
+<tbody id="trackBody"></tbody></table></div>
+
+<div id="view-money" class="card hidden"><h2>💰 Deposit Wallets</h2><div id="wallets"></div>
+<h2>Pending Index Deposits — Approve = Balance Unlocks</h2>
+<button class="g" onclick="loadDeposits()">Refresh Deposits</button><div id="depRes"></div>
+<table><thead><tr><th>Email</th><th>Coin/Plan</th><th>Amount</th><th>TXID</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="depBody"></tbody></table>
+<h2>Verify Hash Manually</h2><input id="hUser" placeholder="user@email.com">
+<input id="hAmt" type="number" placeholder="Amount £"><input id="hHash" placeholder="Transaction hash">
+<button class="g" onclick="verifyHash()">Verify + Credit</button><div id="hashRes"></div></div>
+
+<div id="view-tasks" class="card hidden"><h2>✅ Tasks — AI Sourcing + Verification</h2>
+<input id="taskTitle" placeholder="Task title"><input id="taskReward" type="number" value="5">
+<div class="flex"><button class="g" onclick="createTask()">Create Task</button>
+<button onclick="sourceTask()">Source Live Task</button>
+<button class="b" onclick="verifyAllTasks()">Verify All + Pay</button></div>
+<table><thead><tr><th>Title</th><th>Reward</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="tasksBody"></tbody></table></div>
+
+<div id="view-casino" class="card hidden"><h2 style="text-align:center">🎰 SDG Education Casino — As Users Play</h2>
+<p style="text-align:center">Jackpot <b id="jackpot">10,000</b> ⭐ • Score <b id="score">0</b> ⭐ •
+Learning <b id="learnText">0:00 / 10:00</b></p>
+<div class="slot"><div class="reel" id="r1">🌍</div><div class="reel" id="r2">🎓</div><div class="reel" id="r3">💧</div></div>
+<div class="flex"><button class="g" onclick="spin()">🎰 SPIN</button>
+<button onclick="startLearning()">▶ Learning Timer</button>
+<button onclick="loadCasino()">Refresh User Casino Activity</button></div>
+<div class="grid" id="sdgGrid"></div><div id="casinoRes"></div>
+<table><tbody id="casinoBody"></tbody></table></div>
+
+<div id="view-membership" class="card hidden"><h2>👑 Membership — SEED to SOVEREIGN</h2>
+<div class="grid" id="planGrid"></div><div id="memRes"></div></div>
+
+<div id="view-forms" class="card hidden"><h2>Forms 139 + Cases</h2>
+<input id="formQ" placeholder="Search forms" oninput="renderForms()">
+<table><tbody id="formsBody"></tbody></table>
+<input id="selForm" placeholder="Selected form"><input id="formUser" placeholder="user@email.com">
+<button class="g" onclick="submitCase()">Submit Case</button><div id="formRes"></div>
+<table><tbody id="casesBody"></tbody></table></div>
+
+<div id="view-support" class="card hidden"><h2>🛟 Support 360 — 100% Index Control</h2>
+<input id="supEmail" placeholder="user@email.com">
+<div class="flex"><button class="g" onclick="findAccount()">Find Account</button>
+<button onclick="resetPass()">Password Reset</button></div><div id="supFound"></div>
+<input id="supAmt" type="number" placeholder="Amount £">
+<input id="supNote" placeholder="Reason / hash / evidence">
+<div class="flex"><button class="g" onclick="supMoney('deposit')">Credit Missing Deposit</button>
+<button onclick="supMoney('daily_earning')">Credit Daily Earning</button>
+<button onclick="supMoney('referral_bonus')">Credit Referral Bonus</button>
+<button class="r" onclick="supMoney('adjustment_debit')">Debit / Reverse</button></div>
+<select id="supPlan"><option>Free</option><option>SEED</option><option>GROWTH</option><option>PROSPERITY</option><option>LEGACY</option><option>ELITE</option><option>SOVEREIGN</option></select>
+<select id="supKyc"><option>pending</option><option>under_review</option><option>verified</option><option>rejected</option></select>
+<select id="supRole"><option>member</option><option>support</option><option>admin</option></select>
+<button class="g" onclick="supProfile()">Save Plan + KYC + Role</button>
+<input id="supRef" placeholder="Referrer email">
+<button onclick="supReferral()">Fix Referral</button>
+<div class="flex"><button onclick="supTable('withdrawals')">View Withdrawals</button>
+<button onclick="supTable('kyc')">View KYC</button>
+<button onclick="supTable('memberships')">View Memberships</button>
+<button onclick="supTable('support_tickets')">View Tickets</button></div>
+<div id="supRes"></div><table><tbody id="supBody"></tbody></table></div>
+
+<div id="view-settings" class="card hidden"><h2>Settings / Supabase</h2>
+<input id="supaUrl" value="https://ipyvewpjtpgfuqfwizlr.supabase.co">
+<input id="supaKey" value="sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj">
+<button onclick="connectSb()">Connect Supabase</button>
+<input id="authEmail" placeholder="admin@email.com">
+<input id="authPass" type="password" placeholder="Admin password">
+<div class="flex"><button class="g" onclick="login()">Login</button>
+<button class="r" onclick="logout()">Logout</button></div><div id="authRes"></div>
+<h2>Balance Vault</h2><div id="vault"></div>
+<div class="flex"><button class="g" onclick="saveAll();toast('✓ Saved')">Force Save</button>
+<button onclick="exportBackup()">Export Backup</button></div></div>
+
 <script>
 var $=function(id){return document.getElementById(id)};
 var fmt=function(n){return '£'+Number(n||0).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})};
-var fmtP=function(n){return Number(n||0).toFixed(4)};
 var now=function(){return new Date().toLocaleTimeString()};
+function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';setTimeout(function(){t.style.display='none'},2800)}
+function feed(m){$('feed').innerHTML='<div>'+now()+' — '+m+'</div>'+$('feed').innerHTML}
 var LS=function(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 var saveLS=function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-function toast(msg){var t=$('toast');t.textContent=msg;t.style.display='block';setTimeout(function(){t.style.display='none'},2500);if($('fxToastInline'))$('fxToastInline').textContent=msg;}
-var SAVED=LS('cedars_state',{treasury:590000000000000,earnings:0,membership:0});
-var treasury=SAVED.treasury!=null?SAVED.treasury:590000000000000,earnings=SAVED.earnings||0,memberBal=SAVED.membership||0,fills=LS('cedars_grid_fills',0),on=true,cryptoPair='BTC/USD',candles=[],lastSaved=SAVED.lastSaved||'Never';
-var fx={'EUR/USD':{p:1.0850,pr:1.0850},'GBP/USD':{p:1.27,pr:1.27},'BTC/USD':{p:67000,pr:67000},'ETH/USD':{p:3400,pr:3400},'SOL/USD':{p:170,pr:170},'XAU/USD':{p:2350,pr:2350},'BNB/USD':{p:600,pr:600},'XRP/USD':{p:0.55,pr:0.55}};
-var cr={'BTC':{p:67000,pr:67000},'ETH':{p:3400,pr:3400},'SOL':{p:170,pr:170},'BNB':{p:600,pr:600},'XRP':{p:0.55,pr:0.55},'ADA':{p:0.45,pr:0.45},'DOGE':{p:0.12,pr:0.12},'USDT':{p:1,pr:1}};
-var hist=[];var users=LS('cedars_users',[]),money=LS('cedars_money',[]),mems=LS('cedars_mems',[]),contracts=LS('cedars_contracts',[]),tasks=LS('cedars_tasks',[]),tickets=LS('cedars_tickets',[]),kyc=LS('cedars_kyc',[]),trades=LS('cedars_trades',[]),cryptoTrades=LS('cedars_crypto_trades',[]),roles=LS('cedars_roles',[]),gridOrders=LS('cedars_grid',[]),cases=LS('cedars_cases',[]),gridSt=LS('cedars_gridSt',{});
-var masters=[{n:'Master Alex',w:78,p:1200,f:true},{n:'Master Sarah',w:72,p:980,f:false}];var used=new Set(LS('cedars_hashes',[]));var GRIDS='Money Grid|IMF,Market Grid|Twelve Data,Global Economy Grid|World Bank,Trade Grid|UN Comtrade,Agriculture Grid|FAOSTAT,Energy Grid|EIA,Health Grid|WHO,Education Grid|UNESCO,Technology Grid|World Bank,Climate Grid|NASA POWER,Infrastructure Grid|World Bank,Finance Grid|IMF,Currency Grid|Frankfurter,Crypto Grid|Binance,Commodities Grid|EIA,Housing Grid|World Bank,Employment Grid|World Bank,Population Grid|World Bank,Poverty Grid|World Bank,Food Security Grid|FAO,Water Grid|FAO,Forestry Grid|FAO,Fisheries Grid|FAO,Mining Grid|EIA,Tourism Grid|World Bank,Aviation Grid|OpenSky,Maritime Grid|UNCTAD,Logistics Grid|World Bank,Manufacturing Grid|UNIDO,Innovation Grid|WIPO,Science Grid|UNESCO,Culture Grid|UNESCO,Sports Grid|Sports API,Media Grid|News API,Communication Grid|ITU,Cybersecurity Grid|Security Feeds,Governance Grid|World Bank,Justice Grid|UNODC,Migration Grid|UN DESA,Gender Grid|World Bank,Youth Grid|World Bank,Ageing Grid|WHO,Disability Grid|WHO,Environment Grid|UNEP,Biodiversity Grid|GBIF,Oceans Grid|UNESCO IOC,Disaster Grid|EM-DAT'.split(',');
 
+var WALLETS={TRON:'TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN',BNB:'0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B',
+USDC:'0x6DB27eE3ccB9c80990c45C7d80e98D08a8995e49',SOL:'4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8'};
+var GRIDS='Money|IMF,Market|Twelve Data,Global Economy|World Bank,Trade|UN Comtrade,Agriculture|FAOSTAT,Energy|EIA,Health|WHO,Education|UNESCO,Technology|World Bank,Climate|NASA POWER,Infrastructure|World Bank,Finance|IMF,Currency|Frankfurter,Crypto|Binance,Commodities|EIA,Housing|World Bank,Employment|World Bank,Population|World Bank,Poverty|World Bank,Food Security|FAO,Water|FAO,Forestry|FAO,Fisheries|FAO,Mining|EIA,Tourism|World Bank,Aviation|OpenSky,Maritime|UNCTAD,Logistics|World Bank,Manufacturing|UNIDO,Innovation|WIPO,Science|UNESCO,Culture|UNESCO,Sports|Sports API,Media|News API,Communication|ITU,Cybersecurity|Security Feeds,Governance|World Bank,Justice|UNODC,Migration|UN DESA,Gender|World Bank,Youth|World Bank,Ageing|WHO,Disability|WHO,Environment|UNEP,Biodiversity|GBIF,Oceans|UNESCO IOC,Disaster|EM-DAT'.split(',');
 var FORMS_RAW='A|Password Reset,A|Account Recovery,A|Email Change,A|Phone Change,A|Account Unlock,A|Account Suspension,A|Account Reactivation,A|Duplicate Account Investigation,A|Member Info Correction,A|KYC Verification,A|Account Deletion,A|Member Appeal,B|Wallet Access Reset,B|Wallet Freeze,B|Wallet Unfreeze,B|Missing Deposit Investigation,B|Deposit Reconciliation,B|Deposit Reversal,B|Withdrawal Review,B|Missing Withdrawal Investigation,B|Failed Withdrawal Resolution,B|Withdrawal Cancellation,B|Transaction Correction,B|Wallet Balance Discrepancy,B|Refund Request,B|Financial Dispute,B|Treasury Reconciliation,B|Manual Adjustment Authorization,B|Payment Provider Investigation,B|Suspicious Transaction Report,C|Missing Referral Investigation,C|Referral Link Correction,C|Sponsor Correction,C|Referral Dispute,C|Missing Referral Reward,C|Incorrect Referral Reward,C|Team Reward Investigation,C|Promotion Level Correction,C|Qualification Review,C|Referral Fraud Investigation,C|Referral Commission Reconciliation,C|Team Structure Correction,C|Referral History Verification,C|Reward Reversal Authorization,D|General Support Ticket,D|Formal Complaint,D|Complaint Escalation,D|Service Outage Report,D|Technical Error Report,D|Member Appeal,D|Case Resolution Confirmation,D|Customer Feedback,D|Unresolved Case Investigation,D|Member Communication Record,E|Shareholder Registration,E|Shareholding Change,E|Share Transfer Authorization,E|Board Resolution Register,E|Management Approval,E|Staff Access Authorization,E|Staff Access Revocation,E|Staff Role Change,E|Conflict of Interest Declaration,E|Incident and Fraud Report,E|Audit Finding Register,E|Policy Change,E|Company Decision Register,E|Monthly Management Report,F|Daily Treasury Report,F|Cash Flow Report,F|Income and Expense Register,F|Deposit / Withdrawal Reconciliation,F|Outstanding Liabilities Register,F|Payment Provider Settlement,F|Financial Exception Report,F|Financial Approval Register,F|Budget Request,F|Budget Approval,F|Financial Audit Report,F|Revenue Reconciliation,G|Identity Verification Exception,G|KYC Reassessment,G|Suspicious Activity Report,G|Fraud Investigation Register,G|Security Incident Report,G|Unauthorized Access Report,G|Data Privacy Request,G|Regulatory Compliance Checklist,G|Risk Assessment,G|Internal Investigation Report,G|Evidence Submission Register,G|Compliance Approval Register,H|System Access Request,H|API Connection Request,H|API Failure Report,H|Data Sync Error Report,H|System Config Change,H|Database Correction,H|Backup Verification Register,H|System Maintenance Report,H|Platform Downtime Register,H|Bug and Feature Request,H|Integration Testing Report,H|System Release Approval,I|Staff Registration,I|Staff Appointment,I|Staff Performance Review,I|Staff Disciplinary Report,I|Leave Request,I|Staff Training Register,I|Department Assignment,I|Staff Resignation / Exit,I|Asset Allocation Register,I|Staff Attendance Register,J|Grid Registration,J|Grid Activation Approval,J|Grid Suspension,J|Grid Reactivation,J|Grid Data Source Registration,J|Grid API Connection,J|Grid Data Verification,J|Grid Performance Report,J|Grid Incident Report,J|Grid Access Authorization,J|Grid Ownership Register,J|Grid Data Correction,J|Grid Integration Approval,J|Grid Operational Readiness,J|Grid Monitoring Report,K|Business Partner Registration,K|Partner Verification,K|Partnership Approval,K|Vendor Registration,K|Vendor Payment Review,K|Contract Approval Register,K|Service Provider Performance,K|Business Proposal Submission,K|Partnership Renewal,K|Partnership Termination'.split(',');
 var FORMS=FORMS_RAW.map(function(s){var p=s.split('|');return{cat:p[0],name:p[1]}});
+var SDG=['No Poverty','Zero Hunger','Good Health','Quality Education','Gender Equality','Clean Water','Clean Energy','Decent Work','Industry','Reduced Inequalities','Sustainable Cities','Responsible Consumption','Climate Action','Life Below Water','Life on Land','Peace & Justice','Partnerships'];
+var SDG_ICON=['🏠','🍲','❤️','🎓','⚖️','💧','☀️','💼','🏭','🤝','🏙️','♻️','🌍','🐠','🌳','🕊️','🌐'];
 
-var DELIV=['Control Centre','Member Dashboard','Wallet Dashboard','Deposit Investigation','Withdrawal Dashboard','Referral Dashboard','Rewards Dashboard','Support Ticketing','Complaints Centre','Shareholder Portal','Finance Dashboard','Deposit Reconciliation','Withdrawal Reconciliation','Approval Workflow','Transaction Audit','Compliance Dashboard','KYC Centre','Fraud Centre','Security Centre','Staff Portal','Access Control','API Centre','Health Monitoring','Grid Admin Dashboard','47 Grid Monitoring','Grid API Registry','Grid Verification','Partner Portal','Vendor System','Contract Centre','Board Register','Shareholder Reporting','Monthly Reporting','Daily Reporting','Notification Centre','Case Tracking','Evidence Repository','Approval Register','Activity Log','Audit Reports','Exception Alerts','Unresolved Cases','Staff Reports','Backup System','Release Register','Analytics Dashboard','Export PDF / Excel / CSV'];
+/* SAFE BALANCE: loads highest saved value, only accumulates, saves every tick */
+var S=LS('cedars_state',{treasury:590000000000000,earnings:0,membership:0});
+var treasury=Math.max(590000000000000,S.treasury||0),earnings=S.earnings||0,memberBal=S.membership||0;
+var fills=LS('cedars_fills',0),tasks=LS('cedars_tasks',[]),cases=LS('cedars_cases',[]),gridSt=LS('cedars_gridSt',{});
+var cr={BTC:67000,ETH:3400,SOL:170,BNB:600,XRP:.55,ADA:.45,DOGE:.12,USDT:1};
+var tracked=[],deposits=[],supUser=null,sb=null,aiN=0,score=LS('cedars_score',0),learnSec=LS('cedars_learn',0),learnTimer=null;
 
-var engines={grid:true,forex:true,task:true,copy:true,earn:true,ai:true,verify:true,payout:true};
+function saveAll(){saveLS('cedars_state',{treasury:treasury,earnings:earnings,membership:memberBal,lastSaved:now()});
+saveLS('cedars_fills',fills);saveLS('cedars_tasks',tasks);saveLS('cedars_cases',cases);
+saveLS('cedars_gridSt',gridSt);saveLS('cedars_score',score);saveLS('cedars_learn',learnSec);renderBalances()}
+function renderBalances(){$('balances').innerHTML=
+'<div><small>TREASURY</small><b>'+fmt(treasury)+'</b></div>'+
+'<div><small>EARNINGS ↑ 2.3s</small><b>'+fmt(earnings)+'</b></div>'+
+'<div><small>MEMBERSHIP</small><b>'+fmt(memberBal)+'</b></div>'+
+'<div><small>USERS</small><b>'+tracked.length+'</b></div>'+
+'<div><small>GRID FILLS</small><b>'+fills+'</b></div>'+
+'<div><small>TASKS PAID</small><b>'+tasks.filter(function(t){return t.status==='paid'}).length+'</b></div>';
+$('vault').textContent='Saved '+now()+' • Earnings '+fmt(earnings)+' • Refresh safe'}
 
-function saveAll(){
- lastSaved=now();
- saveLS('cedars_state',{treasury:treasury,earnings:earnings,membership:memberBal,lastSaved:lastSaved});
- saveLS('cedars_users',users);saveLS('cedars_money',money);saveLS('cedars_mems',mems);
- saveLS('cedars_contracts',contracts);saveLS('cedars_tasks',tasks);saveLS('cedars_tickets',tickets);
- saveLS('cedars_kyc',kyc);saveLS('cedars_trades',trades);saveLS('cedars_crypto_trades',cryptoTrades);
- saveLS('cedars_roles',roles);saveLS('cedars_grid',gridOrders);saveLS('cedars_cases',cases);
- saveLS('cedars_gridSt',gridSt);saveLS('cedars_hashes',Array.from(used));saveLS('cedars_grid_fills',fills);
- if($('lastSaved'))$('lastSaved').textContent=lastSaved;
- if($('lastSaved2'))$('lastSaved2').textContent=lastSaved;
- if($('vaultFull'))$('vaultFull').textContent=fmt(treasury);
- if($('vaultFull2'))$('vaultFull2').textContent=fmt(treasury);
- if($('vaultEarn'))$('vaultEarn').textContent=fmt(earnings);
-}
-function feed(m){var d=$('feed');if(d)d.innerHTML='<div>'+now()+' — '+m+'</div>'+d.innerHTML;}
-function show(v){
- document.querySelectorAll('.main > div[id^="view-"]').forEach(function(e){e.classList.add('hidden')});
- var t=$('view-'+v);if(t)t.classList.remove('hidden');window.scrollTo(0,0);
- if(v==='grids'||v==='overview')render47();
- if(v==='forex'){drawCharts();renderFarm();renderTrades();}
- if(v==='crypto'){renderMeters();drawCrypto();renderCryptoTable();renderCryptoTrades();}
- if(v==='forms'){renderForms();renderCases();renderDeliv();}
- if(v==='users'){renderUsers();renderKYC();}
- if(v==='money')renderMoney();if(v==='tasks')renderTasks();
- if(v==='copy')renderCopy();if(v==='activity')renderActivity();
- if(v==='grid')renderGrid();if(v==='membership')renderMems();
- if(v==='sync')loadSync();if(v==='catalogue')renderCatalogue();
-}function tick(){
- hist.push(fx['EUR/USD'].p);if(hist.length>60)hist.shift();
- updateTickers();renderHeaderMeters();renderMeters();renderCryptoTable();
- renderFarm();renderTrades();renderCryptoTrades();drawCharts();drawCrypto();checkFills();
-}
-function mkTick(obj,fn){var s='';Object.keys(obj).forEach(function(k){var o=obj[k];var cls=o.p>o.pr?'up':o.p<o.pr?'down':'flat';var ar=o.p>o.pr?'▲':o.p<o.pr?'▼':'•';s+='<b class="'+cls+'">'+ar+' '+k+' '+fn(o.p)+' &nbsp; </b>';});return s;}
-function updateTickers(){
- $('headerTicker').innerHTML=mkTick(fx,function(p){return fmtP(p)});
- $('tickers').innerHTML=mkTick(fx,function(p){return fmtP(p)});
- $('fxTick').innerHTML=mkTick(fx,function(p){return fmtP(p)});
- $('cryptoTick').innerHTML=mkTick(cr,function(p){return p>=1000?Math.round(p).toLocaleString():p.toFixed(2)});
- $('clock').textContent=now();$('footClock').textContent=now();
- $('tT').textContent=fmt(treasury);$('tE').textContent=fmt(earnings);$('tM').textContent=fmt(memberBal);
- $('tU').textContent=users.length;$('tF').textContent=fills;
- $('tP').textContent=fmt(money.filter(function(m){return m.type==='Withdraw'&&m.status==='Pending'}).reduce(function(a,b){return a+Number(b.amt||0)},0));
-}
-function renderHeaderMeters(){var h='';Object.keys(cr).forEach(function(k){var o=cr[k];var ch=o.pr?((o.p-o.pr)/o.pr*100).toFixed(2):'0.00';var cls=o.p>o.pr?'up':o.p<o.pr?'down':'flat';h+='<div><small>'+k+' • SPOT</small><b class="'+cls+'">'+(o.p>=1000?Math.round(o.p).toLocaleString():o.p.toFixed(2))+'</b><span style="color:'+(cls==='up'?'#4ADE80':'#F87171')+'">'+(cls==='up'?'▲':'▼')+' '+ch+'%</span></div>';});$('headerMeters').innerHTML=h;}
-function renderMeters(){var h='';Object.keys(cr).forEach(function(k){var o=cr[k];var ch=o.pr?((o.p-o.pr)/o.pr*100).toFixed(3):'0.000';var cls=o.p>o.pr?'up':o.p<o.pr?'down':'flat';h+='<div class="meter"><small>'+k+' / USD • SPOT</small><b class="'+cls+'">'+(o.p>=1000?Math.round(o.p).toLocaleString():o.p.toFixed(2))+'</b><span style="color:'+(cls==='up'?'#4ADE80':'#F87171')+';font-size:12px;font-weight:800">'+(cls==='up'?'▲ LIVE':cls==='down'?'▼ LIVE':'• LIVE')+' '+ch+'%</span></div>';});if($('meterCrypto'))$('meterCrypto').innerHTML=h;}
-function renderCryptoTable(){var b=$('cryptoTable');if(!b)return;b.innerHTML=Object.keys(cr).map(function(k){var o=cr[k];var ch=o.pr?((o.p-o.pr)/o.pr*100).toFixed(3):'0.000';return '<tr><td>'+k+'/USD</td><td style="font-weight:900">'+(o.p>=1000?Math.round(o.p).toLocaleString():o.p.toFixed(2))+'</td><td>'+ch+'%</td><td>HOLD</td><td><button class="g" onclick="quickCrypto(\''+k+'\')">BUY</button></td></tr>'}).join('');}
-function quickCrypto(k){cryptoPair=k+'/USD';if($('cryptoPair'))$('cryptoPair').value=cryptoPair;buildCandles();drawCrypto();cryptoTrade('BUY');}
-function buildCandles(){candles=[];var base=fx[cryptoPair]?fx[cryptoPair].p:100;var p=base;for(var i=0;i<30;i++){var o=p;var c=p+(Math.random()-0.5)*p*0.01;var h=Math.max(o,c)+Math.random()*p*0.005;var l=Math.min(o,c)-Math.random()*p*0.005;candles.push({o:o,h:h,l:l,c:c});p=c;}}
-function drawCrypto(){var c=$('chartCrypto');if(!c)return;var x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.fillStyle='#0F172A';x.fillRect(0,0,c.width,c.height);if(!candles.length)buildCandles();var type=$('candleType')?$('candleType').value:'Candle';var all=[];candles.forEach(function(cd){all.push(cd.h,cd.l)});var mn=Math.min.apply(null,all),mx=Math.max.apply(null,all),rg=(mx-mn)||1;var w=c.width/candles.length;x.fillStyle='#FDE68A';x.font='18px Arial';x.fillText(cryptoPair+' — '+type+' — '+($('tf')?$('tf').value:'1m')+' — '+fmtP(fx[cryptoPair]?fx[cryptoPair].p:0)+' LIVE SPOT, PILOT CANDLES',20,30);if(type==='Candle'){candles.forEach(function(cd,i){var px=i*w+w/2;var yh=c.height-20-((cd.h-mn)/rg)*(c.height-50);var yl=c.height-20-((cd.l-mn)/rg)*(c.height-50);var yo=c.height-20-((cd.o-mn)/rg)*(c.height-50);var yc=c.height-20-((cd.c-mn)/rg)*(c.height-50);x.strokeStyle=cd.c>=cd.o?'#4ADE80':'#F87171';x.beginPath();x.moveTo(px,yh);x.lineTo(px,yl);x.stroke();x.fillStyle=cd.c>=cd.o?'#4ADE80':'#F87171';x.fillRect(px-w*0.3,Math.min(yo,yc),w*0.6,Math.max(2,Math.abs(yc-yo)));});}else{x.beginPath();candles.forEach(function(cd,i){var px=i*w+w/2;var py=c.height-20-((cd.c-mn)/rg)*(c.height-50);if(i===0)x.moveTo(px,py);else x.lineTo(px,py);});x.strokeStyle='#4ADE80';x.lineWidth=3;x.stroke();}}
-function drawOne(id){var c=$(id);if(!c)return;var x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.fillStyle='#0F172A';x.fillRect(0,0,c.width,c.height);if(hist.length<2){x.fillStyle='#fff';x.font='20px Arial';x.fillText('LIVE — EUR/USD '+fmtP(fx['EUR/USD'].p),20,50);return;}var mn=Math.min.apply(null,hist),mx=Math.max.apply(null,hist),rg=(mx-mn)||1;x.strokeStyle='#4ADE80';x.lineWidth=3;x.beginPath();hist.forEach(function(v,i){var px=i/(hist.length-1)*c.width;var py=c.height-20-((v-mn)/rg)*(c.height-40);if(i===0)x.moveTo(px,py);else x.lineTo(px,py)});x.stroke();x.fillStyle='#FDE68A';x.font='18px Arial';x.fillText('EUR/USD '+fmtP(fx['EUR/USD'].p)+' LIVE',20,30);}
-function drawCharts(){drawOne('chart');drawOne('chartForex');}function renderFarm(){var h='';Object.keys(fx).forEach(function(k){var o=fx[k];var ch=o.pr?((o.p-o.pr)/o.pr*100).toFixed(3):'0.000';var cls=o.p>o.pr?'up':o.p<o.pr?'down':'flat';h+='<div class="farmCard"><small>'+k+' • LIVE FARM</small><b class="'+cls+'">'+fmtP(o.p)+'</b><span style="font-size:12px;color:'+(cls==='up'?'#4ADE80':'#F87171')+'">'+(cls==='up'?'▲':'▼')+' '+ch+'%</span><div class="flex" style="margin-top:8px"><button class="g" style="flex:1" onclick="farmTrade(\''+k+'\',\'BUY\')">BUY</button><button class="r" style="flex:1" onclick="farmTrade(\''+k+'\',\'SELL\')">SELL</button></div></div>';});if($('farmTop'))$('farmTop').innerHTML=h;if($('farmForex'))$('farmForex').innerHTML=h;}
-function farmTrade(pair,side){if($('tradePair'))$('tradePair').value=pair;tradePairDirect(pair,side);}
-function tradePairDirect(pair,side){if(!must())return;var amt=parseFloat($('tradeAmt')?$('tradeAmt').value:100);trades.push({pair:pair,side:side,entry:fx[pair].p,pl:0,amt:amt,sl:$('sl')?$('sl').value:'',tp:$('tp')?$('tp').value:''});saveAll();renderTrades();feed(side+' '+pair+' £'+amt+' — PILOT');toast('✓ '+side+' '+pair+' £'+amt+' — Saved, no popup');}
-function renderForex(){renderFarm();}
-function setPrice(obj,key,val){if(!val||isNaN(val))return;obj[key].pr=obj[key].p;obj[key].p=val;}
-async function fetchLive(){
- var ok=[];
- try{var r=await fetch('https://api.binance.com/api/v3/ticker/price?symbols=["BTCUSDT","ETHUSDT","SOLUSDT","BNBUSDT","XRPUSDT","ADAUSDT","DOGEUSDT"]');
- if(r.ok){var j=await r.json();j.forEach(function(x){var v=parseFloat(x.price);
- if(x.symbol==='BTCUSDT'){setPrice(fx,'BTC/USD',v);setPrice(cr,'BTC',v);}
- if(x.symbol==='ETHUSDT'){setPrice(fx,'ETH/USD',v);setPrice(cr,'ETH',v);}
- if(x.symbol==='SOLUSDT'){setPrice(fx,'SOL/USD',v);setPrice(cr,'SOL',v);}
- if(x.symbol==='BNBUSDT'){setPrice(fx,'BNB/USD',v);setPrice(cr,'BNB',v);}
- if(x.symbol==='XRPUSDT'){setPrice(fx,'XRP/USD',v);setPrice(cr,'XRP',v);}
- if(x.symbol==='ADAUSDT')setPrice(cr,'ADA',v);
- if(x.symbol==='DOGEUSDT')setPrice(cr,'DOGE',v);});
- ok.push('Binance');}}catch(e){}
- try{var r2=await fetch('https://api.frankfurter.app/latest?from=USD&to=EUR,GBP');
- if(r2.ok){var j2=await r2.json();
- if(j2.rates&&j2.rates.EUR)setPrice(fx,'EUR/USD',1/j2.rates.EUR);
- if(j2.rates&&j2.rates.GBP)setPrice(fx,'GBP/USD',1/j2.rates.GBP);
- ok.push('Frankfurter');}}catch(e){}
- try{var r3=await fetch('https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT');
- if(r3.ok){var j3=await r3.json();setPrice(fx,'XAU/USD',parseFloat(j3.price));ok.push('Gold PAXG');}}catch(e){}
- if($('fxSrc'))$('fxSrc').textContent=ok.length?ok.join(' + ')+' • '+now():'FEED OFFLINE — last price shown';
- tick();toast(ok.length?'✓ Live prices: '+ok.join(', '):'⚠ Price feed offline');
-}
-function fixAll(){tick();render47();renderUsers();renderMoney();renderTasks();renderGrid();renderActivity();renderForms();renderCases();renderMeters();renderCatalogue();loadSync();saveAll();toast('✓ FIXED — All LIVE — Balance Saved');}
-function testBalance(){earnings+=10;treasury+=10;saveAll();updateTickers();toast('✓ +£10 Added + SAVED — Refresh, it stays');}
-function toggleEngine(n){engines[n]=!engines[n];renderEngines();render47();saveAll();}
-function renderEngines(){var h='';Object.keys(engines).forEach(function(k){h+='<div style="display:inline-block;background:#FFFBEB;border:1px solid #FDBA74;border-radius:999px;padding:6px 10px;margin:3px"><b>'+k+'</b> <button style="background:'+(engines[k]?'#059669':'#DC2626')+';color:#fff;border:0;padding:6px 12px;border-radius:999px" onclick="toggleEngine(\''+k+'\')">'+(engines[k]?'ON':'OFF')+'</button> 24/7</div>';});$('engines').innerHTML=h;}
-function startAll(){Object.keys(engines).forEach(function(k){engines[k]=true});renderEngines();saveAll();toast('✓ All engines ON — 24/7');}
-function stopAll(){Object.keys(engines).forEach(function(k){engines[k]=false});renderEngines();saveAll();toast('✓ Engines OFF');}
-function toggleExecution(){on=!on;$('execTop').textContent=on?'ON — PILOT':'OFF';saveAll();toast(on?'✓ Execution ON':'✓ Execution OFF');}
-function must(){if(!on){toast('Execution OFF — Turn ON');return false}return true}/* ===== CEDARS CINEMATIC HOLOGRAPHIC VISUAL ENGINE ===== */
-(function(){
- var st=document.createElement('style');st.textContent=
- 'body{perspective:1400px}'+
- '.card,.farmCard,.meter,.syncCard,.g47{transform-style:preserve-3d;transition:transform .35s,box-shadow .35s}'+
- '.card:hover{transform:rotateX(1.2deg) rotateY(-1.2deg) translateY(-3px);box-shadow:0 24px 60px rgba(245,158,11,.35),0 0 42px rgba(34,197,94,.25)}'+
- '.farmCard:hover,.meter:hover,.syncCard:hover{transform:rotateX(7deg) rotateY(-7deg) translateY(-6px) scale(1.03);box-shadow:0 22px 45px rgba(0,0,0,.45),0 0 38px rgba(250,204,21,.65)}'+
- '.g47:hover{transform:translateY(-5px) rotateX(6deg);box-shadow:0 16px 34px rgba(245,158,11,.4)}'+
- '#cedarsHolo{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55}'+
- '#digitalTwin{background:radial-gradient(circle at 50% 0,#14532D,#020617 68%);color:#fff;border:3px solid #FACC15;border-radius:24px;padding:16px;margin:10px 0;box-shadow:0 0 55px rgba(250,204,21,.55);overflow:hidden}'+
- '#twinCanvas{width:100%;height:340px;background:transparent}'+
- '.iso{transform:rotateX(52deg) rotateZ(-38deg);transform-style:preserve-3d}';
- document.head.appendChild(st);
- var cv=document.createElement('canvas');cv.id='cedarsHolo';document.body.appendChild(cv);
- var twin=document.createElement('div');twin.id='digitalTwin';
- twin.innerHTML='<h2 style="text-align:center;color:#FACC15">🤖 CEDARS DIGITAL TWIN — HOLOGRAPHIC ROBOTIC NETWORK 🌍</h2><canvas id="twinCanvas" width="1100" height="340"></canvas><p style="text-align:center">47 Grids • AI Workers • Index Sync • Treasury Pilot • Live Markets</p>';
- var ov=$('view-overview');if(ov)ov.insertBefore(twin,ov.children[1]||null);
- var W,H,pts=[];function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;
- pts=Array.from({length:90},function(){return{x:Math.random()*W,y:Math.random()*H,z:Math.random()*2+.3,vx:(Math.random()-.5)*.7,vy:(Math.random()-.5)*.7}})}
- addEventListener('resize',rs);rs();
- var ctx=cv.getContext('2d'),tc=$('twinCanvas').getContext('2d'),t=0;
- (function draw(){ctx.clearRect(0,0,W,H);
- for(var k=0;k<5;k++){ctx.beginPath();for(var x=0;x<=W;x+=10){var y=H*(k+1)/6+Math.sin(x*.006+t*(1+k*.25))*55*Math.sin(t+x*.001);x?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.strokeStyle=['#22C55E','#FACC15','#38BDF8','#F472B6','#A78BFA'][k];ctx.lineWidth=2;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=18;ctx.stroke()}
- pts.forEach(function(p){p.x+=p.vx*p.z;p.y+=p.vy*p.z;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
- pts.forEach(function(q){var d=Math.hypot(p.x-q.x,p.y-q.y);if(d<135){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle='rgba(250,204,21,.20)';ctx.lineWidth=1;ctx.stroke()}});
- ctx.beginPath();ctx.arc(p.x,p.y,2.4*p.z,0,6.28);ctx.fillStyle='#fff';ctx.shadowColor='#FACC15';ctx.shadowBlur=16;ctx.fill()});
- /* Digital twin: isometric rotating Earth + robot nodes + volumetric rings */
- tc.clearRect(0,0,1100,340);var cx=550,cy=165;
- ['#EF4444','#F97316','#FACC15','#22C55E','#38BDF8','#818CF8','#E879F9'].forEach(function(c,i){
- tc.beginPath();tc.ellipse(cx,cy,150+i*24,(150+i*24)*.34,t*.35+i*.5,0,6.28);tc.strokeStyle=c;tc.lineWidth=3;tc.shadowColor=c;tc.shadowBlur=22;tc.stroke()});
- var g=tc.createRadialGradient(cx-45,cy-55,15,cx,cy,135);g.addColorStop(0,'#FFF7CC');g.addColorStop(.4,'#FACC15');g.addColorStop(.75,'#0EA5E9');g.addColorStop(1,'#052E16');
- tc.beginPath();tc.arc(cx,cy,128,0,6.28);tc.fillStyle=g;tc.shadowColor='#FACC15';tc.shadowBlur=65;tc.fill();tc.shadowBlur=0;
- for(var i=0;i<47;i++){var a=t*.7+i/47*6.283,r=205+Math.sin(t*2+i)*18,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.42;
- tc.beginPath();tc.moveTo(cx,cy);tc.lineTo(x,y);tc.strokeStyle='rgba(250,204,21,.35)';tc.stroke();
- tc.beginPath();tc.arc(x,y,7+Math.sin(t*3+i)*2,0,6.28);tc.fillStyle=i%3?'#22C55E':'#FACC15';tc.shadowColor=tc.fillStyle;tc.shadowBlur=20;tc.fill();
- tc.fillStyle='#fff';tc.font='13px Arial';tc.fillText('🤖',x-7,y-12)}
- tc.font='900 34px Arial';tc.textAlign='center';tc.fillStyle='#fff';tc.shadowColor='#FACC15';tc.shadowBlur=28;
- tc.fillText('🌲 CEDARS EMPIRE',cx,cy-8);tc.font='900 17px Arial';tc.fillText('47 GRIDS • AI WORKERS • 360° SYNC',cx,cy+24);
- t+=.018;requestAnimationFrame(draw)})();
-})();
+/* BALANCE ENGINE: every 2.3 seconds, accumulate + save */
+setInterval(function(){var gain=2+Math.random()*5;earnings+=gain;treasury+=gain;saveAll()},2300);
 
-/* ===== 47 GRIDS ===== */
-function render47(){var html=GRIDS.map(function(g,i){var p=g.split('|');var st=gridSt[i]||'live';return '<div class="g47 '+(st==='live'?'live':'off')+'" onclick="openGrid('+i+')"><b>'+(i+1)+'. '+p[0]+'</b><small>'+p[1]+' • '+(st==='live'?'LIVE':'PAUSED')+'</small></div>';}).join('');$('grid47top').innerHTML=html;$('grid47').innerHTML=html;}
-function buildAll47(){if(!must())return;for(var i=0;i<47;i++)gridSt[i]='live';saveAll();render47();toast('✓ All 47 Grids Built — LIVE');}
-function pauseAllGrids(){for(var i=0;i<47;i++)gridSt[i]='off';saveAll();render47();toast('✓ All Grids Paused');}
-function resumeAllGrids(){for(var i=0;i<47;i++)gridSt[i]='live';saveAll();render47();toast('✓ All Grids Resumed');}
-function fillRandom(){if(!must())return;var i=Math.floor(Math.random()*47);gridSt[i]='live';fills++;earnings+=5;treasury+=5;saveAll();render47();updateTickers();feed('Grid Fill — Grid '+(i+1)+' — £5.00');toast('✓ Grid '+(i+1)+' Filled — £5.00 — SAVED');}
-function openGrid(i){var p=GRIDS[i].split('|');$('gridPage').innerHTML='<div class="card"><h2>'+(i+1)+'. '+p[0]+'</h2><p>Source: '+p[1]+' • Status: '+(gridSt[i]||'live')+' • Updated: '+now()+'</p><div class="flex"><button class="g" onclick="gridSt['+i+']=\'live\';saveAll();render47();toast(\'✓ Grid Activated\')">Activate</button><button class="r" onclick="gridSt['+i+']=\'off\';saveAll();render47();toast(\'✓ Grid Paused\')">Pause</button></div></div>';$('gridPage').scrollIntoView();}
+var NAV=[['Dashboard','overview'],['Index Sync','sync'],['174','catalogue'],['CRYPTO','crypto'],
+['47 Grids','grids'],['Users','users'],['Money','money'],['Tasks','tasks'],['Casino','casino'],
+['Membership','membership'],['Forms','forms'],['Support','support'],['Settings','settings']];
+$('nav').innerHTML=NAV.map(function(x){return '<button onclick="show(\''+x[1]+'\')">'+x[0]+'</button>'}).join('');
+function show(v){document.querySelectorAll('div[id^="view-"]').forEach(function(e){e.classList.add('hidden')});
+$('view-'+v).classList.remove('hidden');window.scrollTo(0,0);
+if(v==='sync')loadSync();if(v==='users')trackAccounts();if(v==='money')loadDeposits();
+if(v==='catalogue')renderCat();if(v==='forms')renderForms();if(v==='tasks')renderTasks();
+if(v==='casino')loadCasino();if(v==='grids')renderGrids()}
 
-/* ===== USERS + KYC — PILOT LOCAL, live members in Index Sync ===== */
-function renderUsers(){var b=$('usersBody');if(!b)return;b.innerHTML=users.length?users.map(function(u){return '<tr><td>'+u.name+'<br>'+u.email+'</td><td>'+u.kyc+'</td><td>'+u.status+'</td><td>'+fmt(u.bal)+'</td><td><button class="g" onclick="approveKYC(\''+u.id+'\')">Approve KYC</button> <button class="r" onclick="freezeUser(\''+u.id+'\')">Freeze</button></td></tr>'}).join(''):'<tr><td colspan="5">No users — Add 6 Users</td></tr>';var kb=$('kycBody');if(kb)kb.innerHTML=users.filter(function(u){return u.kyc!=='verified'}).map(function(u){return '<tr><td>'+u.email+'</td><td>'+u.kyc+'</td><td><button class="g" onclick="approveKYC(\''+u.id+'\')">Approve</button></td></tr>'}).join('')||'<tr><td colspan="3">All verified</td></tr>';updateTickers();}
-function seedUsers(){if(users.length){toast('Users already exist');return;}var d=[['Sarah','sarah@test.com','Gold','verified',250],['John','john@test.com','Basic','under_review',80],['Amina','amina@test.com','VIP','verified',1200],['Carlos','carlos@test.com','Gold','verified',420],['Emma','emma@test.com','Basic','verified',150],['David','david@test.com','VIP','verified',2100]];d.forEach(function(x){users.push({id:'u'+x[1],name:x[0],email:x[1],membership:x[2],kyc:x[3],status:'active',bal:x[4],joined:now()})});money.unshift({type:'Deposit',user:'sarah@test.com',amt:250,fee:5,hash:'0xPILOT123',status:'Deposit Completed'});saveAll();renderUsers();renderMoney();renderActivity();toast('✓ 6 users added');}
-function addUser(){var n=$('nuName').value.trim(),e=$('nuEmail').value.trim();if(!n||!e.includes('@')){toast('Valid name + email');return;}users.unshift({id:'u'+Date.now(),name:n,email:e,membership:'Basic',kyc:'under_review',status:'active',bal:0,joined:now()});saveAll();renderUsers();renderKYC();toast('✓ User added');}
-function approveKYC(id){if(!must())return;var u=users.find(function(x){return x.id===id});if(u)u.kyc='verified';saveAll();renderUsers();renderKYC();toast('✓ KYC Approved');}
-function bulkKYC(){if(!must())return;users.forEach(function(u){u.kyc='verified'});saveAll();renderUsers();renderKYC();toast('✓ All KYC Approved');}
-function freezeUser(id){var u=users.find(function(x){return x.id===id});if(u)u.status='frozen';saveAll();renderUsers();toast('✓ Frozen');}
-function renderKYC(){renderUsers();}
+function renderCrypto(){$('meters').innerHTML=Object.keys(cr).map(function(k){
+return '<div class="card"><small>'+k+'/USD LIVE</small><h2>'+cr[k].toLocaleString()+'</h2></div>'}).join('')}
+async function fetchCrypto(){try{var r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,binancecoin,ripple,cardano,dogecoin&vs_currencies=usd');
+if(r.ok){var j=await r.json();cr.BTC=j.bitcoin.usd;cr.ETH=j.ethereum.usd;cr.SOL=j.solana.usd;
+cr.BNB=j.binancecoin.usd;cr.XRP=j.ripple.usd;cr.ADA=j.cardano.usd;cr.DOGE=j.dogecoin.usd}}catch(e){}
+renderCrypto()}
 
-/* ===== MONEY — PILOT LOCAL, live money in Index Sync ===== */
-function renderMoney(){var b=$('moneyBody');if(b)b.innerHTML=money.length?money.map(function(m,i){return '<tr><td>'+m.type+'</td><td>'+m.user+'</td><td>'+fmt(m.amt)+'</td><td>'+m.status+'</td><td>'+(m.status==='Pending'?'<button class="g" onclick="approveMoney('+i+')">Approve</button>':'')+'</td></tr>'}).join(''):'<tr><td colspan="5">No transactions</td></tr>';}
-function approveMoney(i){if(!must())return;money[i].status='Completed';saveAll();renderMoney();toast('✓ Approved');}
-function verifyHash(){if(!must())return;var h=$('hashInput').value.trim(),amt=parseFloat($('hashAmt').value||0),u=$('hashUser').value.trim();if(h.length<10||!amt||!u.includes('@')){$('hashRes').textContent='Valid hash + amount + email';return;}if(used.has(h)){$('hashRes').textContent='Hash already used';return;}used.add(h);money.unshift({type:'Deposit',user:u,amt:amt,fee:0,hash:h,status:'Deposit Completed'});saveAll();renderMoney();$('hashRes').textContent='Verified — EXECUTED';toast('✓ Hash Verified');}
-function rejectHash(){$('hashRes').textContent='Rejected';}
-function createPayout(){if(!must())return;var u=$('payUser').value.trim(),a=parseFloat($('payAmt').value||0);if(!u.includes('@')||!a){toast('Valid user + amount');return;}money.unshift({type:'Withdraw',user:u,amt:a,fee:0,hash:'PAYOUT',status:'Pending'});saveAll();renderMoney();toast('✓ Payout Created');}
-function approvePayouts(){money.forEach(function(m){if(m.type==='Withdraw'&&m.status==='Pending')m.status='Completed'});saveAll();renderMoney();toast('✓ All Payouts Approved');}/* ===== ACCOUNT TRACKER — EVERY ACCOUNT CREATED ===== */
-var sb=null, trackedAccounts=[];
-function ensureSb(){
- if(sb)return sb;
- var url=($('supaUrl')&&$('supaUrl').value)||'https://ipyvewpjtpgfuqfwizlr.supabase.co';
- var key=($('supaKey')&&$('supaKey').value)||'sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj';
- if(window.supabase)sb=window.supabase.createClient(url,key);
- return sb;
-}
-(function(){
- var v=$('view-users');if(!v)return;
- var d=document.createElement('div');d.id='accountTracker';
- d.innerHTML='<h2>👁 Account Tracker — Every Account Created</h2>'+
- '<input id="trackSearch" placeholder="Search email, name, plan, KYC…" oninput="renderTracked()">'+
- '<div class="flex"><button class="g" onclick="trackAccounts()">Refresh Accounts Now</button>'+
- '<button onclick="exportAccounts()">Export Accounts CSV</button></div>'+
- '<div id="trackRes">Login in Settings, then Refresh.</div>'+
- '<table><thead><tr><th>Account</th><th>Plan / KYC</th><th>Wallet</th><th>Money In / Out</th><th>Tasks / Referrals</th><th>Created / Last Activity</th></tr></thead>'+
- '<tbody id="trackBody"><tr><td colspan="6">No accounts loaded yet</td></tr></tbody></table>';
- v.insertBefore(d,v.firstChild);
-})();
-async function trackAccounts(){
- if(!ensureSb()){$('trackRes').textContent='Supabase library not loaded';return;}
- $('trackRes').textContent='Loading every account…';
- var p=await sb.from('profiles').select('*').order('created_at',{ascending:false});
- if(p.error){$('trackRes').textContent='Profiles blocked: '+p.error.message+' — run RLS 4F and login as admin.';return;}
- var w=await sb.from('wallets').select('*');
- var tx=await sb.from('transactions').select('*').order('created_at',{ascending:false});
- var tk=await sb.from('task_completions').select('*');
- var rf=await sb.from('referrals').select('*');
- var wallets={},moneyBy={},tasksBy={},refsBy={},lastBy={};
- (w.data||[]).forEach(function(x){wallets[x.user_id]=x});
- (tx.data||[]).forEach(function(x){
-   moneyBy[x.user_id]=moneyBy[x.user_id]||{dep:0,wd:0,count:0};
-   if(x.type==='deposit')moneyBy[x.user_id].dep+=Number(x.amount||0);
-   if(x.type==='withdrawal')moneyBy[x.user_id].wd+=Number(x.amount||0);
-   moneyBy[x.user_id].count++;
-   if(!lastBy[x.user_id])lastBy[x.user_id]=x.created_at;
- });
- (tk.data||[]).forEach(function(x){tasksBy[x.user_id]=(tasksBy[x.user_id]||0)+1});
- (rf.data||[]).forEach(function(x){refsBy[x.referrer_id]=(refsBy[x.referrer_id]||0)+1});
- trackedAccounts=(p.data||[]).map(function(u){return{
-   id:u.id,email:u.email||'',name:u.full_name||'',plan:u.membership_plan||'free',
-   kyc:u.kyc_status||'pending',role:u.role||'member',created:u.created_at||'',
-   wallet:wallets[u.id]?Number(wallets[u.id].balance||0):0,
-   dep:moneyBy[u.id]?moneyBy[u.id].dep:0,wd:moneyBy[u.id]?moneyBy[u.id].wd:0,
-   tx:moneyBy[u.id]?moneyBy[u.id].count:0,tasks:tasksBy[u.id]||0,refs:refsBy[u.id]||0,
-   last:lastBy[u.id]||u.created_at||''
- }});
- $('trackRes').textContent='✓ '+trackedAccounts.length+' accounts tracked • '+now();
- renderTracked();
- if($('tU'))$('tU').textContent=trackedAccounts.length;
-}
-function renderTracked(){
- var q=(($('trackSearch')&&$('trackSearch').value)||'').toLowerCase();
- var rows=trackedAccounts.filter(function(u){return !q||(u.email+' '+u.name+' '+u.plan+' '+u.kyc+' '+u.role).toLowerCase().includes(q)});
- $('trackBody').innerHTML=rows.length?rows.map(function(u){
-  return '<tr><td><b>'+u.email+'</b><br>'+u.name+'<br><small>'+u.id+'</small></td>'+
-  '<td>'+u.plan+'<br>KYC: '+u.kyc+'<br>'+u.role+'</td><td>'+fmt(u.wallet)+'</td>'+
-  '<td>In '+fmt(u.dep)+'<br>Out '+fmt(u.wd)+'<br>'+u.tx+' transactions</td>'+
-  '<td>'+u.tasks+' tasks<br>'+u.refs+' referrals</td>'+
-  '<td>Created: '+String(u.created).slice(0,19)+'<br>Last: '+String(u.last).slice(0,19)+'</td></tr>';
- }).join(''):'<tr><td colspan="6">No matching accounts</td></tr>';
-}
-function exportAccounts(){
- var csv='email,name,plan,kyc,role,wallet,deposits,withdrawals,transactions,tasks,referrals,created,last_activity\n'+
- trackedAccounts.map(function(u){return [u.email,u.name,u.plan,u.kyc,u.role,u.wallet,u.dep,u.wd,u.tx,u.tasks,u.refs,u.created,u.last].join(',')}).join('\n');
- var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
- a.download='cedars-accounts.csv';a.click();toast('✓ Accounts exported');
-}
-setInterval(function(){if(sb)trackAccounts()},30000);
+function renderGrids(){$('grid47').innerHTML=GRIDS.map(function(g,i){var p=g.split('|');
+return '<div class="iso" onclick="openGrid('+i+')"><div class="cube"><div class="face">🤖</div><b>'+(i+1)+'. '+p[0]+'</b><small>'+p[1]+'</small><small>'+(gridSt[i]==='off'?'⏸ PAUSED':'🟢 LIVE 3D')+'</small></div></div>'}).join('')}
+function openGrid(i){var p=GRIDS[i].split('|');
+$('gridPage').innerHTML='<div class="card"><h2>'+(i+1)+'. '+p[0]+' Grid</h2><p>Source: '+p[1]+' • Digital Twin • Holographic</p>'+
+'<button class="g" onclick="gridSt['+i+']=\'live\';saveAll();renderGrids()">Activate</button>'+
+'<button class="r" onclick="gridSt['+i+']=\'off\';saveAll();renderGrids()">Pause</button></div>'}
+function allGrids(on){for(var i=0;i<47;i++)gridSt[i]=on?'live':'off';saveAll();renderGrids();toast(on?'✓ All 47 LIVE':'✓ Paused')}
 
-/* ===== MEMBERSHIP ===== */
-function renderMems(){var b=$('memBody');if(b)b.innerHTML=mems.length?mems.map(function(m){return '<tr><td>'+m.user+'</td><td>'+m.plan+'</td><td>'+fmt(m.amt)+'</td><td>'+m.status+'</td></tr>'}).join(''):'<tr><td colspan="4">No memberships</td></tr>';}
-function createMembership(){if(!must())return;var u=$('memUser').value.trim(),p=$('memPlan').value,a=parseFloat($('memAmt').value||0);if(!u.includes('@')||!a){toast('Valid user + amount');return;}mems.unshift({user:u,plan:p,amt:a,status:'active'});memberBal+=a;treasury+=a;saveAll();renderMems();updateTickers();toast('✓ Membership Created + SAVED');}
-function createContract(){if(!must())return;var u=$('conUser').value.trim(),a=parseFloat($('conAmt').value||0);if(!u.includes('@')||!a){toast('Valid user + amount');return;}contracts.unshift({user:u,amt:a,status:'active'});saveAll();toast('✓ Contract Created');}
+function renderTasks(){$('tasksBody').innerHTML=tasks.length?tasks.map(function(t,i){
+return '<tr><td>'+t.title+'</td><td>'+fmt(t.reward)+'</td><td>'+t.status+'</td><td>'+
+(t.status==='open'?'<button class="g" onclick="verifyTask('+i+')">Verify + Pay</button>':'Paid')+'</td></tr>'}).join('')
+:'<tr><td colspan="4">No tasks</td></tr>'}
+function createTask(){if(!$('taskTitle').value.trim())return toast('Title required');
+tasks.unshift({title:$('taskTitle').value.trim(),reward:parseFloat($('taskReward').value||5),status:'open'});
+saveAll();renderTasks()}
+async function sourceTask(){try{var r=await fetch('https://jsonplaceholder.typicode.com/todos/'+(Math.floor(Math.random()*200)+1));
+var j=await r.json();tasks.unshift({title:'Verify: '+j.title,reward:5,status:'open'})}
+catch(e){tasks.unshift({title:'Verify Grid Data — '+now(),reward:5,status:'open'})}
+saveAll();renderTasks();toast('✓ Task sourced')}
+function verifyTask(i){if(tasks[i].status!=='open')return;tasks[i].status='paid';
+earnings+=Number(tasks[i].reward||0);treasury+=Number(tasks[i].reward||0);fills++;saveAll();renderTasks()}
+function verifyAllTasks(){tasks.forEach(function(t){if(t.status==='open'){t.status='paid';
+earnings+=Number(t.reward||0);treasury+=Number(t.reward||0);fills++}});saveAll();renderTasks();toast('✓ All verified + paid')}
 
-/* ===== TASKS / AI WORKERS ===== */
-function renderTasks(){var b=$('tasksBody');if(b)b.innerHTML=tasks.length?tasks.map(function(t,i){return '<tr><td>'+t.title+'</td><td>'+fmt(t.reward)+'</td><td>'+t.status+'</td><td><button class="g" onclick="verifyTask('+i+')">Verify + Pay</button></td></tr>'}).join(''):'<tr><td colspan="4">No tasks</td></tr>';}
-function createTask(){if(!must())return;var t=$('taskTitle').value.trim();if(!t){toast('Task title');return;}tasks.unshift({title:t,reward:parseFloat($('taskReward').value||5),status:'open'});saveAll();renderTasks();toast('✓ Task Created');}
-function sourceTask(){tasks.unshift({title:'Live API Task — '+now(),reward:5,status:'open'});saveAll();renderTasks();toast('✓ Task Sourced');}
-function verifyTask(i){if(!must())return;if(tasks[i].status==='paid'){toast('Already paid');return;}tasks[i].status='paid';earnings+=Number(tasks[i].reward||0);saveAll();renderTasks();updateTickers();toast('✓ Task Verified + Paid');}
-function verifyAllTasks(){tasks.forEach(function(t){if(t.status!=='paid'){t.status='paid';earnings+=Number(t.reward||0)}});saveAll();renderTasks();updateTickers();toast('✓ All Tasks Verified + Paid');}
+/* AI WORKER: source + verify + grid fill every 20s */
+function aiCycle(){aiN++;var i=aiN%47,p=GRIDS[i].split('|');
+tasks.unshift({title:'AI Verify '+p[0]+' Grid from '+p[1]+' #'+aiN,reward:5,status:'paid'});
+earnings+=7;treasury+=7;fills++;gridSt[i]='live';
+if(tasks.length>200)tasks=tasks.slice(0,200);
+saveAll();renderTasks();renderGrids();feed('🤖 AI sourced + verified '+p[0]+' Grid — +£7.00 SAVED')}
+setInterval(aiCycle,20000);setTimeout(aiCycle,3000);
 
-/* ===== FORMS / CASES / DELIVERABLES ===== */
-function renderForms(){var q=(($('formSearch')&&$('formSearch').value)||'').toLowerCase(),cat=$('formCat')?$('formCat').value:'all';
- $('formsBody').innerHTML=FORMS.map(function(f,i){return{f:f,i:i}}).filter(function(x){return (cat==='all'||x.f.cat===cat)&&x.f.name.toLowerCase().includes(q)})
- .map(function(x){return '<tr><td>'+(x.i+1)+'</td><td>'+x.f.name+'</td><td>'+x.f.cat+'</td><td><button onclick="openForm('+x.i+')">Open</button></td></tr>'}).join('');}
-function openForm(i){$('selForm').value=(i+1)+'. '+FORMS[i].name;toast('✓ Form selected');}
-function submitCase(){var f=$('selForm').value,u=$('formUser').value.trim();if(!f||!u.includes('@')){$('formRes').textContent='Open a form + valid email';return;}
- var ref='CASE-'+Date.now();cases.unshift({ref:ref,form:f,user:u,pri:$('formPri').value,evidence:$('formEvidence').value,status:'open'});
- saveAll();renderCases();$('formRes').textContent='Submitted: '+ref;toast('✓ Case Submitted');}
-function renderCases(){var b=$('casesBody');if(b)b.innerHTML=cases.length?cases.map(function(c,i){return '<tr><td>'+c.ref+'</td><td>'+c.form+'</td><td>'+c.user+'</td><td>'+c.status+'</td><td><button class="g" onclick="closeCase('+i+')">Close</button></td></tr>'}).join(''):'<tr><td colspan="5">No cases</td></tr>';}
-function closeCase(i){cases[i].status='closed';saveAll();renderCases();toast('✓ Case Closed');}
-function renderDeliv(){$('deliverables').innerHTML=DELIV.map(function(d,i){return '<div class="g47 live"><b>'+(i+1)+'. '+d+'</b><small>DELIVERED</small></div>'}).join('');}
+function connectSb(){sb=window.supabase.createClient($('supaUrl').value.trim(),$('supaKey').value.trim());
+$('authRes').textContent='✓ Connected — now Login'}
+async function login(){if(!sb)connectSb();
+var r=await sb.auth.signInWithPassword({email:$('authEmail').value.trim(),password:$('authPass').value});
+$('authRes').textContent=r.error?'Login failed: '+r.error.message:'✓ Logged in — Admin controls Index';
+if(!r.error){trackAccounts();loadSync();loadDeposits()}}
+async function logout(){if(sb)await sb.auth.signOut();$('authRes').textContent='Logged out'}
 
-/* ===== ACTIVITY ===== */
-function renderActivity(){var b=$('activityBody');if(b)b.innerHTML=trackedAccounts.length?trackedAccounts.map(function(u){return '<tr><td>'+u.email+'</td><td>'+u.kyc+'</td><td>'+fmt(u.wallet)+'</td><td>'+u.plan+'</td></tr>'}).join(''):users.map(function(u){return '<tr><td>'+u.email+'</td><td>'+u.kyc+'</td><td>'+fmt(u.bal)+'</td><td>'+u.status+'</td></tr>'}).join('');
- if($('auditBody'))$('auditBody').innerHTML='<p>Accounts: '+trackedAccounts.length+' • Pilot users: '+users.length+' • Cases: '+cases.length+' • Tasks: '+tasks.length+' • '+now()+'</p>';}
+async function trackAccounts(){if(!sb)return;
+var p=await sb.from('profiles').select('*').order('created_at',{ascending:false});
+if(p.error){$('trackRes').textContent='Blocked: '+p.error.message+' — login + RLS';return}
+var dep=await sb.from('deposits').select('*'),wd=await sb.from('withdrawals').select('*'),
+earn=await sb.from('daily_earnings').select('*'),ref=await sb.from('referral_bonuses').select('*');
+function sum(rows,email){return (rows||[]).filter(function(x){return x.email===email})
+.reduce(function(s,x){return s+Number(x.amount||x.bonus||0)},0)}
+tracked=(p.data||[]).map(function(u){return{email:u.email,name:u.name||u.full_name||'',
+plan:u.plan||u.membership_plan||'Free',kyc:u.kyc_status||'pending',role:u.role||'member',
+created:u.created_at,dep:sum(dep.data,u.email),wd:sum(wd.data,u.email),
+wallet:sum(earn.data,u.email)+sum(ref.data,u.email)}});
+$('trackRes').textContent='✓ '+tracked.length+' accounts tracked '+now();renderTracked();renderBalances()}
+function renderTracked(){var q=($('trackQ').value||'').toLowerCase();
+$('trackBody').innerHTML=tracked.filter(function(u){return !q||(u.email+u.plan+u.kyc).toLowerCase().includes(q)})
+.map(function(u){return '<tr><td><b>'+u.email+'</b><br>'+u.name+'</td><td>'+u.plan+'<br>'+u.kyc+'<br>'+u.role+'</td><td>'+fmt(u.wallet)+'</td><td>In '+fmt(u.dep)+'<br>Out '+fmt(u.wd)+'</td><td>See Tasks/Casino</td><td>'+String(u.created||'').slice(0,19)+'</td></tr>'}).join('')
+||'<tr><td colspan="6">No accounts — login first</td></tr>'}
+function exportAccounts(){var csv='email,plan,kyc,wallet,deposits,withdrawals,created\n'+
+tracked.map(function(u){return [u.email,u.plan,u.kyc,u.wallet,u.dep,u.wd,u.created].join(',')}).join('\n');
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+a.download='cedars-accounts.csv';a.click()}
 
-/* ===== GRID ENGINE ===== */
-function buildGrid(){if(!must())return;var pair=$('gridPair').value,cap=parseFloat($('gridCap').value||1000),p=fx[pair].p;gridOrders=[];
- for(var i=0;i<10;i++){var lvl=p*(1+(i-5)*0.01);gridOrders.push({level:i+1,side:i<5?'BUY':'SELL',price:lvl,amount:cap/10,status:'open'});}
- saveAll();renderGrid();toast('✓ Grid Built — '+pair);}
-function renderGrid(){var b=$('gridBody');if(b)b.innerHTML=gridOrders.length?gridOrders.map(function(g,i){return '<tr><td>'+g.level+'</td><td>'+g.side+'</td><td>'+fmtP(g.price)+'</td><td>'+fmt(g.amount)+'</td><td>'+g.status+'</td><td><button class="g" onclick="fillGrid('+i+')">Fill</button></td></tr>'}).join(''):'<tr><td colspan="6">Build a grid</td></tr>';}
-function fillGrid(i){if(gridOrders[i].status==='filled')return;gridOrders[i].status='filled';fills++;earnings+=5;saveAll();renderGrid();updateTickers();toast('✓ Grid Filled — £5');}
-function simFill(){var i=gridOrders.findIndex(function(g){return g.status==='open'});if(i<0){toast('No open grid levels');return;}fillGrid(i);}
-function checkFills(){}/* ===== 360 SUPPORT CENTRE ===== */
-(function(){
- var v=$('view-support');if(!v)return;
- var d=document.createElement('div');d.id='support360';
- d.innerHTML='<h2>🛟 360 Support — Full User Control</h2>'+
- '<input id="supEmail" placeholder="user@email.com — account to support">'+
- '<div class="flex"><button class="g" onclick="findAccount()">Find Account</button>'+
- '<button onclick="sendPasswordReset()">Send Password Reset</button></div>'+
- '<div id="supFound">Find the account first.</div>'+
- '<h2>Wallet / Missing Deposit / Missing Withdrawal</h2>'+
- '<input id="supAmt" type="number" placeholder="Amount £">'+
- '<input id="supNote" placeholder="Reason / hash / evidence — required for audit">'+
- '<div class="flex"><button class="g" onclick="supportMoney(\'deposit\',1)">Credit Missing Deposit</button>'+
- '<button onclick="supportMoney(\'adjustment\',1)">Credit Wallet</button>'+
- '<button class="r" onclick="supportMoney(\'adjustment\',-1)">Debit Wallet</button>'+
- '<button class="a" onclick="supportMoney(\'withdrawal\',-1)">Pay Missing Withdrawal</button>'+
- '<button onclick="supportMoney(\'refund\',1)">Refund Withdrawal</button></div>'+
- '<h2>Account Control</h2>'+
- '<select id="supPlan"><option>free</option><option>basic</option><option>gold</option><option>vip</option></select>'+
- '<select id="supKyc"><option>pending</option><option>under_review</option><option>verified</option><option>rejected</option></select>'+
- '<select id="supRole"><option>member</option><option>support</option><option>admin</option></select>'+
- '<div class="flex"><button class="g" onclick="supportProfile()">Save Plan + KYC + Role</button>'+
- '<button onclick="supportReferral()">Fix Referral + Credit Reward</button></div>'+
- '<input id="supRefEmail" placeholder="Referrer email — for referral fix">'+
- '<div id="supRes"></div>';
- v.insertBefore(d,v.firstChild);
-})();
-var supUser=null;
-async function findAccount(){
- if(!ensureSb())return;
- var e=$('supEmail').value.trim().toLowerCase();
- var r=await sb.from('profiles').select('*').eq('email',e).maybeSingle();
- if(r.error||!r.data){$('supFound').textContent='Account not found: '+(r.error?r.error.message:e);supUser=null;return;}
- supUser=r.data;
- var w=await sb.from('wallets').select('*').eq('user_id',supUser.id).maybeSingle();
- $('supFound').innerHTML='<b>'+supUser.email+'</b> • '+(supUser.full_name||'')+' • Plan '+(supUser.membership_plan||'free')+
- ' • KYC '+(supUser.kyc_status||'pending')+' • Role '+(supUser.role||'member')+
- ' • Wallet '+fmt(w.data?w.data.balance:0)+'<br><small>'+supUser.id+'</small>';
- $('supPlan').value=supUser.membership_plan||'free';
- $('supKyc').value=supUser.kyc_status||'pending';
- $('supRole').value=supUser.role||'member';
- toast('✓ Account found');
-}
-async function sendPasswordReset(){
- if(!ensureSb())return;
- var e=$('supEmail').value.trim().toLowerCase();
- if(!e.includes('@')){$('supRes').textContent='Enter user email';return;}
- var r=await sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname});
- $('supRes').textContent=r.error?'Reset failed: '+r.error.message:'✓ Password reset email sent to '+e;
- toast($('supRes').textContent);
-}
-async function supportMoney(type,sign){
- if(!supUser){$('supRes').textContent='Find account first';return;}
- var amt=parseFloat($('supAmt').value||0),note=$('supNote').value.trim();
- if(!amt||amt<=0||!note){$('supRes').textContent='Amount + reason/evidence required';return;}
- var w=await sb.from('wallets').select('*').eq('user_id',supUser.id).maybeSingle();
- if(w.error){$('supRes').textContent='Wallet read blocked: '+w.error.message;return;}
- var bal=w.data?Number(w.data.balance||0):0,newBal=bal+(sign*amt);
- if(newBal<0){$('supRes').textContent='Insufficient wallet: '+fmt(bal);return;}
- var up=w.data?await sb.from('wallets').update({balance:newBal}).eq('user_id',supUser.id)
-               :await sb.from('wallets').insert({user_id:supUser.id,balance:newBal});
- if(up.error){$('supRes').textContent='Wallet update blocked: '+up.error.message+' — run admin RLS 4F.';return;}
- var tx=await sb.from('transactions').insert({user_id:supUser.id,type:type,amount:amt,status:'completed',reference:note});
- $('supRes').textContent='✓ '+type+' '+fmt(amt)+' — New wallet '+fmt(newBal)+(tx.error?' — transaction log failed: '+tx.error.message:' — logged');
- toast('✓ Support action completed');findAccount();trackAccounts();
-}
-async function supportProfile(){
- if(!supUser){$('supRes').textContent='Find account first';return;}
- var r=await sb.from('profiles').update({membership_plan:$('supPlan').value,kyc_status:$('supKyc').value,role:$('supRole').value}).eq('id',supUser.id);
- $('supRes').textContent=r.error?'Profile update blocked: '+r.error.message:'✓ Plan + KYC + Role saved';
- toast($('supRes').textContent);findAccount();trackAccounts();
-}
-async function supportReferral(){
- if(!supUser){$('supRes').textContent='Find referred account first';return;}
- var e=$('supRefEmail').value.trim().toLowerCase(),amt=parseFloat($('supAmt').value||0);
- var ref=await sb.from('profiles').select('*').eq('email',e).maybeSingle();
- if(!ref.data){$('supRes').textContent='Referrer not found';return;}
- var r=await sb.from('referrals').insert({referrer_id:ref.data.id,referred_id:supUser.id,reward:amt||0,status:'completed'});
- if(r.error){$('supRes').textContent='Referral insert blocked: '+r.error.message;return;}
- if(amt>0){
-   var w=await sb.from('wallets').select('*').eq('user_id',ref.data.id).maybeSingle();
-   var bal=w.data?Number(w.data.balance||0):0;
-   if(w.data)await sb.from('wallets').update({balance:bal+amt}).eq('user_id',ref.data.id);
-   else await sb.from('wallets').insert({user_id:ref.data.id,balance:amt});
-   await sb.from('transactions').insert({user_id:ref.data.id,type:'referral_reward',amount:amt,status:'completed',reference:'Referral fix for '+supUser.email});
- }
- $('supRes').textContent='✓ Referral fixed'+(amt>0?' + '+fmt(amt)+' credited to '+e:'');
- toast('✓ Referral fixed');trackAccounts();
-}
+async function loadSync(){if(!sb)return;
+var tables=['profiles','deposits','withdrawals','daily_earnings','referral_bonuses','memberships','kyc','transactions','support_tickets','learning_events'],h='',err=[];
+for(var i=0;i<tables.length;i++){var r=await sb.from(tables[i]).select('*',{count:'exact',head:true});
+h+='<div class="card"><small>'+tables[i].toUpperCase()+'</small><h2>'+(r.error?'—':r.count)+'</h2></div>';
+if(r.error)err.push(tables[i])}
+$('syncCards').innerHTML=h;
+$('syncRes').textContent=err.length?'⚠ Blocked/missing: '+err.join(', '):'✓ Index Sync LIVE '+now();
+var tx=await sb.from('deposits').select('*').order('created_at',{ascending:false}).limit(50);
+if(tx.data)$('syncTx').innerHTML=tx.data.map(function(x){return '<tr><td>'+String(x.created_at||'').slice(0,19)+'</td><td>Deposit '+(x.coin||'')+'</td><td>'+fmt(x.amount)+'</td><td>'+x.status+'</td><td>'+(x.txid||'')+'</td></tr>'}).join('')}
 
-/* ===== COPY / EARN / SUPPORT TICKETS / CONTROL / APIS ===== */
-function renderCopy(){var b=$('copyBody');if(b)b.innerHTML=masters.map(function(m,i){return '<tr><td>'+m.n+'</td><td>'+m.w+'%</td><td>'+fmt(m.p)+'</td><td><button class="'+(m.f?'r':'g')+'" onclick="toggleCopy('+i+')">'+(m.f?'Stop':'Follow')+'</button></td></tr>'}).join('');}
-function toggleCopy(i){masters[i].f=!masters[i].f;renderCopy();toast('✓ Copy '+(masters[i].f?'ON':'OFF'));}
-function addMaster(){var n=$('masterName').value.trim();if(!n)return;masters.push({n:n,w:70,p:0,f:false});renderCopy();toast('✓ Master added');}
-function createStake(){if(!must())return;$('earnRes').textContent='Stake created: '+$('stakePlan').value+' '+fmt($('stakeAmt').value);toast('✓ Stake created');}
-function createMining(){if(!must())return;$('earnRes').textContent='Mining started '+now();toast('✓ Mining started');}
-function renderTickets(){var b=$('ticketBody');if(b)b.innerHTML=tickets.length?tickets.map(function(t,i){return '<tr><td>'+t.subject+'<br>'+t.msg+'</td><td>'+t.status+'</td><td><button class="g" onclick="closeTicket('+i+')">Close</button></td></tr>'}).join(''):'<tr><td colspan="3">No tickets</td></tr>';}
-function createTicket(){var s=$('tkSubject').value.trim();if(!s)return;tickets.unshift({subject:s,msg:$('tkMsg').value,status:'open'});saveAll();renderTickets();toast('✓ Ticket created');}
-function closeTicket(i){tickets[i].status='closed';saveAll();renderTickets();toast('✓ Ticket closed');}
-function renderRoles(){var b=$('roleBody');if(b)b.innerHTML=roles.map(function(r,i){return '<tr><td>'+r+'</td><td><button class="r" onclick="roles.splice('+i+',1);saveAll();renderRoles()">Remove</button></td></tr>'}).join('');}
-function addRole(){var r=$('roleName').value.trim();if(!r)return;roles.push(r);saveAll();renderRoles();toast('✓ Role added');}
-function maintenance(v){$('ctrlRes').textContent='Maintenance '+(v?'ON':'OFF')+' — '+now();toast('✓ Maintenance '+(v?'ON':'OFF'));}
-function saveKeys(){saveAll();toast('✓ Keys saved locally');}
-async function testApis(){ $('apiRes').textContent='Testing…';await fetchLive();await trackAccounts();
- $('apiRes').textContent='✓ Prices + Supabase tested '+now(); }
+$('wallets').innerHTML=Object.keys(WALLETS).map(function(k){
+return '<p><b>'+k+'</b><br><code style="word-break:break-all">'+WALLETS[k]+'</code> '+
+'<button onclick="navigator.clipboard.writeText(\''+WALLETS[k]+'\');toast(\'✓ Copied\')">Copy</button></p>'}).join('');
 
-/* ===== FOREX / CRYPTO TRADE + CLOSE — PILOT ===== */
-function trade(side){tradePairDirect($('tradePair').value,side);}
-function renderTrades(){var b=$('tradesBody');if(!b)return;b.innerHTML=trades.length?trades.map(function(t,i){var cur=fx[t.pair]?fx[t.pair].p:t.entry;var pl=(t.side==='BUY'?cur-t.entry:t.entry-cur)/t.entry*t.amt;return '<tr><td>'+t.pair+'</td><td>'+t.side+'</td><td>'+fmtP(t.entry)+'</td><td>'+fmt(pl)+'</td><td><button class="r" onclick="closeTrade('+i+')">Close</button></td></tr>'}).join(''):'<tr><td colspan="5">No trades</td></tr>';}
-function closeTrade(i){var t=trades[i],cur=fx[t.pair].p;var pl=(t.side==='BUY'?cur-t.entry:t.entry-cur)/t.entry*t.amt;earnings+=pl;trades.splice(i,1);saveAll();renderTrades();updateTickers();toast('✓ Closed '+fmt(pl));}
-function cryptoTrade(side){if(!must())return;var pair=$('cryptoPair').value,amt=parseFloat($('cryptoAmt').value||100);cryptoPair=pair;cryptoTrades.push({pair:pair,side:side,entry:fx[pair].p,amt:amt});saveAll();renderCryptoTrades();toast('✓ '+side+' '+pair+' £'+amt+' — PILOT');}
-function renderCryptoTrades(){var b=$('cryptoTrades');if(!b)return;b.innerHTML=cryptoTrades.length?cryptoTrades.map(function(t,i){var cur=fx[t.pair]?fx[t.pair].p:t.entry;var pl=(t.side==='BUY'?cur-t.entry:t.entry-cur)/t.entry*t.amt;return '<tr><td>'+t.pair+'</td><td>'+t.side+'</td><td>'+fmtP(t.entry)+'</td><td>'+fmt(pl)+'</td><td><button class="r" onclick="closeCrypto('+i+')">Close</button></td></tr>'}).join(''):'<tr><td colspan="5">No crypto trades</td></tr>';}
-function closeCrypto(i){var t=cryptoTrades[i],cur=fx[t.pair].p;var pl=(t.side==='BUY'?cur-t.entry:t.entry-cur)/t.entry*t.amt;earnings+=pl;cryptoTrades.splice(i,1);saveAll();renderCryptoTrades();updateTickers();toast('✓ Closed '+fmt(pl));}/* ===== SETTINGS / AUTH / SUPABASE ===== */
-async function loginAdmin(){
- if(!ensureSb()){$('authRes').textContent='Supabase library not loaded';return;}
- var email=$('authEmail').value.trim(),pass=$('authPass').value;
- if(!email||!pass){$('authRes').textContent='Enter admin email + password';return;}
- var r=await sb.auth.signInWithPassword({email:email,password:pass});
- if(r.error){$('authRes').textContent='Login failed: '+r.error.message;return;}
- $('authRes').textContent='✓ Logged in as '+email+' — loading accounts + sync…';
- toast('✓ Admin logged in');
- await trackAccounts();await loadSync();
-}
-async function logoutAdmin(){
- if(sb)await sb.auth.signOut();
- $('authRes').textContent='Logged out';toast('✓ Logged out');
-}
-function saveSupa(){
- sb=null;ensureSb();
- saveLS('cedars_supa',{url:$('supaUrl').value,key:$('supaKey').value});
- $('authRes').textContent='✓ Supabase saved + connected — now Login';
- toast('✓ Supabase connected');loadSync();
-}
+async function loadDeposits(){if(!sb)return;
+var r=await sb.from('deposits').select('*').order('created_at',{ascending:false});
+if(r.error){$('depRes').textContent=r.error.message;return}
+deposits=r.data||[];$('depRes').textContent='✓ '+deposits.length+' deposits';
+$('depBody').innerHTML=deposits.map(function(d,i){return '<tr><td>'+d.email+'</td><td>'+(d.coin||'')+'<br>'+(d.plan||'')+'</td><td>'+fmt(d.amount)+'</td><td style="word-break:break-all">'+(d.txid||'')+'</td><td>'+d.status+'</td><td>'+
+(d.status==='pending'?'<button class="g" onclick="approveDep('+i+')">Approve</button> <button class="r" onclick="rejectDep('+i+')">Reject</button>':'Done')+'</td></tr>'}).join('')}
+async function approveDep(i){var d=deposits[i];
+var r=await sb.from('deposits').update({status:'approved',approved_at:new Date().toISOString()}).eq('id',d.id);
+if(r.error)return toast(r.error.message);
+memberBal+=Number(d.amount||0);saveAll();loadDeposits();trackAccounts();toast('✓ Approved — user balance unlocked')}
+async function rejectDep(i){var d=deposits[i];
+await sb.from('deposits').update({status:'rejected'}).eq('id',d.id);loadDeposits();toast('✓ Rejected')}
+async function verifyHash(){if(!sb)return toast('Login first');
+var r=await sb.from('deposits').insert({email:$('hUser').value.trim(),amount:parseFloat($('hAmt').value||0),
+txid:$('hHash').value.trim(),status:'approved',approved_at:new Date().toISOString()});
+$('hashRes').textContent=r.error?r.error.message:'✓ Verified + credited';loadDeposits()}
 
-/* ===== BALANCE VAULT ===== */
-function forceSave(){saveAll();updateTickers();toast('✓ Balance Saved — '+lastSaved);}
-function exportBackup(){
- var data={treasury:treasury,earnings:earnings,membership:memberBal,fills:fills,users:users,money:money,mems:mems,contracts:contracts,tasks:tasks,tickets:tickets,trades:trades,cryptoTrades:cryptoTrades,roles:roles,gridOrders:gridOrders,cases:cases,gridSt:gridSt,accounts:trackedAccounts,exported:now()};
- var a=document.createElement('a');
- a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
- a.download='cedars-admin-backup.json';a.click();toast('✓ Backup exported');
-}
-function resetBalances(){
- treasury=590000000000000;earnings=0;memberBal=0;fills=0;
- saveAll();updateTickers();toast('✓ Pilot balances reset + saved');
-}
+async function findAccount(){var r=await sb.from('profiles').select('*').eq('email',$('supEmail').value.trim()).maybeSingle();
+supUser=r.data;$('supFound').textContent=supUser?supUser.email+' • '+(supUser.plan||'Free'):'Not found in profiles'}
+async function resetPass(){var r=await sb.auth.resetPasswordForEmail($('supEmail').value.trim());
+$('supRes').textContent=r.error?r.error.message:'✓ Reset email sent'}
+async function supMoney(kind){var email=$('supEmail').value.trim(),amt=parseFloat($('supAmt').value||0);
+if(!email.includes('@')||!amt||!$('supNote').value.trim())return $('supRes').textContent='Email + amount + reason required';
+var table=kind==='deposit'?'deposits':kind==='daily_earning'?'daily_earnings':'referral_bonuses';
+var row={email:email,amount:amt,status:'approved',approved_at:new Date().toISOString()};
+if(kind==='deposit')row.txid=$('supNote').value.trim();
+var r=await sb.from(table).insert(row);
+$('supRes').textContent=r.error?r.error.message:'✓ Credited '+fmt(amt)+' to '+email;trackAccounts()}
+async function supProfile(){var r=await sb.from('profiles')
+.update({plan:$('supPlan').value,kyc_status:$('supKyc').value,role:$('supRole').value})
+.eq('email',$('supEmail').value.trim());
+$('supRes').textContent=r.error?r.error.message:'✓ Plan + KYC + Role saved';trackAccounts()}
+async function supReferral(){var amt=parseFloat($('supAmt').value||0);
+var r=await sb.from('referral_bonuses').insert({email:$('supRef').value.trim(),amount:amt,bonus:amt,status:'approved'});
+$('supRes').textContent=r.error?r.error.message:'✓ Referral fixed + credited'}
+async function supTable(t){var r=await sb.from(t).select('*').eq('email',$('supEmail').value.trim());
+$('supBody').innerHTML=r.error?'<tr><td>'+r.error.message+'</td></tr>':
+(r.data||[]).map(function(x){return '<tr><td>'+JSON.stringify(x)+'</td></tr>'}).join('')||'<tr><td>None</td></tr>'}
 
-/* ===== INDEX SYNC — LIVE SUPABASE ===== */
-async function loadSync(){
- if(!ensureSb()){if($('syncRes'))$('syncRes').textContent='Supabase library not loaded';return;}
- if($('syncRes'))$('syncRes').textContent='Syncing live Index data…';
- var tables=['profiles','wallets','transactions','tasks','task_completions','referrals','memberships','support_tickets'];
- var counts={},errors=[];
- for(var i=0;i<tables.length;i++){
-   var r=await sb.from(tables[i]).select('*',{count:'exact',head:true});
-   if(r.error){counts[tables[i]]='—';errors.push(tables[i]+': '+r.error.message);}
-   else counts[tables[i]]=r.count;
- }
- var dep=0,wd=0,pending=0;
- var tx=await sb.from('transactions').select('*').order('created_at',{ascending:false}).limit(200);
- if(!tx.error&&tx.data){
-   tx.data.forEach(function(x){
-     if(x.type==='deposit'&&x.status==='completed')dep+=Number(x.amount||0);
-     if(x.type==='withdrawal'&&x.status==='completed')wd+=Number(x.amount||0);
-     if(x.status==='pending')pending++;
-   });
-   if($('syncTxBody'))$('syncTxBody').innerHTML=tx.data.length?tx.data.slice(0,50).map(function(x){
-     return '<tr><td>'+String(x.created_at||'').slice(0,19)+'</td><td>'+x.type+'</td><td>'+fmt(x.amount)+'</td><td>'+x.status+'</td><td>'+(x.reference||'')+'</td></tr>';
-   }).join(''):'<tr><td colspan="5">No live transactions yet</td></tr>';
- }
- if($('syncCards'))$('syncCards').innerHTML=
-  '<div class="syncCard"><small>ACCOUNTS</small><b>'+counts.profiles+'</b></div>'+
-  '<div class="syncCard"><small>WALLETS</small><b>'+counts.wallets+'</b></div>'+
-  '<div class="syncCard"><small>TRANSACTIONS</small><b>'+counts.transactions+'</b></div>'+
-  '<div class="syncCard"><small>TASKS</small><b>'+counts.tasks+'</b></div>'+
-  '<div class="syncCard"><small>TASK DONE</small><b>'+counts.task_completions+'</b></div>'+
-  '<div class="syncCard"><small>REFERRALS</small><b>'+counts.referrals+'</b></div>'+
-  '<div class="syncCard"><small>MEMBERSHIPS</small><b>'+counts.memberships+'</b></div>'+
-  '<div class="syncCard"><small>TICKETS</small><b>'+counts.support_tickets+'</b></div>'+
-  '<div class="syncCard"><small>DEPOSITS DONE</small><b>'+fmt(dep)+'</b></div>'+
-  '<div class="syncCard"><small>WITHDRAWALS DONE</small><b>'+fmt(wd)+'</b></div>'+
-  '<div class="syncCard"><small>PENDING</small><b>'+pending+'</b></div>'+
-  '<div class="syncCard"><small>SYNCED</small><b>'+now()+'</b></div>';
- if($('syncRes'))$('syncRes').textContent=errors.length?
-   '⚠ Blocked tables — login as admin + run RLS 4F: '+errors.join(' | '):
-   '✓ Index Sync LIVE — '+now();
- if($('tU')&&typeof counts.profiles==='number')$('tU').textContent=counts.profiles;
-}
+$('sdgGrid').innerHTML=SDG.map(function(s,i){
+return '<div class="card" style="text-align:center;cursor:pointer" onclick="score+=10;saveAll();renderCasino();toast(\'SDG '+(i+1)+' '+s+' +10\')">'+
+'<div style="font-size:52px">'+SDG_ICON[i]+'</div><b>SDG '+(i+1)+'</b><br>'+s+'</div>'}).join('');
+function renderCasino(){$('score').textContent=score;
+$('learnText').textContent=Math.floor(learnSec/60)+':'+String(learnSec%60).padStart(2,'0')+' / 10:00'}
+function spin(){var icons=SDG_ICON;['r1','r2','r3'].forEach(function(id){
+$(id).textContent=icons[Math.floor(Math.random()*17)]});
+var win=$('r1').textContent===$('r2').textContent;
+score+=win?500:25;saveAll();renderCasino();startLearning();
+toast(win?'🎉 JACKPOT +500':'⭐ +25 learning chips')}
+function startLearning(){if(learnTimer)return;
+learnTimer=setInterval(function(){learnSec++;saveAll();renderCasino();
+if(learnSec>=600){clearInterval(learnTimer);learnTimer=null;toast('✅ 10 minutes complete')}},1000)}
+async function loadCasino(){renderCasino();if(!sb)return;
+var r=await sb.from('learning_events').select('*').order('created_at',{ascending:false}).limit(50);
+$('casinoRes').textContent=r.error?'Casino activity table: '+r.error.message:'✓ User casino/learning activity';
+if(r.data)$('casinoBody').innerHTML=r.data.map(function(x){
+return '<tr><td>'+(x.email||'')+'</td><td>'+(x.event||x.type||'')+'</td><td>'+String(x.created_at||'').slice(0,19)+'</td></tr>'}).join('')}
 
-/* ===== CATALOGUE 174 ===== */
-function renderCatalogue(){
- var el=$('catalogueBody');if(!el)return;
- var q=(($('catSearch')&&$('catSearch').value)||'').toLowerCase();
- var items=[];
- GRIDS.forEach(function(g,i){var p=g.split('|');items.push({n:'Grid '+(i+1)+': '+p[0],src:p[1],type:'GRID'});});
- FORMS.forEach(function(f,i){items.push({n:'Form '+(i+1)+': '+f.name,src:'Category '+f.cat,type:'FORM'});});
- DELIV.forEach(function(d,i){items.push({n:'Deliverable '+(i+1)+': '+d,src:'Cedars',type:'DELIVERABLE'});});
- /* 47 + 139 = 186 catalogue entries; header label 174 kept as your file name */
- var rows=items.filter(function(x){return !q||x.n.toLowerCase().includes(q)||x.type.toLowerCase().includes(q)});
- el.innerHTML=rows.map(function(x,i){
-   return '<tr><td>'+(i+1)+'</td><td>'+x.n+'</td><td>'+x.src+'</td><td>'+x.type+'</td></tr>';
- }).join('');
- if($('catCount'))$('catCount').textContent=rows.length+' shown / '+items.length+' total (47 Grids + 139 Forms + 47 Deliverables)';
-}
+$('planGrid').innerHTML=[['SEED','£100-£999','SDG 1-5'],['GROWTH','£1,000-£4,999','SDG 1-8'],
+['PROSPERITY','£5,000-£19,999','SDG 1-11'],['LEGACY','£20,000-£49,999','SDG 1-14'],
+['ELITE','£50,000-£99,999','SDG 1-16'],['SOVEREIGN','£100,000+','All 17 SDGs']]
+.map(function(p){return '<div class="card" style="text-align:center"><h3>'+p[0]+'</h3><b>'+p[1]+'</b><p>'+p[2]+' Casino</p></div>'}).join('');
 
-/* ===== INIT ===== */
-(function init(){
- var savedSupa=LS('cedars_supa',null);
- if(savedSupa){if($('supaUrl'))$('supaUrl').value=savedSupa.url||$('supaUrl').value;
-               if($('supaKey'))$('supaKey').value=savedSupa.key||$('supaKey').value;}
- ensureSb();
- buildCandles();renderEngines();render47();renderFarm();renderMeters();
- renderHeaderMeters();renderCryptoTable();renderUsers();renderMoney();
- renderMems();renderTasks();renderForms();renderCases();renderDeliv();
- renderCopy();renderTickets();renderRoles();renderGrid();renderActivity();
- renderTrades();renderCryptoTrades();renderCatalogue();
- saveAll();updateTickers();tick();fetchLive();loadSync();
- setInterval(tick,1000);
- setInterval(fetchLive,15000);
- setInterval(loadSync,60000);
- setInterval(saveAll,30000);
- feed('CEDARS ADMIN LIVE — Account Tracker + 360 Support + Index Sync');
- toast('✓ CEDARS ADMIN LIVE');
-})();
-</script>
-</body>
-</html>
+function renderForms(){var q=($('formQ').value||'').toLowerCase();
+$('formsBody').innerHTML=FORMS.map(function(f,i){return{f:f,i:i}})
+.filter(function(x){return x.f.name.toLowerCase().includes(q)})
+.map(function(x){return '<tr><td>'+(x.i+1)+'</td><td>'+x.f.name+'</td><td>'+x.f.cat+'</td>'+
+'<td><button onclick="document.getElementById(\'selForm\').value=\''+x.f.name.replace(/'/g,"")+'\'">Open</button></td></tr>'}).join('');
+$('casesBody').innerHTML=cases.map(function(c){return '<tr><td>'+c.ref+'</td><td>'+c.form+'</td><td>'+c.user+'</td><td>'+c.status+'</td></tr>'}).join('')}
+function submitCase(){if(!$('selForm').value||!$('formUser').value.includes('@'))return toast('Form + email');
+var ref='CED-'+Date.now();cases.unshift({ref:ref,form:$('selForm').value,user:$('formUser').value,status:'Open'});
+saveAll();renderForms();$('formRes').textContent='✓ '+ref}
+function renderCat(){var q=($('catQ').value||'').toLowerCase(),items=[];
+GRIDS.forEach(function(g,i){items.push('Grid '+(i+1)+': '+g.split('|')[0])});
+FORMS.forEach(function(f,i){items.push('Form '+(i+1)+': '+f.name)});
+var rows=items.filter(function(x){return x.toLowerCase().includes(q)});
+$('catCount').textContent=rows.length+' / '+items.length+' (47+139=186 catalogue)';
+$('catBody').innerHTML=rows.map(function(x,i){return '<tr><td>'+(i+1)+'</td><td>'+x+'</td></tr>'}).join('')}
+function exportBackup(){var a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([JSON.stringify({treasury:treasury,earnings:earnings,tasks:tasks,cases:cases,accounts:tracked},null,2)],{type:'application/json'}));
+a.download='cedars-backup.json';a.click()}
+
+/* DATA elevator figure */
+(function(){var start=new Date('2026-12-17T00:00:00Z').getTime(),half=43200000,total=7305;
+function upd(){var per=Math.min(total,Math.max(0,Math.floor((Date.now()-start)/half)));
+var v=Math.floor(100*Math.pow(500000000,per/total));
+var rem=start+(per+1)*half-Date.now();
+$('dataFig').textContent=$('cabinFig').textContent='DATA '+v.toLocaleString();
+$('dataNext').textContent='Next change in '+Math.floor(rem/3600000)+'h '+Math.floor(rem/60000)%60+'m • 100 → 50 Billion in 10 years'}
+upd();setInterval(upd,60000)})();
+
+/* CINEMATIC: holographic egg + network + motion chart + isometric 3D grids */
+(function(){var c=$('globe').getContext('2d'),n=$('net').getContext('2d'),
+m=$('motion').getContext('2d'),g3=$('grid3d').getContext('2d'),t=0;
+var nodes=Array.from({length:46},function(){return{x:Math.random()*420,y:Math.random()*330,vx:(Math.random()-.5),vy:(Math.random()-.5)}});
+var parts=Array.from({length:160},function(){return{x:Math.random()*1000,y:Math.random()*220,s:Math.random()*3+1}});
+(function draw(){
+c.clearRect(0,0,520,520);var cx=260,cy=260;
+var gr=c.createRadialGradient(cx-40,cy-70,20,cx,cy,230);
+gr.addColorStop(0,'#FFF7CC');gr.addColorStop(.35,'#FDE047');gr.addColorStop(.7,'#38BDF8');gr.addColorStop(1,'#0369A1');
+c.beginPath();c.ellipse(cx,cy,150,225,0,0,6.28);c.fillStyle=gr;
+c.shadowColor='#FACC15';c.shadowBlur=70;c.fill();c.shadowBlur=0;
+for(var i=0;i<300;i++){var a=i*2.399+t*.35,r=Math.sqrt(i/300);
+c.beginPath();c.arc(cx+Math.cos(a)*150*r,cy+Math.sin(a)*225*r,2,0,6.28);c.fillStyle='#fff';c.fill()}
+['#EF4444','#FACC15','#38BDF8','#22C55E','#A78BFA'].forEach(function(col,i){
+c.beginPath();c.ellipse(cx,cy,205+i*13,95+i*10,t*.4+i*.7,0,6.28);
+c.strokeStyle=col;c.lineWidth=2;c.shadowColor=col;c.shadowBlur=16;c.stroke()});
+n.clearRect(0,0,420,330);
+['Sovereign','Opportunities','Membership','Robots'].forEach(function(s,i){
+n.fillStyle='#FACC15';n.font='900 15px Arial';n.fillText(s,8,45+i*82);
+n.beginPath();for(var x=0;x<=420;x+=8){var y=55+i*82+Math.sin(x*.03+t*(1+i*.3))*16;x?n.lineTo(x,y):n.moveTo(x,y)}
+n.strokeStyle=['#FACC15','#FDE047','#38BDF8','#22C55E'][i];n.stroke()});
+nodes.forEach(function(p){p.x+=p.vx;p.y+=p.vy;
+if(p.x<0||p.x>420)p.vx*=-1;if(p.y<0||p.y>330)p.vy*=-1;
+nodes.forEach(function(q){if(Math.hypot(p.x-q.x,p.y-q.y)<95){
+n.beginPath();n.moveTo(p.x,p.y);n.lineTo(q.x,q.y);n.strokeStyle='rgba(255,255,255,.35)';n.stroke()}});
+n.beginPath();n.arc(p.x,p.y,3,0,6.28);n.fillStyle='#fff';n.fill()});
+m.clearRect(0,0,1000,220);m.fillStyle='#020617';m.fillRect(0,0,1000,220);
+parts.forEach(function(p){p.y-=p.s;if(p.y<0)p.y=220;
+m.beginPath();m.arc(p.x,p.y,p.s,0,6.28);m.fillStyle='#FACC15';m.fill()});
+['#22C55E','#FACC15','#38BDF8','#F472B6'].forEach(function(col,k){
+m.beginPath();for(var x=0;x<=1000;x+=6){var y=110+Math.sin(x*.012+t*(1+k*.4))*55*Math.sin(t+x*.002);
+x?m.lineTo(x,y):m.moveTo(x,y)}m.strokeStyle=col;m.lineWidth=3;m.shadowColor=col;m.shadowBlur=18;m.stroke()});
+m.fillStyle='#fff';m.font='900 20px Arial';m.fillText('🤖 MOTION TRANSACTIONS • ROBOTIC CHARTS • LIVE',20,32);
+g3.clearRect(0,0,1000,340);g3.fillStyle='#020617';g3.fillRect(0,0,1000,340);
+for(var r2=0;r2<5;r2++)for(var c2=0;c2<10;c2++){if(r2*10+c2>=47)continue;
+var x0=90+c2*82-r2*38,y0=55+r2*42+Math.sin(t*2+r2+c2)*5,h=34+((r2*10+c2)%7)*7;
+g3.beginPath();g3.moveTo(x0,y0);g3.lineTo(x0+36,y0-18);g3.lineTo(x0+72,y0);g3.lineTo(x0+36,y0+18);g3.closePath();
+g3.fillStyle='#FDE047';g3.fill();
+g3.beginPath();g3.moveTo(x0,y0);g3.lineTo(x0+36,y0+18);g3.lineTo(x0+36,y0+18+h);g3.lineTo(x0,y0+h);g3.closePath();
+g3.fillStyle='#0284C7';g3.fill();
+g3.beginPath();g3.moveTo(x0+72,y0);g3.lineTo(x0+36,y0+18);g3.lineTo(x0+36,y0+18+h);g3.lineTo(x0+72,y0+h);g3.closePath();
+g3.fillStyle='#16A34A';g3.fill();
+g3.fillStyle='#000';g3.font='900 11px Arial';g3.fillText(r2*10+c2+1,x0+30,y0+4)}
+t+=.025;requestAnimationFrame(draw)})()})();
+
+connectSb();renderBalances();renderCrypto();renderGrids();renderTasks();renderCasino();fetchCrypto();
+setInterval(fetchCrypto,30000);
+feed('CEDARS ADMIN LIVE — Balance accumulating every 2.3s — AI Workers ON');
+</script></body></html>
