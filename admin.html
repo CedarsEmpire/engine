@@ -100,7 +100,8 @@ else lockMsg('🔴 Paste Supabase URL + key, then sign in.')});
 <div id="lockedHead"><div id="nav"></div><div id="balances"></div></div>
 <div id="toast"></div>
 <div id="drawer"><button class="r" onclick="document.getElementById('drawer').style.display='none'">✕ Close</button><div id="drawerBody"></div></div>
-<div id="app"></div><script>
+<div id="app"></div>
+<script>
 var $=el;
 var fmt=function(n){return '£'+Number(n||0).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})};
 var now=function(){return new Date().toLocaleTimeString()};
@@ -108,14 +109,18 @@ function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';setTi
 var LS=function(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 var saveLS=function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 function dl(n,t,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:type||'text/csv'}));a.download=n;a.click()}
-function exportExcel(name,rows){var html='<table border="1">'+rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+String(c==null?'':c)+'</td>'}).join('')+'</tr>'}).join('')+'</table>';dl(name+'.xls',html,'application/vnd.ms-excel')}
+function exportExcel(name,rows){var html='<table border="1">'+rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+String(c==null?'':c)+'</td>'}).join('')+'</tr>'}).join('')+'</table>';
+dl(name+'.xls',html,'application/vnd.ms-excel')}
 var COUNTRIES=('Afghanistan|AF|93,Albania|AL|355,Algeria|DZ|213,Andorra|AD|376,Angola|AO|244,Antigua and Barbuda|AG|1268,Argentina|AR|54,Armenia|AM|374,Australia|AU|61,Austria|AT|43,Azerbaijan|AZ|994,Bahamas|BS|1242,Bahrain|BH|973,Bangladesh|BD|880,Barbados|BB|1246,Belarus|BY|375,Belgium|BE|32,Belize|BZ|501,Benin|BJ|229,Bhutan|BT|975,Bolivia|BO|591,Bosnia and Herzegovina|BA|387,Botswana|BW|267,Brazil|BR|55,Brunei|BN|673,Bulgaria|BG|359,Burkina Faso|BF|226,Burundi|BI|257,Cambodia|KH|855,Cameroon|CM|237,Canada|CA|1,Central African Republic|CF|236,Chad|TD|235,Chile|CL|56,China|CN|86,Colombia|CO|57,Comoros|KM|269,Congo|CG|242,Congo DRC|CD|243,Costa Rica|CR|506,Cote dIvoire|CI|225,Croatia|HR|385,Cuba|CU|53,Cyprus|CY|357,Czechia|CZ|420,Denmark|DK|45,Djibouti|DJ|253,Dominica|DM|1767,Dominican Republic|DO|1809,Ecuador|EC|593,Egypt|EG|20,El Salvador|SV|503,Equatorial Guinea|GQ|240,Eritrea|ER|291,Estonia|EE|372,Eswatini|SZ|268,Ethiopia|ET|251,Fiji|FJ|679,Finland|FI|358,France|FR|33,Gabon|GA|241,Gambia|GM|220,Georgia|GE|995,Germany|DE|49,Ghana|GH|233,Greece|GR|30,Grenada|GD|1473,Guatemala|GT|502,Guinea|GN|224,Guinea-Bissau|GW|245,Guyana|GY|592,Haiti|HT|509,Honduras|HN|504,Hungary|HU|36,Iceland|IS|354,India|IN|91,Indonesia|ID|62,Iran|IR|98,Iraq|IQ|964,Ireland|IE|353,Israel|IL|972,Italy|IT|39,Jamaica|JM|1876,Japan|JP|81,Jordan|JO|962,Kazakhstan|KZ|7,Kenya|KE|254,Kiribati|KI|686,Kuwait|KW|965,Kyrgyzstan|KG|996,Laos|LA|856,Latvia|LV|371,Lebanon|LB|961,Lesotho|LS|266,Liberia|LR|231,Libya|LY|218,Liechtenstein|LI|423,Lithuania|LT|370,Luxembourg|LU|352,Madagascar|MG|261,Malawi|MW|265,Malaysia|MY|60,Maldives|MV|960,Mali|ML|223,Malta|MT|356,Marshall Islands|MH|692,Mauritania|MR|222,Mauritius|MU|230,Mexico|MX|52,Micronesia|FM|691,Moldova|MD|373,Monaco|MC|377,Mongolia|MN|976,Montenegro|ME|382,Morocco|MA|212,Mozambique|MZ|258,Myanmar|MM|95,Namibia|NA|264,Nauru|NR|674,Nepal|NP|977,Netherlands|NL|31,New Zealand|NZ|64,Nicaragua|NI|505,Niger|NE|227,Nigeria|NG|234,North Korea|KP|850,North Macedonia|MK|389,Norway|NO|47,Oman|OM|968,Pakistan|PK|92,Palau|PW|680,Palestine|PS|970,Panama|PA|507,Papua New Guinea|PG|675,Paraguay|PY|595,Peru|PE|51,Philippines|PH|63,Poland|PL|48,Portugal|PT|351,Qatar|QA|974,Romania|RO|40,Russia|RU|7,Rwanda|RW|250,Saint Kitts and Nevis|KN|1869,Saint Lucia|LC|1758,Saint Vincent|VC|1784,Samoa|WS|685,San Marino|SM|378,Sao Tome and Principe|ST|239,Saudi Arabia|SA|966,Senegal|SN|221,Serbia|RS|381,Seychelles|SC|248,Sierra Leone|SL|232,Singapore|SG|65,Slovakia|SK|421,Slovenia|SI|386,Solomon Islands|SB|677,Somalia|SO|252,South Africa|ZA|27,South Korea|KR|82,South Sudan|SS|211,Spain|ES|34,Sri Lanka|LK|94,Sudan|SD|249,Suriname|SR|597,Sweden|SE|46,Switzerland|CH|41,Syria|SY|963,Tajikistan|TJ|992,Tanzania|TZ|255,Thailand|TH|66,Timor-Leste|TL|670,Togo|TG|228,Tonga|TO|676,Trinidad and Tobago|TT|1868,Tunisia|TN|216,Turkey|TR|90,Turkmenistan|TM|993,Tuvalu|TV|688,Uganda|UG|256,Ukraine|UA|380,United Arab Emirates|AE|971,United Kingdom|GB|44,United States|US|1,Uruguay|UY|598,Uzbekistan|UZ|998,Vanuatu|VU|678,Vatican City|VA|379,Venezuela|VE|58,Vietnam|VN|84,Yemen|YE|967,Zambia|ZM|260,Zimbabwe|ZW|263').split(',').map(function(s){var p=s.split('|');return{name:p[0],code:p[1],dial:'+'+p[2]}});
 function countryOf(u){var c=(u.country||u.country_code||'').toString();
 var f=COUNTRIES.find(function(x){return x.code===c.toUpperCase()||x.name.toLowerCase()===c.toLowerCase()});
-if(f)return f;var ph=(u.phone||'').replace(/\D/g,'');
-var byDial=COUNTRIES.slice().sort(function(a,b){return b.dial.length-a.dial.length}).find(function(x){return ph.startsWith(x.dial.slice(1))});
+if(f)return f;
+var ph=(u.phone||'').replace(/\D/g,'');
+var byDial=COUNTRIES.slice().sort(function(a,b){return b.dial.length-a.dial.length})
+.find(function(x){return ph.startsWith(x.dial.slice(1))});
 return byDial||{name:c||'Unknown',code:'??',dial:''}}
-function countryOptions(sel){return COUNTRIES.map(function(c){return '<option value="'+c.code+'"'+(c.code===sel?' selected':'')+'>'+c.name+' ('+c.code+' '+c.dial+')</option>'}).join('')}
+function countryOptions(sel){return COUNTRIES.map(function(c){
+return '<option value="'+c.code+'"'+(c.code===sel?' selected':'')+'>'+c.name+' ('+c.code+' '+c.dial+')</option>'}).join('')}
 var WALLETS={TRON:'TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN',BNB:'0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B',USDC:'0x6DB27eE3ccB9c80990c45C7d80e98D08a8995e49',SOL:'4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8'};
 var PLANS={Free:[0,0,'1-3',1],SEED:[100,999,'1-5',2],GROWTH:[1000,4999,'1-8',3],PROSPERITY:[5000,19999,'1-11',5],LEGACY:[20000,49999,'1-14',7],ELITE:[50000,99999,'1-16',10],SOVEREIGN:[100000,1e15,'All 17',20]};
 var GRIDS='Money|IMF,Market|Twelve Data,Global Economy|World Bank,Trade|UN Comtrade,Agriculture|FAOSTAT,Energy|EIA,Health|WHO,Education|UNESCO,Technology|World Bank,Climate|NASA POWER,Infrastructure|World Bank,Finance|IMF,Currency|Frankfurter,Crypto|Binance,Commodities|EIA,Housing|World Bank,Employment|World Bank,Population|World Bank,Poverty|World Bank,Food Security|FAO,Water|FAO,Forestry|FAO,Fisheries|FAO,Mining|EIA,Tourism|World Bank,Aviation|OpenSky,Maritime|UNCTAD,Logistics|World Bank,Manufacturing|UNIDO,Innovation|WIPO,Science|UNESCO,Culture|UNESCO,Sports|Sports API,Media|News API,Communication|ITU,Cybersecurity|Security Feeds,Governance|World Bank,Justice|UNODC,Migration|UN DESA,Gender|World Bank,Youth|World Bank,Ageing|WHO,Disability|WHO,Environment|UNEP,Biodiversity|GBIF,Oceans|UNESCO IOC,Disaster|EM-DAT'.split(',');
@@ -124,7 +129,45 @@ var FORMS=('A|Password Reset,A|Account Recovery,A|Email Change,A|Phone Change,A|
 var DELIV='Control Centre,Member Dashboard,Wallet Dashboard,Deposit Investigation,Withdrawal Dashboard,Referral Dashboard,Rewards Dashboard,Support Ticketing,Complaints Centre,Shareholder Portal,Finance Dashboard,Deposit Reconciliation,Withdrawal Reconciliation,Approval Workflow,Transaction Audit,Compliance Dashboard,KYC Centre,Fraud Centre,Security Centre,Staff Portal,Access Control,API Centre,Health Monitoring,Grid Admin Dashboard,47 Grid Monitoring,Grid API Registry,Grid Verification,Partner Portal,Vendor System,Contract Centre,Board Register,Shareholder Reporting,Monthly Reporting,Daily Reporting,Notification Centre,Case Tracking,Evidence Repository,Approval Register,Activity Log,Audit Reports,Exception Alerts,Unresolved Cases,Staff Reports,Backup System,Release Register,Analytics Dashboard,Export PDF / Excel / CSV'.split(',');
 var SDG='No Poverty,Zero Hunger,Good Health,Quality Education,Gender Equality,Clean Water,Clean Energy,Decent Work,Industry,Reduced Inequalities,Sustainable Cities,Responsible Consumption,Climate Action,Life Below Water,Life on Land,Peace & Justice,Partnerships'.split(',');
 var SDG_ICON=['🏠','🍲','❤️','🎓','⚖️','💧','☀️','💼','🏭','🤝','🏙️','♻️','🌍','🐠','🌳','🕊️','🌐'];
-var SQL_TEXT='Run full Cedars SQL in Supabase SQL Editor: 32 tables + user_activities, online_users, learning_sessions, site_settings + daily_earnings deposit_id/plan/earning_day/earning_date unique.';
+var SQL_TEXT=[
+'create table if not exists public.swaps (',
+' id uuid primary key default gen_random_uuid(),',
+' email text not null, from_coin text, to_coin text,',
+' amount_gbp numeric, amount numeric, rate numeric, crypto_amount numeric,',
+' wallet text, status text default \'completed\',',
+' created_at timestamptz default now());',
+'create table if not exists public.lucky_codes (',
+' id uuid primary key default gen_random_uuid(),',
+' code text unique not null, amount numeric not null,',
+' max_claims int default 1, used int default 0,',
+' email text, expires_at timestamptz, created_at timestamptz default now());',
+'create table if not exists public.audit_log (',
+' id uuid primary key default gen_random_uuid(),',
+' time timestamptz default now(), action text, target text, detail text,',
+' created_at timestamptz default now());',
+'create table if not exists public.notifications (',
+' id uuid primary key default gen_random_uuid(),',
+' email text not null, title text, message text, type text,',
+' is_read boolean default false, created_at timestamptz default now());',
+'alter table public.profiles add column if not exists country text;',
+'alter table public.profiles add column if not exists country_code text;',
+'alter table public.profiles add column if not exists phone text;',
+'alter table public.withdrawals add column if not exists rate numeric;',
+'alter table public.withdrawals add column if not exists crypto_amount numeric;',
+'alter table public.withdrawals add column if not exists fee_gbp numeric;',
+'alter table public.withdrawals add column if not exists net_gbp numeric;',
+'alter table public.withdrawals add column if not exists txid text;',
+'alter table public.withdrawals add column if not exists address text;',
+'alter table public.kyc add column if not exists reject_reason text;',
+'alter table public.swaps enable row level security;',
+'alter table public.lucky_codes enable row level security;',
+'alter table public.audit_log enable row level security;',
+'alter table public.notifications enable row level security;',
+'create policy "admin all swaps" on public.swaps for all to authenticated using(true) with check(true);',
+'create policy "admin all lucky" on public.lucky_codes for all to authenticated using(true) with check(true);',
+'create policy "admin all audit" on public.audit_log for all to authenticated using(true) with check(true);',
+'create policy "admin all notif" on public.notifications for all to authenticated using(true) with check(true);'
+].join('\n');
 var S=LS('cedars_state',{treasury:590000000000000,earnings:0,membership:0});
 var treasury=Math.max(590000000000000,S.treasury||0),earnings=S.earnings||0,memberBal=S.membership||0;
 var tasks=LS('cedars_tasks',[]),cases=LS('cedars_cases',[]),roles=LS('cedars_roles',[]),gridOrders=LS('cedars_grid',[]),auditLog=LS('cedars_audit',[]),notes=LS('cedars_notes',{}),luckyCodes=LS('cedars_lucky',[]);
@@ -134,7 +177,8 @@ var D={profiles:[],deposits:[],withdrawals:[],daily:[],refs:[],tickets:[],learn:
 function audit(a,t,d){var row={time:new Date().toISOString(),action:a,target:t||'',detail:d||''};
 auditLog.unshift(row);auditLog=auditLog.slice(0,500);saveLS('cedars_audit',auditLog);renderAudit();
 if(sb&&loggedIn)sb.from('audit_log').insert(row).then(function(){})}
-async function notify(email,title,msg,type){if(!sb)return;
+async function notify(email,title,msg,type){
+if(!sb)return;
 var r=await sb.from('notifications').insert({email:email,title:title,message:msg,type:type||'info'});
 if(r.error)await sb.from('support_tickets').insert({email:email,subject:title,message:msg,status:'message'});
 renderBell()}
@@ -145,10 +189,12 @@ function renderBalances(){$('balances').innerHTML='<div><small>🔒 TREASURY</sm
 setInterval(function(){var g=2+Math.random()*5;earnings+=g;treasury+=g;saveAll()},2300);
 var VIEWS=[['Dashboard','overview'],['🧾 Claims','claims'],['Reg+Ref','regref'],['People Ops','ops'],['Index Sync','sync'],['174','catalogue'],['CRYPTO','crypto'],['47 Grids','grids'],['Users','users'],['Money','money'],['🧠 Tasks','tasks'],['Casino','casino'],['Membership','membership'],['Earn','earn'],['Forms','forms'],['Support','support'],['Control','control'],['APIs','integrations'],['Activity','activity'],['Settings','settings']];
 $('nav').innerHTML='<div class="logo"><b>🌲 CEDARS <span style="color:#facc15">EMPIRE™</span></b><div style="font-size:10px;letter-spacing:2px">COMMAND CENTRE</div></div><div id="authBadge" class="out">🔴 SIGNED OUT</div><button id="bell" onclick="show(\'ops\');renderNotifications()">🔔<span id="bellCount">0</span></button>'+VIEWS.map(function(x){return '<button type="button" onclick="show(\''+x[1]+'\')">'+x[0]+'</button>'}).join('');
-function renderBell(){var n=D.notifications.filter(function(x){return !x.is_read}).length;if($('bellCount'))$('bellCount').textContent=n}
+function renderBell(){var n=D.notifications.filter(function(x){return !x.is_read}).length;
+if($('bellCount'))$('bellCount').textContent=n}
 function card(id,title,inner){return '<div id="view-'+id+'" class="card hidden"><h2>'+title+'</h2>'+inner+'</div>'}
 function scr(t,i){return '<div class="screen"><h3>'+t+'</h3>'+i+'</div>'}
-function tbl(head,id){return '<div class="tableWrap"><table><thead><tr>'+head.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr></thead><tbody id="'+id+'"></tbody></table></div>'}$('app').innerHTML=
+function tbl(head,id){return '<div class="tableWrap"><table><thead><tr>'+head.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr></thead><tbody id="'+id+'"></tbody></table></div>'}
+$('app').innerHTML=
 '<div id="view-overview"><div id="wall"><div class="bank">'+
 scr('🌐 WORLD MAP','<canvas class="mini" data-type="map" width="300" height="110"></canvas>')+
 scr('📈 MARKET LINE','<canvas class="mini" data-type="line" width="300" height="110"></canvas>')+
@@ -224,7 +270,8 @@ card('ops','🧑‍🤝‍🧑 People Ops + 🔔 Notifications',
 '<div id="queues"></div><div id="risk"></div><div id="feedbackList"></div><button onclick="loyaltyReport()">Loyalty Top 10</button><div id="loyaltyRes"></div>'+
 '<details><summary>Missing deposit?</summary><p>TXID + Claims.</p></details><details><summary>Missing earning?</summary><p>Plan + 24h + casino key.</p></details>'+
 '<h3>Audit</h3><button onclick="exportAudit()">CSV</button><button onclick="exportAuditExcel()">Excel</button>'+tbl(['Time','Action','Target','Detail'],'auditBody'))+
-card('sync','Index Sync','<div id="syncRes"></div><div id="syncCards" class="grid"></div>')+$('app').innerHTML+=
+card('sync','Index Sync','<div id="syncRes"></div><div id="syncCards" class="grid"></div>')+
+card('catalogue','🏭 Catalogue 174 — Data Factory','<canvas id="factoryNet" width="1100" height="300"></canvas><label>Search</label><input id="catQ" type="search" oninput="renderCat()"><div id="catCount"></div><div class="grid" id="catGrid"></div>')+
 card('crypto','🔁 Crypto, Swapping & User Swap Screen','<div class="grid" id="meters"></div><button onclick="fetchCoinGBP()">↻ Refresh £ Prices</button>'+
 '<h3>👤 User-Facing Swap Screen</h3><div class="card" style="margin:0">'+
 '<label>Your email</label><input id="usEmail" type="email" placeholder="user@email.com">'+
@@ -283,8 +330,8 @@ card('support','🎫 Tickets + Support 360','<button class="g" onclick="loadTick
 '<div class="flex"><button class="g" onclick="supMoney(\'deposits\')">Credit Deposit</button><button onclick="supMoney(\'daily_earnings\')">Credit Daily</button><button onclick="supMoney(\'referral_bonuses\')">Credit Referral</button></div>'+
 '<div class="flex"><div><label>Plan</label><select id="supPlan"><option>Free</option><option>SEED</option><option>GROWTH</option><option>PROSPERITY</option><option>LEGACY</option><option>ELITE</option><option>SOVEREIGN</option></select></div>'+
 '<div><label>KYC</label><select id="supKyc"><option>pending</option><option>verified</option><option>rejected</option></select></div>'+
-'<div><label>Role</label><select id="supRole"><option>member</option><option>support</option><option>admin</option><option>staff</option></select></div>'+
-'<div><label>Status</label><select id="supStatus"><option>active</option><option>suspended</option><option>banned</option><option>frozen</option><option>disabled</option></select></div>'+
+'<div><label>Role</label><select id="supRole"><option>member</option><option>support</option><option>admin</option></select></div>'+
+'<div><label>Status</label><select id="supStatus"><option>active</option><option>suspended</option><option>banned</option><option>frozen</option></select></div>'+
 '<div><label>Country</label><select id="supCountry"></select></div></div>'+
 '<button class="g" onclick="supProfile()">Save Profile + Country</button>'+
 '<div class="flex"><button onclick="supTable(\'withdrawals\')">Withdrawals</button><button onclick="supTable(\'kyc\')">KYC</button><button onclick="supTable(\'memberships\')">Memberships</button><button onclick="supTable(\'swaps\')">Swaps</button><button onclick="supTable(\'notifications\')">Notifications</button></div>'+
@@ -293,7 +340,7 @@ card('control','🛡️ Control','<label>Role name</label><input id="roleName"><
 '<div class="flex"><button class="r" onclick="maintenance(true)">Maintenance ON</button><button class="g" onclick="maintenance(false)">OFF</button>'+
 '<button class="g" onclick="enginesOn=true;toast(\'Engines ON\')">Start Engines</button><button class="r" onclick="enginesOn=false;toast(\'Engines OFF\')">Stop Engines</button></div><div id="ctrlRes"></div>')+
 card('integrations','🔌 APIs + SQL Setup',tbl(['API / Table','Status','Action'],'apiBody')+'<div id="apiRes"></div>'+
-'<h3>🗄️ Supabase SQL — Run Once</h3><p>Supabase → SQL Editor → paste full SQL → Run.</p>'+
+'<h3>🗄️ Supabase SQL — Run Once</h3><p>Supabase → SQL Editor → paste → Run. Creates swaps, lucky_codes, audit_log, notifications, country, fee, KYC reason.</p>'+
 '<textarea id="sqlBox" rows="16" readonly></textarea><button class="gold" onclick="navigator.clipboard.writeText(document.getElementById(\'sqlBox\').value);toast(\'✓ SQL copied\')">📋 Copy SQL</button>')+
 card('activity','Activity',tbl(['User','Country','KYC','Balance £','Plan'],'activityBody')+'<div id="auditInfo"></div>')+
 card('settings','⚙️ Settings — Supabase, Fees, Referral',
@@ -324,12 +371,13 @@ localStorage.setItem('cedars_cfg',JSON.stringify(cfg));
 if(connectFromLock()){$('authRes').textContent='✓ Connected + fees saved';calcWithdraw()}}
 function loginSettings(){$('lockEmail').value=$('authEmail').value;$('lockPass').value=$('authPass').value;lockLogin()}
 async function logout(){if(sb)await sb.auth.signOut();loggedIn=false;
-$('lockScreen').style.display='grid';var b=$('authBadge');b.className='out';b.textContent='🔴 SIGNED OUT';toast('🔴 Locked')}async function ccLoad(t){if(!sb)return[];var r=await sb.from(t).select('*').order('created_at',{ascending:false}).limit(500);
+$('lockScreen').style.display='grid';var b=$('authBadge');b.className='out';b.textContent='🔴 SIGNED OUT';toast('🔴 Locked')}
+async function ccLoad(t){if(!sb)return[];var r=await sb.from(t).select('*').order('created_at',{ascending:false}).limit(500);
 if(r.error){feed('⚠ '+t+': '+r.error.message);return[]}return r.data||[]}
 function approved(l){return (l||[]).filter(function(x){return ['approved','credited','confirmed'].includes(x.status)})}
 function planOf(a,n){if(n&&PLANS[String(n).toUpperCase()])return String(n).toUpperCase();var f='Free';
 Object.keys(PLANS).forEach(function(p){if(a>=PLANS[p][0]&&a<=PLANS[p][1])f=p});return f}
-function members(){var m={};approved(D.deposits).forEach(function(d){if(d.source==='lucky_code')return;var plan=planOf(Number(d.amount||0),d.plan);
+function members(){var m={};approved(D.deposits).forEach(function(d){var plan=planOf(Number(d.amount||0),d.plan);
 if(plan==='Free')return;if(!m[d.email])m[d.email]={email:d.email,plan:plan,principal:0,first:d.approved_at||d.created_at};
 m[d.email].principal+=Number(d.amount||0);m[d.email].plan=plan});return m}
 function casinoKey(email,m){if(!m)return{status:'Free',played:false,next:new Date()};
@@ -346,7 +394,7 @@ var tables=['profiles','deposits','withdrawals','daily_earnings','referral_bonus
 var keys=['profiles','deposits','withdrawals','daily','refs','tickets','learn','kyc','members','tx','swaps','notifications'];
 for(var i=0;i<tables.length;i++)D[keys[i]]=await ccLoad(tables[i]);
 tickets=D.tickets.filter(function(t){return t.status!=='audit'});deposits=D.deposits;
-var principal=approved(D.deposits).filter(function(d){return d.source!=='lucky_code'}).reduce(function(s,x){return s+Number(x.amount||0)},0);memberBal=principal;
+var principal=approved(D.deposits).reduce(function(s,x){return s+Number(x.amount||0)},0);memberBal=principal;
 var mm=members(),unlocked=Object.keys(mm).filter(function(e){return casinoKey(e,mm[e]).played}).length;
 var usedCountries=[...new Set(D.profiles.map(function(u){return countryOf(u).code}))].filter(function(c){return c!=='??'});
 $('wUsers').textContent=D.profiles.length;
@@ -378,8 +426,6 @@ D.refs.forEach(function(d){a.push({date:d.created_at,email:d.email,type:'Referra
 D.learn.forEach(function(d){a.push({date:d.created_at,email:d.email||'',type:'Casino',from:'SDG',to:d.event||'',amount:0,crypto:'',rate:'',wallet:'',status:'played'})});
 D.tickets.forEach(function(d){a.push({date:d.created_at,email:d.email||'',type:'Ticket',from:d.subject||'',to:'Support',amount:0,crypto:'',rate:'',wallet:'',status:d.status})});
 (D.swaps||[]).concat(D.tx||[]).forEach(function(s){a.push({date:s.created_at,email:s.email||'',type:'Swap',from:s.from_coin||s.type||'',to:s.to_coin||'',amount:Number(s.amount_gbp||s.amount||0),crypto:s.crypto_amount?Number(s.crypto_amount).toFixed(6):'',rate:s.rate||'',wallet:s.wallet||s.txid||'',status:s.status||'completed'})});
-(D.p2p||[]).forEach(function(s){a.push({date:s.created_at,email:s.sender_email,type:'Swap',from:'P2P',to:s.recipient_email,amount:Number(s.amount||0),crypto:'',rate:'',wallet:'',status:s.status})});
-(D.manual||[]).forEach(function(s){a.push({date:s.created_at,email:s.email,type:s.type==='redeem'?'Withdrawal':'Deposit',from:'Admin',to:s.plan||'GBP',amount:Number(s.amount||0),crypto:'',rate:'',wallet:s.reason||'',status:s.status})});
 return a.sort(function(x,y){return String(y.date).localeCompare(String(x.date))})}
 function renderSwaps(){if(!$('swapBody'))return;var q=(($('swapQ')||{}).value||'').toLowerCase(),type=($('swapType')||{}).value||'';
 var rows=allActivity().filter(function(x){var c=countryOf(profileOf(x.email));
@@ -395,11 +441,12 @@ function calcUserSwap(){if(!$('usCalc'))return;var amt=parseFloat($('usAmt').val
 var rate=COIN_GBP[to]||1,out=to==='GBP'?amt:amt/rate;
 $('usCalc').textContent=amt?fmt(amt)+' '+from+' → '+out.toFixed(6)+' '+to:'Enter amount'}
 async function userSwap(){if(needSb())return;var email=$('usEmail').value.trim(),from=$('usFrom').value,to=$('usTo').value,amt=parseFloat($('usAmt').value||0);
-if(!email.includes('@')||!amt)return toast('Email + amount required');await silent();
+if(!email.includes('@')||!amt)return toast('Email + amount required');
+await silent();
 if(from==='GBP'&&amt>userMoney(email).bal)return $('usRes').textContent='❌ Balance only '+fmt(userMoney(email).bal);
 var rate=COIN_GBP[to]||1,crypto=to==='GBP'?amt:amt/rate;
 var r=await sb.from('swaps').insert({email:email,from_coin:from,to_coin:to,amount_gbp:amt,amount:amt,rate:rate,crypto_amount:crypto,wallet:$('usWallet').value.trim(),status:'completed'});
-if(r.error){$('usRes').innerHTML='⚠ '+r.error.message;return}
+if(r.error){$('usRes').innerHTML='⚠ '+r.error.message+'<br>Run SQL in APIs page first.';return}
 $('usRes').innerHTML='✅ Swapped '+fmt(amt)+' → <b>'+crypto.toFixed(6)+' '+to+'</b>';
 await notify(email,'🔁 Swap completed',fmt(amt)+' '+from+' to '+crypto.toFixed(6)+' '+to,'swap');
 audit('user_swap',email,fmt(amt)+' '+from+' to '+to);ccRefresh()}
@@ -419,7 +466,7 @@ function createLuckyCode(){var amt=parseFloat($('ldAmt').value||0);if(!amt)retur
 var code='CEDAR-'+Math.random().toString(36).slice(2,8).toUpperCase();
 var row={code:code,amount:amt,max:parseInt($('ldMax').value||1),used:0,user:$('ldUser').value.trim(),expires:Date.now()+parseInt($('ldDays').value||7)*86400000,claimedBy:[]};
 luckyCodes.unshift(row);saveLS('cedars_lucky',luckyCodes);lastLucky=code;
-if(sb&&loggedIn)sb.from('lucky_codes').insert({code:code,amount:amt,max_claims:row.max,email:row.user||null,expires_at:new Date(row.expires).toISOString(),used:0,created_by:adminEmail()}).then(function(){});
+if(sb&&loggedIn)sb.from('lucky_codes').insert({code:code,amount:amt,max_claims:row.max,email:row.user||null,expires_at:new Date(row.expires).toISOString(),used:0}).then(function(){});
 $('ldRes').innerHTML='🎲 <b style="font-size:22px;color:#facc15">'+code+'</b> = '+fmt(amt);audit('lucky_created',row.user,code);renderLucky()}
 async function sendLuckyCode(){if(!lastLucky)return toast('Generate first');
 var row=luckyCodes.find(function(x){return x.code===lastLucky}),email=$('ldUser').value.trim()||row.user;
@@ -433,31 +480,28 @@ if(r.data)row={code:code,amount:r.data.amount,max:r.data.max_claims,used:r.data.
 if(!row)return $('claimRes2').textContent='❌ Invalid code';
 if(Date.now()>row.expires||row.used>=row.max||(row.user&&row.user!==email)||row.claimedBy.includes(email))return $('claimRes2').textContent='❌ Cannot claim';
 row.used++;row.claimedBy.push(email);saveLS('cedars_lucky',luckyCodes);
-if(sb){await sb.from('lucky_claims').insert({code:code,email:email,amount:row.amount});
+if(sb){await sb.from('daily_earnings').insert({email:email,amount:row.amount,status:'approved',approved_at:new Date().toISOString()});
 await sb.from('lucky_codes').update({used:row.used}).eq('code',code)}
 $('claimRes2').innerHTML='🎉 '+fmt(row.amount)+' credited';
-await notify(email,'🎉 Lucky claim',fmt(row.amount)+' credited','credit');audit('lucky_claim',email,code);renderLucky();ccRefresh()}
+await notify(email,'🎉 Lucky claim',fmt(row.amount)+' credited','credit');audit('lucky_claim',email,code);renderLucky()}
 function renderNotifications(){renderBell();if(!$('notifBody'))return;
 $('notifSummary').innerHTML='<p>🔔 <b>'+D.notifications.length+'</b> notifications • Unread <b>'+D.notifications.filter(function(x){return !x.is_read}).length+'</b></p>';
 $('notifBody').innerHTML=D.notifications.slice(0,100).map(function(n){
-return '<tr><td>'+String(n.created_at||'').slice(0,16)+'</td><td>'+n.email+'</td><td><b>'+(n.title||'')+'</b></td><td>'+(n.message||'')+'</td><td>'+(n.type||'')+'</td><td>'+(n.is_read?'Read':'🔴 Unread')+'</td></tr>'}).join('')||'<tr><td colspan="6">No notifications</td></tr>'}
+return '<tr><td>'+String(n.created_at||'').slice(0,16)+'</td><td>'+n.email+'</td><td><b>'+(n.title||'')+'</b></td><td>'+(n.message||'')+'</td><td>'+(n.type||'')+'</td><td>'+(n.is_read?'Read':'🔴 Unread')+'</td></tr>'}).join('')||'<tr><td colspan="6">No notifications. Run SQL first.</td></tr>'}
 async function markAllRead(){if(sb)await sb.from('notifications').update({is_read:true}).eq('is_read',false);
-D.notifications.forEach(function(n){n.is_read=true});renderNotifications()}function userMoney(email){function sum(rows){return approved(rows).filter(function(x){return x.email===email}).reduce(function(s,x){return s+Number(x.amount||x.bonus||0)},0)}
+D.notifications.forEach(function(n){n.is_read=true});renderNotifications()}
+function userMoney(email){function sum(rows){return approved(rows).filter(function(x){return x.email===email}).reduce(function(s,x){return s+Number(x.amount||x.bonus||0)},0)}
 var dep=sum(D.deposits),daily=sum(D.daily),ref=sum(D.refs);
 var wd=approved(D.withdrawals).filter(function(x){return x.email===email}).reduce(function(s,x){return s+Number(x.amount||0)},0);
-var lucky=(D.luckyClaims||[]).filter(function(x){return x.email===email}).reduce(function(s,x){return s+Number(x.amount||0)},0);
-var manual=(D.manual||[]).filter(function(x){return x.email===email}).reduce(function(s,x){return s+(x.type==='redeem'||x.type==='withdrawal'?-Number(x.amount||0):Number(x.amount||0))},0);
-var p2pIn=(D.p2p||[]).filter(function(x){return x.recipient_email===email}).reduce(function(s,x){return s+Number(x.amount||0)},0);
-var p2pOut=(D.p2p||[]).filter(function(x){return x.sender_email===email}).reduce(function(s,x){return s+Number(x.amount||0)},0);
 var coins=[...new Set(D.deposits.concat(D.withdrawals).filter(function(x){return x.email===email}).map(function(x){return x.coin||''}).filter(Boolean))].join(', ');
 var w=D.withdrawals.find(function(x){return x.email===email})||{};
-return{dep:dep,wd:wd,daily:daily,ref:ref,lucky:lucky,manual:manual,p2p:p2pIn-p2pOut,bal:daily+ref+lucky+manual+p2pIn-p2pOut-wd,coins:coins,wallet:w.address||w.wallet||''}}
+return{dep:dep,wd:wd,daily:daily,ref:ref,bal:daily+ref-wd,coins:coins,wallet:w.address||w.wallet||''}}
 function renderMonitor(){if(!$('monitorBody'))return;
 var q=(($('trackQ')||{}).value||'').toLowerCase(),cf=($('monCountry')||{}).value||'',mm=members(),td=0,tw=0,tb=0;
-$('monitorBody').innerHTML=D.profiles.filter(function(u){var c=countryOf(u);
+$('monitorBody').innerHTML=D.profiles.filter(function(u){var m=userMoney(u.email),c=countryOf(u);
 return(!cf||c.code===cf)&&(!q||(u.email+' '+(u.ref_code||'')+' '+c.name+' '+c.code+' '+c.dial+' '+(u.phone||'')).toLowerCase().includes(q))})
 .map(function(u){var mon=userMoney(u.email),m=mm[u.email],c=countryOf(u);td+=mon.dep;tw+=mon.wd;tb+=mon.bal;
-return '<tr><td>'+String(u.created_at||'').slice(0,10)+'</td><td><b>'+u.email+'</b><br><small>'+(u.phone||'')+'</small></td><td>'+c.name+'<br><small>'+c.code+' '+c.dial+'</small></td><td>'+(m?m.plan+' '+fmt(m.principal):'Free')+'</td><td>'+fmt(mon.dep)+'</td><td>'+fmt(mon.wd)+'</td><td>'+fmt(mon.daily)+'</td><td>'+fmt(mon.ref)+'</td><td><b style="color:#facc15">'+fmt(mon.bal)+'</b></td><td>'+(referrerOf(u)||'Direct')+'<br><small>'+(u.ref_code||'-')+'</small></td><td>'+(mon.coins||'-')+'<br><small style="word-break:break-all">'+mon.wallet+'</small></td><td>'+(u.kyc_status||'pending')+'</td><td>'+(u.status||'active')+(u.is_enabled===false?' 🔴':' 🟢')+'</td><td><button onclick="user360(\''+u.email+'\')">360</button><button class="g" onclick="approveKYC(\''+u.email+'\')">KYC ✓</button><button class="g" onclick="setStatus(\''+u.email+'\',\'active\')">Enable</button><button class="r" onclick="setStatus(\''+u.email+'\',\'disabled\')">Disable</button></td></tr>'}).join('')||'<tr><td colspan="14">No users</td></tr>';
+return '<tr><td>'+String(u.created_at||'').slice(0,10)+'</td><td><b>'+u.email+'</b><br><small>'+(u.phone||'')+'</small></td><td>'+c.name+'<br><small>'+c.code+' '+c.dial+'</small></td><td>'+(m?m.plan+' '+fmt(m.principal):'Free')+'</td><td>'+fmt(mon.dep)+'</td><td>'+fmt(mon.wd)+'</td><td>'+fmt(mon.daily)+'</td><td>'+fmt(mon.ref)+'</td><td><b style="color:#facc15">'+fmt(mon.bal)+'</b></td><td>'+(referrerOf(u)||'Direct')+'<br><small>'+(u.ref_code||'-')+'</small></td><td>'+(mon.coins||'-')+'<br><small style="word-break:break-all">'+mon.wallet+'</small></td><td>'+(u.kyc_status||'pending')+'</td><td>'+(u.status||'active')+'</td><td><button onclick="user360(\''+u.email+'\')">360</button><button class="g" onclick="approveKYC(\''+u.email+'\')">KYC ✓</button></td></tr>'}).join('')||'<tr><td colspan="14">No users</td></tr>';
 $('monitorSummary').innerHTML='<p>👥 <b>'+D.profiles.length+'</b> • Deposits <b>'+fmt(td)+'</b> • Withdrawals <b>'+fmt(tw)+'</b> • Balances <b>'+fmt(tb)+'</b></p>'}
 function monitorRows(){return [['Registered','Email','Country','Code','Dial','Phone','Membership','Deposits','Withdrawals','Daily','Referral','Balance','KYC','Status']]
 .concat(D.profiles.map(function(u){var m=userMoney(u.email),c=countryOf(u),mm=members()[u.email];
@@ -476,7 +520,7 @@ $('countryBody').innerHTML=Object.values(byC).sort(function(a,b){return b.users-
 return '<tr><td><b>'+x.c.name+'</b></td><td>'+x.c.code+'</td><td>'+x.c.dial+'</td><td>'+x.users+'</td><td>'+fmt(x.dep)+'</td><td>'+fmt(x.bal)+'</td></tr>'}).join('')||'<tr><td colspan="6">No country data</td></tr>';
 $('countrySummary').innerHTML='<p>🌍 Users from <b>'+Object.keys(byC).length+'</b> countries of 190 accepted</p>';
 $('regBody').innerHTML=D.profiles.filter(function(u){var c=countryOf(u);
-return(!cf||c.code===cf)&&(!q||(u.email+' '+c.name+' '+c.code+' '+(u.phone||'')+' '+(u.ref_code||'')).toLowerCase().includes(q))})
+return(!cf||c.code===cf)&&(!q||(u.email+' '+c.name+' '+c.code).toLowerCase().includes(q))})
 .map(function(u,i){var c=countryOf(u);
 return '<tr><td>'+(i+1)+'</td><td>'+String(u.created_at||'').slice(0,10)+'</td><td><b>'+u.email+'</b></td><td>'+c.name+' '+c.code+' '+c.dial+'</td><td>'+(u.phone||'-')+'</td><td>'+(u.ref_code||'-')+'</td><td>'+(referrerOf(u)||'Direct')+'</td><td>'+(mm[u.email]?mm[u.email].plan:'Free')+' / '+(u.kyc_status||'pending')+'</td><td><button onclick="user360(\''+u.email+'\')">360</button></td></tr>'}).join('')||'<tr><td colspan="9">None</td></tr>';
 var tree={};D.profiles.forEach(function(u){var r=referrerOf(u);if(!r)return;
@@ -494,8 +538,7 @@ function accountRows(){return [['Email','Country','Code','Dial','Phone','KYC','S
 .concat(D.profiles.map(function(u){var c=countryOf(u);return [u.email,c.name,c.code,c.dial,u.phone||'',u.kyc_status||'',u.status||'',u.ref_code||'',referrerOf(u),u.created_at]}))}
 function exportAccounts(){dl('registrations.csv',accountRows().map(function(r){return r.join(',')}).join('\n'))}
 function exportAccountsExcel(){exportExcel('registrations',accountRows())}
-async function silent(){D.profiles=await ccLoad('profiles');D.deposits=await ccLoad('deposits');D.daily=await ccLoad('daily_earnings');D.refs=await ccLoad('referral_bonuses');D.learn=await ccLoad('learning_events');D.withdrawals=await ccLoad('withdrawals');
-D.manual=await ccLoad('manual_transactions');D.p2p=await ccLoad('p2p_transfers');D.luckyClaims=await ccLoad('lucky_claims')}
+async function silent(){D.profiles=await ccLoad('profiles');D.deposits=await ccLoad('deposits');D.daily=await ccLoad('daily_earnings');D.refs=await ccLoad('referral_bonuses');D.learn=await ccLoad('learning_events');D.withdrawals=await ccLoad('withdrawals')}
 function verifyHash(){show('claims');$('clDepEmail').value=$('hUser').value;$('clDepTx').value=$('hHash').value;$('clDepAmt').value=$('hAmt').value;traceDeposit()}
 async function traceDeposit(){if(needSb())return;await silent();var tx=$('clDepTx').value.trim();
 var byTx=D.deposits.filter(function(d){return tx&&d.txid===tx});
@@ -553,30 +596,24 @@ function auditRows(){return [['Time','Action','Target','Detail']].concat(auditLo
 function exportAudit(){dl('audit.csv',auditRows().map(function(r){return r.join(',')}).join('\n'))}
 function exportAuditExcel(){exportExcel('audit',auditRows())}
 function user360(email){var u=profileOf(email),m=members()[email],mon=userMoney(email),c=countryOf(u);
-$('drawerBody').innerHTML='<h2>👤 360</h2><p><b>'+email+'</b><br>🌍 '+c.name+' '+c.code+' '+c.dial+'<br>Phone '+(u.phone||'-')+'<br>Ref '+(u.ref_code||'-')+' By '+(referrerOf(u)||'Direct')+'<br>ID '+(u.id||'-')+'<br>Plan '+(m?m.plan:'Free')+' KYC '+(u.kyc_status||'pending')+' Status '+(u.status||'active')+'<br>Balance '+fmt(mon.bal)+'</p>'+
+$('drawerBody').innerHTML='<h2>👤 360</h2><p><b>'+email+'</b><br>🌍 '+c.name+' '+c.code+' '+c.dial+'<br>Phone '+(u.phone||'-')+'<br>ID '+(u.id||'-')+'<br>Plan '+(m?m.plan:'Free')+' KYC '+(u.kyc_status||'pending')+'<br>Balance '+fmt(mon.bal)+'</p>'+
 allActivity().filter(function(x){return x.email===email}).slice(0,20).map(function(x){return '<p>'+x.type+' '+fmt(x.amount)+' '+x.status+'</p>'}).join('')+
 '<textarea id="userNote">'+(notes[email]||'')+'</textarea><button class="g" onclick="saveNote(\''+email+'\')">Save Note</button>'+
-'<div class="flex"><button class="g" onclick="setStatus(\''+email+'\',\'active\')">Enable</button><button onclick="setStatus(\''+email+'\',\'suspended\')">Suspend</button><button class="r" onclick="setStatus(\''+email+'\',\'disabled\')">Disable</button><button class="r" onclick="setStatus(\''+email+'\',\'banned\')">Ban</button></div>';
+'<div class="flex"><button class="g" onclick="setStatus(\''+email+'\',\'active\')">Activate</button><button onclick="setStatus(\''+email+'\',\'suspended\')">Suspend</button><button class="r" onclick="setStatus(\''+email+'\',\'banned\')">Ban</button></div>';
 $('drawer').style.display='block'}
 function saveNote(e){notes[e]=$('userNote').value;saveLS('cedars_notes',notes);toast('✓')}
-async function setStatus(e,s){if(needSb())return;var enabled=(s==='active');
-var r=await sb.from('profiles').update({status:s,is_enabled:enabled}).eq('email',e);
-await sb.from('staff').update({status:s,is_enabled:enabled}).eq('email',e);
-await sb.from('admin_actions').insert({admin_email:adminEmail(),action:enabled?'enable_user':'disable_user',target_email:e,detail:s});
+async function setStatus(e,s){if(needSb())return;var r=await sb.from('profiles').update({status:s}).eq('email',e);
 toast(r.error?r.error.message:'✓ '+s);audit('status',e,s);await notify(e,'Account '+s,'Your account is now '+s,'account');ccRefresh()}
 function renderMaster(){var q=(($('masterQ')||{}).value||'').toLowerCase(),mm=members();
 $('masterBody').innerHTML=D.profiles.map(function(u){var m=mm[u.email],c=countryOf(u);
 if(q&&!(u.email+' '+c.name+' '+c.code).toLowerCase().includes(q))return'';
 return '<tr><td><b>'+u.email+'</b></td><td>'+c.name+' '+c.code+'</td><td>'+(u.status||'active')+'</td><td>'+(u.kyc_status||'pending')+'</td><td>'+(m?m.plan+' '+fmt(m.principal):'Free')+'</td><td>'+fmt(userMoney(u.email).ref)+'</td><td>'+casinoKey(u.email,m).status+'</td><td>'+(m?fmt(m.principal*0.012):'£0')+'</td><td>'+tickets.filter(function(x){return x.email===u.email}).length+'</td><td><button onclick="user360(\''+u.email+'\')">360</button><button class="g" onclick="approveKYC(\''+u.email+'\')">KYC ✓</button></td></tr>'}).join('')||'<tr><td colspan="10">Sign in + Refresh</td></tr>'}
-$('delivBody').innerHTML=DELIV.map(function(n,i){return '<tr><td>'+(i+1)+'</td><td>'+n+'</td><td>Admin</td><td>🟢</td><td><button onclick="show(\'forms\');openForm(\'General Support Ticket\')">Execute</button></td></tr>'}).join('');async function runDaily12(){if(!loggedIn)return toast('Sign in first');await silent();
-var deps=approved(D.deposits).filter(function(d){return d.source!=='lucky_code'}),total=0;
-for(var i=0;i<deps.length;i++){var d=deps[i],start=new Date(d.approved_at||d.created_at).getTime();
-var days=Math.min(1095,Math.floor((Date.now()-start)/86400000)),daily=Math.round(Number(d.amount)*0.012*100)/100;
-for(var day=1;day<=days;day++){var earnDate=new Date(start+day*86400000).toISOString().slice(0,10);
-var r=await sb.from('daily_earnings').upsert({email:d.email,deposit_id:d.id,plan:d.plan||'',amount:daily,earning_day:day,earning_date:earnDate,status:'approved',approved_at:new Date(start+day*86400000).toISOString()},{onConflict:'deposit_id,earning_date',ignoreDuplicates:true});
-if(!r.error)total+=daily}}
-$('ccRes').textContent='✓ Auto daily 1.2% checked '+deps.length+' contracts';
-audit('daily_12_auto','all',fmt(total));ccRefresh()}
+$('delivBody').innerHTML=DELIV.map(function(n,i){return '<tr><td>'+(i+1)+'</td><td>'+n+'</td><td>Admin</td><td>🟢</td><td><button onclick="show(\'forms\');openForm(\'General Support Ticket\')">Execute</button></td></tr>'}).join('');
+async function runDaily12(){if(!loggedIn)return toast('Sign in first');await silent();var mm=members(),credited=0,total=0,held=[];
+for(var email in mm){var e=earningMath(email);if(!e.key.played){held.push(email);continue}
+for(var c=0;c<e.missing;c++){var r=await sb.from('daily_earnings').insert({email:email,amount:e.daily,status:'approved',approved_at:new Date().toISOString()});if(!r.error){credited++;total+=e.daily}}
+if(e.missing)await notify(email,'✅ Daily credited',fmt(e.missing*e.daily),'credit')}
+$('ccRes').textContent='✓ Daily '+credited+' '+fmt(total)+(held.length?' 🔒 '+held.join(', '):'');audit('daily_12','all',fmt(total));ccRefresh()}
 async function dailySchedule(){if(needSb())return;await silent();var mm=members();
 $('schedBody').innerHTML=Object.keys(mm).map(function(email){var e=earningMath(email),c=countryOf(profileOf(email));
 return '<tr><td>'+email+'</td><td>'+c.code+'</td><td>'+e.m.plan+'</td><td>'+fmt(e.m.principal)+'</td><td>'+fmt(e.daily)+'</td><td>'+e.paid+'/'+e.due+'</td><td>'+e.key.status+'</td><td>'+e.key.next.toLocaleString()+'</td></tr>'}).join('');
@@ -610,7 +647,7 @@ $('wdCalc').innerHTML=amt?'<p>Withdraw '+fmt(amt)+' − Fee <b>'+fmt(fee)+'</b> 
 async function createWithdrawal(){if(needSb())return;var email=$('wdEmail').value.trim(),amt=parseFloat($('wdAmt').value||0),coin=$('wdCoin').value,wallet=$('wdWallet').value.trim(),rate=COIN_GBP[coin];
 await silent();if(amt>userMoney(email).bal)return toast('❌ Balance only '+fmt(userMoney(email).bal));
 var fee=wdFee(amt),net=amt-fee;
-var r=await sb.from('withdrawals').insert({email:email,amount:amt,coin:coin,address:wallet,wallet:wallet,rate:rate,fee_gbp:fee,net_gbp:net,crypto_amount:net/rate,status:'pending',source:'admin'});
+var r=await sb.from('withdrawals').insert({email:email,amount:amt,coin:coin,address:wallet,wallet:wallet,rate:rate,fee_gbp:fee,net_gbp:net,crypto_amount:net/rate,status:'pending'});
 if(r.error)r=await sb.from('withdrawals').insert({email:email,amount:amt,coin:coin,address:wallet,status:'pending'});
 toast(r.error?r.error.message:'✓ Withdrawal created, fee '+fmt(fee));audit('withdrawal',email,fmt(amt)+' fee '+fmt(fee));
 await notify(email,'💱 Withdrawal requested',fmt(amt)+' fee '+fmt(fee)+' net '+fmt(net),'withdrawal');loadWithdrawals()}
@@ -624,7 +661,6 @@ async function loadDeposits(){if(!sb){renderWalletTable();return}D.deposits=awai
 function renderDeposits(){$('depRes').textContent='✓ '+deposits.length;
 $('depBody').innerHTML=deposits.map(function(d,i){return '<tr><td>'+d.email+'</td><td>'+(d.coin||'')+' '+(d.plan||'')+'</td><td>'+fmt(d.amount)+'</td><td style="word-break:break-all">'+(d.txid||'')+'</td><td>'+d.status+'</td><td>'+(d.status==='pending'?'<button class="g" onclick="approveDep('+i+')">Approve</button><button class="r" onclick="rejectDep('+i+')">Reject</button>':'Done')+'</td></tr>'}).join('')}
 async function approveDep(i){await sb.from('deposits').update({status:'approved',approved_at:new Date().toISOString()}).eq('id',deposits[i].id);
-await sb.from('profiles').update({plan:deposits[i].plan||'Free',status:'active',is_enabled:true}).eq('email',deposits[i].email);
 audit('approve_deposit',deposits[i].email,fmt(deposits[i].amount));
 await notify(deposits[i].email,'✅ Deposit approved',fmt(deposits[i].amount),'credit');ccRefresh()}
 async function rejectDep(i){await sb.from('deposits').update({status:'rejected'}).eq('id',deposits[i].id);
@@ -652,7 +688,6 @@ function wdRows(){return [['Date','Email','Country','Amount GBP','Fee GBP','Net 
 function exportWithdrawals(){dl('withdrawals.csv',wdRows().map(function(r){return r.join(',')}).join('\n'))}
 function exportWithdrawalsExcel(){exportExcel('withdrawals',wdRows())}
 async function trackAccounts(){if(!sb)return;D.profiles=await ccLoad('profiles');D.deposits=await ccLoad('deposits');D.withdrawals=await ccLoad('withdrawals');D.daily=await ccLoad('daily_earnings');D.refs=await ccLoad('referral_bonuses');D.kyc=await ccLoad('kyc');
-D.manual=await ccLoad('manual_transactions');D.p2p=await ccLoad('p2p_transfers');D.luckyClaims=await ccLoad('lucky_claims');
 tracked=D.profiles.map(function(u){var m=userMoney(u.email);return{email:u.email,plan:u.plan||'Free',kyc:u.kyc_status||'pending',status:u.status||'active',ref:u.ref_code||'',created:u.created_at,bal:m.bal,dep:m.dep,country:countryOf(u)}});
 $('trackRes').textContent='✓ '+tracked.length;renderTracked();renderBalances()}
 function renderTracked(){var q=(($('trackQ')||{}).value||'').toLowerCase();
@@ -667,7 +702,7 @@ async function rejectKYC(e){if(needSb())return;
 var reason=($('kycReason')||{}).value.trim()||prompt('KYC reject reason to send user:');
 if(!reason)return toast('Type reject reason first');
 await sb.from('profiles').update({kyc_status:'rejected'}).eq('email',e);
-await sb.from('kyc').update({status:'rejected',reject_reason:reason}).eq('email',e);
+var r=await sb.from('kyc').update({status:'rejected',reject_reason:reason}).eq('email',e);
 await notify(e,'❌ KYC rejected',reason,'kyc');audit('kyc_rejected',e,reason);
 toast('✓ Rejected, reason sent to user');ccRefresh()}
 async function bulkKYC(){for(var i=0;i<tracked.length;i++)await sb.from('profiles').update({kyc_status:'verified'}).eq('email',tracked[i].email);ccRefresh()}
@@ -680,22 +715,23 @@ if(r.error&&reply)await sb.from('support_tickets').update({status:'resolved'}).e
 if(reply)await notify(tickets[i].email,'🎫 Support reply',reply,'support');
 audit('ticket',tickets[i].email,reply);loadTickets()}
 async function findAccount(){if(needSb())return;var r=await sb.from('profiles').select('*').eq('email',$('supEmail').value.trim()).maybeSingle();
-if(r.data){var c=countryOf(r.data);$('supFound').textContent=r.data.email+' '+c.name+' '+c.code+' '+(r.data.plan||'Free')+' KYC '+(r.data.kyc_status||'pending')+' Phone '+(r.data.phone||'-')+' Ref '+(r.data.ref_code||'-');
+if(r.data){var c=countryOf(r.data);$('supFound').textContent=r.data.email+' '+c.name+' '+c.code+' '+(r.data.plan||'Free')+' KYC '+(r.data.kyc_status||'pending');
 $('supCountry').value=c.code}else $('supFound').textContent='Not found'}
 async function resetPass(){if(needSb())return;var r=await sb.auth.resetPasswordForEmail($('supEmail').value.trim());toast(r.error?r.error.message:'✓ Reset sent')}
 async function supMoney(table){if(needSb())return;var row={email:$('supEmail').value.trim(),amount:parseFloat($('supAmt').value||0),status:'approved',approved_at:new Date().toISOString()};
-if(table==='deposits'){row.txid=$('supNote').value.trim();row.source='admin';row.funded_by=adminEmail()}
+if(table==='deposits')row.txid=$('supNote').value.trim();
 var r=await sb.from(table).insert(row);$('supRes').textContent=r.error?r.error.message:'✓ Credited';
 audit('credit',row.email,fmt(row.amount));await notify(row.email,'✅ Credit',fmt(row.amount)+' '+($('supNote').value||''),'credit');ccRefresh()}
 async function supProfile(){if(needSb())return;var c=COUNTRIES.find(function(x){return x.code===$('supCountry').value});
-var r=await sb.from('profiles').update({plan:$('supPlan').value,kyc_status:$('supKyc').value,role:$('supRole').value,status:$('supStatus').value,is_enabled:$('supStatus').value==='active',country:c?c.name:'',country_code:c?c.code:''}).eq('email',$('supEmail').value.trim());
+var r=await sb.from('profiles').update({plan:$('supPlan').value,kyc_status:$('supKyc').value,role:$('supRole').value,status:$('supStatus').value,country:c?c.name:'',country_code:c?c.code:''}).eq('email',$('supEmail').value.trim());
 $('supRes').textContent=r.error?r.error.message:'✓ Saved with country';ccRefresh()}
 async function supTable(t){if(needSb())return;var r=await sb.from(t).select('*').eq('email',$('supEmail').value.trim());
 $('supBody').innerHTML=r.error?'<tr><td>'+r.error.message+'</td></tr>':(r.data||[]).map(function(x){return '<tr><td>'+JSON.stringify(x)+'</td></tr>'}).join('')||'<tr><td>None</td></tr>'}
-async function loadSync(){if(needSb())return;var tables=['profiles','deposits','withdrawals','daily_earnings','referral_bonuses','support_tickets','learning_events','kyc','memberships','transactions','swaps','lucky_codes','lucky_claims','audit_log','notifications','static_pages','p2p_transfers','countries','app_settings','user_wallets','treasury_ledger','admin_cases','ai_tasks','grid_orders','grid_registry','roles','partners','staff','api_registry','sync_log','manual_transactions','admin_actions','user_activities','online_users','learning_sessions','site_settings'],h='',err=[];
+async function loadSync(){if(needSb())return;var tables=['profiles','deposits','withdrawals','daily_earnings','referral_bonuses','memberships','kyc','transactions','support_tickets','learning_events','swaps','lucky_codes','audit_log','notifications'],h='',err=[];
 for(var i=0;i<tables.length;i++){var r=await sb.from(tables[i]).select('*',{count:'exact',head:true});
 h+='<div class="card"><small>'+tables[i]+'</small><h2>'+(r.error?'—':r.count)+'</h2></div>';if(r.error)err.push(tables[i])}
-$('syncCards').innerHTML=h;$('syncRes').textContent=err.length?'⚠ Missing: '+err.join(', '):'✓ ALL 36 TABLES LIVE'}function buildGrid(){var cap=parseFloat($('gridCap').value||1000),center=COIN_GBP[$('gridPair').value];gridOrders=[];
+$('syncCards').innerHTML=h;$('syncRes').textContent=err.length?'⚠ Missing: '+err.join(', ')+' — run SQL in APIs':'✓ ALL TABLES LIVE'}
+function buildGrid(){var cap=parseFloat($('gridCap').value||1000),center=COIN_GBP[$('gridPair').value];gridOrders=[];
 for(var i=-5;i<=5;i++){if(i)gridOrders.push({level:i,side:i<0?'BUY':'SELL',price:center*(1+i*0.005),amt:cap/10,status:'OPEN'})}saveAll();renderGridOrders()}
 function renderGridOrders(){if(!$('gridBody'))return;$('gridBody').innerHTML=gridOrders.map(function(g,i){
 return '<tr><td>'+g.level+'</td><td>'+g.side+'</td><td>'+fmt(g.price)+'</td><td>'+fmt(g.amt)+'</td><td>'+g.status+'</td><td>'+(g.status==='OPEN'?'<button class="g" onclick="fillOrder('+i+')">Fill</button>':'')+'</td></tr>'}).join('')}
@@ -725,6 +761,7 @@ $('robotGrid').innerHTML=['🧠 Brain','🛡️ Guardian','🌍 Climate','🎓 C
 $('balloonGrid').innerHTML=['💼 Jobs','🎁 Grants','📜 Tenders','🤝 Contracts','🌍 Partnerships','🎓 Training'].map(function(b){return '<div class="card" style="text-align:center"><b>'+b+'</b></div>'}).join('');
 $('marketBars').innerHTML=[['Opportunities',88],['Professionals',72],['Businesses',79]].map(function(m){return '<p><b>'+m[0]+'</b> '+m[1]+'%</p><div style="background:#111;border-radius:999px"><div style="width:'+m[1]+'%;background:#38bdf8;height:14px;border-radius:999px"></div></div>'}).join('');
 $('planGrid').innerHTML=Object.keys(PLANS).filter(function(p){return p!=='Free'}).map(function(p){return '<div class="card" style="text-align:center"><h3>'+p+'</h3><b>£'+PLANS[p][0].toLocaleString()+(PLANS[p][1]>1e12?'+':'-£'+PLANS[p][1].toLocaleString())+'</b><p>SDG '+PLANS[p][2]+' x'+PLANS[p][3]+'</p></div>'}).join('');
+/* EXACT FIELDS: every form name gets its own fields by keyword rules + overrides */
 var FORM_EXACT={
 'Password Reset':[['Registered email','email'],['Identity confirmed how','text'],['Reset link sent date','date']],
 'Account Recovery':[['Old email','email'],['New email','email'],['ID document type','text'],['Country','text']],
@@ -740,18 +777,28 @@ var FORM_EXACT={
 'Grid API Connection':[['Grid name','text'],['API provider','text'],['Endpoint URL','url'],['Key location','text'],['Test result','text']],
 'Vendor Payment Review':[['Vendor name','text'],['Invoice no','text'],['Amount £','number'],['Due date','date'],['Decision','text']]};
 function fieldsFor(name){
-if(FORM_EXACT[name])return FORM_EXACT[name];var f=[];
-if(/password|email|phone|account|member|duplicate|appeal|deletion|suspension|reactivation|unlock/i.test(name))f.push(['Account email','email'],['Country','text'],['What happened','text'],['Identity check','text']);
-if(/kyc|identity|compliance|fraud|suspicious|security|unauthorized|privacy|risk|investigation|evidence/i.test(name))f.push(['Legal name','text'],['Country','text'],['Evidence link','url'],['Risk level','text'],['Decision','text']);
-if(/deposit|withdrawal|refund|treasury|budget|payment|reconciliation|wallet|balance|transaction|financial|revenue|cash flow|liabilities|settlement/i.test(name))f.push(['Amount £','number'],['Coin','text'],['TXID / reference','text'],['Date','date'],['Decision','text']);
-if(/referral|reward|commission|sponsor|team|promotion|qualification/i.test(name))f.push(['Ref code','text'],['Referred email','email'],['Deposit £','number'],['Bonus £','number'],['Decision','text']);
-if(/staff|leave|role|access|attendance|training|disciplinary|appointment|resignation|department|asset/i.test(name))f.push(['Staff name','text'],['Department','text'],['Date','date'],['Details','text'],['Approved by','text']);
-if(/grid|api|system|data|backup|integration|database|maintenance|downtime|bug|feature|release/i.test(name))f.push(['Grid / system','text'],['Data source','text'],['Problem / change','text'],['Status','text'],['Tested by','text']);
-if(/partner|vendor|contract|shareholder|board|company|policy|proposal|management|conflict|audit finding/i.test(name))f.push(['Name / company','text'],['Country','text'],['Date','date'],['Decision','text'],['Notes','text']);
-if(/ticket|complaint|feedback|support|outage|error|communication|case/i.test(name))f.push(['Subject','text'],['Message','text'],['Priority','text'],['Reply','text']);
+if(FORM_EXACT[name])return FORM_EXACT[name];
+var f=[];
+if(/password|email|phone|account|member|duplicate|appeal|deletion|suspension|reactivation|unlock/i.test(name))
+f.push(['Account email','email'],['Country','text'],['What happened','text'],['Identity check','text']);
+if(/kyc|identity|compliance|fraud|suspicious|security|unauthorized|privacy|risk|investigation|evidence/i.test(name))
+f.push(['Legal name','text'],['Country','text'],['Evidence link','url'],['Risk level','text'],['Decision','text']);
+if(/deposit|withdrawal|refund|treasury|budget|payment|reconciliation|wallet|balance|transaction|financial|revenue|cash flow|liabilities|settlement/i.test(name))
+f.push(['Amount £','number'],['Coin','text'],['TXID / reference','text'],['Date','date'],['Decision','text']);
+if(/referral|reward|commission|sponsor|team|promotion|qualification/i.test(name))
+f.push(['Ref code','text'],['Referred email','email'],['Deposit £','number'],['Bonus £','number'],['Decision','text']);
+if(/staff|leave|role|access|attendance|training|disciplinary|appointment|resignation|department|asset/i.test(name))
+f.push(['Staff name','text'],['Department','text'],['Date','date'],['Details','text'],['Approved by','text']);
+if(/grid|api|system|data|backup|integration|database|maintenance|downtime|bug|feature|release/i.test(name))
+f.push(['Grid / system','text'],['Data source','text'],['Problem / change','text'],['Status','text'],['Tested by','text']);
+if(/partner|vendor|contract|shareholder|board|company|policy|proposal|management|conflict|audit finding/i.test(name))
+f.push(['Name / company','text'],['Country','text'],['Date','date'],['Decision','text'],['Notes','text']);
+if(/ticket|complaint|feedback|support|outage|error|communication|case/i.test(name))
+f.push(['Subject','text'],['Message','text'],['Priority','text'],['Reply','text']);
 if(!f.length)f=[['What happened','text'],['Evidence','text'],['Date','date'],['Decision','text']];
 var seen={},out=[];f.forEach(function(x){if(!seen[x[0]]){seen[x[0]]=1;out.push(x)}});
-out.push(['Admin decision','text'],['Decision date','date']);return out}
+out.push(['Admin decision','text'],['Decision date','date']);
+return out}
 var currentForm='',foundUser=null;
 function renderForms(){var sel=$('formSelect');if(!sel)return;var q=(($('formSearch')||{}).value||'').toLowerCase();
 sel.innerHTML='<option value="">▼ Pull down and choose…</option>'+Object.keys(FORMCATS).map(function(cat){
@@ -787,9 +834,8 @@ var data=formData(),email=data['User email']||'',ref='CED-'+Date.now();
 var summary=Object.keys(data).map(function(k){return k+': '+data[k]}).join(' | ')||'No details';
 cases.unshift({ref:ref,form:currentForm,user:email||'-',evidence:summary,status:'Open'});saveAll();renderForms();
 $('formRes').innerHTML='<p>✅ <b>'+ref+'</b> '+currentForm+'<br>'+summary+'</p>';audit('case',email||currentForm,ref);
-if(sb){await sb.from('admin_cases').insert({ref:ref,form_name:currentForm,email:email,evidence:summary,status:'Open'});
-if(email){await sb.from('support_tickets').insert({email:email,subject:'📝 '+ref+' '+currentForm,message:summary,status:'open'});
-await notify(email,'📝 Case '+ref,currentForm+' received','case')}}return ref}
+if(sb&&email){await sb.from('support_tickets').insert({email:email,subject:'📝 '+ref+' '+currentForm,message:summary,status:'open'});
+await notify(email,'📝 Case '+ref,currentForm+' received','case')}return ref}
 async function actReset(){if(!foundUser)return toast('Find account first');
 var r=await sb.auth.resetPasswordForEmail(foundUser.email);toast(r.error?r.error.message:'✓ Reset sent');await submitCase()}
 async function actKYC(){if(!foundUser)return toast('Find account first');await approveKYC(foundUser.email);await submitCase()}
@@ -804,14 +850,14 @@ var rows=items.filter(function(x){return (x.n+' '+x.s).toLowerCase().includes(q)
 $('catCount').innerHTML='<span class="glory"></span> <b>'+rows.length+' / 174 nodes</b>';
 $('catGrid').innerHTML=rows.map(function(x){return '<div class="holo" onclick="show(\''+x.go+'\')"><span class="glory"></span><div style="font-size:34px">'+x.icon+'</div><b>'+x.n+'</b><br><small style="color:#67e8f9">'+x.s+'</small><br><small style="color:#4ade80">● LIVE</small></div>'}).join('')}
 function renderActivity(){$('activityBody').innerHTML=tracked.map(function(u){return '<tr><td>'+u.email+'</td><td>'+u.country.name+' '+u.country.code+'</td><td>'+u.kyc+'</td><td>'+fmt(u.bal)+'</td><td>'+u.plan+'</td></tr>'}).join('');$('auditInfo').textContent='Audit '+auditLog.length}
-function addRole(){roles.push({name:$('roleName').value});saveAll();renderRoles();
-if(sb)sb.from('roles').insert({name:$('roleName').value}).then(function(){})}
+function addRole(){roles.push({name:$('roleName').value});saveAll();renderRoles()}
 function renderRoles(){$('roleBody').innerHTML=roles.map(function(r,i){return '<tr><td>'+r.name+'</td><td><button class="r" onclick="roles.splice('+i+',1);saveAll();renderRoles()">Remove</button></td></tr>'}).join('')}
-async function maintenance(v){$('ctrlRes').textContent=v?'🔴 Maintenance ON':'🟢 Maintenance OFF';audit('maintenance','all',v?'on':'off');
-if(sb)await sb.from('app_settings').upsert({key:'maintenance',value:v?'on':'off',updated_at:new Date().toISOString()},{onConflict:'key'})}
+function maintenance(v){$('ctrlRes').textContent=v?'🔴 Maintenance ON':'🟢 Maintenance OFF';audit('maintenance','all',v?'on':'off')}
 function renderApis(){$('apiBody').innerHTML=
 '<tr><td>Supabase</td><td>'+(sb?'🟢 Connected':'🔴 Not added')+'</td><td><button onclick="show(\'settings\')">Settings</button></td></tr>'+
-'<tr><td>36 Tables</td><td>🟡 Check sync</td><td><button onclick="show(\'sync\')">Check</button></td></tr>'+
+'<tr><td>swaps table</td><td>'+(D.swaps.length?'🟢 '+D.swaps.length+' rows':'🟡 Run SQL if empty')+'</td><td><button onclick="show(\'sync\')">Check</button></td></tr>'+
+'<tr><td>lucky_codes</td><td>🟡 Run SQL once</td><td><button onclick="show(\'sync\')">Check</button></td></tr>'+
+'<tr><td>audit_log</td><td>🟡 Run SQL once</td><td><button onclick="show(\'sync\')">Check</button></td></tr>'+
 '<tr><td>notifications 🔔</td><td>'+D.notifications.length+' rows</td><td><button onclick="show(\'ops\')">Open</button></td></tr>'+
 '<tr><td>CoinGecko £</td><td>🟢</td><td><button onclick="fetchCoinGBP();toast(\'✓ Prices\')">Test</button></td></tr>'+
 '<tr><td>190 Countries</td><td>🟢 Loaded</td><td><button onclick="show(\'regref\')">View</button></td></tr>'}
@@ -822,92 +868,45 @@ var v=Math.floor(100*Math.pow(500000000,per/total)),rem=start+(per+1)*half-Date.
 $('dataFig').textContent='DATA '+v.toLocaleString();
 $('dataNext').textContent='Next change in '+Math.floor(rem/3600000)+'h '+Math.floor(rem/60000)%60+'m • 100 → 50 Billion'}
 upd();setInterval(upd,60000)})();
-/* 360 ADD-ON: fund, redeem, staff, contracts, index sync functions */
-var currentEmail='';D.manual=[];D.luckyClaims=[];D.p2p=[];D.staff=[];D.learnSessions=[];D.online=[];D.activities=[];D.luckyDb=[];
-function adminEmail(){var b=$('authBadge');return b?b.textContent.replace('🟢','').trim():''}
-async function logActivity(table,row){row.email=(row.email||currentEmail).toLowerCase();var r=await sb.from(table).insert(row);if(r.error){alert(table+': '+r.error.message);return false}return true}
-async function registerUser(){var email=regEmail.value.trim().toLowerCase();var r=await sb.auth.signUp({email:email,password:regPass.value});if(r.error)return alert(r.error.message);await sb.from('profiles').upsert({email:email,name:regName.value,phone:regPhone.value,country_code:regCountry.value,country:regCountry.value,ref_code:'CED'+Math.random().toString(36).slice(2,8).toUpperCase(),referrer:regRef.value.trim(),plan:'Free',kyc_status:'pending',status:'active',is_enabled:true},{onConflict:'email'});currentEmail=email;alert('✅ Registered, admin can see you')}
-async function submitDeposit(){await logActivity('deposits',{amount:parseFloat(depAmt.value),coin:depCoin.value,plan:depPlan.value,txid:depTx.value,status:'pending'});await logActivity('memberships',{plan:depPlan.value,amount:parseFloat(depAmt.value),status:'pending'});alert('✅ Deposit sent to admin for approval')}
-async function submitWithdraw(){var amt=parseFloat(wdAmt.value);var fee=Math.max(1,amt*0.02);var net=amt-fee,coin=wdCoin.value;await logActivity('withdrawals',{amount:amt,fee_gbp:fee,net_gbp:net,coin:coin,address:wdWallet.value,wallet:wdWallet.value,rate:COIN_GBP[coin],crypto_amount:net/COIN_GBP[coin],status:'pending'});alert('✅ Withdrawal sent to admin')}
-async function submitExchange(){var amt=parseFloat(swAmt.value),to=swTo.value;await logActivity('swaps',{from_coin:swFrom.value,to_coin:to,amount_gbp:amt,amount:amt,rate:COIN_GBP[to]||1,crypto_amount:to==='GBP'?amt:amt/(COIN_GBP[to]||1),wallet:swWallet.value,status:'completed'});alert('✅ Exchange recorded')}
-async function submitP2P(){var amt=parseFloat(p2pAmt.value);var r=await sb.from('p2p_transfers').insert({sender_email:currentEmail,recipient_email:p2pTo.value.trim().toLowerCase(),amount:amt,coin:'GBP',fee_gbp:0,status:'completed'});if(r.error)return alert(r.error.message);await sb.from('notifications').insert({email:p2pTo.value.trim().toLowerCase(),title:'💸 P2P received',message:'£'+amt+' from '+currentEmail,type:'p2p'});alert('✅ P2P sent')}
-async function casinoPlay(sdg){await logActivity('learning_events',{event:'SDG '+sdg,type:'casino'});alert('🎰 Play recorded, daily key unlocked for this cycle')}
-async function submitKYC(){await logActivity('kyc',{legal_name:kycName.value,document_url:kycDoc.value,status:'pending'});await sb.from('profiles').update({kyc_status:'pending'}).eq('email',currentEmail);alert('✅ KYC sent to admin')}
-async function submitTicket(){await logActivity('support_tickets',{subject:ticketSubject.value,message:ticketMsg.value,status:'open'});alert('✅ Ticket sent')}
-async function fundUserAdmin(){if(needSb())return;var email=$('fxEmail').value.trim().toLowerCase(),amt=parseFloat($('fxAmt').value||0),plan=$('fxPlan').value,reason=$('fxReason').value.trim();
-if(!email||!amt)return toast('Email + amount');var nowIso=new Date().toISOString();
-var r=await sb.from('deposits').insert({email:email,amount:amt,coin:'GBP',plan:plan,txid:'ADMIN-FUND-'+Date.now(),status:'approved',source:'admin',funded_by:adminEmail(),reason:reason,approved_at:nowIso});
-if(r.error)return alert(r.error.message);
-await sb.from('memberships').insert({email:email,plan:plan,amount:amt,status:'active'});
-await sb.from('manual_transactions').insert({email:email,amount:amt,type:'fund',status:'completed',admin_email:adminEmail(),reason:reason,plan:plan});
-await sb.from('profiles').update({plan:plan,status:'active',is_enabled:true}).eq('email',email);
-await sb.from('admin_actions').insert({admin_email:adminEmail(),action:'fund_user',target_email:email,detail:reason+' '+plan,amount:amt});
-audit('fund_user',email,fmt(amt)+' '+plan);await notify(email,'💰 Account funded',fmt(amt)+' '+plan+' contract activated','credit');toast('✓ Funded + contract activated');ccRefresh()}
-async function redeemCashAdmin(){if(needSb())return;var email=$('fxEmail').value.trim().toLowerCase(),amt=parseFloat($('fxAmt').value||0),reason=$('fxReason').value.trim();
-if(!email||!amt)return toast('Email + amount');await silent();
-if(amt>userMoney(email).bal)return toast('❌ Balance only '+fmt(userMoney(email).bal));
-await sb.from('withdrawals').insert({email:email,amount:amt,coin:'GBP',fee_gbp:0,net_gbp:amt,status:'approved',source:'admin',funded_by:adminEmail(),reason:reason});
-await sb.from('manual_transactions').insert({email:email,amount:amt,type:'redeem',status:'completed',admin_email:adminEmail(),reason:reason});
-await sb.from('admin_actions').insert({admin_email:adminEmail(),action:'redeem_cash',target_email:email,detail:reason,amount:amt});
-audit('redeem_cash',email,fmt(amt));await notify(email,'💸 Cash redeemed',fmt(amt)+' '+reason,'withdrawal');toast('✓ Redeemed');ccRefresh()}
-async function addStaffAdmin(){if(needSb())return;var email=$('fxEmail').value.trim().toLowerCase();
-var r=await sb.from('staff').upsert({name:$('fxName').value.trim(),email:email,phone:$('fxPhone').value.trim(),role:$('fxRole').value.trim(),department:$('fxDept').value.trim(),salary_gbp:parseFloat($('fxAmt').value||0),status:'active',is_enabled:true},{onConflict:'email'});
-if(r.error)return alert(r.error.message);
-await sb.from('profiles').update({role:'staff'}).eq('email',email);
-audit('add_staff',email,$('fxRole').value);toast('✓ Staff added. Now Fund Account to pay salary.');ccRefresh()}
-function renderContracts(){if(!$('contractBody'))return;var deps=approved(D.deposits).filter(function(d){return d.source!=='lucky_code'});
-$('contractBody').innerHTML=deps.map(function(d){var start=new Date(d.approved_at||d.created_at),end=new Date(start.getTime()+1095*86400000);
-var passed=Math.min(1095,Math.max(0,Math.floor((Date.now()-start)/86400000)));
-var earned=approved(D.daily).filter(function(x){return x.deposit_id===d.id}).reduce(function(s,x){return s+Number(x.amount||0)},0);
-var next=new Date(start.getTime()+(passed+1)*86400000);
-return '<tr><td><b>'+d.email+'</b></td><td>'+(d.plan||'')+'</td><td>'+fmt(d.amount)+'</td><td>'+fmt(d.amount*0.012)+'</td><td>'+start.toDateString()+'</td><td>'+end.toDateString()+'</td><td>'+passed+'</td><td>'+(1095-passed)+'</td><td class="count" data-next="'+next.getTime()+'">'+hms(next-Date.now())+'</td><td>'+fmt(earned)+'</td></tr>'}).join('')||'<tr><td colspan="10">No activated contracts. Fund or approve a deposit.</td></tr>'}
-var _ccRefresh=ccRefresh;
-ccRefresh=async function(){await _ccRefresh();if(!sb)return;
-D.manual=await ccLoad('manual_transactions');D.luckyClaims=await ccLoad('lucky_claims');D.p2p=await ccLoad('p2p_transfers');
-D.staff=await ccLoad('staff');D.learnSessions=await ccLoad('learning_sessions');D.online=await ccLoad('online_users');
-D.activities=await ccLoad('user_activities');D.luckyDb=await ccLoad('lucky_codes');
-renderContracts();renderMaster();renderMonitor();renderRegRef();
-if($('fxRes'))$('fxRes').innerHTML='✓ 360 sync: staff '+D.staff.length+' • manual '+D.manual.length+' • P2P '+D.p2p.length+' • lucky claims '+D.luckyClaims.length+' • online rows '+D.online.length+' • learning sessions '+D.learnSessions.length};
-(function(){var host=$('view-overview');if(!host||$('fxCard'))return;var div=document.createElement('div');
-div.className='card';div.id='fxCard';
-div.innerHTML='<h2>💰 Fund User / Staff • 💸 Redeem Cash • 👔 Staff • ⏳ Contracts</h2>'+
-'<div class="flex"><div><label>Email</label><input id="fxEmail" type="email"></div><div><label>Amount £</label><input id="fxAmt" type="number"></div>'+
-'<div><label>Plan</label><select id="fxPlan"><option>SEED</option><option>GROWTH</option><option>PROSPERITY</option><option>LEGACY</option><option>ELITE</option><option>SOVEREIGN</option><option>Free</option></select></div>'+
-'<div><label>Reason</label><input id="fxReason" placeholder="salary / bonus / redeem"></div></div>'+
-'<div class="flex"><button class="g" onclick="fundUserAdmin()">💰 Fund + Activate Contract</button><button class="r" onclick="redeemCashAdmin()">💸 Redeem Cash</button>'+
-'<button class="gold" onclick="runDaily12()">▶ Auto Daily 1.2% All Contracts</button></div>'+
-'<div class="flex"><div><label>Staff name</label><input id="fxName"></div><div><label>Staff phone</label><input id="fxPhone" placeholder="+256..."></div>'+
-'<div><label>Role</label><input id="fxRole"></div><div><label>Department</label><input id="fxDept"></div></div>'+
-'<button onclick="addStaffAdmin()">👔 Add Staff (uses email + amount as salary)</button><div id="fxRes"></div>'+
-'<h3>⏳ Contract Countdown Per Activated Account</h3>'+tbl(['User','Plan','Principal','Daily 1.2%','Start','End','Passed','Left','Next Earning','Earned'],'contractBody');
-host.appendChild(div)})();
-/* Canvas engines: cobweb, globe, minis, grids, tasks, factory */
 (function(){var cv=$('cobweb'),x=cv.getContext('2d');
 function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
 var pts=Array.from({length:80},function(){return{x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.7,vy:(Math.random()-.5)*.7}});
 var gems=Array.from({length:110},function(){return{x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:Math.random()*2.4+.6,p:Math.random()*6.28}});
 var c=$('globe').getContext('2d'),g=$('grid3d').getContext('2d'),tc=$('taskCanvas').getContext('2d'),fn=$('factoryNet').getContext('2d'),t=0;
-var LAND=[[48,-100,22,34],[38,-97,14,26],[62,-105,12,30],[72,-40,9,18],[-8,-60,16,18],[-22,-58,15,13],[-38,-66,11,7],[6,20,24,24],[-14,24,16,17],[16,8,13,24],[-27,25,9,12],[50,18,13,30],[60,45,11,34],[44,82,14,34],[62,105,13,42],[22,78,13,15],[32,112,14,20],[14,102,10,12],[36,138,8,10],[-25,134,11,17],[-42,172,7,7]];
-var landPts=[];LAND.forEach(function(cont,ci){for(var i=0;i<300;i++)landPts.push({lat:cont[0]+(Math.random()+Math.random()-1)*cont[2],lon:cont[1]+(Math.random()+Math.random()-1)*cont[3],ci:ci})});
+var LAND=[[48,-100,22,34],[38,-97,14,26],[62,-105,12,30],[72,-40,9,18],[-8,-60,16,18],[-22,-58,15,13],[-38,-66,11,7],
+[6,20,24,24],[-14,24,16,17],[16,8,13,24],[-27,25,9,12],[50,18,13,30],[60,45,11,34],[44,82,14,34],[62,105,13,42],
+[22,78,13,15],[32,112,14,20],[14,102,10,12],[36,138,8,10],[-25,134,11,17],[-42,172,7,7]];
+var landPts=[];LAND.forEach(function(cont,ci){for(var i=0;i<300;i++)
+landPts.push({lat:cont[0]+(Math.random()+Math.random()-1)*cont[2],lon:cont[1]+(Math.random()+Math.random()-1)*cont[3],ci:ci})});
 var nodes=Array.from({length:40},function(){return{x:Math.random()*1100,y:Math.random()*300}});
-function mini(cv2){var m=cv2.getContext('2d'),type=cv2.dataset.type;m.clearRect(0,0,300,110);m.fillStyle='#020617';m.fillRect(0,0,300,110);
-if(type==='map'){landPts.forEach(function(p){m.fillStyle='hsl('+((p.ci*47+t*90)%360)+',100%,65%)';m.fillRect(150+(p.lon/180)*145,55-(p.lat/90)*50,2.4,2.4)})}
+function mini(cv2){var m=cv2.getContext('2d'),type=cv2.dataset.type;m.clearRect(0,0,300,110);
+m.fillStyle='#020617';m.fillRect(0,0,300,110);
+if(type==='map'){landPts.forEach(function(p){m.fillStyle='hsl('+((p.ci*47+t*90)%360)+',100%,65%)';
+m.fillRect(150+(p.lon/180)*145,55-(p.lat/90)*50,2.4,2.4)})}
 else if(type==='pie'||type==='donut'){var vals=[.38,.27,.2,.15],a=t*.4;
-vals.forEach(function(v,i){m.beginPath();m.moveTo(150,55);m.arc(150,55,44,a,a+v*6.28);m.closePath();m.fillStyle='hsl('+(i*80+t*60)+',100%,60%)';m.fill();a+=v*6.28});
+vals.forEach(function(v,i){m.beginPath();m.moveTo(150,55);m.arc(150,55,44,a,a+v*6.28);m.closePath();
+m.fillStyle='hsl('+(i*80+t*60)+',100%,60%)';m.fill();a+=v*6.28});
 if(type==='donut'){m.beginPath();m.arc(150,55,22,0,6.28);m.fillStyle='#020617';m.fill()}}
-else if(type==='gauge'){for(var i=0;i<3;i++){var cx=55+i*95;m.beginPath();m.arc(cx,72,38,Math.PI,0);m.strokeStyle='hsl('+(i*90+t*80)+',100%,65%)';m.lineWidth=7;m.stroke();
-var na=Math.PI+(0.5+0.4*Math.sin(t*2+i))*Math.PI;m.beginPath();m.moveTo(cx,72);m.lineTo(cx+Math.cos(na)*32,72+Math.sin(na)*32);m.strokeStyle='#fff';m.lineWidth=3;m.stroke()}m.lineWidth=1}
+else if(type==='gauge'){for(var i=0;i<3;i++){var cx=55+i*95;m.beginPath();m.arc(cx,72,38,Math.PI,0);
+m.strokeStyle='hsl('+(i*90+t*80)+',100%,65%)';m.lineWidth=7;m.stroke();
+var na=Math.PI+(0.5+0.4*Math.sin(t*2+i))*Math.PI;m.beginPath();m.moveTo(cx,72);
+m.lineTo(cx+Math.cos(na)*32,72+Math.sin(na)*32);m.strokeStyle='#fff';m.lineWidth=3;m.stroke()}m.lineWidth=1}
 else if(type==='eye'){m.beginPath();m.ellipse(150,55,105,42,0,0,6.28);m.strokeStyle='#67e8f9';m.stroke();
 m.beginPath();m.arc(150+Math.sin(t)*28,55,25,0,6.28);m.fillStyle='hsl('+((t*90)%360)+',100%,60%)';m.fill();
 m.beginPath();m.arc(150+Math.sin(t)*28,55,10,0,6.28);m.fillStyle='#000';m.fill()}
-else if(type==='bars'){for(var i=0;i<14;i++){var h=25+Math.abs(Math.sin(t*2+i))*70;m.fillStyle='hsl('+(i*25+t*70)+',100%,60%)';m.fillRect(12+i*20,100-h,13,h)}}
-else{m.beginPath();for(var px=0;px<=300;px+=5){var py=55+Math.sin(px*.045+t*4)*26*Math.sin(px*.01+t);px===0?m.moveTo(px,py):m.lineTo(px,py)}m.strokeStyle='hsl('+((t*90)%360)+',100%,68%)';m.lineWidth=3;m.stroke();m.lineWidth=1}}
+else if(type==='bars'){for(var i=0;i<14;i++){var h=25+Math.abs(Math.sin(t*2+i))*70;
+m.fillStyle='hsl('+(i*25+t*70)+',100%,60%)';m.fillRect(12+i*20,100-h,13,h)}}
+else{m.beginPath();for(var px=0;px<=300;px+=5){var py=55+Math.sin(px*.045+t*4)*26*Math.sin(px*.01+t);
+px===0?m.moveTo(px,py):m.lineTo(px,py)}m.strokeStyle='hsl('+((t*90)%360)+',100%,68%)';m.lineWidth=3;m.stroke();m.lineWidth=1}}
 var minis=document.querySelectorAll('.mini');
 (function draw(){x.fillStyle='#010814';x.fillRect(0,0,cv.width,cv.height);
 pts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>cv.width)p.vx*=-1;if(p.y<0||p.y>cv.height)p.vy*=-1;
-pts.forEach(function(q){var d=Math.hypot(p.x-q.x,p.y-q.y);if(d<155){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.strokeStyle='rgba(56,189,248,'+(0.4-d/450)+')';x.stroke()}});
+pts.forEach(function(q){var d=Math.hypot(p.x-q.x,p.y-q.y);if(d<155){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);
+x.strokeStyle='rgba(56,189,248,'+(0.4-d/450)+')';x.stroke()}});
 x.beginPath();x.arc(p.x,p.y,2.3,0,6.28);x.fillStyle='#bae6fd';x.fill()});
-gems.forEach(function(gem){x.save();x.translate(gem.x,gem.y);x.rotate(Math.PI/4);x.fillStyle='rgba(186,230,253,'+(.35+Math.abs(Math.sin(t*2+gem.p))*.65)+')';x.shadowColor='#bae6fd';x.shadowBlur=14;x.fillRect(-gem.s,-gem.s,gem.s*2,gem.s*2);x.restore()});
+gems.forEach(function(gem){x.save();x.translate(gem.x,gem.y);x.rotate(Math.PI/4);
+x.fillStyle='rgba(186,230,253,'+(.35+Math.abs(Math.sin(t*2+gem.p))*.65)+')';x.shadowColor='#bae6fd';x.shadowBlur=14;
+x.fillRect(-gem.s,-gem.s,gem.s*2,gem.s*2);x.restore()});
 minis.forEach(mini);
 c.clearRect(0,0,620,560);var cx=310,cy=252,R=198;
 var gr=c.createRadialGradient(cx-70,cy-80,30,cx,cy,R);
@@ -915,12 +914,15 @@ gr.addColorStop(0,'#7dd3fc');gr.addColorStop(.4,'#0284c7');gr.addColorStop(.8,'#
 c.beginPath();c.arc(cx,cy,R,0,6.28);c.fillStyle=gr;c.shadowColor='hsl('+((t*60)%360)+',100%,65%)';c.shadowBlur=55;c.fill();c.shadowBlur=0;
 c.strokeStyle='rgba(186,230,253,.28)';
 for(var la=-60;la<=60;la+=30){c.beginPath();c.ellipse(cx,cy-R*Math.sin(la*Math.PI/180),R*Math.cos(la*Math.PI/180),R*Math.cos(la*Math.PI/180)*.22,0,0,6.28);c.stroke()}
-landPts.forEach(function(p){var phi=p.lat*Math.PI/180,lam=(p.lon+t*22)*Math.PI/180;if(Math.cos(lam)<=0)return;
-var hue=(p.ci*47+t*90)%360;c.beginPath();c.arc(cx+R*Math.cos(phi)*Math.sin(lam),cy-R*Math.sin(phi),2.3,0,6.28);
+landPts.forEach(function(p){var phi=p.lat*Math.PI/180,lam=(p.lon+t*22)*Math.PI/180;
+if(Math.cos(lam)<=0)return;
+var hue=(p.ci*47+t*90)%360;c.beginPath();
+c.arc(cx+R*Math.cos(phi)*Math.sin(lam),cy-R*Math.sin(phi),2.3,0,6.28);
 c.fillStyle='hsl('+hue+',100%,68%)';c.shadowColor=c.fillStyle;c.shadowBlur=8;c.fill();c.shadowBlur=0});
 for(var d=0;d<26;d++){var a=t*1.7+d*0.242,rr=R+26+Math.sin(t*3+d)*14;
 var dx=cx+Math.cos(a)*rr,dy=cy+Math.sin(a)*rr*.92;
-c.beginPath();c.arc(dx,dy,4.5,0,6.28);c.fillStyle='hsl('+((d*37+t*140)%360)+',100%,68%)';c.shadowColor=c.fillStyle;c.shadowBlur=22;c.fill();c.shadowBlur=0;
+c.beginPath();c.arc(dx,dy,4.5,0,6.28);c.fillStyle='hsl('+((d*37+t*140)%360)+',100%,68%)';
+c.shadowColor=c.fillStyle;c.shadowBlur=22;c.fill();c.shadowBlur=0;
 c.beginPath();c.moveTo(cx,cy);c.lineTo(dx,dy);c.strokeStyle='hsla('+((d*37+t*140)%360)+',100%,70%,.13)';c.stroke()}
 for(var ring=0;ring<4;ring++){c.beginPath();c.ellipse(cx,cy+188,R*.86-ring*27,38-ring*7,0,0,6.28);
 c.strokeStyle='hsl('+((ring*80+t*110)%360)+',100%,65%)';c.lineWidth=3;c.shadowColor=c.strokeStyle;c.shadowBlur=16;c.stroke();c.shadowBlur=0}
@@ -934,13 +936,17 @@ tc.clearRect(0,0,1000,240);tc.fillStyle='#020617';tc.fillRect(0,0,1000,240);
 for(var j=0;j<9;j++){var nx=120+j*96,ny=120+Math.sin(t*2+j)*42;
 tc.beginPath();tc.arc(nx,ny,31,0,6.28);tc.strokeStyle='hsl('+(j*40+t*80)+',100%,65%)';tc.lineWidth=3;tc.stroke();
 tc.font='27px Arial';tc.fillText('🤖',nx-16,ny+9);
-if(j<8){tc.beginPath();tc.moveTo(nx+31,ny);tc.lineTo(nx+65,120+Math.sin(t*2+j+1)*42);tc.strokeStyle='rgba(103,232,249,.6)';tc.lineWidth=2;tc.stroke()}}
+if(j<8){tc.beginPath();tc.moveTo(nx+31,ny);tc.lineTo(nx+65,120+Math.sin(t*2+j+1)*42);
+tc.strokeStyle='rgba(103,232,249,.6)';tc.lineWidth=2;tc.stroke()}}
 tc.lineWidth=1;
 fn.clearRect(0,0,1100,300);fn.fillStyle='#020617';fn.fillRect(0,0,1100,300);
 nodes.forEach(function(n,i){nodes.forEach(function(m){var d=Math.hypot(n.x-m.x,n.y-m.y);
-if(d<220){fn.beginPath();fn.moveTo(n.x,n.y);fn.quadraticCurveTo((n.x+m.x)/2,(n.y+m.y)/2+Math.sin(t*2+i)*24,m.x,m.y);
+if(d<220){fn.beginPath();fn.moveTo(n.x,n.y);
+fn.quadraticCurveTo((n.x+m.x)/2,(n.y+m.y)/2+Math.sin(t*2+i)*24,m.x,m.y);
 fn.strokeStyle='hsla('+((i*31+t*90)%360)+',100%,68%,.28)';fn.stroke()}});
-fn.beginPath();fn.arc(n.x,n.y,6,0,6.28);fn.fillStyle='hsl('+((i*31+t*120)%360)+',100%,70%)';fn.shadowColor=fn.fillStyle;fn.shadowBlur=18;fn.fill();fn.shadowBlur=0});
+fn.beginPath();fn.arc(n.x,n.y,6,0,6.28);
+fn.fillStyle='hsl('+((i*31+t*120)%360)+',100%,70%)';
+fn.shadowColor=fn.fillStyle;fn.shadowBlur=18;fn.fill();fn.shadowBlur=0});
 t+=0.016;requestAnimationFrame(draw)})()})();
 renderBalances();renderGrids();renderTasks();renderForms();renderCat();
 renderWorkspace();renderCrypto();renderWalletTable();renderRoles();renderAudit();
@@ -951,5 +957,80 @@ if(cfg.refPct)$('refPct').value=cfg.refPct;
 if(cfg.wdFeePct!=null)$('wdFeePct').value=cfg.wdFeePct;
 if(cfg.wdFeeMin!=null)$('wdFeeMin').value=cfg.wdFeeMin;
 fetchCoinGBP();
+</script><script>
+var currentEmail='';
+D.manual=[];D.luckyClaims=[];D.p2p=[];D.staff=[];
+function adminEmail(){return document.getElementById('authBadge')?document.getElementById('authBadge').textContent.replace('🟢','').trim():''}
+function hms2(ms){if(ms<0)ms=0;var s=Math.floor(ms/1000);return Math.floor(s/3600)+'h '+Math.floor(s/60)%60+'m '+s%60+'s'}
+async function logActivity(table,row){row.email=(row.email||currentEmail).toLowerCase();var r=await sb.from(table).insert(row);if(r.error){alert(table+': '+r.error.message);return false}return true}
+async function registerUser(){var email=regEmail.value.trim().toLowerCase();var r=await sb.auth.signUp({email:email,password:regPass.value});if(r.error)return alert(r.error.message);await sb.from('profiles').upsert({email:email,name:regName.value,phone:regPhone.value,country_code:regCountry.value,country:regCountry.value,ref_code:'CED'+Math.random().toString(36).slice(2,8).toUpperCase(),referrer:regRef.value.trim(),plan:'Free',kyc_status:'pending',status:'active',is_enabled:true},{onConflict:'email'});currentEmail=email;alert('✅ Registered, admin can see you')}
+async function submitDeposit(){await logActivity('deposits',{amount:parseFloat(depAmt.value),coin:depCoin.value,plan:depPlan.value,txid:depTx.value,status:'pending'});await logActivity('memberships',{plan:depPlan.value,amount:parseFloat(depAmt.value),status:'pending'});alert('✅ Deposit sent to admin for approval')}
+async function submitWithdraw(){var amt=parseFloat(wdAmt.value);var fee=Math.max(1,amt*0.02);var net=amt-fee,coin=wdCoin.value;await logActivity('withdrawals',{amount:amt,fee_gbp:fee,net_gbp:net,coin:coin,address:wdWallet.value,wallet:wdWallet.value,rate:COIN_GBP[coin],crypto_amount:net/COIN_GBP[coin],status:'pending'});alert('✅ Withdrawal sent to admin')}
+async function submitExchange(){var amt=parseFloat(swAmt.value),to=swTo.value;await logActivity('swaps',{from_coin:swFrom.value,to_coin:to,amount_gbp:amt,amount:amt,rate:COIN_GBP[to]||1,crypto_amount:to==='GBP'?amt:amt/(COIN_GBP[to]||1),wallet:swWallet.value,status:'completed'});alert('✅ Exchange recorded')}
+async function submitP2P(){var amt=parseFloat(p2pAmt.value);var r=await sb.from('p2p_transfers').insert({sender_email:currentEmail,recipient_email:p2pTo.value.trim().toLowerCase(),amount:amt,coin:'GBP',fee_gbp:0,status:'completed'});if(r.error)return alert(r.error.message);await sb.from('notifications').insert({email:p2pTo.value.trim().toLowerCase(),title:'💸 P2P received',message:'£'+amt+' from '+currentEmail,type:'p2p'});alert('✅ P2P sent')}
+async function casinoPlay(sdg){await logActivity('learning_events',{event:'SDG '+sdg,type:'casino'});alert('🎰 Play recorded, daily key unlocked for this cycle')}
+async function submitKYC(){await logActivity('kyc',{legal_name:kycName.value,document_url:kycDoc.value,status:'pending'});await sb.from('profiles').update({kyc_status:'pending'}).eq('email',currentEmail);alert('✅ KYC sent to admin')}
+async function submitTicket(){await logActivity('support_tickets',{subject:ticketSubject.value,message:ticketMsg.value,status:'open'});alert('✅ Ticket sent')}
+async function fundUserAdmin(){if(needSb())return;var e=fxEmail.value.trim().toLowerCase(),a=parseFloat(fxAmt.value||0),p=fxPlan.value,r=fxReason.value.trim();
+if(!e||!a)return toast('Email + amount');
+var x=await sb.from('deposits').insert({email:e,amount:a,coin:'GBP',plan:p,txid:'ADMIN-FUND-'+Date.now(),status:'approved',source:'admin',funded_by:adminEmail(),reason:r,approved_at:new Date().toISOString()});
+if(x.error)return alert(x.error.message);
+await sb.from('memberships').insert({email:e,plan:p,amount:a,status:'active'});
+await sb.from('manual_transactions').insert({email:e,amount:a,type:'fund',status:'completed',admin_email:adminEmail(),reason:r,plan:p});
+await sb.from('profiles').update({plan:p,status:'active',is_enabled:true}).eq('email',e);
+await sb.from('admin_actions').insert({admin_email:adminEmail(),action:'fund_user',target_email:e,detail:r+' '+p,amount:a});
+audit('fund_user',e,fmt(a)+' '+p);await notify(e,'💰 Account funded',fmt(a)+' '+p+' contract activated','credit');
+toast('✓ Funded + contract activated');ccRefresh()}
+async function redeemCashAdmin(){if(needSb())return;var e=fxEmail.value.trim().toLowerCase(),a=parseFloat(fxAmt.value||0),r=fxReason.value.trim();
+if(!e||!a)return toast('Email + amount');await silent();
+if(a>userMoney(e).bal)return toast('❌ Balance only '+fmt(userMoney(e).bal));
+await sb.from('withdrawals').insert({email:e,amount:a,coin:'GBP',fee_gbp:0,net_gbp:a,status:'approved',source:'admin',funded_by:adminEmail(),reason:r});
+await sb.from('manual_transactions').insert({email:e,amount:a,type:'redeem',status:'completed',admin_email:adminEmail(),reason:r});
+await sb.from('admin_actions').insert({admin_email:adminEmail(),action:'redeem_cash',target_email:e,detail:r,amount:a});
+audit('redeem_cash',e,fmt(a));await notify(e,'💸 Cash redeemed',fmt(a)+' '+r,'withdrawal');toast('✓ Redeemed');ccRefresh()}
+async function addStaffAdmin(){if(needSb())return;var e=fxEmail.value.trim().toLowerCase();
+var x=await sb.from('staff').upsert({name:fxName.value.trim(),email:e,phone:fxPhone.value.trim(),role:fxRole.value.trim(),department:fxDept.value.trim(),salary_gbp:parseFloat(fxAmt.value||0),status:'active',is_enabled:true},{onConflict:'email'});
+if(x.error)return alert(x.error.message);
+await sb.from('profiles').update({role:'staff'}).eq('email',e);
+audit('add_staff',e,fxRole.value);toast('✓ Staff added, Fund Account to pay salary');ccRefresh()}
+async function setStatus(e,s){if(needSb())return;var on=(s==='active');
+var x=await sb.from('profiles').update({status:s,is_enabled:on}).eq('email',e);
+await sb.from('staff').update({status:s,is_enabled:on}).eq('email',e);
+await sb.from('admin_actions').insert({admin_email:adminEmail(),action:on?'enable_user':'disable_user',target_email:e,detail:s});
+toast(x.error?x.error.message:'✓ '+s);audit('status',e,s);
+await notify(e,'Account '+s,'Your account is now '+s,'account');ccRefresh()}
+async function runDaily12(){if(!loggedIn)return toast('Sign in first');await silent();
+var deps=approved(D.deposits).filter(function(d){return d.source!=='lucky_code'}),total=0;
+for(var i=0;i<deps.length;i++){var d=deps[i],start=new Date(d.approved_at||d.created_at).getTime();
+var days=Math.min(1095,Math.floor((Date.now()-start)/86400000)),daily=Math.round(Number(d.amount)*0.012*100)/100;
+for(var day=1;day<=days;day++){var ed=new Date(start+day*86400000).toISOString().slice(0,10);
+var x=await sb.from('daily_earnings').upsert({email:d.email,deposit_id:d.id,plan:d.plan||'',amount:daily,earning_day:day,earning_date:ed,status:'approved',approved_at:new Date(start+day*86400000).toISOString()},{onConflict:'deposit_id,earning_date',ignoreDuplicates:true});
+if(!x.error)total+=daily}}
+audit('daily_12_auto','all',fmt(total));toast('✓ Auto daily checked '+deps.length+' contracts');ccRefresh()}
+function renderContracts(){if(!document.getElementById('contractBody'))return;
+var deps=approved(D.deposits).filter(function(d){return d.source!=='lucky_code'});
+contractBody.innerHTML=deps.map(function(d){var start=new Date(d.approved_at||d.created_at),end=new Date(start.getTime()+1095*86400000);
+var passed=Math.min(1095,Math.max(0,Math.floor((Date.now()-start)/86400000)));
+var earned=approved(D.daily).filter(function(x){return x.deposit_id===d.id}).reduce(function(s,x){return s+Number(x.amount||0)},0);
+var next=new Date(start.getTime()+(passed+1)*86400000);
+return '<tr><td><b>'+d.email+'</b></td><td>'+(d.plan||'')+'</td><td>'+fmt(d.amount)+'</td><td>'+fmt(d.amount*0.012)+'</td><td>'+start.toDateString()+'</td><td>'+end.toDateString()+'</td><td>'+passed+'</td><td>'+(1095-passed)+'</td><td>'+hms2(next-Date.now())+'</td><td>'+fmt(earned)+'</td></tr>'}).join('')||'<tr><td colspan="10">No contracts. Fund or approve a deposit.</td></tr>'}
+var _cc=ccRefresh;
+ccRefresh=async function(){await _cc();if(!sb)return;
+D.manual=await ccLoad('manual_transactions');D.luckyClaims=await ccLoad('lucky_claims');
+D.p2p=await ccLoad('p2p_transfers');D.staff=await ccLoad('staff');
+renderContracts();
+if(document.getElementById('fxRes'))fxRes.innerHTML='✓ 360 sync: staff '+D.staff.length+' • manual '+D.manual.length+' • P2P '+D.p2p.length+' • lucky claims '+D.luckyClaims.length};
+(function(){var host=document.getElementById('view-overview')||document.body;if(document.getElementById('fxCard'))return;
+var div=document.createElement('div');div.className='card';div.id='fxCard';
+div.innerHTML='<h2>💰 Fund User / Staff • 💸 Redeem Cash • 👔 Staff • ⏳ Contracts</h2>'+
+'<div class="flex"><div><label>Email</label><input id="fxEmail" type="email"></div><div><label>Amount £</label><input id="fxAmt" type="number"></div>'+
+'<div><label>Plan</label><select id="fxPlan"><option>SEED</option><option>GROWTH</option><option>PROSPERITY</option><option>LEGACY</option><option>ELITE</option><option>SOVEREIGN</option><option>Free</option></select></div>'+
+'<div><label>Reason</label><input id="fxReason" placeholder="salary / bonus / redeem"></div></div>'+
+'<div class="flex"><button class="g" onclick="fundUserAdmin()">💰 Fund + Activate Contract</button><button class="r" onclick="redeemCashAdmin()">💸 Redeem Cash</button>'+
+'<button class="gold" onclick="runDaily12()">▶ Auto Daily 1.2% All Contracts</button></div>'+
+'<div class="flex"><div><label>Staff name</label><input id="fxName"></div><div><label>Staff phone</label><input id="fxPhone" placeholder="+256..."></div>'+
+'<div><label>Role</label><input id="fxRole"></div><div><label>Department</label><input id="fxDept"></div></div>'+
+'<button onclick="addStaffAdmin()">👔 Add Staff (email + amount as salary)</button><div id="fxRes"></div>'+
+'<h3>⏳ Contract Countdown Per Activated Account</h3><div class="scroll"><table><thead><tr><th>User</th><th>Plan</th><th>Principal</th><th>Daily 1.2%</th><th>Start</th><th>End</th><th>Passed</th><th>Left</th><th>Next Earning</th><th>Earned</th></tr></thead><tbody id="contractBody"></tbody></table></div>';
+host.appendChild(div)})();
 </script></body></html>
-card('catalogue','🏭 Catalogue 174 — Data Factory','<canvas id="factoryNet" width="1100" height="300"></canvas><label>Search</label><input id="catQ" type="search" oninput="renderCat()"><div id="catCount"></div><div class="grid" id="catGrid"></div>');
