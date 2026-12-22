@@ -152,4 +152,339 @@ Learning chips only. No money gambling. Moderator voice is LOUD 🔊</p>
 <section class="card" style="margin-top:18px;text-align:center"><h2>Our ambition is bigger than connecting people to technology.</h2>
 <div class="factory" id="factory"></div><h3>One Global Network. Many Opportunities. Shared Prosperity.</h3>
 <button class="join" onclick="go('platform')">Explore</button>
-<button onclick="openPortal('membership')">Become a Member</button></section>
+<button onclick="openPortal('membership')">Become a Member</button></section><section id="about" class="card" style="margin-top:18px"><h2>About Us — CEDARS EMPIRE™</h2><h3>HOW FAR CAN CEDARS EMPIRE TAKE YOU?</h3>
+<p><b>Welcome to today's CEDARS EMPIRE live sharing session!</b> Five Frequently Asked Questions.</p>
+<div class="faq"><h3>FAQ 1: WHO ARE WE?</h3><p>Global Prosperity Operating System connecting people, businesses, opportunities, technology, education and economic activities.</p><ol><li>Global Opportunity Intelligence</li><li>AI Workforce</li><li>Global Business Development</li><li>Global Marketplace</li><li>Education and Human Development</li><li>Task Execution and Verification</li><li>Global Prosperity Operating System</li></ol><p><b>We connect people to opportunities and turn opportunities into productive activities.</b></p></div>
+<div class="faq"><h3>FAQ 2: WHAT DO WE DO?</h3><ul><li>Discover jobs, grants, contracts, partnerships</li><li>Businesses find customers and markets</li><li>Workers find opportunities</li><li>AI-powered services</li><li>Skills development</li><li>Task coordination and verification</li><li>Global marketplace</li></ul></div>
+<div class="faq"><h3>FAQ 3: HOW DOES CEDARS GENERATE INCOME?</h3><ol><li>Marketplace fees</li><li>AI workforce fees</li><li>Business development</li><li>Opportunity intelligence</li><li>Education services</li><li>Task verification</li></ol><p><b>Real customers + real services + delivered value = business revenue.</b> Intended channels, not a claim all are operational.</p></div>
+<div class="faq"><h3>FAQ 4: WHY TRUST INCOME?</h3><p>Evidence, not promises: verifiable transactions, documented payments, transparent records, delivered services, clear policies, controls, honest reporting.</p><ul><li>Revenue is not profit</li><li>Profit is not cash</li><li>Projections are not earnings</li><li>Participation does not guarantee income</li></ul></div>
+<div class="faq"><h3>FAQ 5: HOW FAR CAN CEDARS TAKE YOU?</h3><p><b>Personal, Business, Professional, Marketplace, AI Productivity, Leadership.</b> Progress depends on ability, effort, decisions, opportunities and actual platform performance.</p>
+<p style="text-align:center"><b>CEDARS EMPIRE™</b><br><b style="color:var(--gold)">CONNECTING OPPORTUNITIES. EMPOWERING PEOPLE. BUILDING GLOBAL PROSPERITY.</b></p></div></section>
+</main><div id="portal"><div class="portalBox">
+<div class="portalHead"><div style="display:flex;gap:14px;align-items:center"><img id="avatarBig" style="width:92px;height:92px;border-radius:50%;object-fit:cover;border:4px solid var(--gold)">
+<div><h2 style="margin:0">👤 <span id="userTop">Guest</span></h2><span class="balanceBig">Balance <span id="balPortal">£0.00</span></span>
+<span class="pill">Plan <b id="planTop">Free</b></span>
+<span class="pill">KYC <b id="kycTop">❌</b></span></div></div>
+<button class="join" onclick="portal.classList.remove('open')">✕ Close</button></div>
+<div class="portalBody"><aside class="tabs" id="tabs"></aside><div>
+<div class="panel" id="p-register"><h2>Register</h2><div id="authMsg"></div><p id="inviteMsg"></p><input id="name" placeholder="Full name"><input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Password" oninput="passStrength()"><p id="passText"></p>
+<select id="country"></select><input id="phone" placeholder="Phone +256..."><input id="regRef" placeholder="Referral code who invited you (optional)"><button class="join" onclick="register()">Register</button>
+<button onclick="login()">Login</button>
+<button onclick="logout()">Logout</button></div>
+<div class="panel" id="p-membership"><h2>Membership</h2><p><b>1.2% daily target (not guaranteed), 24h, 1095 days, only after admin approval. Casino SDG unlock follows your approved plan.</b></p>
+<div class="grid"><div class="grid" id="planGrid"></div><div class="robot"><h3>Pay Here</h3><select id="planCoin" onchange="updatePlanQR()"><option>TRON (TRC20)</option><option>BNB (BEP20)</option><option>USDC</option><option>SOL</option></select>
+<img id="planQR" class="qr"><p id="planAddr"></p><button onclick="copyText(planAddr.textContent)">Copy</button><p>Selected: <b id="selectedPlan">None</b></p>
+<input id="depAmt" type="number" placeholder="Amount £"><input id="depTx" placeholder="TXID"><button class="join" onclick="submitDeposit()">I Have Paid - Admin Verify</button></div></div>
+<h3>💰 Daily Earning Tracker</h3><div class="tableWrap"><table><tr><th>Approved Deposit</th><th>Daily 1.2%</th><th>Next</th><th>Status</th></tr><tr><td id="earnDeposit">£0.00</td><td id="earnDaily">£0.00</td><td id="earnCountdown">LOCKED</td><td id="earnStatus">Waiting admin</td></tr></table></div>
+<p>Accumulated: <b id="earnTotal">£0.00</b></p><button onclick="loadApprovedMoney()">🔄 Refresh Admin</button></div>
+<div class="panel" id="p-withdraw"><h2>Withdraw</h2><select id="wCoin"><option>USDT-TRC20</option><option>BNB</option><option>USDC</option><option>SOL</option></select><input id="wAddr" placeholder="Wallet"><input id="wAmt" type="number" oninput="calc()">
+<div class="tableWrap"><table><tr><th>Calculator</th><th>Amount</th></tr><tr><td>Requested</td><td id="wReq">£0.00</td></tr><tr><td>Fee</td><td id="wFee">£0.00</td></tr><tr><td>Receive</td><td id="wNet">£0.00</td></tr></table></div><br><button class="join" onclick="withdraw()">Request</button></div>
+<div class="panel" id="p-p2p"><h2>P2P</h2><input id="sendTo" placeholder="Member email"><input id="sendAmt" type="number" oninput="calc()">
+<div class="tableWrap"><table><tr><th>Calculator</th><th>Amount</th></tr><tr><td>Send</td><td id="pReq">£0.00</td></tr><tr><td>Fee</td><td id="pFee">£0.00</td></tr><tr><td>Receiver</td><td id="pNet">£0.00</td></tr></table></div><br><button class="join" onclick="sendMoney()">Send P2P</button></div>
+<div class="panel" id="p-exchange"><h2>🔁 Exchange / Swap</h2><select id="swFrom"><option>GBP</option><option>USDT-TRC20</option><option>BNB</option><option>USDC</option><option>SOL</option></select><select id="swTo"><option>GBP</option><option>USDT-TRC20</option><option>BNB</option><option>USDC</option><option>SOL</option></select><input id="swAmt" type="number" placeholder="Amount £"><input id="swWallet" placeholder="Wallet"><button class="join" onclick="submitExchange()">Exchange</button></div>
+<div class="panel" id="p-referral"><h2>Referral 10%</h2><input id="refLink" readonly><button class="join" onclick="copyText(refLink.value)">Copy</button>
+<button onclick="regenRef()">Regenerate Code</button><p id="copyMsg"></p>
+<input id="refAmt" type="number" oninput="calcReferral()"><div class="tableWrap"><table><tr><th>Referred</th><th>10%</th><th>Status</th></tr><tr><td id="refBase">£0.00</td><td id="refBonus">£0.00</td><td>Pending admin</td></tr></table></div><p>Accumulated: <b id="refTotal">£0.00</b></p></div>
+<div class="panel" id="p-contract"><h2>Contract Countdown</h2><p>Plan <b id="contractPlan">None</b></p><p>Start <b id="contractStart">Locked</b> • End <b id="contractEnd">-</b></p>
+<div class="meter"><div class="meterFill" id="meterFill"></div></div><h3 id="countdown">Locked</h3>
+<div class="tableWrap"><table><tr><th>Passed</th><th>Remaining</th><th>Progress</th><th>Daily</th></tr><tr><td id="daysPassed">0</td><td id="daysLeft">1095</td><td id="progressText">0%</td><td id="contractDaily">£0.00</td></tr></table></div></div>
+<div class="panel" id="p-kyc"><h2>🛡️ KYC & 2FA</h2><div class="warn">Never share password, PIN, seed phrase or 2FA code.</div>
+<input id="kycName" placeholder="Legal name"><input id="kycDob" type="date"><select id="kycDocType"><option>Passport</option><option>National ID</option><option>Driving Licence</option></select>
+<input id="kycDocNo" placeholder="Document number"><input id="kycDoc" placeholder="Document URL"><input type="file"><input type="file"><input id="kycAddress" placeholder="Address">
+<label><input type="checkbox" id="kycPep" style="width:auto"> True & lawful</label><br><label><input type="checkbox" id="kycSanction" style="width:auto"> Not another person's identity</label><br>
+<button class="join" onclick="doKYC()">Submit KYC</button><hr><button onclick="enable2FA()">Enable 2FA</button><input id="totpCode" placeholder="6-digit code"><button onclick="verify2FA()">Verify</button><p id="securityStatus"></p></div>
+<div class="panel" id="p-support"><h2>🎫 Support Ticket</h2><input id="ticketSubject" placeholder="Subject"><textarea id="ticketMsg" placeholder="Message"></textarea><button class="join" onclick="submitTicket()">Send Ticket to Admin</button></div>
+<div class="panel" id="p-avatar"><h2>Avatar</h2><div style="text-align:center"><img id="photo" style="width:220px;height:220px;border-radius:50%;object-fit:cover;border:5px solid var(--gold)"></div><input type="file" accept="image/*" onchange="loadPhoto(event)"></div>
+</div></div></div></div><script>
+const sb=supabase.createClient("https://ipyvewpjtpgfuqfwizlr.supabase.co","sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj");
+const WALLETS={"TRON (TRC20)":"TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN","BNB (BEP20)":"0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B","USDC":"0x6DB27eE3ccB9c80990c45C7d80e98D08a8995e49","SOL":"4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8"};
+const COIN_GBP={GBP:1,"USDT-TRC20":0.79,USDC:0.79,BNB:480,SOL:130,TRON:0.24};
+localStorage.removeItem("bal");
+let user=JSON.parse(localStorage.user||"null"),bal=0,approvedDeposit=0,approvedStart=null,earnTotal=0,refTotal=0,plan="Free",currentRobot="",score=0,myChipVal=10,wheelDeg=0;
+var currentEmail=user?user.email.toLowerCase():'';
+let guestId=localStorage.guestId||("guest-"+Math.random().toString(36).slice(2,9));localStorage.guestId=guestId;
+let myName=()=>user?(user.name||user.email):"Guest Player",myEmail=()=>user?user.email.toLowerCase():guestId+"@guest.cedars";
+async function logActivity(action,detail=""){try{await sb.from("user_activities").insert([{email:myEmail(),action:action,detail:String(detail),page:"index.html",user_agent:navigator.userAgent}])}catch(e){}}
+async function logTable(table,row){row.email=(row.email||currentEmail||myEmail()).toLowerCase();var r=await sb.from(table).insert(row);if(r.error){alert(table+': '+r.error.message);return false}return true}
+async function learningEvent(event,detail){toast(`🎉 ${myName()} ${detail}`);try{await sb.from("learning_events").insert([{email:myEmail(),name:myName(),plan:plan,event:event,type:"casino",detail:detail}])}catch(e){}logActivity(event,detail)}
+function toast(msg){let d=document.createElement("div");d.className="toast";d.textContent=msg;toasts.appendChild(d);setTimeout(()=>d.remove(),6000)}
+sb.channel("learning-popups").on("postgres_changes",{event:"INSERT",schema:"public",table:"learning_events"},p=>{if(p.new.email!==myEmail()){toast(`🎉 ${p.new.name||"A player"} ${p.new.detail||p.new.event}`);applause(2)}}).subscribe();
+async function heartbeat(){try{await sb.from("online_users").upsert([{email:myEmail(),name:myName(),plan:plan,page:"index.html",last_seen:new Date().toISOString(),is_registered:!!user}],{onConflict:"email"});
+let{data}=await sb.from("online_users").select("email").gt("last_seen",new Date(Date.now()-60000).toISOString());if(data)onlineCount.textContent=data.length}catch(e){}}
+heartbeat();setInterval(heartbeat,20000);
+let today=new Date().toISOString().slice(0,10),learnSeconds=+localStorage["learn_"+today]||0,learning=false,learnTimer=null;
+function renderLearn(){let m=Math.floor(learnSeconds/60),s=learnSeconds%60;learnText.textContent=`${m}:${String(s).padStart(2,"0")} / 10:00 learned today`;
+learnFill.style.width=Math.min(100,learnSeconds/600*100)+"%";learnStatus.textContent=learnSeconds>=600?"✅ Daily 10 minutes COMPLETE! Admin can see you learned.":"Keep learning. Admin sees who has not reached 10 minutes."}
+async function saveLearning(){localStorage["learn_"+today]=learnSeconds;try{await sb.from("learning_sessions").upsert([{email:myEmail(),name:myName(),plan:plan,learn_date:today,seconds:learnSeconds,completed:learnSeconds>=600,last_seen:new Date().toISOString()}],{onConflict:"email,learn_date"})}catch(e){}}
+function startLearning(topic){if(learning)return;learning=true;learnTimer=setInterval(()=>{learnSeconds++;renderLearn();if(learnSeconds%15==0)saveLearning();if(learnSeconds==600){moderator("Congratulations! You completed ten minutes of learning today! Cedars Empire is proud of you!");applause(6);learningEvent("daily_learning_complete","completed 10 minutes learning today! 🏆");saveLearning()}},1000);logActivity("learning_start",topic)}
+function stopLearning(){learning=false;clearInterval(learnTimer);saveLearning()}
+renderLearn();saveLearning();
+let audioCtx=null;
+function applause(times=4){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+for(let i=0;i<times*8;i++){setTimeout(()=>{let buffer=audioCtx.createBuffer(1,audioCtx.sampleRate*0.12,audioCtx.sampleRate),data=buffer.getChannelData(0);
+for(let j=0;j<data.length;j++)data[j]=(Math.random()*2-1)*Math.pow(1-j/data.length,2);
+let src=audioCtx.createBufferSource();src.buffer=buffer;let gain=audioCtx.createGain();gain.gain.value=0.9;src.connect(gain).connect(audioCtx.destination);src.start()},i*110)}}catch(e){}}
+function moderator(text){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.volume=1;u.rate=0.92;u.pitch=1.05;
+let voices=speechSynthesis.getVoices();u.voice=voices.find(v=>/en[-_]/i.test(v.lang))||voices[0];speechSynthesis.speak(u)}
+function stopVoice(){speechSynthesis.cancel()}
+function testApplause(){applause(5);moderator("Welcome champion! This is your Cedars Empire moderator! Let us learn, play, and grow together!")}
+const PRAISE=["Bravo champion!","Excellent player!","Outstanding! Cedars is proud of you!","Fantastic learning! Keep going!","You are a superstar learner!"];
+function praise(){applause(4);moderator(PRAISE[Math.floor(Math.random()*PRAISE.length)])}
+const SDGS=[[1,"🎯","No Poverty","End poverty in all its forms everywhere","income, protection, access to resources, and dignity for every family"],
+[2,"🍲","Zero Hunger","End hunger, food security and sustainable agriculture","food, farming, nutrition, seeds, water and fair markets"],
+[3,"❤️","Good Health","Healthy lives and well-being for all ages","clinics, prevention, clean water, mental health and safe medicine"],
+[4,"🎓","Quality Education","Inclusive quality education and lifelong learning","reading, skills, teachers, technology and opportunity"],
+[5,"⚖️","Gender Equality","Equality for women and girls","respect, leadership, safety, education and equal opportunity"],
+[6,"💧","Clean Water","Clean water and sanitation for all","safe drinking water, toilets, hygiene and protecting rivers"],
+[7,"☀️","Clean Energy","Affordable clean energy","solar, wind, electricity, cooking energy and innovation"],
+[8,"💼","Decent Work","Decent work and economic growth","jobs, business, fair pay, productivity and youth employment"],
+[9,"🏭","Industry & Innovation","Industry, infrastructure and innovation","roads, internet, factories, technology and research"],
+[10,"🌍","Reduced Inequalities","Reduce inequality within and among countries","inclusion, fairness, migration safety and equal access"],
+[11,"🏙️","Sustainable Cities","Safe inclusive sustainable cities","housing, transport, clean air, safety and planning"],
+[12,"♻️","Responsible Consumption","Responsible consumption and production","reduce waste, recycle, repair, and use resources wisely"],
+[13,"🌡️","Climate Action","Urgent action on climate change","trees, clean energy, flood protection and climate education"],
+[14,"🌊","Life Below Water","Protect oceans and marine life","fish, beaches, plastic reduction and ocean health"],
+[15,"🌳","Life On Land","Protect land, forests and biodiversity","forests, animals, soil, farming and stopping desertification"],
+[16,"🕊️","Peace & Justice","Peace, justice and strong institutions","truth, courts, safety, anti-corruption and human rights"],
+[17,"🤝","Partnerships","Partnerships for the goals","cooperation, finance, technology, data and global teamwork"]];
+const PLAN_ACCESS={Free:[3,1],SEED:[5,2],GROWTH:[8,3],PROSPERITY:[11,5],LEGACY:[14,7],ELITE:[16,10],SOVEREIGN:[17,20]};
+function access(){return PLAN_ACCESS[plan]||PLAN_ACCESS.Free}
+function sdgLesson(s){let core=`Welcome champion, to SDG ${s[0]}, ${s[2]}. The goal is: ${s[3]}. This SDG is about ${s[4]}. `;
+let body=`Listen carefully. Why does this matter to you, your family, your community, and Cedars Empire? Because prosperity is not only money. Prosperity is people who are healthy, skilled, trusted, and connected to real opportunities. When we understand SDG ${s[0]}, we can discover problems, verify evidence, match people to solutions, execute tasks, generate value, grow together, and measure impact honestly. `;
+let action=`What can you do today? Learn one fact. Teach one person. Start one small action. Support one local business. Protect one resource. Record evidence. Share your progress. Small actions repeated daily become a movement. In Cedars Empire, robots help us find data, but human beings must act with integrity. Remember, revenue is not profit, projections are not earnings, and participation does not guarantee income. We build trust through transparency, accountability, and verifiable results. `;
+let closing=`Now repeat in your heart: I am a builder. I learn every day for ten minutes. I use knowledge to serve people. I connect opportunities, empower people, and build global prosperity. That is SDG ${s[0]}, ${s[2]}. Well done champion. Cedars Empire applauds you. `;
+return core+body.repeat(3)+action.repeat(3)+closing.repeat(2)}
+function playSDG(n){let s=SDGS[n-1],acc=access();
+if(n>acc[0]){moderator(`SDG ${n} is locked on ${plan} plan. Upgrade membership to unlock more SDGs.`);toast(`🔒 SDG ${n} locked. Your ${plan} plan unlocks SDG 1-${acc[0]}`);openPortal("membership");return}
+startLearning("SDG "+n);applause(5);
+sdgLessonTitle.textContent=`🎤 SDG ${s[0]} ${s[1]} ${s[2]} - 3 Minute Lesson`;
+let lesson=sdgLesson(s);sdgLessonText.textContent=lesson;
+moderator(`Applause for our player! `+lesson);
+score+=25*acc[1];updateScore();learningEvent("play_sdg",`is learning SDG ${n} ${s[2]} ${s[1]}`)}
+async function casinoPlay(sdg){await logTable('learning_events',{event:'SDG '+sdg,type:'casino',name:myName(),plan:plan,detail:'played SDG '+sdg});alert('🎰 Play recorded, daily key unlocked for this cycle')}
+function renderCasinoSDGs(){let acc=access();casinoPlan.textContent=plan;unlockedText.textContent="1-"+acc[0];multiplierText.textContent="x"+acc[1];
+casinoSdgGrid.innerHTML=SDGS.map(s=>`<div class="robot sdgCard ${s[0]>acc[0]?"locked":""}" onclick="playSDG(${s[0]})"><div class="sdg">${s[1]}</div><b>SDG ${s[0]}<br>${s[2]}</b><p>${s[3]}</p><button class="join">${s[0]>acc[0]?"🔒 Upgrade":"▶ Play + Learn 3 Min"}</button></div>`).join("");
+sdgGrid.innerHTML=SDGS.slice(0,12).map(s=>`<div class="robot"><div class="sdg">${s[1]}</div><b>SDG ${s[0]} ${s[2]}</b><br><button onclick="playSDG(${s[0]});go('education')">▶ Perform</button></div>`).join("")}
+function updateScore(){document.getElementById("score").textContent=score;jackpot.textContent=(10000+score).toLocaleString()}
+function chip(v){myChipVal=v;myChip.textContent=v;applause(2)}
+function pullSlot(){startLearning("slot");let icons=SDGS.slice(0,access()[0]).map(s=>s[1]),n=0;slotText.textContent="🎰 Spinning SDG reels...";
+let iv=setInterval(()=>{reel1.textContent=icons[Math.floor(Math.random()*icons.length)];reel2.textContent=icons[Math.floor(Math.random()*icons.length)];reel3.textContent=icons[Math.floor(Math.random()*icons.length)];
+if(++n>14){clearInterval(iv);let win=reel1.textContent==reel2.textContent&&reel2.textContent==reel3.textContent;
+score+=(win?500:50)*access()[1];updateScore();praise();
+let sdg=1+Math.floor(Math.random()*access()[0]);slotText.textContent=(win?"🎉 JACKPOT! ":"✨ You won SDG lesson ")+sdg;
+learningEvent("casino_slot",`played SDG Slot Machine and won SDG ${sdg}! 🎰`);setTimeout(()=>playSDG(sdg),1800)}},90)}
+function spinWheel(){startLearning("wheel");wheelDeg+=720+Math.floor(Math.random()*360);wheel.style.transform=`rotate(${wheelDeg}deg)`;applause(3);
+let sdg=1+Math.floor(Math.random()*access()[0]);setTimeout(()=>{spinText.textContent=`SDG ${sdg} ${SDGS[sdg-1][2]}`;score+=25*access()[1];updateScore();learningEvent("casino_wheel",`spun the wheel and landed on SDG ${sdg}! 🎡`);playSDG(sdg)},1200)}
+const QUIZ=[["SDG 1 is?",["No Poverty","Space Travel"],0],["SDG 4 is?",["Quality Education","No School"],0],["Daily learning target?",["10 minutes","0 minutes"],0],["Balance starts?",["£0 until admin","Free money"],0]];let qi=0;
+function startQuiz(){startLearning("quiz");qi=0;showQuiz();praise()}
+function showQuiz(){if(qi>=QUIZ.length){quizQ.textContent="🎉 Quiz finished!";quizBtns.innerHTML="";learningEvent("casino_quiz","finished SDG Jackpot Quiz! 🧠");return}quizQ.textContent=QUIZ[qi][0];quizBtns.innerHTML=QUIZ[qi][1].map((a,i)=>`<button onclick="answer(${i})">${a}</button>`).join(" ")}
+function answer(i){if(i==QUIZ[qi][2]){score+=myChipVal*access()[1];praise()}else moderator("Not correct champion, learn and try again.");updateScore();qi++;showQuiz()}
+async function redeemLucky(){if(!user)return alert("Login first");let code=luckyCode.value.trim().toUpperCase();if(!code)return;
+let r=await sb.from("lucky_codes").select("*").eq("code",code).maybeSingle();
+if(r.error||!r.data){luckyMsg.textContent="❌ Code not found";return}
+if(r.data.expires_at&&new Date(r.data.expires_at)<new Date()){luckyMsg.textContent="❌ Code expired";return}
+if((r.data.used||0)>=(r.data.max_claims||1)){luckyMsg.textContent="❌ Code fully claimed";return}
+let c=await sb.from("lucky_claims").insert({code:code,email:myEmail(),amount:r.data.amount});
+if(c.error){luckyMsg.textContent="❌ "+c.error.message;return}
+await sb.from("lucky_codes").update({used:(r.data.used||0)+1}).eq("code",code);
+await logTable("deposits",{amount:r.data.amount,coin:"GBP",plan:plan,txid:"LUCKY:"+code,status:"approved",source:"lucky_code",approved_at:new Date().toISOString()});
+luckyMsg.textContent="✅ Redeemed £"+r.data.amount;applause(6);loadApprovedMoney()}async function loadLogo(){try{let{data}=await sb.from("site_settings").select("*").eq("key","logo_url").single();if(data)companyLogo.src=data.value}catch(e){}}
+sb.channel("settings").on("postgres_changes",{event:"*",schema:"public",table:"site_settings"},loadLogo).subscribe();loadLogo();
+let si=0;setInterval(()=>{let s=document.querySelectorAll(".slide");s[si].classList.remove("on");si=(si+1)%s.length;s[si].classList.add("on")},2600);
+const COUNTRIES="Afghanistan +93|Albania +355|Algeria +213|Andorra +376|Angola +244|Antigua and Barbuda +1-268|Argentina +54|Armenia +374|Australia +61|Austria +43|Azerbaijan +994|Bahamas +1-242|Bahrain +973|Bangladesh +880|Barbados +1-246|Belarus +375|Belgium +32|Belize +501|Benin +229|Bhutan +975|Bolivia +591|Bosnia and Herzegovina +387|Botswana +267|Brazil +55|Brunei +673|Bulgaria +359|Burkina Faso +226|Burundi +257|Cambodia +855|Cameroon +237|Canada +1|Cape Verde +238|Central African Republic +236|Chad +235|Chile +56|China +86|Colombia +57|Comoros +269|Congo +242|Costa Rica +506|Croatia +385|Cuba +53|Cyprus +357|Czech Republic +420|DR Congo +243|Denmark +45|Djibouti +253|Dominica +1-767|Dominican Republic +1-809|Ecuador +593|Egypt +20|El Salvador +503|Equatorial Guinea +240|Eritrea +291|Estonia +372|Eswatini +268|Ethiopia +251|Fiji +679|Finland +358|France +33|Gabon +241|Gambia +220|Georgia +995|Germany +49|Ghana +233|Greece +30|Grenada +1-473|Guatemala +502|Guinea +224|Guinea-Bissau +245|Guyana +592|Haiti +509|Honduras +504|Hungary +36|Iceland +354|India +91|Indonesia +62|Iran +98|Iraq +964|Ireland +353|Israel +972|Italy +39|Ivory Coast +225|Jamaica +1-876|Japan +81|Jordan +962|Kazakhstan +7|Kenya +254|Kiribati +686|Kuwait +965|Kyrgyzstan +996|Laos +856|Latvia +371|Lebanon +961|Lesotho +266|Liberia +231|Libya +218|Liechtenstein +423|Lithuania +370|Luxembourg +352|Madagascar +261|Malawi +265|Malaysia +60|Maldives +960|Mali +223|Malta +356|Marshall Islands +692|Mauritania +222|Mauritius +230|Mexico +52|Micronesia +691|Moldova +373|Monaco +377|Mongolia +976|Montenegro +382|Morocco +212|Mozambique +258|Myanmar +95|Namibia +264|Nauru +674|Nepal +977|Netherlands +31|New Zealand +64|Nicaragua +505|Niger +227|Nigeria +234|North Korea +850|North Macedonia +389|Norway +47|Oman +968|Pakistan +92|Palau +680|Palestine +970|Panama +507|Papua New Guinea +675|Paraguay +595|Peru +51|Philippines +63|Poland +48|Portugal +351|Qatar +974|Romania +40|Russia +7|Rwanda +250|Saint Kitts and Nevis +1-869|Saint Lucia +1-758|Saint Vincent +1-784|Samoa +685|San Marino +378|Sao Tome and Principe +239|Saudi Arabia +966|Senegal +221|Serbia +381|Seychelles +248|Sierra Leone +232|Singapore +65|Slovakia +421|Slovenia +386|Solomon Islands +677|Somalia +252|South Africa +27|South Korea +82|South Sudan +211|Spain +34|Sri Lanka +94|Sudan +249|Suriname +597|Sweden +46|Switzerland +41|Syria +963|Taiwan +886|Tajikistan +992|Tanzania +255|Thailand +66|Timor-Leste +670|Togo +228|Tonga +676|Trinidad and Tobago +1-868|Tunisia +216|Turkey +90|Turkmenistan +993|Tuvalu +688|Uganda +256|Ukraine +380|United Arab Emirates +971|United Kingdom +44|United States +1|Uruguay +598|Uzbekistan +998|Vanuatu +678|Vatican City +379|Venezuela +58|Vietnam +84|Yemen +967|Zambia +260|Zimbabwe +263";
+country.innerHTML=COUNTRIES.split("|").map(c=>`<option>${c}</option>`).join("");country.value="Uganda +256";
+const TABS=[["register","Register"],["membership","Membership"],["withdraw","Withdraw"],["p2p","P2P"],["exchange","Exchange"],["referral","Referral"],["contract","Contract Countdown"],["kyc","KYC & 2FA"],["support","Support"],["avatar","Avatar"]];
+tabs.innerHTML=TABS.map(t=>`<button id="tab-${t[0]}" onclick="showPanel('${t[0]}')">${t[1]}</button>`).join("");
+function openPortal(id){portal.classList.add("open");showPanel(id);loadApprovedMoney()}
+function showPanel(id){document.querySelectorAll(".panel").forEach(e=>e.classList.remove("active"));document.querySelectorAll(".tabs button").forEach(e=>e.classList.remove("active"));document.getElementById("p-"+id).classList.add("active");document.getElementById("tab-"+id).classList.add("active");logActivity("open_panel",id)}
+function qr(a){return "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data="+encodeURIComponent(a)}
+function updatePlanQR(){planAddr.textContent=WALLETS[planCoin.value];planQR.src=qr(WALLETS[planCoin.value])}
+const disco=()=>["red","orange","yellow","green","cyan","blue","violet","gold"].map(c=>`<span class="dot" style="background:${c};color:${c}"></span>`).join("");
+lights.innerHTML=cineLights.innerHTML=casinoLights.innerHTML=casinoLights2.innerHTML=disco().repeat(3);
+let bg=bgWave.getContext("2d"),bt=0,bgNodes=[];
+function resizeBg(){bgWave.width=innerWidth;bgWave.height=innerHeight;bgNodes=Array.from({length:70},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6}))}
+addEventListener("resize",resizeBg);resizeBg();
+(function bgDraw(){bg.clearRect(0,0,bgWave.width,bgWave.height);bg.fillStyle="#020617";bg.fillRect(0,0,bgWave.width,bgWave.height);
+for(let k=0;k<6;k++){bg.beginPath();for(let x=0;x<=bgWave.width;x+=8){let y=bgWave.height*(k+1)/7+Math.sin(x*.008+bt*(1+k*.2))*45*Math.sin(bt+x*.001);x?bg.lineTo(x,y):bg.moveTo(x,y)}bg.strokeStyle=["#22c55e","#facc15","#38bdf8","#f472b6","#a78bfa","#fb923c"][k];bg.lineWidth=2;bg.shadowColor=bg.strokeStyle;bg.shadowBlur=14;bg.stroke()}
+bgNodes.forEach(n=>{n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>bgWave.width)n.vx*=-1;if(n.y<0||n.y>bgWave.height)n.vy*=-1;
+bgNodes.forEach(m=>{if(Math.hypot(n.x-m.x,n.y-m.y)<130){bg.beginPath();bg.moveTo(n.x,n.y);bg.lineTo(m.x,m.y);bg.strokeStyle="rgba(250,204,21,.22)";bg.stroke()}});
+bg.beginPath();bg.arc(n.x,n.y,3,0,6.28);bg.fillStyle="#fff";bg.fill()});bt+=.02;requestAnimationFrame(bgDraw)})();
+const RINGS=[["🏠","AI Command",92,"#facc15"],["🤖","AI Workforce",88,"#22c55e"],["⚙️","Automation",81,"#38bdf8"],["☁️","Cloud",95,"#a78bfa"],["🌐","Network",90,"#f472b6"],["🛡️","Cybersecurity",97,"#ef4444"],["👁️","Digital Twin",84,"#fb923c"]];
+function drawRings(){ringGrid.innerHTML=RINGS.map((r,i)=>{let v=Math.max(5,Math.min(100,r[2]+Math.round(Math.sin(Date.now()/800+i)*6)));return `<div class="ringWrap"><div class="ring" style="background:conic-gradient(${r[3]} ${v}%,#111827 0)"><b>${v}%</b></div><div style="font-size:34px">${r[0]}</div><b>${r[1]}</b><br>${disco()}</div>`}).join("")}drawRings();setInterval(drawRings,2000);
+const INTEL=[["💛 Opportunities","Adzuna / ReliefWeb","Hopeful"],["💚 Marketplace","Supabase","Honest"],["💜 AI Workforce","Agents","Busy"],["💙 Verified Tasks","Evidence","Trusted"],["🧡 Businesses","Records","Proud"],["❤️ Impact","Outcomes","Hopeful"]];
+function drawIntel(){intelTable.innerHTML=INTEL.map((r,i)=>{let p=60+Math.round(Math.abs(Math.sin(Date.now()/1000+i))*38),v=50+Math.round(Math.abs(Math.cos(Date.now()/1200+i))*48);
+return `<tr><td><b>${r[0]}</b><br>${disco()}</td><td>${r[1]}</td><td><div class="track"><div class="fill" style="width:${p}%;background:#38bdf8"></div></div>${p}%</td><td><div class="track"><div class="fill" style="width:${v}%;background:#22c55e"></div></div>${v}%</td><td>● LIVE</td><td>${r[2]}</td></tr>`}).join("")}drawIntel();setInterval(drawIntel,2200);
+pillarGrid.innerHTML=[["🔍","Opportunity Intelligence"],["🤖","AI Workforce"],["🏢","Business Development"],["🛒","Marketplace"],["🎓","Education"],["✅","Verification"],["🌍","Prosperity OS"]].map((p,i)=>`<div class="pillar"><div class="goldIcon">${p[0]}</div><h3>0${i+1}<br>${p[1]}</h3>${disco()}</div>`).join("");
+const STEPS=[["DISCOVER","#facc15","Discover opportunities."],["VERIFY","#22c55e","Verify evidence."],["MATCH","#38bdf8","Match people."],["EXECUTE","#f472b6","Execute work."],["VALUE","#fb923c","Generate value."],["GROW","#a78bfa","Grow together."],["MEASURE","#ef4444","Measure impact."]];
+circleWrap.innerHTML=STEPS.map((s,i)=>{let a=i/STEPS.length*6.283-1.57,x=50+42*Math.cos(a),y=50+42*Math.sin(a);return `<div class="circleNode" style="left:calc(${x}% - 59px);top:calc(${y}% - 59px);background:${s[1]}" onclick="moderator(STEPS[${i}][2].repeat(8))">${s[0]}</div>`}).join("")+`<div style="position:absolute;inset:34%;display:grid;place-items:center;font-size:54px">🏭</div>`;
+robotGrid.innerHTML=[["💪","Forex Robot"],["🧠","Business Brain"],["🛡️","Safety Guardian"],["🌍","Climate Robot"],["🎓","Career Robot"]].map(r=>`<div class="robot"><div style="font-size:62px">${r[0]}</div><h3>${r[1]}</h3><button class="join" onclick="openRobot('${r[1]}')">Open</button></div>`).join("");
+balloonGrid.innerHTML=[["💼 Jobs","#facc15"],["🎁 Grants","#f472b6"],["📜 Tenders","#38bdf8"],["🤝 Contracts","#22c55e"],["🌍 Partnerships","#a78bfa"],["🎓 Training","#fb923c"]].map((b,i)=>`<div class="balloon" style="background:${b[1]};animation-delay:${i*.55}s">🎈<br>${b[0]}<br>${disco()}</div>`).join("");
+const MARKET=[["Opportunities",88,"#facc15"],["Professionals",72,"#38bdf8"],["Services",65,"#22c55e"],["Businesses",79,"#f472b6"],["Suppliers",70,"#a78bfa"],["Training",83,"#fb923c"]];
+function bars(){marketBars.innerHTML=MARKET.map(m=>{let v=Math.max(8,Math.min(100,m[1]+Math.round(Math.sin(Date.now()/900+m[1])*8)));return `<div class="barRow"><b>${m[0]}</b><div class="track"><div class="fill" style="width:${v}%;background:${m[2]}"></div></div><b>${v}%</b></div>`}).join("")}bars();setInterval(bars,1600);
+climateIcons.innerHTML=[["🌡️","Temperature"],["🌧️","Rainfall"],["🍲","Food"],["💧","Water"],["🏠","Poverty"],["🌳","Forests"]].map(c=>`<div class="robot"><div class="sdg">${c[0]}</div><b>${c[1]}</b><br>${disco()}</div>`).join("");
+regionList.innerHTML=["🟠 AFRICA","🔵 AMERICA","🟢 OCEANIA","🟣 ASIA","🟡 EUROPE"].map(r=>`<button class="region" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display=='block'?'none':'block'">${r} ↓</button><div class="card" style="display:none">Climate + Poverty + Cedars Solution.</div>`).join("");
+function drawFactory(){factory.innerHTML=[["📥 Data In",1200],["🧹 Cleaned",980],["✅ Verified",860],["🤖 Matched",740],["💼 Value Out",620],["📈 Measured",540]].map((n,i)=>`<div class="node"><b>${(n[1]+Math.round(Math.abs(Math.sin(Date.now()/700+i))*180)).toLocaleString()}</b><br>${n[0]}</div>`).join("")}drawFactory();setInterval(drawFactory,1800);
+planGrid.innerHTML=[["SEED","£100-£999","SDG 1-5"],["GROWTH","£1,000-£4,999","SDG 1-8"],["PROSPERITY","£5,000-£19,999","SDG 1-11"],["LEGACY","£20,000-£49,999","SDG 1-14"],["ELITE","£50,000-£99,999","SDG 1-16"],["SOVEREIGN","£100,000+","All 17 SDGs"]].map(p=>`<div class="robot"><h3 style="color:var(--gold)">${p[0]}</h3><b>${p[1]}</b><p>1.2% daily target (not guaranteed)<br>${p[2]} Casino</p><button class="join" onclick="choosePlan('${p[0]}')">Choose</button></div>`).join("");
+const DATA_START=new Date("2026-12-17T00:00:00Z").getTime(),HALF_DAY=43200000,TOTAL_PERIODS=7305;
+function elevatorData(){let periods=Math.min(TOTAL_PERIODS,Math.max(0,Math.floor((Date.now()-DATA_START)/HALF_DAY)));
+let value=Math.floor(100*Math.pow(500000000,periods/TOTAL_PERIODS)),rem=DATA_START+(periods+1)*HALF_DAY-Date.now();
+elevFigure.textContent=cabinFigure.textContent="DATA "+value.toLocaleString();
+elevNext.textContent="Next change in "+Math.floor(rem/3600000)+"h "+Math.floor(rem/60000)%60+"m • 100 → 50 Billion in 10 years"}
+elevatorData();setInterval(elevatorData,60000);
+const floors=["","Lobby","Learning","Robots","Membership","Opportunities","Sovereign"];
+for(let i=1;i<=6;i++){let d=document.createElement("div");d.className="floor";d.style.bottom=((i-1)*80+8)+"px";d.textContent=floors[i];shaft.appendChild(d)}
+let cur=1,elevSpeed=1;
+function moveElevator(f,u){arrow.textContent=f>=cur?"⬆️":"⬇️";elevSpeed=f>=cur?3:-3;cur=f;cabin.style.bottom=((f-1)*80+10)+"px";elevStatus.textContent=floors[f]+" • Moving";
+setTimeout(()=>{elevSpeed=1;elevStatus.textContent=floors[f]+" • Doors Open 🔔";if(u){if(f==2)go("education");if(f==3)go("robots");if(f==4)openPortal("membership");if(f==5)go("opportunities")}},2200)}
+setInterval(()=>moveElevator(1+Math.floor(Math.random()*6),false),12000);
+let ec=elevCanvas.getContext("2d"),et=0,nodes=Array.from({length:42},()=>({x:Math.random()*300,y:Math.random()*500,vx:(Math.random()-.5),vy:(Math.random()-.5)}));
+(function elevDraw(){ec.clearRect(0,0,300,500);ec.fillStyle="#020617";ec.fillRect(0,0,300,500);
+for(let k=0;k<4;k++){ec.beginPath();for(let x=0;x<=300;x+=5){let y=70+k*115+Math.sin(x*.035+et*(1+k*.3))*26*Math.sin(et+x*.01);x?ec.lineTo(x,y):ec.moveTo(x,y)}ec.strokeStyle=["#22c55e","#facc15","#38bdf8","#f472b6"][k];ec.lineWidth=2;ec.shadowColor=ec.strokeStyle;ec.shadowBlur=12;ec.stroke()}
+nodes.forEach(n=>{n.x+=n.vx;n.y+=n.vy*elevSpeed;if(n.x<0||n.x>300)n.vx*=-1;if(n.y<0)n.y=500;if(n.y>500)n.y=0;
+nodes.forEach(m=>{if(Math.hypot(n.x-m.x,n.y-m.y)<72){ec.beginPath();ec.moveTo(n.x,n.y);ec.lineTo(m.x,m.y);ec.strokeStyle="rgba(250,204,21,.28)";ec.stroke()}});
+ec.beginPath();ec.arc(n.x,n.y,3,0,6.28);ec.fillStyle="#fff";ec.fill()});et+=.035;requestAnimationFrame(elevDraw)})();
+let ctx=earth.getContext("2d"),ang=0,pts=Array.from({length:800},()=>[Math.random()*6.28,Math.acos(2*Math.random()-1)]);
+(function draw(){ctx.clearRect(0,0,600,400);let cx=300,cy=195,R=150,g=ctx.createRadialGradient(cx-50,cy-50,20,cx,cy,R);g.addColorStop(0,"#fff7cc");g.addColorStop(.4,"#facc15");g.addColorStop(.75,"#0ea5e9");g.addColorStop(1,"#052e16");
+ctx.beginPath();ctx.arc(cx,cy,R,0,6.28);ctx.fillStyle=g;ctx.shadowColor="#facc15";ctx.shadowBlur=50;ctx.fill();ctx.shadowBlur=0;
+pts.forEach(p=>{let l=p[0]+ang;if(Math.cos(l)>0){ctx.beginPath();ctx.arc(cx+R*Math.sin(p[1])*Math.sin(l),cy-R*Math.cos(p[1]),2,0,6.28);ctx.fillStyle="#fff";ctx.fill()}});
+["red","orange","yellow","green","cyan","blue","violet"].forEach((c,i)=>{ctx.beginPath();ctx.ellipse(cx,cy,R+14+i*6,(R+14+i*6)*.32,ang*.3+i,0,6.28);ctx.strokeStyle=c;ctx.stroke()});ang+=.012;requestAnimationFrame(draw)})();
+let w=climateWave.getContext("2d"),wt=0;(function wave(){w.clearRect(0,0,1400,300);[["#22c55e",80,.014],["#facc15",58,.022],["#ef4444",42,.031],["#38bdf8",68,.011]].forEach(a=>{w.beginPath();for(let x=0;x<1400;x+=4){let y=150+Math.sin(x*a[2]+wt)*a[1]*Math.sin(wt*.7+x*.0015);x?w.lineTo(x,y):w.moveTo(x,y)}w.strokeStyle=a[0];w.lineWidth=5;w.shadowColor=a[0];w.shadowBlur=20;w.stroke()});climateText.textContent="🟢 Solution • 🟡 Poverty • 🔴 Climate • 🔵 Water";wt+=.06;requestAnimationFrame(wave)})();
+function go(id){document.getElementById(id).scrollIntoView({behavior:"smooth"});logActivity("go",id)}
+async function sync(t,d){try{await sb.from(t).insert([{...d,email:myEmail()}])}catch(e){}logActivity("insert",t)}
+function openRobot(n){currentRobot=n;robotChat.style.display="block";rcTitle.textContent="🤖 "+n;rcText.textContent=n+" ready";moderator(n+" ready champion")}
+function robotReply(){rcText.textContent=currentRobot+": "+rcInput.value}
+function robotQuiz(){rcText.textContent="SDG 4 is Quality Education. True?"}function makeRefCode(){const c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let s="";crypto.getRandomValues(new Uint8Array(8)).forEach(n=>s+=c[n%c.length]);return "CED-"+s}
+function myRefCode(){if(!user)return "";if(!user.refCode){user.refCode=makeRefCode();localStorage.user=JSON.stringify(user)}return user.refCode}
+async function regenRef(){if(!user)return showAuth("❌ Login first",false);user.refCode=makeRefCode();localStorage.user=JSON.stringify(user);
+try{await sb.from("profiles").update({ref_code:user.refCode}).eq("email",user.email)}catch(e){}render();copyMsg.textContent="✅ New referral link created. Old link cancelled."}
+function showAuth(msg,ok=true){authMsg.textContent=msg;authMsg.className=ok?"ok":"err";toast(msg)}
+async function copyText(t){if(!t)return toast("❌ Nothing to copy. Login first.");await navigator.clipboard.writeText(t);
+if(window.copyMsg)copyMsg.textContent="✅ Copied";toast("✅ Copied")}
+function render(){balPortal.textContent="£"+bal.toFixed(2);planTop.textContent=plan;
+if(user){authBar.innerHTML=`<span class="pill">👋 ${user.name||user.email}</span><span class="balanceBig">Balance £${bal.toFixed(2)}</span><button class="join" onclick="openPortal('register')">👤 User Menu</button><button onclick="logout()">Logout</button>`;
+userTop.textContent=user.name||user.email;refLink.value=location.origin+location.pathname+"?ref="+myRefCode()}
+else{authBar.innerHTML=`<button onclick="openPortal('register')">Register</button><button class="join" onclick="openPortal('register')">Login</button>`;
+userTop.textContent="Guest";refLink.value=""}
+kycTop.textContent=localStorage.kyc?"✅":"❌";earnDeposit.textContent="£"+approvedDeposit.toFixed(2);
+earnDaily.textContent=contractDaily.textContent="£"+(approvedDeposit*0.012).toFixed(2);
+document.getElementById("earnTotal").textContent="£"+earnTotal.toFixed(2);document.getElementById("refTotal").textContent="£"+refTotal.toFixed(2);
+renderCasinoSDGs();calcReferral();updateContract();heartbeat()}
+async function autoDailyEarnings(deposits){
+for(let d of deposits){
+let start=new Date(d.approved_at||d.created_at).getTime();
+let days=Math.min(1095,Math.floor((Date.now()-start)/864e5));
+for(let day=1;day<=days;day++){
+let earnDate=new Date(start+day*864e5).toISOString().slice(0,10);
+await sb.from("daily_earnings").upsert(
+{email:myEmail(),deposit_id:d.id,plan:d.plan||plan,amount:+(Number(d.amount)*0.012).toFixed(2),earning_day:day,earning_date:earnDate,status:"approved",approved_at:new Date(start+day*864e5).toISOString()},
+{onConflict:"deposit_id,earning_date",ignoreDuplicates:true});
+}}}
+async function loadApprovedMoney(){bal=0;approvedDeposit=0;approvedStart=null;earnTotal=0;refTotal=0;plan="Free";
+if(user){try{
+let prof=await sb.from("profiles").select("*").eq("email",myEmail()).maybeSingle();
+if(prof.data){
+if(prof.data.is_enabled===false||prof.data.status==="disabled"){showAuth("❌ Account disabled by admin",false);await logout();return}
+plan=prof.data.plan||"Free";user.refCode=prof.data.ref_code||user.refCode;user.phone=prof.data.phone;user.country=prof.data.country;localStorage.user=JSON.stringify(user);
+if(prof.data.kyc_status==="approved")localStorage.kyc=1;
+}
+let dep=await sb.from("deposits").select("*").eq("email",myEmail()).in("status",["approved","credited","confirmed"]).order("approved_at",{ascending:true});
+let deposits=(dep.data||[]).filter(d=>d.source!=="lucky_code");
+let lucky=(dep.data||[]).filter(d=>d.source==="lucky_code").reduce((s,r)=>s+(+r.amount||0),0);
+if(deposits.length){
+approvedDeposit=deposits.reduce((s,r)=>s+(+r.amount||0),0);
+approvedStart=deposits[0].approved_at||deposits[0].created_at;
+plan=deposits[deposits.length-1].plan||plan;selectedPlan.textContent=plan;
+await autoDailyEarnings(deposits);
+}
+let earn=await sb.from("daily_earnings").select("*").eq("email",myEmail()).in("status",["approved","credited","confirmed"]);
+if(earn.data)earnTotal=earn.data.reduce((s,r)=>s+(+r.amount||0),0);
+let ref=await sb.from("referral_bonuses").select("*").eq("email",myEmail()).in("status",["approved","credited","confirmed"]);
+if(ref.data)refTotal=ref.data.reduce((s,r)=>s+(+r.bonus||+r.amount||0),0);
+let wd=await sb.from("withdrawals").select("*").eq("email",myEmail()).in("status",["approved","completed","paid"]);
+let withdrawn=wd.data?wd.data.reduce((s,r)=>s+(+r.amount||0),0):0;
+bal=Math.max(0,earnTotal+refTotal+lucky-withdrawn);
+earnStatus.textContent=approvedDeposit>0?"✅ Admin approved • auto 1.2% daily":"Waiting admin - £0";
+}catch(e){}}
+render()}
+sb.channel("money").on("postgres_changes",{event:"*",schema:"public",table:"deposits"},loadApprovedMoney)
+.on("postgres_changes",{event:"*",schema:"public",table:"daily_earnings"},loadApprovedMoney)
+.on("postgres_changes",{event:"*",schema:"public",table:"profiles"},loadApprovedMoney)
+.on("postgres_changes",{event:"*",schema:"public",table:"manual_transactions"},loadApprovedMoney).subscribe();
+function choosePlan(p){selectedPlan.textContent=p;sync("memberships",{plan:p,daily_rate:0.012,contract_days:1095,status:"selected_pending_admin"});alert(p+" selected. SDG unlock activates after admin approves deposit.")}
+function calcReferral(){let a=+refAmt.value||0;refBase.textContent="£"+a.toFixed(2);refBonus.textContent="£"+(a*.1).toFixed(2)}
+function updateContract(){contractPlan.textContent=plan;
+if(!approvedStart){contractStart.textContent="Locked";contractEnd.textContent="-";countdown.textContent="🔒 Locked";earnCountdown.textContent="LOCKED";daysPassed.textContent=0;daysLeft.textContent=1095;progressText.textContent="0%";meterFill.style.width="0%";return}
+let start=new Date(approvedStart),end=new Date(start.getTime()+1095*864e5),now=new Date(),passed=Math.min(1095,Math.max(0,Math.floor((now-start)/864e5))),pct=Math.min(100,passed/1095*100);
+contractStart.textContent=start.toDateString();contractEnd.textContent=end.toDateString();daysPassed.textContent=passed;daysLeft.textContent=Math.max(0,1095-passed);progressText.textContent=pct.toFixed(2)+"%";meterFill.style.width=pct+"%";
+let rem=Math.max(0,end-now);
+countdown.textContent=Math.floor(rem/864e5)+"d "+Math.floor(rem/36e5)%24+"h "+Math.floor(rem/6e4)%60+"m "+Math.floor(rem/1e3)%60+"s remaining";
+let next=Math.max(0,start.getTime()+(passed+1)*864e5-now);
+earnCountdown.textContent=[next/36e5,next/6e4%60,next/1e3%60].map(x=>String(Math.floor(x)).padStart(2,"0")).join(":")}
+setInterval(updateContract,1000);
+async function submitDeposit(){if(!user)return alert("Login first");currentEmail=myEmail();
+if(await logTable('deposits',{amount:parseFloat(depAmt.value),coin:planCoin.value,plan:selectedPlan.textContent,txid:depTx.value,daily_rate:.012,status:'pending',source:'user'}))
+await logTable('memberships',{plan:selectedPlan.textContent,amount:parseFloat(depAmt.value),daily_rate:.012,contract_days:1095,status:'pending'});
+alert('✅ Deposit sent to admin for approval. Balance £0 until admin approves.')}
+function passStrength(){passText.textContent="Password length "+pass.value.length}
+async function register(){
+const ref=regRef.value.trim()||new URLSearchParams(location.search).get("ref")||(location.pathname.startsWith("/r/")?location.pathname.split("/r/")[1]:"");
+let em=email.value.trim().toLowerCase();
+let{error}=await sb.auth.signUp({email:em,password:pass.value});
+if(error)return showAuth("❌ "+error.message,false);
+user={name:name.value||"Member",email:em,country:country.value,phone:phone.value.trim(),refCode:makeRefCode()};
+currentEmail=em;localStorage.user=JSON.stringify(user);
+let r=await sb.from('profiles').upsert({email:em,name:user.name,phone:user.phone,country_code:user.country,country:user.country,ref_code:user.refCode,referrer:ref,plan:'Free',kyc_status:'pending',status:'active',is_enabled:true,role:'member'},{onConflict:'email'});
+if(r.error)return showAuth("❌ profiles: "+r.error.message,false);
+bal=0;showAuth("✅ Registration successful. Welcome, "+user.name);
+learningEvent("register","joined Cedars Empire! 🎉");
+await loadApprovedMoney();render()}
+async function registerUser(){return register()}
+async function login(){
+let em=email.value.trim().toLowerCase();
+let{error}=await sb.auth.signInWithPassword({email:em,password:pass.value});
+if(error)return showAuth("❌ Wrong email or password",false);
+let prof=await sb.from("profiles").select("*").eq("email",em).maybeSingle();
+if(prof.data&&(prof.data.is_enabled===false||prof.data.status==="disabled")){await sb.auth.signOut();return showAuth("❌ Account disabled by admin",false)}
+let old=JSON.parse(localStorage.user||"{}");
+user={name:(prof.data&&prof.data.name)||name.value||em.split("@")[0],email:em,phone:prof.data?prof.data.phone:"",country:prof.data?prof.data.country:"",refCode:(prof.data&&prof.data.ref_code)||(old.email==em?old.refCode:makeRefCode())};
+currentEmail=em;localStorage.user=JSON.stringify(user);bal=0;
+showAuth("✅ Welcome back, "+user.name);
+await loadApprovedMoney();render()}
+async function logout(){await sb.auth.signOut();user=null;currentEmail='';bal=0;plan="Free";approvedDeposit=0;approvedStart=null;localStorage.removeItem("user");render();showAuth("✅ Logged out")}
+async function enable2FA(){let{data,error}=await sb.auth.mfa.enroll({factorType:"totp"});securityStatus.textContent=error?error.message:"2FA started";if(data)window._factorId=data.id}
+async function verify2FA(){if(!window._factorId)return alert("Enable first");let ch=await sb.auth.mfa.challenge({factorId:window._factorId});let v=await sb.auth.mfa.verify({factorId:window._factorId,challengeId:ch.data.id,code:totpCode.value});securityStatus.textContent=v.error?v.error.message:"✅ 2FA verified"}
+async function doKYC(){if(!user)return alert("Login first");if(!kycPep.checked||!kycSanction.checked)return alert("Confirm");
+localStorage.kyc=1;currentEmail=myEmail();
+await logTable("kyc",{legal_name:kycName.value,dob:kycDob.value||null,doc_type:kycDocType.value,doc_no:kycDocNo.value,document_url:kycDoc.value,doc_url:kycDoc.value,address:kycAddress.value,status:"pending"});
+await sb.from('profiles').update({kyc_status:'pending'}).eq('email',currentEmail);
+render();alert("KYC submitted")}
+async function submitKYC(){return doKYC()}
+function calc(){let a=+wAmt.value||0,b=+sendAmt.value||0,fee=a?Math.max(1,a*.02):0;
+wReq.textContent="£"+a.toFixed(2);wFee.textContent="£"+fee.toFixed(2);wNet.textContent="£"+Math.max(0,a-fee).toFixed(2);
+pReq.textContent="£"+b.toFixed(2);pFee.textContent="£0.00";pNet.textContent="£"+b.toFixed(2)}
+async function sendMoney(){if(!user)return alert("Login first");let amt=parseFloat(sendAmt.value);
+if(!(amt>0)||amt>bal)return alert("Insufficient approved balance");currentEmail=myEmail();
+let r=await sb.from('p2p_transfers').insert({sender_email:currentEmail,recipient_email:sendTo.value.trim().toLowerCase(),amount:amt,coin:'GBP',fee_gbp:0,status:'completed'});
+if(r.error)return alert(r.error.message);
+await sb.from('notifications').insert({email:sendTo.value.trim().toLowerCase(),title:'💸 P2P received',message:'£'+amt+' from '+currentEmail,type:'p2p'});
+await logTable('transactions',{type:'p2p',amount:amt,status:'completed',note:sendTo.value});
+alert('✅ P2P sent');loadApprovedMoney()}
+async function submitP2P(){return sendMoney()}
+async function withdraw(){if(!user)return alert("Login first");let amt=parseFloat(wAmt.value);
+if(!(amt>0)||amt>bal)return alert("Insufficient approved balance");currentEmail=myEmail();
+var fee=Math.max(1,amt*0.02),net=amt-fee,coin=wCoin.value;
+if(await logTable('withdrawals',{amount:amt,fee_gbp:fee,net_gbp:net,coin:coin,address:wAddr.value,wallet:wAddr.value,rate:COIN_GBP[coin]||1,crypto_amount:net/(COIN_GBP[coin]||1),status:'pending',source:'user'}))
+alert('✅ Withdrawal sent to admin')}
+async function submitWithdraw(){return withdraw()}
+async function submitExchange(){if(!user)return alert("Login first");currentEmail=myEmail();
+var amt=parseFloat(swAmt.value),to=swTo.value;
+if(await logTable('swaps',{from_coin:swFrom.value,to_coin:to,amount_gbp:amt,amount:amt,rate:COIN_GBP[to]||1,crypto_amount:to==='GBP'?amt:amt/(COIN_GBP[to]||1),wallet:swWallet.value,status:'completed'}))
+alert('✅ Exchange recorded')}
+async function submitTicket(){if(!user)return alert("Login first");currentEmail=myEmail();
+if(await logTable('support_tickets',{subject:ticketSubject.value,message:ticketMsg.value,status:'open'}))alert('✅ Ticket sent')}
+function loadPhoto(e){let r=new FileReader();r.onload=()=>{localStorage.photo=r.result;avatar.src=avatarBig.src=photo.src=r.result};r.readAsDataURL(e.target.files[0])}
+if(localStorage.photo)avatar.src=avatarBig.src=photo.src=localStorage.photo;
+if(location.pathname.startsWith("/r/")||new URLSearchParams(location.search).get("ref"))inviteMsg.textContent="🎉 You were invited to CEDARS EMPIRE";
+setInterval(()=>clock.textContent=new Date().toLocaleString(),1000);
+updatePlanQR();render();calc();loadApprovedMoney();setInterval(loadApprovedMoney,30000);logActivity("page_view","index");
+</script></body></html>
