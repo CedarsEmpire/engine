@@ -1,78 +1,155 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CEDARS ADMIN</title>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CEDARS EMPIRE™ Data Factory</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-body{font-family:Arial;background:#010814;color:#e0f2fe;margin:0;padding:16px}
-.card{background:#082f49;border:1px solid #38bdf8;border-radius:16px;padding:16px;margin:12px 0}
-input,button{width:100%;padding:13px;margin:5px 0;border-radius:12px;font-size:16px}
-button{background:#16a34a;color:#fff;font-weight:900;border:0;cursor:pointer}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{border-bottom:1px solid #0369a1;padding:7px;text-align:left}
-.wrap{overflow-x:auto}.gold{color:#facc15;font-weight:900}
+*{box-sizing:border-box;font-family:Inter,Arial}body{margin:0;background:#020a05;color:#fff;overflow-x:hidden}
+:root{--gold:#facc15;--green:#22c55e}#bgWave{position:fixed;inset:0;width:100%;height:100%;z-index:-2;background:#020617}
+#bgShade{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 50% 0,#14532d88,transparent 60%),linear-gradient(#020a05aa,#020a05cc)}
+h1,h2,h3{font-family:"Playfair Display",serif}
+.top{position:sticky;top:0;z-index:999;background:linear-gradient(90deg,#021207ee,#052e16ee,#713f12ee,#052e16ee);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-bottom:3px solid var(--gold);flex-wrap:wrap}
+.logoWrap{display:flex;align-items:center;gap:12px}#companyLogo{width:64px;height:64px;border-radius:16px;object-fit:contain;background:#fff2;border:2px solid var(--gold)}
+#companyLogo:not([src]),#avatar:not([src]),#avatarBig:not([src]),#photo:not([src]){display:none}
+.logo{font-weight:900;font-size:26px}.logo span{color:var(--gold)}nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%}
+button{background:#0ea5e9;border:0;padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer}
+nav button{background:#ffffff14;color:#fff;border:1px solid #ffffff33}.join{background:var(--gold)!important;color:#000!important}
+.balanceBig{font-size:18px;font-weight:900;color:#000;background:linear-gradient(90deg,#facc15,#fff7cc,#facc15);padding:10px 18px;border-radius:999px}
+#authBar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}
+#authMsg{display:none;margin:12px 0;padding:14px;border-radius:14px;font-weight:800}
+#authMsg.ok{display:block;background:#052e16;border:1px solid #22c55e}
+#authMsg.err{display:block;background:#450a0a;border:1px solid #ef4444}
+.pill{border:1px solid var(--green);background:#052e16;padding:7px 12px;border-radius:999px;display:inline-block}
+#avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);background:#111}
+.wrap{max-width:1320px;margin:auto;padding:20px}.hero{display:grid;grid-template-columns:1.15fr 1fr 300px;gap:18px}
+.card{background:linear-gradient(160deg,#0a2415dd,#04140bdd);border:1px solid #14532d;border-radius:22px;padding:20px}
+h1{font-size:56px;line-height:1.03}h1 span,h2 span{color:var(--gold)}h2{font-size:34px}
+.slogan{height:118px;border-radius:24px;overflow:hidden;position:relative;margin:14px 0;border:3px solid #fff3}
+.slide{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:clamp(28px,5vw,54px);font-weight:900;opacity:0;transition:.8s;padding:10px;text-shadow:0 3px 12px #000}.slide.on{opacity:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.robot{background:#020b06cc;border:1px solid #854d0e;border-radius:18px;padding:18px;word-break:break-all;text-align:center}
+.cine{background:linear-gradient(135deg,#0284c7cc,#16a34acc);border-radius:26px;padding:24px;position:relative;overflow:hidden}
+@keyframes f{50%{transform:translateY(-14px)}}@keyframes b{50%{opacity:.15;transform:scale(1.7)}}
+@keyframes pop{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-18px) scale(1.12)}}
+@keyframes balloon{0%{transform:translateY(40px) scale(.7);opacity:0}25%{opacity:1}100%{transform:translateY(-25px) scale(1.08);opacity:1}}
+@keyframes reel{0%{transform:translateY(-8px)}50%{transform:translateY(8px)}100%{transform:translateY(-8px)}}
+@keyframes jackpot{0%,100%{box-shadow:0 0 12px #facc15}50%{box-shadow:0 0 48px #facc15,0 0 80px #ef4444}}
+@keyframes toastIn{from{transform:translateY(40px) scale(.8);opacity:0}to{transform:none;opacity:1}}
+.bigface{font-size:115px;text-align:center;animation:f 1.6s infinite}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin:3px;animation:b 1s infinite;box-shadow:0 0 18px currentColor}
+#earth{width:100%;height:400px}.shaft{position:relative;height:500px;background:#020617;border:2px solid var(--gold);border-radius:18px;overflow:hidden}
+#elevCanvas{position:absolute;inset:0;width:100%;height:100%}.floor{position:absolute;left:8px;color:var(--gold);font-size:12px;font-weight:800;z-index:2}
+.cabin{position:absolute;left:28px;right:28px;height:170px;bottom:10px;background:linear-gradient(#facc15,#b45309);color:#000;border:3px solid #fff;border-radius:20px;text-align:center;transition:bottom 2.2s;z-index:3}
+.cabin .face{font-size:62px;animation:f 1.6s infinite}
+.barRow{display:grid;grid-template-columns:210px 1fr 55px;gap:10px;align-items:center;margin:13px 0}.track{height:32px;background:#020617;border-radius:999px;overflow:hidden}.fill{height:100%;transition:width 1s}
+input,select,textarea{width:100%;padding:12px;margin:7px 0;border-radius:12px;border:1px solid #365314;background:#020617;color:#fff}
+.qr{width:215px;height:215px;background:#fff;padding:10px;border-radius:16px}.region{width:100%;text-align:left;background:#052e16;color:#fff;margin:5px 0;border-radius:14px}
+canvas.wave{width:100%;height:300px;background:#020617aa;border-radius:16px}.tableWrap{width:100%;overflow-x:auto}
+table{width:100%;min-width:760px;border-collapse:collapse;table-layout:fixed}td,th{border:1px solid #14532d;padding:12px;text-align:center}th{color:var(--gold);background:#052e16}
+.ring{width:150px;height:150px;margin:auto;border-radius:50%;display:grid;place-items:center;position:relative;animation:pop 2.4s infinite}
+.ring:before{content:"";position:absolute;inset:14px;background:#04140b;border-radius:50%}.ring b{position:relative;font-size:26px}.ringWrap{text-align:center}
+.goldIcon{font-size:92px;animation:pop 1.8s infinite;filter:drop-shadow(0 0 22px #facc15)}
+.pillar{background:linear-gradient(145deg,#713f12,#facc15,#fff7cc,#b45309);color:#000;border-radius:22px;padding:20px;text-align:center}
+.circleWrap{position:relative;width:520px;height:520px;max-width:92vw;aspect-ratio:1;margin:auto}
+.circleNode{position:absolute;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:900;color:#000;cursor:pointer;animation:pop 1.7s infinite}
+.balloon{border-radius:50%;padding:34px 18px;text-align:center;font-weight:900;color:#000;animation:balloon 2.8s infinite alternate}
+.sdg{font-size:64px;animation:pop 1.6s infinite}.factory{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.node{background:#020617cc;border:2px solid var(--gold);border-radius:18px;padding:16px;text-align:center}.node b{font-size:30px;color:var(--gold)}
+.casino{background:radial-gradient(circle at 50% 0,#7f1d1dcc,#450a0acc 45%,#052e16cc);border:4px solid var(--gold);border-radius:28px;padding:24px;animation:jackpot 1.6s infinite}
+.slot{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.reel{background:#fff;color:#000;border-radius:18px;padding:22px 5px;font-size:58px;text-align:center;border:5px solid var(--gold);animation:reel .45s infinite}
+.chip{display:inline-grid;place-items:center;width:74px;height:74px;border-radius:50%;border:7px dashed #fff;font-weight:900;color:#fff;margin:5px;cursor:pointer;animation:pop 1.8s infinite}
+.wheel{width:230px;height:230px;margin:auto;border-radius:50%;border:12px solid var(--gold);background:conic-gradient(#ef4444 0 21deg,#facc15 21deg 42deg,#22c55e 42deg 63deg,#38bdf8 63deg 84deg,#a78bfa 84deg 105deg,#f472b6 105deg 126deg,#fb923c 126deg 147deg,#fff 147deg 168deg,#ef4444 168deg 189deg,#facc15 189deg 210deg,#22c55e 210deg 231deg,#38bdf8 231deg 252deg,#a78bfa 252deg 273deg,#f472b6 273deg 294deg,#fb923c 294deg 315deg,#fff 315deg 336deg,#111 336deg);display:grid;place-items:center;color:#000;font-weight:900;transition:transform 3s}
+.sdgCard{cursor:pointer}.sdgCard.locked{opacity:.45;filter:grayscale(1)}
+.learnBar{height:34px;background:#020617;border:2px solid var(--gold);border-radius:999px;overflow:hidden}.learnFill{height:100%;background:linear-gradient(90deg,#22c55e,#facc15,#ef4444);width:0%}
+#toasts{position:fixed;right:14px;bottom:14px;z-index:2000;display:flex;flex-direction:column;gap:10px;max-width:92vw}
+.toast{background:linear-gradient(90deg,#713f12,#facc15,#22c55e);color:#000;font-weight:900;padding:16px 18px;border-radius:18px;border:3px solid #fff;box-shadow:0 0 35px #facc15;animation:toastIn .4s}
+.faq{background:#04140bdd;border:1px solid #854d0e;border-radius:20px;padding:20px;margin:14px 0;line-height:1.65}
+#portal{display:none;position:fixed;inset:0;z-index:1000;background:#020b06f2;overflow:auto;padding:18px}#portal.open{display:block}
+.portalBox{max-width:1220px;margin:auto;background:#04140b;border:2px solid var(--gold);border-radius:24px;overflow:hidden}
+.portalHead{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:#052e16;flex-wrap:wrap;gap:10px}
+.portalBody{display:grid;grid-template-columns:250px 1fr;min-height:70vh}.tabs{padding:14px;background:#020b06}
+.tabs button{display:block;width:100%;text-align:left;background:transparent;color:#fff;border-radius:12px;margin:4px 0}
+.tabs button.active,.tabs button:hover{background:#14532d}.panel{display:none;padding:22px}.panel.active{display:block}
+.meter{height:34px;background:#020617;border-radius:999px;overflow:hidden;border:1px solid var(--gold)}.meterFill{height:100%;background:linear-gradient(90deg,#22c55e,#facc15)}
+.warn{background:#450a0a;border:1px solid #ef4444;border-radius:14px;padding:14px}
+@media(max-width:1024px){.hero{grid-template-columns:1fr 1fr}h1{font-size:44px}}
+@media(max-width:700px){.wrap{padding:12px}.logo{font-size:20px}nav{display:grid;grid-template-columns:1fr 1fr;width:100%}nav button{width:100%}
+#authBar{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;width:100%}.balanceBig{text-align:center;grid-column:1/-1}
+.hero{grid-template-columns:1fr}h1{font-size:36px!important}h2{font-size:27px}.grid{grid-template-columns:1fr}.bigface{font-size:82px}.goldIcon{font-size:68px}
+.barRow{grid-template-columns:118px 1fr 42px}.circleNode{width:82px;height:82px;font-size:11px;margin:-18px 0 0 -18px}
+.slogan{height:96px}#portal{padding:0}.portalBox{border-radius:0;min-height:100vh}.portalBody{grid-template-columns:1fr}
+.tabs{display:flex;overflow-x:auto}.tabs button{width:auto;white-space:nowrap;background:#052e16;border:1px solid #14532d}
+input,select,button{font-size:16px}.reel{font-size:42px}}
 </style></head><body>
-<h1>🌲 CEDARS EMPIRE ADMIN</h1>
-<div class="card">
-<label>Supabase URL</label><input id="url" placeholder="https://YOURPROJECT.supabase.co">
-<label>Publishable key</label><input id="key" placeholder="Paste key">
-<label>Admin email</label><input id="email" type="email">
-<label>Password</label><input id="pass" type="password">
-<button onclick="login()">🔓 Connect + Sign In</button>
-<button onclick="loadAll()">↻ Refresh All</button>
-<div id="res">Paste URL + key, then sign in.</div>
+<canvas id="bgWave"></canvas><div id="bgShade"></div><div id="toasts"></div>
+<header class="top"><div class="logoWrap"><img id="companyLogo"><div class="logo">🌲 CEDARS <span>EMPIRE™</span><div style="font-size:11px">DATA FACTORY • INVESTMENT PORTAL</div></div></div>
+<nav><button onclick="go('platform')">Platform</button><button onclick="go('robots')">AI Robots</button><button onclick="go('opportunities')">Opportunities</button><button onclick="go('marketplace')">Marketplace</button><button onclick="go('education')">Education Casino</button><button onclick="go('about')">About</button>
+<span id="authBar"></span><img id="avatar"></nav></header>
+<main class="wrap"><p style="text-align:center">Kampala • 190 Countries • <span id="clock"></span> • <span class="pill">🟢 Online now: <b id="onlineCount">1</b></span></p>
+<div class="slogan"><div class="slide on" style="background:linear-gradient(90deg,#dc2626,#facc15)">Build Better People.</div><div class="slide" style="background:linear-gradient(90deg,#2563eb,#06b6d4)">Stronger Families.</div><div class="slide" style="background:linear-gradient(90deg,#16a34a,#84cc16)">Thriving Communities.</div><div class="slide" style="background:linear-gradient(90deg,#7c3aed,#ec4899,#facc15)">A Prosperous World.</div></div>
+<section class="hero">
+<div class="card"><span class="pill">● DATA FACTORY ONLINE • NO COUNTRY OWNS CEDARS</span><h1>The World Is Full of Opportunities. <span>We Connect You to Them.</span></h1>
+<p>Raw global data enters Cedars, AI robots process it, verified opportunities come out.</p>
+<button class="join" onclick="openPortal('membership')">Become a Member</button>
+<button onclick="go('education')">🎰 Play SDG Casino</button><div id="lights"></div></div>
+<div class="card" style="text-align:center"><b style="color:var(--gold)">✨ DIGITAL GOLD EARTH</b><canvas id="earth" width="600" height="400"></canvas><br><span class="pill">AI ACTIVE</span> <span class="pill">190 COUNTRIES</span></div>
+<div class="card" style="text-align:center"><b style="color:var(--gold)">🤖 CEDARS NETWORK ELEVATOR</b><p id="elevStatus">Welcome Lobby</p>
+<p><b style="color:var(--gold);font-size:22px" id="elevFigure">DATA 100</b><br><small id="elevNext"></small></p>
+<div class="shaft" id="shaft"><canvas id="elevCanvas" width="300" height="500"></canvas><div class="cabin" id="cabin"><div id="arrow">⬆️</div><div class="face">🤖</div><b>CEDARS ELEVATOR</b><div id="cabinFigure">DATA 100</div></div></div>
+<button onclick="moveElevator(1,true)">Lobby</button><button onclick="moveElevator(2,true)">Learning</button><button onclick="moveElevator(3,true)">Robots</button><button onclick="moveElevator(4,true)">Membership</button><button onclick="moveElevator(5,true)">Opportunities</button><button onclick="moveElevator(6,true)">Sovereign</button></div></section><section id="platform" class="card" style="margin-top:18px"><h2>🏭 Platform Command Centre <span>Data Rings</span></h2><div class="grid" id="ringGrid"></div></section>
+<section class="card" style="margin-top:18px"><h2>🌐 Live Global Intelligence <span>Data Tables</span></h2><p>Adzuna • ReliefWeb • World Bank • TED • USAJOBS → Validation → Supabase.</p>
+<div class="tableWrap"><table><colgroup><col style="width:22%"><col style="width:18%"><col style="width:18%"><col style="width:18%"><col style="width:12%"><col style="width:12%"></colgroup>
+<thead><tr><th>Stream</th><th>Source</th><th>Processing</th><th>Verified</th><th>Status</th><th>Feeling</th></tr></thead><tbody id="intelTable"></tbody></table></div></section>
+<section style="margin-top:22px"><h2>Seven Pillars. <span>One Golden Ecosystem.</span></h2><div class="grid" id="pillarGrid"></div></section>
+<section class="card" style="margin-top:22px;text-align:center"><h2>How It Works <span>Bouncing Circle</span></h2><div class="circleWrap" id="circleWrap"></div><button onclick="stopVoice()">⏹ Stop Voice</button></section>
+<section class="cine" style="margin-top:22px"><h2>🤖 Cinematic AI Centre • SDG Engines LIVE</h2><div id="cineLights" style="text-align:center"></div><div class="bigface">🤖</div><div class="grid" id="sdgGrid"></div></section>
+<section id="robots" style="margin-top:22px"><h2>Giant AI Robots. <span>Alive & Talking.</span></h2><div class="grid" id="robotGrid"></div>
+<div id="robotChat" class="card" style="display:none;margin-top:14px"><h3 id="rcTitle"></h3><p id="rcText"></p><input id="rcInput" placeholder="Chat"><button class="join" onclick="robotReply()">Send</button>
+<button onclick="robotQuiz()">Quiz</button></div></section>
+<section id="opportunities" class="card" style="margin-top:18px"><h2>🎈 Opportunities <span>Disco Balloons</span></h2><div class="grid" id="balloonGrid"></div></section>
+<section id="marketplace" class="card" style="margin-top:18px"><h2>Marketplace <span>Live Bar Graph</span></h2><div id="marketBars"></div></section>
+<section id="education" class="casino" style="margin-top:18px"><div id="casinoLights" style="text-align:center"></div>
+<h2 style="text-align:center">🎰 CEDARS SDG EDUCATION CASINO 🎰</h2>
+<p style="text-align:center"><b>JACKPOT LEARNING:</b> <span id="jackpot" style="color:var(--gold);font-size:28px">10,000</span> ⭐ • Score <b id="score">0</b> ⭐<br>
+Your Plan: <b id="casinoPlan">Free</b> • Unlocked SDGs: <b id="unlockedText">1-3</b> • Chip Multiplier: <b id="multiplierText">x1</b><br>
+Learning chips only. No money gambling. Moderator voice is LOUD 🔊</p>
+<div class="card" style="margin-bottom:14px"><h3>📚 Daily Learning Target: 10 Minutes</h3>
+<div class="learnBar"><div class="learnFill" id="learnFill"></div></div>
+<p><b id="learnText">0:00 / 10:00 learned today</b> • <span id="learnStatus">Press any SDG / Slot / Wheel to start learning. Admin can see this.</span></p>
+<button class="join" onclick="startLearning('manual')">▶ Start Learning Timer</button>
+<button onclick="stopLearning()">⏸ Pause</button>
+<button onclick="testApplause()">👏 Test Applause + Voice</button></div>
+<div class="tableWrap" style="margin-bottom:14px"><table>
+<tr><th>Plan</th><th>SDGs Unlocked</th><th>Multiplier</th><th>Daily Target</th></tr>
+<tr><td>Free</td><td>SDG 1-3</td><td>x1</td><td>10 min</td></tr>
+<tr><td>SEED</td><td>SDG 1-5</td><td>x2</td><td>10 min</td></tr>
+<tr><td>GROWTH</td><td>SDG 1-8</td><td>x3</td><td>10 min</td></tr>
+<tr><td>PROSPERITY</td><td>SDG 1-11</td><td>x5</td><td>10 min</td></tr>
+<tr><td>LEGACY</td><td>SDG 1-14</td><td>x7</td><td>10 min</td></tr>
+<tr><td>ELITE</td><td>SDG 1-16</td><td>x10</td><td>10 min</td></tr>
+<tr><td>SOVEREIGN</td><td>All 17 SDGs</td><td>x20</td><td>10 min</td></tr></table></div>
+<div class="grid">
+<div class="card" style="text-align:center"><h3>🎰 SDG Slot Machine</h3>
+<div class="slot"><div class="reel" id="reel1">🎯</div><div class="reel" id="reel2">🌍</div><div class="reel" id="reel3">🤖</div></div>
+<p id="slotText">Pull lever, win an SDG lesson.</p><button class="join" style="font-size:20px" onclick="pullSlot()">🎰 PULL LEVER</button></div>
+<div class="card" style="text-align:center"><h3>🎡 SDG Roulette Wheel (17 SDGs)</h3>
+<div class="wheel" id="wheel">17 SDGs</div><p id="spinText">Spin to land on an SDG</p>
+<button class="join" onclick="spinWheel()">🎡 SPIN WHEEL</button></div>
+<div class="card"><h3>🧠 Jackpot SDG Quiz</h3><p id="quizQ">Place chip, start.</p><div id="quizBtns"></div>
+<div style="text-align:center"><span class="chip" style="background:#dc2626" onclick="chip(10)">10⭐</span><span class="chip" style="background:#2563eb" onclick="chip(25)">25⭐</span><span class="chip" style="background:#16a34a" onclick="chip(50)">50⭐</span><span class="chip" style="background:#111" onclick="chip(100)">100⭐</span></div>
+<p>Chip: <b id="myChip">10</b> ⭐</p><button class="join" onclick="startQuiz()">▶ START QUIZ</button></div>
 </div>
-<div class="card"><h2>Summary</h2><div id="summary">Not loaded</div></div>
-<div class="card"><h2>👥 Registrations from index.html</h2><div class="wrap"><table>
-<thead><tr><th>Date</th><th>Email</th><th>Country</th><th>Phone</th><th>Ref</th><th>Referred By</th><th>Plan</th><th>KYC</th></tr></thead>
-<tbody id="profiles"></tbody></table></div></div>
-<div class="card"><h2>💰 Deposits £</h2><div class="wrap"><table>
-<thead><tr><th>Date</th><th>Email</th><th>Amount £</th><th>Coin</th><th>Plan</th><th>Status</th><th>Action</th></tr></thead>
-<tbody id="deposits"></tbody></table></div></div>
-<div class="card"><h2>💸 Withdrawals £</h2><div class="wrap"><table>
-<thead><tr><th>Date</th><th>Email</th><th>Amount £</th><th>Coin</th><th>Status</th><th>Action</th></tr></thead>
-<tbody id="withdrawals"></tbody></table></div></div>
-<div class="card"><h2>🔁 P2P + Swaps + Casino</h2><div id="activity"></div></div>
-<div class="card"><h2>🎫 Tickets</h2><div id="tickets"></div></div>
-<script>
-var sb=null;
-function el(id){return document.getElementById(id)}
-function fmt(n){return '£'+Number(n||0).toLocaleString('en-GB',{minimumFractionDigits:2})}
-try{var c=JSON.parse(localStorage.getItem('cedars_cfg')||'{}');
-if(c.url)el('url').value=c.url;if(c.key)el('key').value=c.key}catch(e){}
-function connect(){
-var url=el('url').value.trim().replace(/\/rest\/v1\/?$/,''),key=el('key').value.trim();
-if(!url||!key){el('res').textContent='🔴 Paste URL and key';return false}
-localStorage.setItem('cedars_cfg',JSON.stringify({url:url,key:key}));
-sb=window.supabase.createClient(url,key);
-['profiles','deposits','withdrawals','daily_earnings','p2p_transfers','swaps','learning_events','support_tickets']
-.forEach(function(t){sb.channel('sync-'+t).on('postgres_changes',
-{event:'*',schema:'public',table:t},function(){loadAll()}).subscribe()});
-return true}
-async function login(){if(!connect())return;
-var r=await sb.auth.signInWithPassword({email:el('email').value.trim(),password:el('pass').value});
-el('res').textContent=r.error?'❌ '+r.error.message:'🟢 Signed in, realtime sync ON';
-if(!r.error)loadAll()}
-async function get(t){var r=await sb.from(t).select('*').order('created_at',{ascending:false}).limit(500);
-if(r.error){el('res').innerHTML+='<br>⚠ '+t+': '+r.error.message;return[]}return r.data||[]}
-async function approve(table,id){var r=await sb.from(table).update({status:'approved',approved_at:new Date().toISOString()}).eq('id',id);
-alert(r.error?r.error.message:'✅ Approved');loadAll()}
-async function loadAll(){if(!sb&&!connect())return;
-var p=await get('profiles'),d=await get('deposits'),w=await get('withdrawals'),
-p2p=await get('p2p_transfers'),sw=await get('swaps'),
-casino=await get('learning_events'),t=await get('support_tickets');
-var principal=d.filter(function(x){return x.status==='approved'})
-.reduce(function(s,x){return s+Number(x.amount||0)},0);
-el('summary').innerHTML='Users <b class="gold">'+p.length+'</b> • Principal <b class="gold">'+fmt(principal)+
-'</b> • Daily 1.2% <b class="gold">'+fmt(principal*0.012)+'</b> • Pending deposits <b>'+
-d.filter(function(x){return x.status==='pending'}).length+'</b> • P2P <b>'+p2p.length+'</b> • Casino <b>'+casino.length+'</b>';
-el('profiles').innerHTML=p.map(function(u){return '<tr><td>'+String(u.created_at||'').slice(0,10)+'</td><td>'+u.email+'</td><td>'+(u.country_code||u.country||'-')+'</td><td>'+(u.phone||'-')+'</td><td>'+(u.ref_code||'-')+'</td><td>'+(u.referrer||'Direct')+'</td><td>'+(u.plan||'Free')+'</td><td>'+(u.kyc_status||'pending')+'</td></tr>'}).join('')||'<tr><td colspan="8">No registrations yet</td></tr>';
-el('deposits').innerHTML=d.map(function(x){return '<tr><td>'+String(x.created_at||'').slice(0,10)+'</td><td>'+x.email+'</td><td>'+fmt(x.amount)+'</td><td>'+(x.coin||'')+'</td><td>'+(x.plan||'')+'</td><td>'+x.status+'</td><td>'+(x.status==='pending'?'<button onclick="approve(\'deposits\',\''+x.id+'\')">Approve</button>':'')+'</td></tr>'}).join('')||'<tr><td colspan="7">No deposits</td></tr>';
-el('withdrawals').innerHTML=w.map(function(x){return '<tr><td>'+String(x.created_at||'').slice(0,10)+'</td><td>'+x.email+'</td><td>'+fmt(x.amount)+'</td><td>'+(x.coin||'')+'</td><td>'+x.status+'</td><td>'+(x.status==='pending'?'<button onclick="approve(\'withdrawals\',\''+x.id+'\')">Approve</button>':'')+'</td></tr>'}).join('')||'<tr><td colspan="6">No withdrawals</td></tr>';
-el('activity').innerHTML='<p>P2P:<br>'+p2p.map(function(x){return x.sender_email+' → '+x.recipient_email+' '+fmt(x.amount)}).join('<br>')+
-'</p><p>Swaps:<br>'+sw.map(function(x){return x.email+' '+x.from_coin+'→'+x.to_coin+' '+fmt(x.amount_gbp||x.amount)}).join('<br>')+
-'</p><p>Casino:<br>'+casino.map(function(x){return x.email+' '+(x.event||'')}).join('<br>')+'</p>';
-el('tickets').innerHTML=t.map(function(x){return '<p><b>'+x.email+'</b> '+(x.subject||'')+' — '+(x.message||'')+' ['+x.status+']</p>'}).join('')||'No tickets';
-el('res').textContent='🟢 Synced '+new Date().toLocaleTimeString()}
-if(el('url').value&&el('key').value){connect();
-sb.auth.getSession().then(function(r){if(r.data.session)loadAll()})}
-</script></body></html>
+<h3 style="text-align:center">👇 Click any unlocked SDG: Moderator explains it for 3 minutes 👇</h3>
+<div class="grid" id="casinoSdgGrid"></div>
+<div class="card" style="margin-top:14px"><h3 id="sdgLessonTitle">🎤 Moderator Lesson Room</h3><p id="sdgLessonText">Choose an SDG above. The moderator will applaud you and teach for 3 minutes.</p>
+<button onclick="stopVoice()">⏹ Stop Lesson</button></div>
+<div class="card" style="margin-top:14px"><h3>🎁 Lucky Code — Enter and Redeem Cash £</h3>
+<input id="luckyCode" placeholder="Enter lucky code from admin">
+<button class="join" onclick="redeemLucky()">🎁 Redeem Lucky Code</button><p id="luckyMsg"></p></div>
+<div id="casinoLights2" style="text-align:center"></div></section>
+<section class="cine" style="margin-top:18px"><h2>🌐 Climate & Poverty • Wide Oscillating Surface</h2>
+<div id="climateIcons" class="grid"></div><canvas class="wave" id="climateWave" width="1400" height="300"></canvas><p id="climateText"></p><div id="regionList"></div></section>
+<section class="card" style="margin-top:18px;text-align:center"><h2>Our ambition is bigger than connecting people to technology.</h2>
+<div class="factory" id="factory"></div><h3>One Global Network. Many Opportunities. Shared Prosperity.</h3>
+<button class="join" onclick="go('platform')">Explore</button>
+<button onclick="openPortal('membership')">Become a Member</button></section>
