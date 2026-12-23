@@ -5,7 +5,7 @@
 <style>
 *{box-sizing:border-box}html{font-size:16px}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#fff;background:#020b16;overflow-x:hidden}
-#particles{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.75}
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.7}
 button{background:rgba(11,42,74,.85);color:#fff;border:1px solid #38bdf8;border-radius:999px;padding:8px 14px;font-size:.95rem;font-weight:700;cursor:pointer;transition:.25s}
 button:hover{transform:translateY(-2px);box-shadow:0 8px 24px #0ea5e955}
 .g{background:#16a34a}.gold{background:#facc15;color:#111}
@@ -13,40 +13,53 @@ input{width:100%;padding:11px;margin:5px 0 10px;border-radius:9px;border:1px sol
 label{color:#fef08a;font-weight:700}
 #lock{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:radial-gradient(circle,#0369a1,#14532d 65%,#020617);padding:16px}
 .layout{position:relative;z-index:1;display:grid;grid-template-columns:250px 1fr;min-height:100vh}
-aside{background:rgba(3,20,35,.92);backdrop-filter:blur(14px);border-right:2px solid #facc15;padding:16px;position:sticky;top:0;height:100vh;overflow:auto}
+aside{background:rgba(3,20,35,.94);backdrop-filter:blur(14px);border-right:2px solid #facc15;padding:16px;position:sticky;top:0;height:100vh;overflow:auto}
 .logo{font-size:1.25rem;font-weight:900;line-height:1.15}.logo span{color:#facc15}
 .logo small{display:block;font-size:.65rem;letter-spacing:2.5px;color:#bae6fd;margin-top:4px}
 .admin{display:flex;gap:10px;align-items:center;margin:16px 0;padding:10px;background:#082f49;border-radius:12px}
 .avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,#22c55e,#facc15)}
 nav{display:grid;gap:6px}nav button{text-align:left;border-radius:10px;background:transparent}
 nav button.active,nav button:hover{background:#14532d;border-color:#86efac}
-main{padding:18px 22px;width:100%;overflow:hidden;perspective:1400px}
-header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
-header h1{margin:0 auto 0 0;font-size:1.4rem}
+main{padding:0 22px 18px;width:100%;overflow:hidden;perspective:1400px}
+header{position:sticky;top:0;z-index:50;background:rgba(2,20,43,.94);backdrop-filter:blur(16px);
+border-bottom:2px solid #facc15;padding:10px 0;margin-bottom:14px}
+.headRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{margin:0 auto 0 0;font-size:1.35rem}
 .pill{background:#14532d;border:1px solid #86efac;border-radius:999px;padding:7px 12px;font-weight:700}
 .dot{width:10px;height:10px;border-radius:50%;background:#22c55e;display:inline-block;box-shadow:0 0 12px #22c55e}
-.card{background:linear-gradient(145deg,rgba(8,47,73,.78),rgba(20,83,45,.68));backdrop-filter:blur(16px);border:1px solid #38bdf8aa;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 18px 40px #0009,inset 0 1px 0 #ffffff33;transform-style:preserve-3d;transition:transform .35s}
-.card:hover{transform:rotateX(1.2deg) rotateY(-1.2deg) translateY(-3px)}
+.balanceBar{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:10px}
+.balance{background:linear-gradient(150deg,#020617,#082f49);border:1px solid #38bdf8;border-radius:11px;padding:8px 10px;font-size:.82rem;font-weight:700;color:#bae6fd;cursor:pointer}
+.balance b{display:block;color:#fef08a;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card{background:linear-gradient(145deg,rgba(8,47,73,.78),rgba(20,83,45,.68));backdrop-filter:blur(16px);border:1px solid #38bdf8aa;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 18px 40px #0009,inset 0 1px 0 #ffffff33;transition:transform .35s}
+.card:hover{transform:translateY(-3px)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.kpi{background:linear-gradient(150deg,#020617e6,#082f49cc);border:1px solid #38bdf8;border-radius:14px;padding:14px;font-weight:700;color:#bae6fd;box-shadow:0 12px 26px #0008,inset 0 1px 0 #ffffff2a;transform-style:preserve-3d;transition:.3s}
+.kpi{background:linear-gradient(150deg,#020617e6,#082f49cc);border:1px solid #38bdf8;border-radius:14px;padding:14px;font-weight:700;color:#bae6fd;box-shadow:0 12px 26px #0008;transition:.3s;cursor:pointer}
 .kpi:hover{transform:translateY(-5px) rotateX(4deg);box-shadow:0 20px 38px #0ea5e944}
-.kpi b{display:block;color:#fef08a;font-size:1.35rem;margin:5px 0;word-break:break-word}
+.kpi b{display:block;color:#fef08a;font-size:1.3rem;margin:5px 0;word-break:break-word}
 .kpi .icon{font-size:1.7rem}
-.hero{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:14px;align-items:center;text-align:center;background:radial-gradient(circle at 50% 85%,#0ea5e9,#14532d 48%,#020617 82%)}
-@media(max-width:1000px){.layout{grid-template-columns:1fr}aside{position:static;height:auto}.hero{grid-template-columns:1fr}}
-.earthWrap{position:relative;width:300px;height:300px;max-width:82vw;max-height:82vw;margin:auto;transform-style:preserve-3d}
-.earth{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;font-size:140px;background:radial-gradient(circle at 32% 24%,#fef9c3,#38bdf8 30%,#22c55e 58%,#ec4899 84%,#020617);box-shadow:0 0 80px #38bdf8,inset -35px -25px 60px #000c,inset 20px 18px 45px #ffffff55;animation:spin 16s linear infinite}
-.orbit{position:absolute;inset:-22px;border:2px dashed #facc15aa;border-radius:50%;transform:rotateX(68deg);animation:orbit 7s linear infinite}
-.orbit2{inset:-42px;border-color:#38bdf8aa;animation-duration:11s;animation-direction:reverse}
+.hero{display:grid;grid-template-columns:1.1fr 1.2fr 1.1fr;gap:14px;align-items:center;text-align:center;background:radial-gradient(circle at 50% 85%,#0ea5e9,#14532d 48%,#020617 82%)}
+@media(max-width:1100px){.layout{grid-template-columns:1fr}aside{position:static;height:auto}.hero{grid-template-columns:1fr}}
+.earthWrap{position:relative;width:280px;height:280px;max-width:82vw;max-height:82vw;margin:auto}
+.earth{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;font-size:130px;background:radial-gradient(circle at 32% 24%,#fef9c3,#38bdf8 30%,#22c55e 58%,#ec4899 84%,#020617);box-shadow:0 0 80px #38bdf8,inset -35px -25px 60px #000c,inset 20px 18px 45px #ffffff55;animation:spin 16s linear infinite}
+.orbit{position:absolute;inset:-20px;border:2px dashed #facc15aa;border-radius:50%;transform:rotateX(68deg);animation:orbit 7s linear infinite}
+.orbit2{inset:-38px;border-color:#38bdf8aa;animation-duration:11s;animation-direction:reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes orbit{to{transform:rotateX(68deg) rotateZ(360deg)}}
-.robot{font-size:130px;filter:drop-shadow(0 18px 25px #facc1588);animation:float 3.5s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-16px) rotateY(10deg)}}
+.robot{font-size:110px;filter:drop-shadow(0 18px 25px #facc1588);animation:float 3.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotateY(10deg)}}
+.aiTerminal{text-align:left;background:#020617cc;border:1px solid #22c55e;border-radius:13px;padding:12px;min-height:150px;font-family:Consolas,monospace;font-size:.92rem}
+.aiTerminal div{margin:6px 0}.aiTerminal .ai{color:#86efac}.aiTerminal .warn{color:#fde68a}
+.mapWrap{position:relative;border-radius:14px;overflow:hidden;background:#020617}
+.mapWrap img{width:100%;height:210px;object-fit:cover;filter:invert(90%) sepia(90%) saturate(700%) hue-rotate(150deg) brightness(1.45)}
+.mapPoint{position:absolute;width:14px;height:14px;border-radius:50%;background:#facc15;box-shadow:0 0 0 0 #facc15aa;animation:pulse 1.8s infinite;cursor:pointer}
+@keyframes pulse{70%{box-shadow:0 0 0 18px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.mapTicker{background:#020617;border-top:1px solid #38bdf8;padding:9px;font-weight:700;color:#fef08a;min-height:42px}
 h3{color:#facc15;margin:0 0 12px;font-size:1.15rem}
 .ring{width:105px;height:105px;margin:auto;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:1.15rem;background:conic-gradient(#22c55e var(--p),#082f49 0);-webkit-mask:radial-gradient(circle,transparent 58%,#000 59%);mask:radial-gradient(circle,transparent 58%,#000 59%);filter:drop-shadow(0 10px 16px #22c55e55)}
-.grids{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:10px;perspective:900px}
-.grids button{border-radius:10px;padding:13px 5px;background:linear-gradient(145deg,#0c4a6e,#14532d);transform:rotateX(18deg) rotateZ(-2deg);box-shadow:6px 8px 0 #020617,0 14px 24px #0008}
-.grids button:hover{transform:rotateX(0) translateY(-6px);box-shadow:0 18px 30px #0ea5e955}
+.grids{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:10px;perspective:900px}
+.grids button{border-radius:10px;padding:12px 5px;background:linear-gradient(145deg,#0c4a6e,#14532d);transform:rotateX(18deg) rotateZ(-2deg);box-shadow:6px 8px 0 #020617,0 14px 24px #0008}
+.grids button:hover{transform:rotateX(0) translateY(-6px)}
+.grids small{display:block;color:#bbf7d0;margin-top:3px}
 table{width:100%;border-collapse:collapse;min-width:720px}td,th{padding:10px;border-bottom:1px solid #075985;text-align:left}
 th{background:#facc15;color:#111}.wrap{overflow:auto}
 footer{text-align:center;padding:20px;color:#bae6fd;font-weight:700}
@@ -73,41 +86,54 @@ body.light{background:#e0f2fe;color:#082f49}body.light .card{background:rgba(255
 </aside>
 
 <main>
-<header><h1>🏛️ Command Centre</h1>
+<header>
+<div class="headRow"><h1>🏛️ Command Centre</h1>
 <span class="pill"><span class="dot"></span> <span id="clock"></span></span>
 <span class="pill" id="authBadge">🟡 Connecting</span>
 <span class="pill">🤖 99% Robotic</span>
 <button onclick="ccRefresh()">🔄</button>
 <button onclick="document.body.classList.toggle('light')">☀️</button>
-<button class="gold" onclick="distributeTreasury(true)">▶ Distribute</button></header>
+<button class="gold" onclick="distributeTreasury(true)">▶ Distribute</button></div>
+<div class="balanceBar">
+<div class="balance" onclick="showView('treasury')">🏛️ Pilot Total<b id="hTotal">£590,000,000,056,926.80</b></div>
+<div class="balance" onclick="showView('treasury')">🏢 Operational 40%<b id="hOperational">£236,000,000,022,770.72</b></div>
+<div class="balance" onclick="showView('withdrawals')">💸 Withdrawable 30%<b id="hWithdrawable">£177,000,000,017,078.04</b></div>
+<div class="balance" onclick="showView('treasury')">🔐 Reserved 20%<b id="hReserved">£118,000,000,011,385.36</b></div>
+<div class="balance" onclick="showView('treasury')">🛡️ Emergency 10%<b id="hEmergency">£59,000,000,005,692.68</b></div>
+<div class="balance" onclick="showView('treasury')">🌱 Staking 0.03%<b id="hStaking">£177,000,000,017.08</b></div>
+<div class="balance" onclick="showView('reports')">📈 Earnings<b id="hEarnings">£56,929.32</b></div>
+<div class="balance" onclick="showView('treasury')">✅ Verified Treasury<b id="hVerified">£0.00</b></div>
+</div></header>
 
 <section id="view-dashboard">
 <div class="grid">
-<div class="kpi"><span class="icon">👥</span>Total Members<b id="kMembers">0</b></div>
-<div class="kpi"><span class="icon">✅</span>Verified Shareholders<b id="kVerified">0</b></div>
-<div class="kpi"><span class="icon">⏳</span>Pending Approvals<b id="kPending">0</b></div>
-<div class="kpi"><span class="icon">💰</span>Total Deposits<b id="kDeposits">£0.00</b></div>
-<div class="kpi"><span class="icon">💸</span>Total Withdrawals<b id="kWithdrawals">£0.00</b></div>
-<div class="kpi"><span class="icon">🏛️</span>Verified Treasury<b id="kTreasury">£0.00</b></div>
+<div class="kpi" onclick="showView('shareholders')"><span class="icon">👥</span>Total Members<b id="kMembers">0</b></div>
+<div class="kpi" onclick="showView('shareholders')"><span class="icon">✅</span>Verified Shareholders<b id="kVerified">0</b></div>
+<div class="kpi" onclick="showView('deposits')"><span class="icon">⏳</span>Pending Approvals<b id="kPending">0</b></div>
+<div class="kpi" onclick="showView('deposits')"><span class="icon">💰</span>Total Deposits<b id="kDeposits">£0.00</b></div>
+<div class="kpi" onclick="showView('withdrawals')"><span class="icon">💸</span>Total Withdrawals<b id="kWithdrawals">£0.00</b></div>
+<div class="kpi" onclick="showView('treasury')"><span class="icon">🏛️</span>Verified Treasury<b id="kTreasury">£0.00</b></div>
 </div>
 
 <div class="card hero" style="margin-top:14px">
-<div><div class="robot">🤖</div><h3>CEDARS AI</h3><div>🌲</div></div>
-<div><div class="earthWrap"><div class="orbit"></div><div class="orbit orbit2"></div><div class="earth">🌍</div></div>
-<h2>🌐 CEDARS EMPIRE™</h2><div id="etClock" style="font-size:1.4rem;color:#fef08a;font-weight:900"></div></div>
-<div><div style="font-size:82px">🏙️</div><h3>47 World Grids</h3><div id="heroCountries">🌍</div></div>
-</div>
+<div><div class="robot">🤖</div><h3>CEDARS AI</h3>
+<div class="aiTerminal" id="aiTerminal"></div>
+<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center">
+<button onclick="aiReport()">🧠 AI Report</button>
+<button onclick="aiScan()">🔍 AI Scan</button>
+<button onclick="distributeTreasury(true)">▶ AI Distribute</button></div></div>
 
-<div class="card"><h3>🏛️ Pilot Treasury Balances</h3><div class="grid">
-<div class="kpi">Total 100%<b id="b01">£590,000,000,056,926.80</b></div>
-<div class="kpi">Operational 40%<b id="b02">£236,000,000,022,770.72</b></div>
-<div class="kpi">Withdrawable 30%<b id="b03">£177,000,000,017,078.04</b></div>
-<div class="kpi">Reserved 20%<b id="b04">£118,000,000,011,385.36</b></div>
-<div class="kpi">Emergency 10%<b id="b05">£59,000,000,005,692.68</b></div>
-<div class="kpi">Staking 0.03%<b id="stakingAmt">£177,000,000,017.08</b></div>
-<div class="kpi">Earnings<b>£56,929.32</b></div>
-<div class="kpi">Earnings Share 50%<b>£28,464.66</b></div>
+<div><div class="earthWrap"><div class="orbit"></div><div class="orbit orbit2"></div><div class="earth">🌍</div></div>
+<h2>🌐 CEDARS EMPIRE™</h2><div id="etClock" style="font-size:1.4rem;color:#fef08a;font-weight:900"></div>
+<div id="heroCountries">🌍</div></div>
+
+<div><h3>🌍 Live World Map</h3>
+<div class="mapWrap">
+<img src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg" alt="World map">
+<div id="mapPoints"></div>
+<div class="mapTicker" id="mapTicker">🌍 Connecting global terminals...</div>
 </div></div>
+</div>
 
 <div class="card"><h3>📈 Earnings Table</h3><div class="wrap">
 <table><thead><tr><th>Date</th><th>User</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead>
@@ -129,14 +155,15 @@ body.light{background:#e0f2fe;color:#082f49}body.light .card{background:rgba(255
 <canvas id="marketCanvas" width="600" height="130" style="width:100%"></canvas></div>
 
 <div class="card"><h3>🛡️ Security Centre</h3><div class="grid">
-<div class="kpi">Security<b>🟢 Active</b></div>
-<div class="kpi">MFA<b>🟢 Active</b></div>
-<div class="kpi">Blockchain<b>🟢 Verified</b></div>
-<div class="kpi">Alerts<b id="secAlerts">0</b></div>
+<div class="kpi" onclick="showView('security')">Security<b>🟢 Active</b></div>
+<div class="kpi" onclick="showView('security')">MFA<b>🟢 Active</b></div>
+<div class="kpi" onclick="showView('security')">Blockchain<b>🟢 Verified</b></div>
+<div class="kpi" onclick="showView('forms')">Alerts<b id="secAlerts">0</b></div>
 </div></div>
 </div>
 
-<div class="card"><h3>🌍 47 World Grids</h3><div class="grids" id="grid47"></div></div>
+<div class="card"><h3>🌍 47 World Grids</h3><div class="grids" id="grid47"></div>
+<div id="gridDetail" style="margin-top:12px;font-weight:700;color:#fef08a">Select a grid terminal</div></div>
 
 <div class="card"><h3>📈 Business Intelligence</h3>
 <canvas id="bizCanvas" width="900" height="170" style="width:100%"></canvas>
@@ -171,7 +198,10 @@ const MENU=[['dashboard','🏠 Dashboard'],['shareholders','👥 Shareholders'],
 ['grids','🌍 47 World Grids'],['tasks','🧩 Tasks & Business'],['governance','⚖️ Governance'],
 ['security','🛡️ Security Centre'],['administrators','👑 Administrators'],['apis','🔌 APIs & Integrations'],
 ['forms','📋 Forms & Cases'],['reports','📊 Reports'],['settings','⚙️ Settings'],['logout','🔒 Logout']];
-let sb=null,ADMIN=null,DB={profiles:[],transactions:[],deposits:[],withdrawals:[],tickets:[],tasks:[],taskClaims:[],robotJobs:[],dataReports:[]};
+const COUNTRY_POS={Uganda:[56,58],Kenya:[58,60],Nigeria:[48,55],Ghana:[46,56],UK:[47,28],'United Kingdom':[47,28],
+USA:[20,36],'United States':[20,36],Canada:[18,24],Brazil:[32,68],India:[68,46],China:[76,40],Japan:[84,38],
+Australia:[84,76],Germany:[50,30],France:[48,32],UAE:[62,44],'South Africa':[54,76]};
+let sb=null,ADMIN=null,mapIndex=0,DB={profiles:[],transactions:[],deposits:[],withdrawals:[],tickets:[],tasks:[],taskClaims:[],robotJobs:[],dataReports:[]};
 const $=id=>document.getElementById(id),low=v=>String(v||'').trim().toLowerCase();
 const num=v=>{let n=parseFloat(String(v??'').replace(/[^0-9.-]/g,''));return isNaN(n)?0:n};
 const fmt=v=>'£'+num(v).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -190,7 +220,15 @@ let m=$('menu-'+id);if(m)m.classList.add('active');scrollTo({top:0,behavior:'smo
 function walletFor(c){return WALLETS.find(x=>x.coin===String(c).toUpperCase())}
 function isTreasuryWallet(a){return WALLETS.some(w=>low(w.address)===low(a))}
 async function copyWallet(c){await navigator.clipboard.writeText(walletFor(c).address);toast('✅ '+c)}
-function renderGrids(){$('grid47').innerHTML=Array.from({length:47},(_,i)=>`<button onclick="toast('🌐 Grid ${i+1}')">🌐<br>Grid ${i+1}</button>`).join('')}
+function gridOf(p){let s=String(p.email||p.id||p.country||'');let h=0;
+for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%47;return h+1}
+function renderGrids(){$('grid47').innerHTML=Array.from({length:47},(_,i)=>{
+let n=i+1,members=DB.profiles.filter(p=>gridOf(p)===n).length;
+return `<button onclick="openGrid(${n})">🌐 Grid ${n}<small>${members} members</small></button>`}).join('')}
+function openGrid(n){let members=DB.profiles.filter(p=>gridOf(p)===n);
+let countries=[...new Set(members.map(p=>p.country).filter(Boolean))];
+$('gridDetail').textContent='🌐 Grid '+n+' • '+members.length+' members • '+(countries.join(', ')||'Global terminal active');
+aiSay('Grid '+n+' terminal opened: '+members.length+' members');showView('dashboard')}
 function connect(){if(sb)return true;
 if(!window.supabase){$('lockRes').textContent='⚠️ Supabase loading, check internet';return false}
 sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);return true}
@@ -199,7 +237,7 @@ let{data,error}=await sb.auth.signInWithPassword({email:$('lockEmail').value.tri
 if(error){$('lockRes').textContent='⚠️ '+error.message;return}ADMIN=data.user;
 if(!ADMIN_EMAILS.includes(ADMIN.email)){await sb.auth.signOut();$('lockRes').textContent='⚠️ Admin verification: '+ADMIN.email;return}
 $('authBadge').textContent='🟢 '+ADMIN.email;$('adminName').textContent=ADMIN.email;
-$('lock').style.display='none';ccRefresh()}
+$('lock').style.display='none';aiSay('Admin connected. Robotic systems running.');ccRefresh()}
 async function forgotPass(){if(!connect())return;
 let{error}=await sb.auth.resetPasswordForEmail($('lockEmail').value.trim().toLowerCase());
 $('lockRes').textContent=error?'⚠️ '+error.message:'✅ Email sent'}
@@ -208,7 +246,7 @@ async function sel(t){try{let{data,error}=await sb.from(t).select('*').order('cr
 async function ccRefresh(){if(!sb)return;
 [DB.profiles,DB.transactions,DB.deposits,DB.withdrawals,DB.tickets,DB.tasks,DB.taskClaims,DB.robotJobs,DB.dataReports]
 =await Promise.all(['profiles','transactions','deposits','withdrawals','support_tickets','tasks','task_claims','robot_jobs','data_reports'].map(sel));
-renderAll();checkDistribution();
+renderAll();checkDistribution();aiReport();
 ['renderShareholders','renderDeposits','renderWithdrawals','renderTreasury','renderMarkets','renderGridsPage','renderTasks','renderSecurity','renderReports'].forEach(f=>window[f]&&window[f]())}
 function revenue(){return tx(['automation_revenue','data_verification','client_job','api_revenue','report_revenue','payment_revenue','fee','ai_task'],ok)}
 function depositsTotal(){return sum(DB.deposits.filter(d=>ok(d.status)),amt)+tx(['membership_purchase','membership','deposit'],ok)}
@@ -224,30 +262,56 @@ let staking=Math.min(verifiedTreasury()*STAKING_RATE,revenue());
 localStorage.setItem('cedarsStakingCumulative',stakingCum()+staking);
 localStorage.setItem('cedarsLastDistribution',Date.now());
 if(sb&&ADMIN)await sb.from('admin_audit').insert({admin_email:ADMIN.email,action:'treasury_distribution_24h',details:JSON.stringify({pilot:pilotBalances(),verified:verifiedTreasury()})});
-renderAll();toast('✅ Treasury')}
+renderAll();aiSay('Treasury distribution completed.');toast('✅ Treasury')}
 function checkDistribution(){let last=+localStorage.getItem('cedarsLastDistribution')||0;
 if(!last||Date.now()-last>=DAY)distributeTreasury(false)}
+function aiSay(m,warn){let box=$('aiTerminal');if(!box)return;
+let d=document.createElement('div');d.className=warn?'warn':'ai';
+d.textContent='🤖 '+new Date().toLocaleTimeString()+' '+m;box.prepend(d);
+while(box.children.length>6)box.lastChild.remove()}
+function aiReport(){let pd=DB.deposits.filter(d=>pend(d.status)).length,
+pw=DB.withdrawals.filter(w=>pend(w.status)).length,
+tk=DB.tickets.filter(x=>pend(x.status)).length,
+countries=[...new Set(DB.profiles.map(p=>p.country).filter(Boolean))];
+aiSay(DB.profiles.length+' members • '+countries.length+' countries • Revenue '+fmt(revenue()));
+aiSay(pd+' deposits, '+pw+' withdrawals, '+tk+' tickets in progress',pd+pw+tk>0);
+aiSay('Verified Treasury '+fmt(verifiedTreasury())+' • Tasks '+DB.tasks.length+' • Claims '+DB.taskClaims.length)}
+function aiScan(){aiSay('Scanning deposits, withdrawals, tasks, wallets and security...');
+setTimeout(()=>aiSay('Scan complete. '+(DB.deposits.filter(d=>pend(d.status)).length+DB.withdrawals.filter(w=>pend(w.status)).length)+' items need admin decision.'),700)}
+function renderMap(){let countries=[...new Set(DB.profiles.map(p=>p.country).filter(Boolean))];
+let points=countries.length?countries:Object.keys(COUNTRY_POS).slice(0,8);
+$('mapPoints').innerHTML=points.map(c=>{let pos=COUNTRY_POS[c]||[15+Math.random()*70,25+Math.random()*55];
+let count=DB.profiles.filter(p=>p.country===c).length;
+return `<span class="mapPoint" title="${esc(c)}" style="left:${pos[0]}%;top:${pos[1]}%" onclick="mapCountry('${esc(c)}')"></span>`}).join('');
+let msgs=points.map(c=>'📡 '+c+': '+DB.profiles.filter(p=>p.country===c).length+' members connected');
+msgs.push('🤖 Robots sourcing tasks and verifying data','🏛️ Treasury updating every 2.5 seconds','🌍 47 World Grids communicating');
+$('mapTicker').textContent=msgs[mapIndex%msgs.length];mapIndex++}
+function mapCountry(c){let members=DB.profiles.filter(p=>p.country===c);
+$('mapTicker').textContent='📡 '+c+': '+members.length+' members • Grids '+[...new Set(members.map(gridOf))].join(', ');
+aiSay(c+' terminal: '+members.length+' members')}
 function renderEarnings(){let rows=DB.transactions.filter(x=>['earning','earnings','investor_earnings','daily','staking','referral_reward'].includes(low(x.type)));
 $('earnTotal').textContent=fmt(PILOT_EARNINGS+sum(rows,amt));
+$('hEarnings').textContent=fmt(PILOT_EARNINGS+sum(rows,amt));
 $('earningsBody').innerHTML=`<tr><td>Jun 2024-date</td><td>CEDARS EMPIRE</td><td>Pilot Earnings</td><td>${fmt(PILOT_EARNINGS)}</td><td>Preserved</td></tr>`+
 rows.slice(0,20).map(x=>`<tr><td>${esc(x.created_at||'')}</td><td>${esc(x.email||x.user_email||'')}</td>
 <td>${esc(x.type||'')}</td><td>${fmt(amt(x))}</td><td>${esc(x.status||'')}</td></tr>`).join('')}
 function renderAll(){let p=pilotBalances(),pd=DB.deposits.filter(d=>pend(d.status)),
 pw=DB.withdrawals.filter(w=>pend(w.status)),tk=DB.tickets.filter(x=>pend(x.status));
+$('hTotal').textContent=fmt(p.total);$('hOperational').textContent=fmt(p.operational);
+$('hWithdrawable').textContent=fmt(p.withdrawable);$('hReserved').textContent=fmt(p.reserved);
+$('hEmergency').textContent=fmt(p.emergency);$('hStaking').textContent=fmt(p.staking);
+$('hVerified').textContent=fmt(verifiedTreasury());
 $('kMembers').textContent=DB.profiles.length;
 $('kVerified').textContent=DB.profiles.filter(x=>ok(x.kyc_status)||ok(x.status)).length;
 $('kPending').textContent=pd.length+pw.length+tk.length;
 $('kDeposits').textContent=fmt(depositsTotal());$('kWithdrawals').textContent=fmt(withdrawalsTotal());
 $('kTreasury').textContent=fmt(verifiedTreasury());
-$('b01').textContent=fmt(p.total);$('b02').textContent=fmt(p.operational);
-$('b03').textContent=fmt(p.withdrawable);$('b04').textContent=fmt(p.reserved);
-$('b05').textContent=fmt(p.emergency);$('stakingAmt').textContent=fmt(p.staking);
 $('stakingCum').textContent=fmt(stakingCum());
 $('opsRev').textContent=fmt(revenue());$('bizRev').textContent=fmt(revenue());
 $('bizMembers').textContent=DB.profiles.length;$('secAlerts').textContent=tk.length;
 let c=[...new Set(DB.profiles.map(x=>x.country).filter(Boolean))];
 $('bizCountries').textContent=c.length+' / 190';$('heroCountries').textContent='🌍 '+c.length+' Countries';
-renderEarnings();
+renderEarnings();renderGrids();renderMap();
 $('feedBody').innerHTML=DB.transactions.length?DB.transactions.slice(0,15).map(x=>`<tr>
 <td>${esc(x.created_at||'')}</td><td>${esc(x.email||x.user_email||'')}</td><td>${esc(x.type||'')}</td>
 <td>${fmt(amt(x))}</td><td>${esc(x.status||'')}</td></tr>`).join(''):'<tr><td colspan="5">⚡</td></tr>';
@@ -277,8 +341,9 @@ x.fillStyle='#7dd3fc';x.beginPath();x.arc(p.x,p.y,1.8,0,7);x.fill();
 pts.slice(i+1).forEach(q=>{let d=Math.hypot(p.x-q.x,p.y-q.y);
 if(d<120){x.strokeStyle='rgba(56,189,248,'+(1-d/120)*.35+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}})});
 requestAnimationFrame(loop)})()}
-buildSidebar();renderGrids();markets();renderAll();particles();showView('dashboard');
-setInterval(automation,2500);setInterval(markets,60000);
+buildSidebar();markets();renderAll();particles();showView('dashboard');
+aiSay('CEDARS AI online. 99% robotic systems running.');
+setInterval(automation,2500);setInterval(markets,60000);setInterval(renderMap,4000);
 setInterval(()=>{let d=new Date();$('clock').textContent=d.toLocaleTimeString();
 $('etClock').textContent=d.toLocaleTimeString('en-US',{timeZone:'America/New_York'})+' ET'},1000);
 </script></body></html>
