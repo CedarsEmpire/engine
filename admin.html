@@ -750,7 +750,7 @@ window.addEventListener('error',e=>{console.error(e.message);toast('⚠️ '+e.m
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initAdmin);
 else initAdmin();
 </script>
-</body></html><script>
+<script>
 /* ROBOTIC DATA FACTORY PATCH */
 function speakRobot(text){try{let u=new SpeechSynthesisUtterance(text);u.rate=.95;u.pitch=.65;u.volume=1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}toast('🤖 '+text)}
 function aiSummary(){let due=DB.profiles.filter(dailyDue).length;
@@ -930,3 +930,137 @@ const _backupAll=typeof backupAll==='function'?backupAll:null;
 if(_backupAll)backupAll=function(){localStorage.lastBackup=new Date().toISOString().slice(0,10);_backupAll();renderSecurity()};
 document.addEventListener('DOMContentLoaded',()=>setTimeout(securityTab,500));
 </script>
+<script>/* PATCH 13-16 BALANCE + TASK SOURCING + AI WORKERS + TREASURY */
+DB.taskSources=DB.taskSources||[];DB.aiChecks=DB.aiChecks||[];
+const AI_WORKERS=['🤖 VERIFY-01 Proof checker','🤖 FRAUD-02 Duplicate hunter','🤖 TIME-03 Speed checker','🤖 PAY-04 Auto-pay','🤖 SOURCE-05 Task sourcing'];
+function balanceBreakdown(p){let e=low(p.email);
+let dep=sum(DB.deposits.filter(d=>emailOf(d)===e&&isApproved(d.status)),amt);
+let daily=sum(DB.daily.filter(d=>emailOf(d)===e),amt);
+let ref=sum(DB.referrals.filter(r=>low(r.referrer_email||r.referrer)===e&&isApproved(r.status)),r=>r.bonus||amt(r)*.1);
+let casino=sum(DB.casino.filter(c=>emailOf(c)===e),c=>num(c.payout)-num(c.bet||c.amount));
+let task=sum(DB.taskClaims.filter(c=>emailOf(c)===e&&isApproved(c.status)),c=>c.reward);
+let wd=sum(DB.withdrawals.filter(w=>emailOf(w)===e&&isApproved(w.status)),amt);
+let expected=dep+daily+ref+casino+task-wd;
+return{dep,daily,ref,casino,task,wd,expected,diff:num(p.balance)-expected}}
+let LIVE_START=JSON.parse(localStorage.liveBalance||'{}');
+function liveAccrued(p){let e=low(p.email),nowTs=Date.now(),rate=dailyOf(p)/86400;
+if(!LIVE_START[e])LIVE_START[e]={base:num(p.balance),ts:nowTs,accrued:0};
+let s=LIVE_START[e],accrued=num(s.accrued)+Math.max(0,(nowTs-s.ts)/1000)*rate;
+return{live:Math.max(num(p.balance)+accrued,s.base+accrued),accrued,rate}}
+function saveLive(){DB.profiles.forEach(p=>{let x=liveAccrued(p);
+LIVE_START[low(p.email)]={base:num(p.balance),ts:Date.now(),accrued:x.accrued}});
+localStorage.liveBalance=JSON.stringify(LIVE_START)}
+setInterval(saveLive,10000);
+function renderBalances(){if(!$('balanceBody'))return;let q=low($('balQ')?.value);
+let rows=DB.profiles.filter(p=>!q||JSON.stringify(p).toLowerCase().includes(q));
+$('balanceBody').innerHTML=rows.map(p=>{let b=balanceBreakdown(p);return `<tr>
+<td>${userLabel(p)}<br><small>${esc(p.email)}</small></td><td>${esc(levelOf(p))}</td>
+<td data-live-email="${esc(low(p.email))}"><b>${fmt(p.balance)}</b></td>
+<td>${fmt(principalOf(p))}</td><td>${fmt(b.dep)}</td><td>${fmt(b.daily)}</td>
+<td>${fmt(b.ref)}</td><td>${fmt(b.casino)}</td><td>${fmt(b.task)}</td><td>${fmt(b.wd)}</td>
+<td style="color:${Math.abs(b.diff)>.01?'#ef4444':'#22c55e'}">${fmt(b.diff)}</td>
+<td><button onclick="fillCredit('${esc(p.email)}')">Adjust</button></td></tr>`}).join('');tickLive()}
+function tickLive(){let total=0,acc=0;
+document.querySelectorAll('[data-live-email]').forEach(c=>{let p=profileByEmail(c.dataset.liveEmail);if(!p)return;
+let x=liveAccrued(p);total+=x.live;acc+=x.accrued;
+c.innerHTML=`<b style="color:#22c55e">£${x.live.toFixed(6)}</b><br><small>+£${x.accrued.toFixed(6)} live</small>`});
+if($('liveBalanceTotal'))$('liveBalanceTotal').innerHTML=
+`<span class="pill">🔴 LIVE BALANCES £${total.toFixed(6)}</span><span class="pill">+£${acc.toFixed(6)} accumulating • 2.5s • Never Reset</span>`;
+tickTreasury()}
+setInterval(tickLive,2500);
+async function createTaskSource(){let row={source_name:$('srcName').value,category:$('srcCat').value,
+task_title:$('srcTitle').value,link:$('srcLink').value,reward:num($('srcReward').value),
+slots:num($('srcSlots').value)||100,country:$('srcCountry').value,level:$('srcLevel').value,
+instructions:$('srcInstr').value,status:'active'};
+try{await safeInsert('task_sources',row)}catch(e){DB.taskSources.push(row)}
+await safeInsert('tasks',{title:row.task_title,reward:row.reward,link:row.link,status:'active'});
+await notify('all','✅ New task: '+row.task_title+' '+fmt(row.reward),'task');toast('🤖 Task published');ccRefresh()}
+function importTasksCSV(){$('srcImport').value.trim().split('\n').filter(Boolean).forEach(async line=>{
+let[title,link,reward]=line.split(',').map(x=>x.trim());
+if(title)await safeInsert('tasks',{title,link:link||'',reward:num(reward),status:'active'})});
+toast('📥 Importing tasks');setTimeout(ccRefresh,1200)}
+function aiScoreClaim(c){let score=0,reasons=[],proof=String(c.proof||c.proof_url||'');
+if(proof.length>8){score+=30;reasons.push('Proof present')}else reasons.push('No proof');
+if(proof.startsWith('http')){score+=25;reasons.push('Link valid')}
+if(/\.(png|jpg|jpeg|webp)/i.test(proof)){score+=20;reasons.push('Screenshot')}
+if(proof&&DB.taskClaims.some(x=>x.id!==c.id&&String(x.proof||'')===proof)){score-=50;reasons.push('Duplicate proof')}
+else{score+=15;reasons.push('No duplicate')}
+if((Date.now()-new Date(c.created_at))/60000>=2){score+=10;reasons.push('Normal time')}
+return{score:Math.max(0,Math.min(100,score)),reasons}}
+async function aiVerifyClaim(id){let c=DB.taskClaims.find(x=>x.id==id);if(!c)return;
+let{score,reasons}=aiScoreClaim(c),verdict=score>=75?'approved':score<=35?'rejected':'manual_review';
+let worker=AI_WORKERS[Math.floor(Math.random()*4)];
+try{await safeInsert('ai_verifications',{claim_id:id,email:emailOf(c),worker,score,verdict,reasons:reasons.join('; ')})}catch(e){}
+DB.aiChecks.unshift({created_at:new Date().toISOString(),email:emailOf(c),worker,score,verdict,reasons:reasons.join('; ')});
+if(verdict!=='manual_review')await decideClaim(id,verdict);else await safeUpdate('task_claims',id,{status:verdict});
+if(typeof speakRobot==='function')speakRobot('AI verification '+score+' percent '+verdict);
+renderAIWorkers();setTimeout(ccRefresh,800)}
+async function aiVerifyAll(){let p=DB.taskClaims.filter(c=>isPending(c.status));
+for(let c of p)await aiVerifyClaim(c.id);toast('🤖 AI verified '+p.length);ccRefresh()}
+function renderAIWorkers(){if(!$('aiWorkerBox'))return;
+$('aiWorkerBox').innerHTML=AI_WORKERS.map(w=>`<span class="pill">${w}</span>`).join('');
+$('aiClaimBody').innerHTML=DB.taskClaims.map(c=>{let s=aiScoreClaim(c);return `<tr>
+<td>${esc(emailOf(c))}</td><td>${esc(c.task_title||'')}</td><td>${proofHtml(c.proof||c.proof_url)}</td>
+<td><b>${s.score}/100</b><br><small>${esc(s.reasons.join('; '))}</small></td><td>${esc(c.status||'pending')}</td>
+<td><button class="gold" onclick="aiVerifyClaim('${c.id}')">🤖 AI Verify</button>
+<button class="g" onclick="decideClaim('${c.id}','approved')">Pay</button>
+<button class="r" onclick="decideClaim('${c.id}','rejected')">Reject</button></td></tr>`}).join('');
+$('aiLogBody').innerHTML=DB.aiChecks.map(a=>`<tr><td>${esc(a.worker)}</td><td>${esc(a.email)}</td>
+<td>${a.score}/100</td><td>${esc(a.verdict)}</td><td>${esc(a.reasons)}</td></tr>`).join('');
+$('sourceBody').innerHTML=(DB.taskSources.length?DB.taskSources:DB.tasks).map(s=>`<tr>
+<td>${esc(s.source_name||'Admin')}</td><td>${esc(s.category||'General')}</td>
+<td>${esc(s.task_title||s.title||'')}</td><td>${fmt(s.reward)}</td><td>${esc(s.country||'All')}</td>
+<td>${esc(s.level||'All')}</td><td>${esc(s.status||'active')}</td></tr>`).join('');renderBalances()}
+function aiTab(){if($('view-aiworkers'))return;VIEWS.push(['aiworkers','🤖 AI Workers']);
+document.querySelector('main').insertAdjacentHTML('beforeend',`<section id="view-aiworkers" class="card hidden">
+<h2>💰 BALANCE CENTRE + 🤖 AI TASK WORKERS</h2>
+<input id="balQ" oninput="renderBalances()" placeholder="Search balance user">
+<div id="liveBalanceTotal"></div>
+<div class="wrap"><table><thead><tr><th>User</th><th>Level</th><th>Live Balance</th><th>Principal</th><th>Deposits</th><th>Daily</th><th>Referral</th><th>Casino</th><th>Tasks</th><th>Withdrawn</th><th>Difference</th><th>Action</th></tr></thead><tbody id="balanceBody"></tbody></table></div>
+<h3>📥 Task Sourcing</h3>
+<div class="flex"><div><label>Source</label><input id="srcName"></div>
+<div><label>Category</label><select id="srcCat"><option>Social</option><option>Video</option><option>Survey</option><option>App Install</option><option>Website</option></select></div>
+<div><label>Title</label><input id="srcTitle"></div><div><label>Link</label><input id="srcLink"></div>
+<div><label>Reward</label><input id="srcReward" type="number" step="0.0001"></div>
+<div><label>Slots</label><input id="srcSlots" type="number" value="100"></div>
+<div><label>Country</label><input id="srcCountry" placeholder="All"></div>
+<div><label>Level</label><select id="srcLevel"><option>All</option><option>Free Trial</option><option>SDG4+</option></select></div></div>
+<label>Instructions</label><textarea id="srcInstr"></textarea>
+<button class="gold" onclick="createTaskSource()">🤖 Publish Task</button>
+<label>Bulk CSV Title,Link,Reward</label><textarea id="srcImport"></textarea>
+<button onclick="importTasksCSV()">📥 Import</button>
+<div class="wrap"><table><thead><tr><th>Source</th><th>Category</th><th>Task</th><th>Reward</th><th>Country</th><th>Level</th><th>Status</th></tr></thead><tbody id="sourceBody"></tbody></table></div>
+<h3>🤖 AI Verification Workers</h3><div id="aiWorkerBox"></div>
+<button class="gold" onclick="aiVerifyAll()">▶ AI Verify All + Auto Pay</button>
+<div class="wrap"><table><thead><tr><th>User</th><th>Task</th><th>Proof</th><th>AI Score</th><th>Status</th><th>Action</th></tr></thead><tbody id="aiClaimBody"></tbody></table></div>
+<div class="wrap"><table><thead><tr><th>Worker</th><th>User</th><th>Score</th><th>Verdict</th><th>Reasons</th></tr></thead><tbody id="aiLogBody"></tbody></table></div>
+</section>`);buildNav();let old=renderAll;renderAll=function(){old();renderAIWorkers()}}
+const TREASURY_SEED=590000000000000;
+function treasuryState(){let s=JSON.parse(localStorage.cedarsTreasury||'null'),rate=0,inV=0,outV=0;
+try{rate=sum(DB.profiles,p=>dailyOf(p))/86400;
+inV=sum(DB.deposits.filter(d=>isApproved(d.status)),amt)+sum(DB.casino,c=>num(c.bet||c.amount));
+outV=sum(DB.withdrawals.filter(w=>isApproved(w.status)),amt)+sum(DB.casino,c=>num(c.payout))+sum(DB.daily,amt)}catch(e){}
+if(!s)s={value:TREASURY_SEED,ts:Date.now(),accrued:0};
+let el=Math.max(0,(Date.now()-s.ts)/1000),acc=num(s.accrued)+el*rate;
+return{value:Math.max(TREASURY_SEED+inV-outV+acc,num(s.value)+el*rate),acc,inV,outV}}
+function tickTreasury(){if(!$('topTreasuryValue'))return;let x=treasuryState();
+$('topTreasuryValue').textContent='£'+x.value.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+$('topTreasurySub').textContent=`In £${x.inV.toFixed(2)} • Out £${x.outV.toFixed(2)} • +£${x.acc.toFixed(6)} accumulating`}
+setInterval(()=>{let x=treasuryState();localStorage.cedarsTreasury=JSON.stringify({value:x.value,ts:Date.now(),accrued:x.acc})},10000);
+function treasuryBalanceCards(){if($('topTreasuryCard'))return;
+let d=document.createElement('div');
+d.innerHTML=`<div id="topTreasuryCard" style="margin:8px;padding:14px;border:2px solid #facc15;border-radius:16px;background:#1a1200">
+<div style="color:#fde68a;font-weight:900">🔐 TREASURY VAULT 🔴 LIVE 2.5s • NEVER RESET</div>
+<div id="topTreasuryValue" style="font-size:28px;font-weight:1000;color:#facc15;word-break:break-all"></div>
+<div id="topTreasurySub" style="color:#fef3c7"></div></div>
+<div style="margin:8px;padding:14px;border:2px solid #22c55e;border-radius:16px;background:#02140a">
+<div style="color:#86efac;font-weight:900">💰 BALANCE 🔴 LIVE 2.5s • NEVER RESET</div>
+<div id="topBalanceValue" style="font-size:30px;font-weight:1000;color:#22c55e"></div></div>`;
+let main=document.querySelector('main');main?main.prepend(d):document.body.prepend(d);
+setInterval(()=>{let total=0;try{DB.profiles.forEach(p=>total+=liveAccrued(p).live)}catch(e){}
+if($('topBalanceValue'))$('topBalanceValue').textContent='£'+total.toLocaleString('en-GB',{minimumFractionDigits:6,maximumFractionDigits:6});
+tickTreasury()},2500)}
+document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{aiTab();treasuryBalanceCards()},800));
+setTimeout(()=>{aiTab();treasuryBalanceCards()},1500);
+</script>
+</body></html>
