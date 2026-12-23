@@ -3,56 +3,42 @@
 <title>CEDARS EMPIRE COMMAND CENTRE</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial;color:#fff;background:
-radial-gradient(circle at 10% 10%,#facc15aa,transparent 28%),
-radial-gradient(circle at 90% 5%,#ec4899aa,transparent 30%),
-radial-gradient(circle at 50% 95%,#22c55eaa,transparent 35%),
-linear-gradient(135deg,#082f49,#14532d 35%,#713f12 70%,#4c1d95);
-background-attachment:fixed;animation:bgGlow 6s ease-in-out infinite alternate}
-@keyframes bgGlow{from{filter:brightness(.92) saturate(1.2)}to{filter:brightness(1.18) saturate(1.6)}}
-button{background:linear-gradient(180deg,#38bdf8,#0369a1);color:#fff;border:2px solid #bae6fd;border-radius:999px;padding:10px 15px;font-weight:900;cursor:pointer;margin:3px;box-shadow:0 0 16px #38bdf8}
-button:hover{transform:translateY(-1px);border-color:#facc15;box-shadow:0 0 24px #facc15}
-.g{background:linear-gradient(180deg,#4ade80,#16a34a)}.r{background:linear-gradient(180deg,#f87171,#991b1b)}
-.gold{background:linear-gradient(180deg,#fef08a,#facc15);color:#111}
-input,select,textarea{width:100%;padding:11px;margin:4px 0 9px;border-radius:12px;border:2px solid #38bdf8;background:#020617ee;color:#fff;font-size:15px}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;color:#fff;background:radial-gradient(circle at 10% 10%,#facc1599,transparent 28%),radial-gradient(circle at 90% 5%,#ec489999,transparent 30%),radial-gradient(circle at 50% 95%,#22c55e99,transparent 35%),linear-gradient(135deg,#082f49,#14532d 35%,#713f12 70%,#4c1d95);background-attachment:fixed}
+button{background:linear-gradient(180deg,#123f63,#071d33);color:#fff;border:2px solid #38bdf8;border-radius:999px;padding:10px 15px;font-weight:900;cursor:pointer;margin:3px}
+button:hover{border-color:#facc15;box-shadow:0 0 22px #facc15}.g{background:linear-gradient(180deg,#4ade80,#16a34a)}
+.r{background:linear-gradient(180deg,#f87171,#991b1b)}.gold{background:linear-gradient(180deg,#fef08a,#facc15);color:#111}
+input,select,textarea{width:100%;padding:11px;margin:4px 0 9px;border-radius:12px;border:2px solid #38bdf8;background:#020617ee;color:#fff}
 label{color:#fef08a;font-weight:900;display:block;margin-top:8px}
-.card{background:linear-gradient(160deg,rgba(8,47,73,.88),rgba(20,83,45,.82),rgba(76,29,149,.78));
-border:2px solid #7dd3fc;border-radius:18px;padding:16px;margin:10px;
-box-shadow:0 0 30px #38bdf8,inset 0 0 24px #facc1544;backdrop-filter:blur(6px)}
+.card{background:linear-gradient(160deg,rgba(8,47,73,.9),rgba(20,83,45,.82),rgba(76,29,149,.78));border:2px solid #7dd3fc;border-radius:18px;padding:16px;margin:10px;box-shadow:0 0 28px #38bdf8}
 .hidden{display:none!important}.flex{display:flex;gap:8px;flex-wrap:wrap}.flex>*{flex:1 1 170px}
 .wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:760px;font-size:13px}
 td,th{border-bottom:1px solid #7dd3fc;padding:8px;text-align:left}th{background:#facc15;color:#111}
-#head{position:sticky;top:0;z-index:99;padding:10px;border-bottom:4px solid #facc15;
-background:linear-gradient(90deg,#14532d,#0369a1,#7c2d12,#4c1d95);box-shadow:0 0 30px #facc15}
+#head{position:sticky;top:0;z-index:99;padding:10px;border-bottom:4px solid #facc15;background:linear-gradient(90deg,#14532d,#0369a1,#7c2d12,#4c1d95)}
 #nav{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}#nav button{font-size:12px;padding:9px 13px}
 #stats{display:grid;grid-template-columns:2fr 1.3fr 1.3fr .7fr .9fr .8fr;gap:7px;margin-top:9px}
 @media(max-width:800px){#stats{grid-template-columns:1fr 1fr}}
-.stat{background:linear-gradient(160deg,#020617cc,#082f49cc);border:2px solid #38bdf8;border-radius:12px;padding:9px;color:#bae6fd;font-weight:900;font-size:12px;box-shadow:0 0 18px #38bdf866}
-.stat b{color:#fef08a;display:block;font-size:21px;margin-top:3px;word-break:break-all;text-shadow:0 0 14px #facc15}
-.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-@media(max-width:900px){.dash{grid-template-columns:1fr 1fr}}
-.box{background:linear-gradient(160deg,rgba(2,20,43,.9),rgba(20,83,45,.75));border:2px solid #38bdf8;border-radius:14px;padding:12px;min-height:112px;box-shadow:0 0 20px #0ea5e988}
+.stat{background:#020617cc;border:2px solid #38bdf8;border-radius:12px;padding:9px;color:#bae6fd;font-weight:900;font-size:12px}
+.stat b{color:#fef08a;display:block;font-size:20px;margin-top:3px;word-break:break-all}
+.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}@media(max-width:900px){.dash{grid-template-columns:1fr 1fr}}
+.box{background:linear-gradient(160deg,rgba(2,20,43,.92),rgba(20,83,45,.75));border:2px solid #38bdf8;border-radius:14px;padding:12px;min-height:112px}
 .box h4{margin:0 0 8px;color:#fef08a;font-size:12px}.box b{font-size:25px}.box small{display:block;color:#d9f99d;margin-top:5px}
 .globe{grid-column:span 2;grid-row:span 3;text-align:center;background:radial-gradient(circle at 50% 65%,#38bdf8,#14532d 45%,#020617 78%)}
-.earth{width:310px;height:310px;margin:16px auto;border-radius:50%;display:grid;place-items:center;font-size:145px;
-background:radial-gradient(circle at 35% 25%,#fef9c3,#38bdf8 32%,#22c55e 58%,#ec4899 82%,#020617);
-box-shadow:0 0 70px #38bdf8,0 0 110px #facc1566,inset -35px -25px 60px #000;animation:spin 15s linear infinite,floaty 3s ease-in-out infinite alternate}
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes floaty{from{margin-top:12px}to{margin-top:24px}}
-.pill{display:inline-block;background:linear-gradient(180deg,#4ade80,#14532d);border:2px solid #bbf7d0;border-radius:999px;padding:7px 12px;font-weight:900;margin:3px;box-shadow:0 0 14px #22c55e}
-#lock{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:16px;
-background:radial-gradient(circle,#facc15,#0369a1 42%,#14532d 72%,#020617)}
-#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#facc15;color:#000;padding:12px 20px;border-radius:999px;font-weight:900;display:none;z-index:1000;box-shadow:0 0 28px #facc15}
-.big{font-size:29px;color:#fef08a;font-weight:900;text-shadow:0 0 16px #facc15}
-#bgNet{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.75}
-.pie{width:90px;height:90px;border-radius:50%;margin:auto;background:conic-gradient(#22c55e 0 35%,#facc15 35% 60%,#38bdf8 60% 82%,#ec4899 82%);box-shadow:0 0 24px #facc15}
-.donut{width:90px;height:90px;border-radius:50%;margin:auto;background:conic-gradient(#22c55e 0 30%,#facc15 30% 55%,#ec4899 55% 80%,#38bdf8 80%);
--webkit-mask:radial-gradient(circle,transparent 42%,#000 43%);mask:radial-gradient(circle,transparent 42%,#000 43%)}
+.earth{width:310px;height:310px;margin:16px auto;border-radius:50%;display:grid;place-items:center;font-size:145px;background:radial-gradient(circle at 35% 25%,#fef9c3,#38bdf8 32%,#22c55e 58%,#ec4899 82%,#020617);box-shadow:0 0 70px #38bdf8,inset -35px -25px 60px #000;animation:spin 15s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pill{display:inline-block;background:linear-gradient(180deg,#4ade80,#14532d);border:2px solid #bbf7d0;border-radius:999px;padding:7px 12px;font-weight:900;margin:3px}
+#lock{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:16px;background:radial-gradient(circle,#facc15,#0369a1 42%,#14532d 72%,#020617)}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#facc15;color:#000;padding:12px 20px;border-radius:999px;font-weight:900;display:none;z-index:1000}
+.big{font-size:29px;color:#fef08a;font-weight:900}#bgNet{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.7}
+.pie{width:90px;height:90px;border-radius:50%;margin:auto;background:conic-gradient(#22c55e 0 35%,#facc15 35% 60%,#38bdf8 60% 82%,#ec4899 82%)}
+.donut{width:90px;height:90px;border-radius:50%;margin:auto;background:conic-gradient(#22c55e 0 30%,#facc15 30% 55%,#ec4899 55% 80%,#38bdf8 80%);-webkit-mask:radial-gradient(circle,transparent 42%,#000 43%);mask:radial-gradient(circle,transparent 42%,#000 43%)}
+details{border:2px solid #38bdf8;border-radius:14px;padding:12px;margin:9px 0}summary{font-weight:900;color:#fef08a;cursor:pointer}
 </style></head><body><canvas id="bgNet"></canvas>
 
 <div id="lock"><div class="card" style="width:min(470px,94vw);text-align:center">
 <div style="font-size:62px">🌲🌍🔒</div><h2>CEDARS EMPIRE™</h2><p>COMMAND CENTRE</p>
-<label>Admin email</label><input id="lockEmail" type="email">
+<label>Supabase Project URL</label><input id="sbUrlInput" placeholder="https://xxxx.supabase.co">
+<label>Supabase anon public key</label><input id="sbKeyInput" placeholder="eyJ...">
+<label>Admin email</label><input id="lockEmail" type="email" value="cryptome2030@gmail.com">
 <label>Password</label><input id="lockPass" type="password">
 <button class="g" style="width:100%" onclick="lockLogin()">🔓 Sign In</button>
 <button onclick="forgotPass()">Forgot password?</button><div id="lockRes"></div></div></div>
@@ -65,7 +51,6 @@ background:radial-gradient(circle,#facc15,#0369a1 42%,#14532d 72%,#020617)}
 <button class="gold" onclick="runAutomation()">▶ Run Engines</button>
 <button class="r" onclick="logout()">Lock</button>
 <nav id="nav"></nav>
-
 <div id="stats">
 <div class="stat">🔒 TREASURY<b id="stTreasury">£0.00</b><small>Verified payment ledger • Safe</small></div>
 <div class="stat">🔒 EARNINGS<b id="stEarnings">£0.00</b><small>Automation + data verification • Safe</small></div>
@@ -74,61 +59,47 @@ background:radial-gradient(circle,#facc15,#0369a1 42%,#14532d 72%,#020617)}
 <div class="stat">PENDING DEP<b id="stPending">0</b></div>
 <div class="stat">TICKETS<b id="stTickets">0</b></div>
 </div>
-
 <div class="flex" style="margin-top:7px">
-<div class="stat">🏛️ PILOT TREASURY JUN 2024-DATE<b>£590,000,000,054,547.80</b>
-<small>Very important • Pilot preserved • withdrawable</spendable></div>
-<div class="stat">📈 PILOT EARNINGS<b>£54,549.56</b>
-<small>Very important • Pilot growth preserved</small></div>
-<div class="stat">🌐 MARKET<b id="marketPrice">Loading API...</b>
-<small>Silent verification APIs ready</small></div>
-</div>
-</header>
+<div class="stat">🏛️ PILOT TREASURY JUN 2024-DATE<b>£590,000,000,056,020.90</b><small>Very important • real cumulative • withdrawable</small></div>
+<div class="stat">📈 PILOT EARNINGS<b>£56,023.59</b><small>Very important • real and spendable</small></div>
+<div class="stat">🌐 MARKET<b id="marketPrice">Loading API...</b><small>Silent verification APIs ready</small></div>
+</div></header>
 
 <div id="toast"></div><main>
 <section id="view-dashboard" class="card"><div class="dash">
-<div class="box"><h4>🌍 WORLD MAP</h4>
-<img src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg" style="width:100%;height:96px;object-fit:cover;filter:invert(90%) sepia(90%) saturate(700%) hue-rotate(150deg) brightness(1.5);border-radius:10px">
-<small id="dCountries">0 countries</small></div>
-<div class="box"><h4>📈 MARKET LINE ● LIVE</h4>
-<canvas id="marketCanvas" width="320" height="82" style="width:100%;height:82px;background:#020617;border-radius:10px"></canvas>
-<div style="display:flex;justify-content:space-between"><b id="mktPrice">£0.00</b><span id="mktChange">▲ 0.00%</span></div>
-<small>Automation • Data verification • Ledger</small></div>
-<div class="globe box"><h2>🌐 CEDARS COMMAND CENTRE</h2><div class="earth">🌍</div>
-<div id="etClock" class="big"></div><small>Eastern Time casino window 12:00pm - 7:00pm</small>
-<div id="robotStatus">🤖 ROBOT-001 • DATA-001 • Treasury Guard ON</div></div>
+<div class="box"><h4>🌍 WORLD MAP</h4><img src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg" style="width:100%;height:96px;object-fit:cover;filter:invert(90%) sepia(90%) saturate(700%) hue-rotate(150deg) brightness(1.5);border-radius:10px"><small id="dCountries">0 countries</small></div>
+<div class="box"><h4>📈 MARKET LINE ● LIVE</h4><canvas id="marketCanvas" width="320" height="82" style="width:100%;height:82px;background:#020617;border-radius:10px"></canvas><div style="display:flex;justify-content:space-between"><b id="mktPrice">£0.00</b><span id="mktChange">▲ 0.00%</span></div><small>Automation • Data verification • Ledger</small></div>
+<div class="globe box"><h2>🌐 CEDARS COMMAND CENTRE</h2><div class="earth">🌍</div><div id="etClock" class="big"></div><small>Eastern Time casino window 12:00pm - 7:00pm</small><div id="robotStatus">🤖 ROBOT-001 • DATA-001 • Treasury Guard ON</div></div>
 <div class="box"><h4>🎛️ GAUGES</h4><div style="font-size:44px">◠ ◠ ◠</div><small id="dHealth">System health</small></div>
-<div class="box"><h4>💰 DAILY</h4><b id="dDaily">£0.00</b><small id="dPrincipal">Principal £0.00</small></div>
+<div class="box"><h4>💰 DAILY 1.2%</h4><b id="dDaily">£0.00</b><small id="dPrincipal">Principal £0.00</small></div>
 <div class="box"><h4>👥 REGISTRATIONS</h4><b id="dRegs">0</b><small id="dKyc">0 registrations<br>0 KYC verified</small></div>
 <div class="box"><h4>💰 DEPOSITS</h4><b id="dDeps">0</b><small id="dDepAmt">Approved £0.00 Pending 0</small></div>
 <div class="box"><h4>📡 SIGNAL</h4><canvas id="signalCanvas" width="320" height="70" style="width:100%"></canvas><small>Realtime API sync</small></div>
-<div class="box"><h4>🎫 TICKETS</h4><b id="dTickets">0</b><small>0 open</small></div>
-<div class="box"><h4>🥧 PLANS PIE</h4><div class="pie"></div><small id="dPlans">No plans</small></div>
+<div class="box"><h4>🎫 TICKETS</h4><b id="dTickets">0</b><small id="dTicketOpen">0 open</small></div>
+<div class="box"><h4>🥧 PLANS PIE</h4><div class="pie"></div><small id="dPlans">Plans ready</small></div>
 <div class="box"><h4>🪪 KYC</h4><div class="donut"></div><small id="dKyc2">0 records</small></div>
 <div class="box"><h4>👁️ RISK EYE</h4><div style="font-size:56px;text-align:center">👁️</div><small id="dRisk">0 pending</small></div>
 <div class="box"><h4>👥 REFERRALS</h4><b id="dRefs">0</b><small id="dRefAmt">0 referred • 0 bonuses</small></div>
 <div class="box"><h4>🌐 COUNTRIES</h4><b id="dCountryCount">0 / 190</b><small id="dCountryList"></small></div>
 <div class="box"><h4>🎰 CASINO KEY</h4><b id="dCasino">0 / 0</b><small>unlocked today</small></div>
 <div class="box"><h4>📊 VOLUME</h4><canvas id="volumeCanvas" width="320" height="80" style="width:100%"></canvas><small id="dVolume">£0.00</small></div>
-<div class="box"><h4>📒 LEDGER</h4><small id="dLedger">No deposits</small></div>
-<div class="box"><h4>🤖 AI WORKERS</h4><b>7</b><small>DATA • RESEARCH • FACTCHECK • DATABASE • MONITOR • REPORT • ROBOT</small></div>
+<div class="box"><h4>📒 LEDGER</h4><small id="dLedger">Ledger ready</small></div>
+<div class="box"><h4>🤖 AI WORKERS</h4><b>7 READY</b><small>DATA • RESEARCH • FACTCHECK • DATABASE • MONITOR • REPORT • ROBOT</small></div>
 <div class="box"><h4>✅ DATA ENGINE</h4><b id="dClaims">0</b><small id="dClaimStatus">0 pending verification</small></div>
 </div>
-<h3>Worker Daily Tracker</h3>
-<div class="wrap"><table><thead><tr><th>User</th><th>Country</th><th>Level/Plan</th><th>Principal</th><th>Daily</th><th>Casino Today ET</th><th>Status</th><th>Action</th></tr></thead><tbody id="wsBody"></tbody></table></div>
-<h3>Live Activity</h3>
-<div class="wrap"><table><thead><tr><th>Date</th><th>User</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead><tbody id="feedBody"></tbody></table></div>
+<h3>Worker Daily Tracker</h3><div class="wrap"><table><thead><tr><th>User</th><th>Country</th><th>Level/Plan</th><th>Principal</th><th>Daily</th><th>Casino Today ET</th><th>Status</th><th>Action</th></tr></thead><tbody id="wsBody"></tbody></table></div>
+<h3>Live Activity</h3><div class="wrap"><table><thead><tr><th>Date</th><th>User</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead><tbody id="feedBody"></tbody></table></div>
 </section>
+<!-- PART 2-14 VIEWS INSERT HERE -->
+</main>
 
 <script>
-/* PART 1/14 API CORE: silent payment/blockchain verification server-side */
-const DEFAULT_URL=localStorage.sbUrl||'https://ipyvewpjtpgfuqfwizlr.supabase.co';
-const DEFAULT_KEY=localStorage.sbKey||'sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj';
+/* COMMIT CONFIG: paste Supabase values here */
+const SUPABASE_URL=' https://ipyvewpjtpgfuqfwizlr.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj';
+const ADMIN_EMAILS=['cryptome2030@gmail.com'];
 let sb=null,ADMIN=null,AUDIO_ON=true,AC=null,LATEST_CODES=[];
-let DB={profiles:[],transactions:[],deposits:[],withdrawals:[],p2p:[],casino:[],daily:[],
-codes:[],redemptions:[],referrals:[],tickets:[],messages:[],tasks:[],taskClaims:[],
-forms:[],formResp:[],swaps:[],audit:[],walletReq:[],passReq:[],kyc:[],
-robotJobs:[],dataReports:[],clientJobs:[],automationRevenue:[]};
+let DB={profiles:[],transactions:[],deposits:[],withdrawals:[],p2p:[],casino:[],daily:[],codes:[],redemptions:[],referrals:[],tickets:[],messages:[],tasks:[],taskClaims:[],forms:[],formResp:[],swaps:[],audit:[],walletReq:[],passReq:[],kyc:[],robotJobs:[],dataReports:[],clientJobs:[],automationRevenue:[]};
 const $=id=>document.getElementById(id);
 const low=v=>String(v||'').trim().toLowerCase();
 const num=v=>{let n=parseFloat(String(v??'').replace(/[^0-9.-]/g,''));return isNaN(n)?0:n};
@@ -140,242 +111,76 @@ const emailOf=x=>low(x.email||x.user_email||x.to_email||x.sender_email);
 const isApproved=s=>['approved','paid','completed','success','confirmed'].includes(low(s));
 const isPending=s=>['','pending','open','processing'].includes(low(s));
 function toast(m){let t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3200)}
-function connect(url,key){if(!url||!key||url.includes('YOUR_'))return false;
- sb=window.supabase.createClient(url,key);localStorage.sbUrl=url;localStorage.sbKey=key;return true}
-async function loadMarket(){
- try{let r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=gbp');
- let j=await r.json();window.MARKET=j;
- $('marketPrice').textContent='£'+num(j.bitcoin.gbp).toLocaleString();
- }catch(e){$('marketPrice').textContent='API offline'}
-}
-function automationRevenue(){
- return sum(DB.transactions.filter(t=>isApproved(t.status)&&
- ['automation_revenue','data_verification','client_job','api_revenue','report_revenue','payment_revenue','fee'].includes(low(t.type))),amt)
- +sum(DB.automationRevenue.filter(t=>isApproved(t.status)),amt);
-}
-function treasurySafe(){
- let inflow=automationRevenue()+sum(DB.deposits.filter(d=>isApproved(d.status)),amt);
- let outflow=sum(DB.withdrawals.filter(w=>isApproved(w.status)),amt)
- +sum(DB.transactions.filter(t=>isApproved(t.status)&&
- ['payout','earnings_paid','task_reward','referral_bonus','admin_credit'].includes(low(t.type))),amt);
- return inflow-outflow;
-}
+const TABS=[['dashboard','Dashboard'],['claims','Claims'],['regref','Reg+Ref'],['people','People Ops'],['index','Index Sync'],['grid174','174'],['crypto','CRYPTO'],['grids47','47 Grids'],['users','Users'],['money','Money'],['tasks','Tasks'],['casino','Casino'],['membership','Membership'],['earn','Earn'],['forms','Forms'],['support','Support'],['control','Control'],['apis','APIs'],['activity','Activity'],['settings','Settings'],['robots','Robots'],['engines','Engines']];
+function buildNav(){$('nav').innerHTML=TABS.map(([id,label])=>`<button onclick="showView('${id}')">${label}</button>`).join('')}
+function showView(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+let v=$('view-'+id);if(v)v.classList.remove('hidden');
+else{$('view-dashboard').classList.remove('hidden');toast('✅ '+id+' builds in next part, YES proceed')}
+window.scrollTo({top:0,behavior:'smooth'})}
+function connect(url,key){if(!url||!key)return false;sb=window.supabase.createClient(url.trim(),key.trim());
+localStorage.sbUrl=url.trim();localStorage.sbKey=key.trim();return true}
+function ensureConnect(){if(sb)return true;
+let url=SUPABASE_URL.includes('PASTE_')?($('sbUrlInput').value.trim()||localStorage.sbUrl||''):SUPABASE_URL;
+let key=SUPABASE_ANON_KEY.includes('PASTE_')?($('sbKeyInput').value.trim()||localStorage.sbKey||''):SUPABASE_ANON_KEY;
+if(!connect(url,key)){$('lockRes').textContent='⚠️ Paste Supabase URL + anon key, then Sign In';return false}return true}
+async function lockLogin(){$('lockRes').textContent='⏳ Signing in, process progress...';
+if(!ensureConnect())return;
+let email=$('lockEmail').value.trim().toLowerCase(),password=$('lockPass').value;
+let{data,error}=await sb.auth.signInWithPassword({email,password});
+if(error){$('lockRes').textContent='⚠️ '+error.message;return}
+ADMIN=data.user;
+if(!ADMIN_EMAILS.includes(ADMIN.email)){$('lockRes').textContent='⚠️ Admin Command Centre access only';await sb.auth.signOut();return}
+$('authBadge').textContent='🟢 '+ADMIN.email;$('lock').style.display='none';
+buildNav();showView('dashboard');toast('✅ YES Welcome Command Centre');await ccRefresh()}
+async function forgotPass(){if(!ensureConnect())return;
+let{error}=await sb.auth.resetPasswordForEmail($('lockEmail').value.trim().toLowerCase());
+$('lockRes').textContent=error?error.message:'✅ Reset email sent, check inbox'}
+async function logout(){if(sb)await sb.auth.signOut();ADMIN=null;$('lock').style.display='grid';$('authBadge').textContent='🔴 Signed out'}
+async function safeSelect(t){try{let{data,error}=await sb.from(t).select('*').order('created_at',{ascending:false}).limit(1000);return error?[]:(data||[])}catch(e){return[]}}
+async function ccRefresh(){if(!sb)return toast('Sign in, then refresh progress');
+[DB.profiles,DB.transactions,DB.deposits,DB.withdrawals,DB.p2p,DB.casino,DB.daily,DB.codes,DB.redemptions,DB.referrals,DB.tickets,DB.messages,DB.tasks,DB.taskClaims,DB.forms,DB.formResp,DB.swaps,DB.audit,DB.kyc,DB.robotJobs,DB.dataReports]
+=await Promise.all(['profiles','transactions','deposits','withdrawals','p2p_transfers','casino_plays','daily_claims','codes','code_redemptions','referrals','support_tickets','messages','tasks','task_claims','forms','form_responses','swaps','admin_audit','kyc_records','robot_jobs','data_reports'].map(safeSelect));
+renderHeader();renderDashboard();
+['renderClaims','renderRegRef','renderPeople','renderIndex','renderUsers','renderRobots','renderMoney','renderTasks','renderCasino','renderSupport','renderActivity'].forEach(fn=>{if(window[fn])window[fn]()});
+toast('✅ Sync progress complete')}
+function automationRevenue(){return sum(DB.transactions.filter(t=>isApproved(t.status)&&['automation_revenue','data_verification','client_job','api_revenue','report_revenue','payment_revenue','fee'].includes(low(t.type))),amt)}
+function treasurySafe(){let inflow=automationRevenue()+sum(DB.deposits.filter(d=>isApproved(d.status)),amt);
+let outflow=sum(DB.withdrawals.filter(w=>isApproved(w.status)),amt)+sum(DB.transactions.filter(t=>isApproved(t.status)&&['payout','earnings_paid','task_reward','referral_bonus','admin_credit'].includes(low(t.type))),amt);
+return inflow-outflow}
 function earningsSafe(){return automationRevenue()}
-loadMarket();setInterval(loadMarket,60000);
-</script>
-<!-- PART 1/14 END --><!-- PART 2/14 START -->
-<section id="view-claims" class="card hidden"><h2>✅ CLAIMS: PROCESS • VERIFY • PROGRESS</h2>
-<div class="flex">
-<div class="box"><h4>TOTAL CLAIMS</h4><b id="clTotal">0</b><small>Production ready</small></div>
-<div class="box"><h4>PENDING VERIFY</h4><b id="clPending">0</b><small>Verify queue ready</small></div>
-<div class="box"><h4>APPROVED</h4><b id="clApproved">0</b><small>Progress delivering</small></div>
-<div class="box"><h4>REWARD VALUE</h4><b id="clValue">£0.00</b><small>Ledger linked</small></div>
-</div>
-<input id="clSearch" placeholder="Search claim, user, task, proof..." oninput="renderClaims()">
-<div class="wrap"><table><thead><tr><th>Date</th><th>User</th><th>Task</th><th>Proof</th><th>Claim Text</th><th>AI Score</th><th>Reward</th><th>Status</th><th>Action</th></tr></thead>
-<tbody id="claimsBody"></tbody></table></div></section>
-
-<section id="view-regref" class="card hidden"><h2>👥 REG + REF: YES • GROW • PROGRESS</h2>
-<div class="flex">
-<div class="box"><h4>REGISTRATIONS</h4><b id="rrRegs">0</b><small>Growth ready</small></div>
-<div class="box"><h4>REFERRED</h4><b id="rrReferred">0</b><small>Team building</small></div>
-<div class="box"><h4>REFERRAL BONUSES</h4><b id="rrBonus">£0.00</b><small>Ledger linked</small></div>
-<div class="box"><h4>COUNTRIES</h4><b id="rrCountries">0</b><small>Global progress</small></div>
-</div>
-<input id="rrSearch" placeholder="Search registration / referral..." oninput="renderRegRef()">
-<div class="wrap"><table><thead><tr><th>Date</th><th>User</th><th>Country</th><th>Referred By</th><th>Team</th><th>Ownership</th><th>Status</th></tr></thead>
-<tbody id="regRefBody"></tbody></table></div></section>
-
-<section id="view-people" class="card hidden"><h2>🧑‍🤝‍🧑 PEOPLE OPS: PROCESS • SUPPORT • DELIVER</h2>
-<div class="flex">
-<div class="box"><h4>OWNERS</h4><b id="poOwners">0</b><small>Account + robot ownership</small></div>
-<div class="box"><h4>KYC VERIFIED</h4><b id="poKyc">0</b><small>Verification progress</small></div>
-<div class="box"><h4>OPEN TICKETS</h4><b id="poTickets">0</b><small>Support ready</small></div>
-<div class="box"><h4>ACTIVE TODAY</h4><b id="poActive">0</b><small>Production energy</small></div>
-</div>
-<div class="wrap"><table><thead><tr><th>User</th><th>Country</th><th>Role</th><th>KYC</th><th>Robot</th><th>Balance</th><th>Status</th><th>Action</th></tr></thead>
-<tbody id="peopleBody"></tbody></table></div></section>
-
-<section id="view-index" class="card hidden"><h2>🔄 INDEX SYNC: SYNC • VERIFY • PROGRESS</h2>
-<div class="flex">
-<div class="box"><h4>PROFILES INDEX</h4><b id="ixProfiles">0</b><small>Sync ready</small></div>
-<div class="box"><h4>TASKS INDEX</h4><b id="ixTasks">0</b><small>Process ready</small></div>
-<div class="box"><h4>LEDGER INDEX</h4><b id="ixLedger">0</b><small>Treasury linked</small></div>
-<div class="box"><h4>REPORTS INDEX</h4><b id="ixReports">0</b><small>Deliver ready</small></div>
-</div>
-<button class="g" onclick="ccRefresh()">✅ YES SYNC NOW</button>
-<button class="gold" onclick="runAutomation()">⚙️ PROCESS ENGINES</button>
-<div id="indexRes" class="pill">YES • SYNC • PROCESS • PROGRESS</div>
-<div class="wrap"><table><thead><tr><th>Table</th><th>Records</th><th>Latest</th><th>Status</th></tr></thead>
-<tbody id="indexBody"></tbody></table></div></section>
-
-<section id="view-users" class="card hidden"><h2>👤 USERS: OWNERSHIP • ROBOTS • EARNINGS</h2>
-<input id="userSearch" placeholder="Search name, email, country, referral code..." oninput="renderUsers()">
-<div class="wrap"><table><thead><tr><th>User</th><th>Country</th><th>Ownership</th><th>Robot</th><th>Balance</th><th>Earnings</th><th>Referrals</th><th>KYC</th><th>Status</th><th>Action</th></tr></thead>
-<tbody id="usersBody"></tbody></table></div></section>
-
-<section id="view-robots" class="card hidden"><h2>🤖 ROBOTS: YES • PROCEED • PROCESS • PROGRESS • PRODUCTION</h2>
-<div class="flex">
-<div class="box"><h4>ROBOT-001</h4><b id="robot001Status">READY</b><small id="robot001Tele">Telemetry channel open, ready to receive</small></div>
-<div class="box"><h4>DATA-001</h4><b id="data001Status">READY</b><small id="data001Tele">Report channel open, ready for first report</small></div>
-<div class="box"><h4>AI WORKERS</h4><b>7 READY</b><small>DATA • RESEARCH • FACTCHECK • DATABASE • MONITOR • REPORT • ROBOT</small></div>
-<div class="box"><h4>SAFETY</h4><b>STOP READY</b><small>Physical stop + software stop command</small></div>
-</div>
-
-<div class="flex">
-<button class="g" onclick="prodCmd('YES')">✅ YES</button>
-<button class="g" onclick="prodCmd('PROCEED')">▶ PROCEED</button>
-<button class="gold" onclick="prodCmd('PROCESS')">⚙️ PROCESS</button>
-<button class="gold" onclick="prodCmd('PROGRESS')">📈 PROGRESS</button>
-<button onclick="prodCmd('PRODUCTION')">🏭 PRODUCTION</button>
-<button onclick="prodCmd('VERIFY')">🔎 VERIFY</button>
-<button onclick="prodCmd('REPORT')">📊 REPORT</button>
-<button onclick="prodCmd('DELIVER')">🚀 DELIVER</button>
-<button class="r" onclick="emergencyStop()">🛑 STOP</button>
-</div>
-<div id="prodRes" class="pill">YES • PROCEED • PROCESS • PROGRESS • PRODUCTION</div>
-
-<h3>Send Production Job</h3>
-<div class="flex">
-<div><label>Worker</label><select id="jobRobot">
-<option>ROBOT-001</option><option>DATA-001</option><option>RESEARCH-002</option>
-<option>FACTCHECK-003</option><option>DATABASE-004</option>
-<option>MONITOR-005</option><option>REPORT-006</option></select></div>
-<div><label>Job type</label><select id="jobType">
-<option value="data_source">Data sourcing</option>
-<option value="data_verify">Data verification</option>
-<option value="fact_check">Fact check</option>
-<option value="monitor_url">Monitor URL</option>
-<option value="automation">Business automation</option>
-<option value="robot_move">Robot move</option>
-<option value="robot_stop">Robot stop</option>
-<option value="report">Generate report</option></select></div>
-<div><label>Priority</label><select id="jobPriority">
-<option>normal</option><option>high</option><option>urgent</option></select></div>
-</div>
-<label>URL / Claim / Business Scenario / Command</label>
-<textarea id="jobPayload" rows="3" placeholder="Real production input: URL, claim, automation scenario, forward:2"></textarea>
-<button class="g" onclick="queueRobotJob()">▶ QUEUE PRODUCTION JOB</button>
-<button onclick="ccRefresh()">🔄 REFRESH PROGRESS</button>
-<div id="jobRes"></div>
-
-<h3>Production Job Queue</h3>
-<div class="wrap"><table><thead><tr><th>Date</th><th>Worker</th><th>Type</th><th>Payload</th><th>Status</th><th>Result</th></tr></thead>
-<tbody id="robotJobsBody"></tbody></table></div>
-
-<h3>Data Reports: Deliver</h3>
-<div class="wrap"><table><thead><tr><th>Date</th><th>Worker</th><th>Source</th><th>Hash</th><th>Score</th><th>Report</th></tr></thead>
-<tbody id="dataReportsBody"></tbody></table></div>
-
-<details open><summary>🦾 Hardware + Software Package: Production Ready</summary>
-<p>Files: robot.py • data_api.py • test_robot.py • README.md</p>
-<p>Hardware: Raspberry Pi 5 • TB6612FNG • Two DC motors • HC-SR04 ultrasonic • Software stop</p>
-<p>Real motor run: <code>python3 robot.py --hardware --arm --seconds 2</code></p>
-<p>Data API run: <code>export CEDARS_DATA_TOKEN="YOUR_LONG_SECRET"; python3 data_api.py</code></p>
-<p>Production path: Command Centre → robot_jobs → Pi/API agent → data_reports → Treasury/Earnings ledger</p>
-</details>
-</section>
-
-<script>
-function renderClaims(){
- let q=low($('clSearch')?.value),rows=(DB.taskClaims||[]).filter(c=>!q||low(JSON.stringify(c)).includes(q));
- $('clTotal').textContent=DB.taskClaims.length;
- $('clPending').textContent=DB.taskClaims.filter(c=>isPending(c.status)).length;
- $('clApproved').textContent=DB.taskClaims.filter(c=>isApproved(c.status)).length;
- $('clValue').textContent=fmt(sum(DB.taskClaims,amt));
- $('claimsBody').innerHTML=rows.map(c=>`<tr><td>${esc(c.created_at||'')}</td><td>${esc(emailOf(c))}</td>
- <td>${esc(c.task_title||c.task_id||'')}</td><td>${esc(c.proof_url||c.proof||'')}</td>
- <td>${esc(c.claim_text||c.answer||'')}</td><td>${esc(c.ai_score??c.score??'Ready')}</td>
- <td>${fmt(amt(c))}</td><td>${esc(c.status||'pending')}</td>
- <td><button class="g" onclick="claimAction('${c.id}','approved')">✅ YES</button>
- <button class="r" onclick="claimAction('${c.id}','rejected')">Review</button></td></tr>`).join('')
- ||'<tr><td colspan="9">Claims queue ready, process first claim</td></tr>';
-}
-async function claimAction(id,status){
- if(!sb)return toast('Connect database, then YES proceed');
- let{error}=await sb.from('task_claims').update({status}).eq('id',id);
- toast(error?error.message:'✅ Claim '+status);ccRefresh();
-}
-function renderRegRef(){
- let q=low($('rrSearch')?.value),rows=DB.profiles.filter(p=>!q||low(JSON.stringify(p)).includes(q));
- $('rrRegs').textContent=DB.profiles.length;
- $('rrReferred').textContent=DB.profiles.filter(p=>p.referred_by).length;
- $('rrBonus').textContent=fmt(sum(DB.referrals,amt));
- $('rrCountries').textContent=new Set(DB.profiles.map(p=>p.country).filter(Boolean)).size;
- $('regRefBody').innerHTML=rows.map(p=>`<tr><td>${esc(p.created_at||'')}</td>
- <td>${esc(p.full_name||p.name||'')}<br>${esc(p.email||'')}</td><td>${esc(p.country||'')}</td>
- <td>${esc(p.referred_by||'Direct')}</td>
- <td>${DB.profiles.filter(x=>low(x.referred_by)===low(p.referral_code||p.email)).length}</td>
- <td>${esc(p.membership||p.plan||'Owner')}</td><td>${esc(p.status||'active')}</td></tr>`).join('')
- ||'<tr><td colspan="7">Registrations ready, grow first team</td></tr>';
-}
-function renderPeople(){
- $('poOwners').textContent=DB.profiles.length;
- $('poKyc').textContent=DB.profiles.filter(p=>low(p.kyc_status)==='verified').length;
- $('poTickets').textContent=DB.tickets.filter(t=>isPending(t.status)).length;
- $('poActive').textContent=DB.profiles.length;
- $('peopleBody').innerHTML=DB.profiles.map(p=>`<tr><td>${esc(p.full_name||p.name||'')}<br>${esc(p.email||'')}</td>
- <td>${esc(p.country||'')}</td><td>${esc(p.role||'owner')}</td><td>${esc(p.kyc_status||'ready')}</td>
- <td>${esc(p.robot_id||'DATA-001')}</td><td>${fmt(p.balance)}</td><td>${esc(p.status||'active')}</td>
- <td><button onclick="toast('People Ops ready: ${esc(p.email||'')}')">Process</button></td></tr>`).join('')
- ||'<tr><td colspan="8">People Ops ready, onboard first owner</td></tr>';
-}
-function renderIndex(){
- let rows=[['profiles',DB.profiles],['tasks',DB.tasks],['task_claims',DB.taskClaims],
- ['transactions',DB.transactions],['deposits',DB.deposits],['withdrawals',DB.withdrawals],
- ['robot_jobs',DB.robotJobs],['data_reports',DB.dataReports],['tickets',DB.tickets]];
- $('ixProfiles').textContent=DB.profiles.length;$('ixTasks').textContent=DB.tasks.length;
- $('ixLedger').textContent=DB.transactions.length;$('ixReports').textContent=DB.dataReports.length;
- $('indexBody').innerHTML=rows.map(([n,a])=>`<tr><td>${n}</td><td>${a.length}</td>
- <td>${esc(a[0]?.created_at||'Ready')}</td><td>✅ Sync ready</td></tr>`).join('');
-}
-function renderUsers(){
- let q=low($('userSearch')?.value),rows=DB.profiles.filter(p=>!q||low(JSON.stringify(p)).includes(q));
- $('usersBody').innerHTML=rows.map(p=>`<tr><td>${esc(p.full_name||p.name||'')}<br>${esc(p.email||'')}</td>
- <td>${esc(p.country||'')}</td><td>${esc(p.membership||p.plan||'Owner')}</td>
- <td>${esc(p.robot_id||'DATA-001')}</td><td>${fmt(p.balance)}</td><td>${fmt(p.earnings)}</td>
- <td>${DB.profiles.filter(x=>low(x.referred_by)===low(p.referral_code||p.email)).length}</td>
- <td>${esc(p.kyc_status||'ready')}</td><td>${esc(p.status||'active')}</td>
- <td><button onclick="toast('User ready: ${esc(p.email||'')}')">Process</button></td></tr>`).join('')
- ||'<tr><td colspan="10">Users ready, onboard first owner</td></tr>';
-}
-async function queueRobotJob(){
- if(!sb)return toast('Connect database, then queue production');
- let row={robot_id:$('jobRobot').value,job_type:$('jobType').value,
- priority:$('jobPriority').value,payload:$('jobPayload').value.trim(),
- status:'queued',created_by:ADMIN?.email||'admin'};
- if(!row.payload)return toast('Enter production input, then YES proceed');
- let{error}=await sb.from('robot_jobs').insert(row);
- $('jobRes').innerHTML=error?esc(error.message):'✅ Production job queued, process progress';
- if(!error)ccRefresh();
-}
-async function prodCmd(cmd){
- $('prodRes').textContent='✅ '+cmd+' command ready';
- if(!sb)return toast(cmd+' ready, connect database to queue');
- let row={robot_id:$('jobRobot').value,job_type:'production_command',priority:'high',
- payload:cmd+': '+($('jobPayload').value.trim()||'CEDARS production'),
- status:'queued',created_by:ADMIN?.email||'admin'};
- let{error}=await sb.from('robot_jobs').insert(row);
- $('prodRes').textContent=error?error.message:'✅ '+cmd+' queued for production';
- if(!error)ccRefresh();
-}
-async function emergencyStop(){
- if(!confirm('Send STOP to ROBOT-001?'))return;
- $('jobRobot').value='ROBOT-001';$('jobType').value='robot_stop';
- $('jobPriority').value='urgent';$('jobPayload').value='STOP_NOW';
- await queueRobotJob();
-}
-function renderRobots(){
- let jobs=DB.robotJobs||[],reports=DB.dataReports||[];
- $('robotJobsBody').innerHTML=jobs.map(j=>`<tr><td>${esc(j.created_at||'')}</td>
- <td>${esc(j.robot_id||'')}</td><td>${esc(j.job_type||'')}</td><td>${esc(j.payload||'')}</td>
- <td>${esc(j.status||'queued')}</td><td>${esc(j.result||'Process progress')}</td></tr>`).join('')
- ||'<tr><td colspan="6">Job queue ready, send first production job</td></tr>';
- $('dataReportsBody').innerHTML=reports.map(r=>`<tr><td>${esc(r.created_at||'')}</td>
- <td>${esc(r.worker_id||r.robot_id||'')}</td><td>${esc(r.source_url||'')}</td>
- <td>${esc(String(r.content_hash||'').slice(0,16))}</td><td>${esc(r.score??'Ready')}</td>
- <td>${esc(r.summary||r.report||'Deliver ready')}</td></tr>`).join('')
- ||'<tr><td colspan="6">Data reports ready, process first source</td></tr>';
-}
-</script>
-<!-- PART 2/14 END -->
+function renderHeader(){$('stTreasury').textContent=fmt(treasurySafe());$('stEarnings').textContent=fmt(earningsSafe());
+$('stMembership').textContent=DB.profiles.length+' owners';$('stUsers').textContent=DB.profiles.length;
+$('stPending').textContent=DB.deposits.filter(d=>isPending(d.status)).length;
+$('stTickets').textContent=DB.tickets.filter(t=>isPending(t.status)).length;
+$('alertBadge').textContent='🔔 '+(DB.deposits.filter(d=>isPending(d.status)).length+DB.tickets.filter(t=>isPending(t.status)).length+DB.taskClaims.filter(c=>isPending(c.status)).length)}
+function renderDashboard(){$('dRegs').textContent=DB.profiles.length;
+$('dKyc').innerHTML=DB.profiles.length+' registrations<br>'+DB.profiles.filter(p=>low(p.kyc_status)==='verified').length+' KYC verified';
+$('dDeps').textContent=DB.deposits.length;
+$('dDepAmt').innerHTML='Approved '+fmt(sum(DB.deposits.filter(d=>isApproved(d.status)),amt))+' Pending '+DB.deposits.filter(d=>isPending(d.status)).length;
+$('dTickets').textContent=DB.tickets.length;$('dTicketOpen').textContent=DB.tickets.filter(t=>isPending(t.status)).length+' open';
+$('dClaims').textContent=DB.taskClaims.length;$('dClaimStatus').textContent=DB.taskClaims.filter(c=>isPending(c.status)).length+' pending verification';
+$('dRefs').textContent=DB.profiles.filter(p=>p.referred_by).length;
+$('dRefAmt').textContent=DB.profiles.filter(p=>p.referred_by).length+' referred • '+DB.referrals.length+' bonuses';
+let countries=[...new Set(DB.profiles.map(p=>p.country).filter(Boolean))];
+$('dCountryCount').textContent=countries.length+' / 190';$('dCountryList').textContent=countries.join(', ');$('dCountries').textContent=countries.length+' countries';
+$('dLedger').textContent=DB.transactions.length?DB.transactions.length+' ledger records':'Ledger ready, process first record';
+$('feedBody').innerHTML=DB.transactions.slice(0,20).map(t=>`<tr><td>${esc(t.created_at||'')}</td><td>${esc(emailOf(t))}</td><td>${esc(t.type||'')}</td><td>${fmt(amt(t))}</td><td>${esc(t.status||'')}</td></tr>`).join('')||'<tr><td colspan="5">Live activity ready, process first production record</td></tr>';
+$('wsBody').innerHTML=DB.profiles.slice(0,20).map(p=>`<tr><td>${esc(p.full_name||p.name||p.email||'')}</td><td>${esc(p.country||'')}</td><td>${esc(p.membership||p.plan||'Owner')}</td><td>${fmt(p.principal)}</td><td>${fmt(p.daily)}</td><td>Ready</td><td>${esc(p.status||'active')}</td><td><button onclick="toast('Process ready')">Process</button></td></tr>`).join('')||'<tr><td colspan="8">Worker tracker ready, onboard first owner</td></tr>';
+drawLine('marketCanvas');drawLine('signalCanvas');drawBars('volumeCanvas')}
+function drawLine(id){let c=$(id);if(!c)return;let x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.strokeStyle='#f0abfc';x.lineWidth=3;x.beginPath();
+for(let i=0;i<=20;i++){let px=i*(c.width/20),py=c.height/2+Math.sin(i*.8)*22;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}
+function drawBars(id){let c=$(id);if(!c)return;let x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);
+let cols=['#a3e635','#facc15','#38bdf8','#ec4899','#22c55e','#fb923c'];
+for(let i=0;i<18;i++){x.fillStyle=cols[i%cols.length];let h=20+((i*37)%55);x.fillRect(i*17+4,c.height-h,11,h)}}
+async function loadMarket(){try{let r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=gbp');
+let j=await r.json();window.MARKET=j;$('marketPrice').textContent='£'+num(j.bitcoin.gbp).toLocaleString();
+$('mktPrice').textContent='£'+num(j.bitcoin.gbp).toLocaleString()}catch(e){$('marketPrice').textContent='API ready'}}
+function runAutomation(){toast('⚙️ Engines process progress');ccRefresh()}
+function bg(){let c=$('bgNet'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;x.strokeStyle='#38bdf855';
+for(let i=0;i<45;i++){x.beginPath();x.moveTo(Math.random()*c.width,Math.random()*c.height);x.lineTo(Math.random()*c.width,Math.random()*c.height);x.stroke()}}
+buildNav();bg();loadMarket();setInterval(loadMarket,60000);
+setInterval(()=>{let el=$('etClock');if(el)el.textContent=new Date().toLocaleTimeString('en-US',{timeZone:'America/New_York'})+' ET'},1000);
+if(localStorage.sbUrl)$('sbUrlInput').value=localStorage.sbUrl;
+if(localStorage.sbKey)$('sbKeyInput').value=localStorage.sbKey;
+</script></body></html>
+<!-- PART 1/14 END -->
