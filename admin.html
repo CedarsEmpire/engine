@@ -3,52 +3,62 @@
 <title>CEDARS EMPIRE™ COMMAND CENTRE</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}html{font-size:18px}
-body{margin:0;font-family:Arial;color:#fff;background:#041827}
-button{background:#0b2a4a;color:#fff;border:1px solid #38bdf8;border-radius:999px;padding:10px 16px;font-size:1rem;font-weight:800;cursor:pointer}
+*{box-sizing:border-box}html{font-size:16px}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#fff;background:#020b16;overflow-x:hidden}
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.75}
+button{background:rgba(11,42,74,.85);color:#fff;border:1px solid #38bdf8;border-radius:999px;padding:8px 14px;font-size:.95rem;font-weight:700;cursor:pointer;transition:.25s}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 24px #0ea5e955}
 .g{background:#16a34a}.gold{background:#facc15;color:#111}
-input{width:100%;padding:13px;margin:6px 0 12px;border-radius:10px;border:1px solid #38bdf8;background:#020617;color:#fff;font-size:1rem}
-label{color:#fef08a;font-weight:800}
+input{width:100%;padding:11px;margin:5px 0 10px;border-radius:9px;border:1px solid #38bdf8;background:#020617;color:#fff;font-size:1rem}
+label{color:#fef08a;font-weight:700}
 #lock{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:radial-gradient(circle,#0369a1,#14532d 65%,#020617);padding:16px}
-.layout{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
-aside{background:#031423;border-right:2px solid #facc15;padding:18px;position:sticky;top:0;height:100vh;overflow:auto}
-.logo{font-size:1.45rem;font-weight:900;line-height:1.15}.logo span{color:#facc15}
-.logo small{display:block;font-size:.72rem;letter-spacing:3px;color:#bae6fd;margin-top:4px}
-.admin{display:flex;gap:12px;align-items:center;margin:20px 0;padding:12px;background:#082f49;border-radius:14px}
-.avatar{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:32px;background:linear-gradient(135deg,#22c55e,#facc15)}
-nav{display:grid;gap:7px}nav button{text-align:left;border-radius:12px;background:transparent}
+.layout{position:relative;z-index:1;display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:rgba(3,20,35,.92);backdrop-filter:blur(14px);border-right:2px solid #facc15;padding:16px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{font-size:1.25rem;font-weight:900;line-height:1.15}.logo span{color:#facc15}
+.logo small{display:block;font-size:.65rem;letter-spacing:2.5px;color:#bae6fd;margin-top:4px}
+.admin{display:flex;gap:10px;align-items:center;margin:16px 0;padding:10px;background:#082f49;border-radius:12px}
+.avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,#22c55e,#facc15)}
+nav{display:grid;gap:6px}nav button{text-align:left;border-radius:10px;background:transparent}
 nav button.active,nav button:hover{background:#14532d;border-color:#86efac}
-main{padding:20px 24px;width:100%;overflow:hidden}
-header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
-header h1{margin:0 auto 0 0;font-size:1.6rem}
-.pill{background:#14532d;border:1px solid #86efac;border-radius:999px;padding:8px 14px;font-weight:800}
-.dot{width:12px;height:12px;border-radius:50%;background:#22c55e;display:inline-block;box-shadow:0 0 14px #22c55e}
-.card{background:linear-gradient(145deg,rgba(8,47,73,.96),rgba(20,83,45,.9));border:1px solid #38bdf8;border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 14px 35px #0008}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.kpi{background:#020617cc;border:1px solid #38bdf8;border-radius:15px;padding:16px;font-weight:800;color:#bae6fd}
-.kpi b{display:block;color:#fef08a;font-size:1.55rem;margin:6px 0;word-break:break-word}
-.kpi .icon{font-size:2rem}
-.hero{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:16px;align-items:center;text-align:center;background:radial-gradient(circle at 50% 80%,#0ea5e9,#14532d 45%,#020617 80%)}
+main{padding:18px 22px;width:100%;overflow:hidden;perspective:1400px}
+header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+header h1{margin:0 auto 0 0;font-size:1.4rem}
+.pill{background:#14532d;border:1px solid #86efac;border-radius:999px;padding:7px 12px;font-weight:700}
+.dot{width:10px;height:10px;border-radius:50%;background:#22c55e;display:inline-block;box-shadow:0 0 12px #22c55e}
+.card{background:linear-gradient(145deg,rgba(8,47,73,.78),rgba(20,83,45,.68));backdrop-filter:blur(16px);border:1px solid #38bdf8aa;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 18px 40px #0009,inset 0 1px 0 #ffffff33;transform-style:preserve-3d;transition:transform .35s}
+.card:hover{transform:rotateX(1.2deg) rotateY(-1.2deg) translateY(-3px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.kpi{background:linear-gradient(150deg,#020617e6,#082f49cc);border:1px solid #38bdf8;border-radius:14px;padding:14px;font-weight:700;color:#bae6fd;box-shadow:0 12px 26px #0008,inset 0 1px 0 #ffffff2a;transform-style:preserve-3d;transition:.3s}
+.kpi:hover{transform:translateY(-5px) rotateX(4deg);box-shadow:0 20px 38px #0ea5e944}
+.kpi b{display:block;color:#fef08a;font-size:1.35rem;margin:5px 0;word-break:break-word}
+.kpi .icon{font-size:1.7rem}
+.hero{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:14px;align-items:center;text-align:center;background:radial-gradient(circle at 50% 85%,#0ea5e9,#14532d 48%,#020617 82%)}
 @media(max-width:1000px){.layout{grid-template-columns:1fr}aside{position:static;height:auto}.hero{grid-template-columns:1fr}}
-.earth{width:320px;height:320px;max-width:82vw;max-height:82vw;margin:auto;border-radius:50%;display:grid;place-items:center;font-size:150px;background:radial-gradient(circle at 35% 25%,#fef9c3,#38bdf8 32%,#22c55e 58%,#ec4899 82%,#020617);box-shadow:0 0 70px #38bdf8;animation:spin 16s linear infinite}
+.earthWrap{position:relative;width:300px;height:300px;max-width:82vw;max-height:82vw;margin:auto;transform-style:preserve-3d}
+.earth{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;font-size:140px;background:radial-gradient(circle at 32% 24%,#fef9c3,#38bdf8 30%,#22c55e 58%,#ec4899 84%,#020617);box-shadow:0 0 80px #38bdf8,inset -35px -25px 60px #000c,inset 20px 18px 45px #ffffff55;animation:spin 16s linear infinite}
+.orbit{position:absolute;inset:-22px;border:2px dashed #facc15aa;border-radius:50%;transform:rotateX(68deg);animation:orbit 7s linear infinite}
+.orbit2{inset:-42px;border-color:#38bdf8aa;animation-duration:11s;animation-direction:reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
-.robot{font-size:150px;filter:drop-shadow(0 0 25px #facc15)}
-h3{color:#facc15;margin:0 0 14px;font-size:1.3rem}
-.wallet b{font-size:1rem;word-break:break-all}
-.ring{width:120px;height:120px;margin:auto;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:1.3rem;background:conic-gradient(#22c55e var(--p),#082f49 0);-webkit-mask:radial-gradient(circle,transparent 58%,#000 59%);mask:radial-gradient(circle,transparent 58%,#000 59%)}
-.grids{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:9px}
-.grids button{border-radius:12px;padding:14px 6px;background:#082f49}
-table{width:100%;border-collapse:collapse;min-width:760px}td,th{padding:11px;border-bottom:1px solid #075985;text-align:left}
+@keyframes orbit{to{transform:rotateX(68deg) rotateZ(360deg)}}
+.robot{font-size:130px;filter:drop-shadow(0 18px 25px #facc1588);animation:float 3.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-16px) rotateY(10deg)}}
+h3{color:#facc15;margin:0 0 12px;font-size:1.15rem}
+.ring{width:105px;height:105px;margin:auto;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:1.15rem;background:conic-gradient(#22c55e var(--p),#082f49 0);-webkit-mask:radial-gradient(circle,transparent 58%,#000 59%);mask:radial-gradient(circle,transparent 58%,#000 59%);filter:drop-shadow(0 10px 16px #22c55e55)}
+.grids{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:10px;perspective:900px}
+.grids button{border-radius:10px;padding:13px 5px;background:linear-gradient(145deg,#0c4a6e,#14532d);transform:rotateX(18deg) rotateZ(-2deg);box-shadow:6px 8px 0 #020617,0 14px 24px #0008}
+.grids button:hover{transform:rotateX(0) translateY(-6px);box-shadow:0 18px 30px #0ea5e955}
+table{width:100%;border-collapse:collapse;min-width:720px}td,th{padding:10px;border-bottom:1px solid #075985;text-align:left}
 th{background:#facc15;color:#111}.wrap{overflow:auto}
-footer{text-align:center;padding:22px;color:#bae6fd;font-weight:800}
+footer{text-align:center;padding:20px;color:#bae6fd;font-weight:700}
 .hidden{display:none!important}
-#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#facc15;color:#000;padding:13px 20px;border-radius:999px;font-weight:900;display:none;z-index:1000}
-body.light{background:#e0f2fe;color:#082f49}body.light .card{background:#fff;color:#082f49}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#facc15;color:#000;padding:12px 18px;border-radius:999px;font-weight:900;display:none;z-index:1000}
+body.light{background:#e0f2fe;color:#082f49}body.light .card{background:rgba(255,255,255,.9);color:#082f49}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
+<canvas id="particles"></canvas>
 
-<div id="lock"><div class="card" style="width:min(500px,96vw);text-align:center">
-<div style="font-size:70px">🌲</div><h2>CEDARS EMPIRE™</h2><p>COMMAND CENTRE</p>
+<div id="lock"><div class="card" style="width:min(480px,96vw);text-align:center">
+<div style="font-size:62px">🌲</div><h2>CEDARS EMPIRE™</h2><p>COMMAND CENTRE</p>
 <label>Email</label><input id="lockEmail" value="cryptome2030@gmail.com">
 <label>Password</label><input id="lockPass" type="password">
 <button class="g" style="width:100%" onclick="lockLogin()">🔓 Sign In</button>
@@ -66,6 +76,7 @@ body.light{background:#e0f2fe;color:#082f49}body.light .card{background:#fff;col
 <header><h1>🏛️ Command Centre</h1>
 <span class="pill"><span class="dot"></span> <span id="clock"></span></span>
 <span class="pill" id="authBadge">🟡 Connecting</span>
+<span class="pill">🤖 99% Robotic</span>
 <button onclick="ccRefresh()">🔄</button>
 <button onclick="document.body.classList.toggle('light')">☀️</button>
 <button class="gold" onclick="distributeTreasury(true)">▶ Distribute</button></header>
@@ -80,10 +91,11 @@ body.light{background:#e0f2fe;color:#082f49}body.light .card{background:#fff;col
 <div class="kpi"><span class="icon">🏛️</span>Verified Treasury<b id="kTreasury">£0.00</b></div>
 </div>
 
-<div class="card hero" style="margin-top:16px">
+<div class="card hero" style="margin-top:14px">
 <div><div class="robot">🤖</div><h3>CEDARS AI</h3><div>🌲</div></div>
-<div><div class="earth">🌍</div><h2>🌐 CEDARS EMPIRE™</h2><div id="etClock" style="font-size:1.6rem;color:#fef08a;font-weight:900"></div></div>
-<div><div style="font-size:90px">🏙️</div><h3>47 World Grids</h3><div id="heroCountries">🌍</div></div>
+<div><div class="earthWrap"><div class="orbit"></div><div class="orbit orbit2"></div><div class="earth">🌍</div></div>
+<h2>🌐 CEDARS EMPIRE™</h2><div id="etClock" style="font-size:1.4rem;color:#fef08a;font-weight:900"></div></div>
+<div><div style="font-size:82px">🏙️</div><h3>47 World Grids</h3><div id="heroCountries">🌍</div></div>
 </div>
 
 <div class="card"><h3>🏛️ Pilot Treasury Balances</h3><div class="grid">
@@ -100,23 +112,21 @@ body.light{background:#e0f2fe;color:#082f49}body.light .card{background:#fff;col
 <div class="card"><h3>📈 Earnings Table</h3><div class="wrap">
 <table><thead><tr><th>Date</th><th>User</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead>
 <tbody id="earningsBody"></tbody></table></div>
-<div class="grid" style="margin-top:14px">
+<div class="grid" style="margin-top:12px">
 <div class="kpi">Total Earnings<b id="earnTotal">£56,929.32</b></div>
 <div class="kpi">Platform Revenue<b id="opsRev">£0.00</b></div>
 <div class="kpi">Staking Cumulative<b id="stakingCum">£0.00</b></div>
 </div></div>
-
-<div class="card"><h3>👛 Treasury Wallets</h3><div class="grid" id="walletCards"></div></div>
 
 <div class="grid">
 <div class="card"><h3>📊 Performance</h3><div class="grid">
 <div><div class="ring" style="--p:99%">99%</div><p style="text-align:center">Uptime</p></div>
 <div><div class="ring" style="--p:96%">96%</div><p style="text-align:center">Security</p></div>
 <div><div class="ring" style="--p:94%">94%</div><p style="text-align:center">Efficiency</p></div>
-</div><canvas id="perfCanvas" width="600" height="140" style="width:100%"></canvas></div>
+</div><canvas id="perfCanvas" width="600" height="130" style="width:100%"></canvas></div>
 
 <div class="card"><h3>🌐 Markets</h3><div class="grid" id="marketCards"></div>
-<canvas id="marketCanvas" width="600" height="140" style="width:100%"></canvas></div>
+<canvas id="marketCanvas" width="600" height="130" style="width:100%"></canvas></div>
 
 <div class="card"><h3>🛡️ Security Centre</h3><div class="grid">
 <div class="kpi">Security<b>🟢 Active</b></div>
@@ -129,7 +139,7 @@ body.light{background:#e0f2fe;color:#082f49}body.light .card{background:#fff;col
 <div class="card"><h3>🌍 47 World Grids</h3><div class="grids" id="grid47"></div></div>
 
 <div class="card"><h3>📈 Business Intelligence</h3>
-<canvas id="bizCanvas" width="900" height="180" style="width:100%"></canvas>
+<canvas id="bizCanvas" width="900" height="170" style="width:100%"></canvas>
 <div class="grid"><div class="kpi">Revenue<b id="bizRev">£0.00</b></div>
 <div class="kpi">Members<b id="bizMembers">0</b></div>
 <div class="kpi">Countries<b id="bizCountries">0 / 190</b></div></div></div>
@@ -138,7 +148,7 @@ body.light{background:#e0f2fe;color:#082f49}body.light .card{background:#fff;col
 <table><thead><tr><th>Date</th><th>User</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead>
 <tbody id="feedBody"></tbody></table></div></div>
 
-<div class="card" style="text-align:center"><div style="font-size:80px">🏆🌍🤝</div>
+<div class="card" style="text-align:center"><div style="font-size:72px">🏆🌍🤝</div>
 <h3>Global Prosperity • Shared Prosperity • Sustainable Growth</h3></div>
 </section>
 <!-- PART 2-14 -->
@@ -177,10 +187,9 @@ document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
 let v=$('view-'+id);(v||$('view-dashboard')).classList.remove('hidden');
 document.querySelectorAll('#sidebar button').forEach(b=>b.classList.remove('active'));
 let m=$('menu-'+id);if(m)m.classList.add('active');scrollTo({top:0,behavior:'smooth'})}
-function renderWallets(){$('walletCards').innerHTML=WALLETS.map(w=>`
-<div class="kpi wallet">👛 ${w.coin} • ${w.network}<b>${w.address}</b>
-<button onclick="copyWallet('${w.coin}')">📋 Copy</button></div>`).join('')}
-async function copyWallet(c){await navigator.clipboard.writeText(WALLETS.find(x=>x.coin===c).address);toast('✅ '+c)}
+function walletFor(c){return WALLETS.find(x=>x.coin===String(c).toUpperCase())}
+function isTreasuryWallet(a){return WALLETS.some(w=>low(w.address)===low(a))}
+async function copyWallet(c){await navigator.clipboard.writeText(walletFor(c).address);toast('✅ '+c)}
 function renderGrids(){$('grid47').innerHTML=Array.from({length:47},(_,i)=>`<button onclick="toast('🌐 Grid ${i+1}')">🌐<br>Grid ${i+1}</button>`).join('')}
 function connect(){if(sb)return true;
 if(!window.supabase){$('lockRes').textContent='⚠️ Supabase loading, check internet';return false}
@@ -244,11 +253,11 @@ $('feedBody').innerHTML=DB.transactions.length?DB.transactions.slice(0,15).map(x
 <td>${fmt(amt(x))}</td><td>${esc(x.status||'')}</td></tr>`).join(''):'<tr><td colspan="5">⚡</td></tr>';
 draw('marketCanvas');draw('perfCanvas');drawBars()}
 function draw(id){let c=$(id);if(!c)return;let x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);
-x.strokeStyle='#a3e635';x.lineWidth=4;x.beginPath();
-for(let i=0;i<=24;i++){let px=i*c.width/24,py=c.height/2+Math.sin(i*.7+Date.now()/900)*34;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}
+x.strokeStyle='#a3e635';x.lineWidth=3;x.shadowColor='#a3e635';x.shadowBlur=12;x.beginPath();
+for(let i=0;i<=24;i++){let px=i*c.width/24,py=c.height/2+Math.sin(i*.7+Date.now()/900)*32;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}
 function drawBars(){let c=$('bizCanvas'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);
 ['#22c55e','#facc15','#38bdf8','#ec4899'].forEach((col,j)=>{for(let i=j;i<28;i+=4){
-x.fillStyle=col;let h=35+(i*41)%120;x.fillRect(i*31+5,c.height-h,20,h)}})}
+x.fillStyle=col;x.shadowColor=col;x.shadowBlur=10;let h=35+(i*41)%115;x.fillRect(i*31+5,c.height-h,20,h)}})}
 async function markets(){let items=[['EUR/USD','€/$'],['GBP/USD','£/$'],['BTC/USD','₿'],['ETH/USD','Ξ'],['Gold','🥇'],['Oil','🛢️']];
 $('marketCards').innerHTML=items.map(([n,i])=>`<div class="kpi">${i} ${n}<b id="m-${n.replace('/','')}">...</b></div>`).join('');
 try{let j=await(await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd')).json();
@@ -258,7 +267,17 @@ async function automation(){renderAll();checkDistribution();if(!sb||!ADMIN)retur
 DB.tasks=await sel('tasks');DB.taskClaims=await sel('task_claims');
 DB.transactions=await sel('transactions');DB.deposits=await sel('deposits');
 DB.withdrawals=await sel('withdrawals');renderAll()}
-buildSidebar();renderWallets();renderGrids();markets();renderAll();showView('dashboard');
+function particles(){let c=$('particles'),x=c.getContext('2d'),pts=[];
+function resize(){c.width=innerWidth;c.height=innerHeight}resize();addEventListener('resize',resize);
+for(let i=0;i<90;i++)pts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5});
+(function loop(){x.clearRect(0,0,c.width,c.height);
+pts.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;
+if(p.x<0||p.x>c.width)p.vx*=-1;if(p.y<0||p.y>c.height)p.vy*=-1;
+x.fillStyle='#7dd3fc';x.beginPath();x.arc(p.x,p.y,1.8,0,7);x.fill();
+pts.slice(i+1).forEach(q=>{let d=Math.hypot(p.x-q.x,p.y-q.y);
+if(d<120){x.strokeStyle='rgba(56,189,248,'+(1-d/120)*.35+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}})});
+requestAnimationFrame(loop)})()}
+buildSidebar();renderGrids();markets();renderAll();particles();showView('dashboard');
 setInterval(automation,2500);setInterval(markets,60000);
 setInterval(()=>{let d=new Date();$('clock').textContent=d.toLocaleTimeString();
 $('etClock').textContent=d.toLocaleTimeString('en-US',{timeZone:'America/New_York'})+' ET'},1000);
