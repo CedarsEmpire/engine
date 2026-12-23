@@ -1033,4 +1033,67 @@ div.innerHTML='<h2>💰 Fund User / Staff • 💸 Redeem Cash • 👔 Staff �
 '<button onclick="addStaffAdmin()">👔 Add Staff (email + amount as salary)</button><div id="fxRes"></div>'+
 '<h3>⏳ Contract Countdown Per Activated Account</h3><div class="scroll"><table><thead><tr><th>User</th><th>Plan</th><th>Principal</th><th>Daily 1.2%</th><th>Start</th><th>End</th><th>Passed</th><th>Left</th><th>Next Earning</th><th>Earned</th></tr></thead><tbody id="contractBody"></tbody></table></div>';
 host.appendChild(div)})();
-</script></body></html>
+</script></body></html><script>
+// CEDARS FIX: admin control, avatar, fees
+async function register(){
+ const ref=new URLSearchParams(location.search).get("ref")||"";
+ let {data,error}=await sb.auth.signUp({email:email.value.trim(),password:pass.value});
+ if(error)return showAuth("❌ "+error.message,false);
+ let id=data.user?.id;
+ user={id,name:name.value||"Member",email:email.value.trim(),country:country.value,phone:phone.value,refCode:makeRefCode()};
+ localStorage.user=JSON.stringify(user);
+ let r=await sb.from("profiles").upsert([{id,full_name:user.name,email:user.email,country:user.country,phone:user.phone,referral_code:user.refCode,ref_code:user.refCode,referrer:ref,kyc_status:"pending",status:"active",is_admin:false}],{onConflict:"id"});
+ if(r.error)return showAuth("❌ Profile: "+r.error.message,false);
+ showAuth("✅ Registration successful. Welcome, "+user.name);
+ await loadApprovedMoney();render();
+}
+async function login(){
+ let {data,error}=await sb.auth.signInWithPassword({email:email.value.trim(),password:pass.value});
+ if(error)return showAuth("❌ Wrong email or password",false);
+ let {data:p}=await sb.from("profiles").select("*").eq("id",data.user.id).single();
+ user={id:data.user.id,name:p?.full_name||email.value.split("@")[0],email:email.value.trim(),refCode:p?.ref_code||p?.referral_code||makeRefCode()};
+ localStorage.user=JSON.stringify(user);
+ if(p?.avatar_url)avatar.src=avatarBig.src=photo.src=p.avatar_url;
+ showAuth("✅ Welcome back, "+user.name);
+ await loadApprovedMoney();render();
+}
+async function submitDeposit(){
+ if(!user)return alert("Login first");
+ if(selectedPlan.textContent=="None")return alert("Choose plan first");
+ if(!(+depAmt.value>0)||!depTx.value)return alert("Enter amount and TXID");
+ let r=await sb.from("deposits").insert([{member_id:user.id,email:user.email,amount:+depAmt.value,currency:planCoin.value,coin:planCoin.value,payment_method:planCoin.value,transaction_id:depTx.value,txid:depTx.value,plan:selectedPlan.textContent,status:"pending"}]);
+ if(r.error)return alert("❌ "+r.error.message);
+ alert("✅ Deposit sent. Admin will verify. Balance £0 until approved.");
+}
+function calc(){
+ let a=+wAmt.value||0,b=+sendAmt.value||0;
+ wReq.textContent="£"+a.toFixed(2);wFee.textContent="£"+(a*.20).toFixed(2);wNet.textContent="£"+(a*.80).toFixed(2);
+ pReq.textContent="£"+b.toFixed(2);pFee.textContent="£"+(b*.02).toFixed(2);pNet.textContent="£"+(b*.98).toFixed(2);
+}
+async function withdraw(){
+ let a=+wAmt.value||0;
+ if(a<100||a>20000)return alert("Withdraw min £100, max £20,000");
+ if(a>bal)return alert("Insufficient approved balance");
+ let r=await sb.from("withdrawals").insert([{email:user.email,coin:wCoin.value,address:wAddr.value,amount:a,fee:a*.20,net_amount:a*.80,status:"pending"}]);
+ alert(r.error?"❌ "+r.error.message:"✅ Withdrawal requested. Fee 20%, receive £"+(a*.8).toFixed(2));
+}
+async function sendMoney(){
+ let a=+sendAmt.value||0;
+ if(a<50||a>30000)return alert("P2P min £50, max £30,000");
+ if(a>bal)return alert("Insufficient approved balance");
+ let r=await sb.from("transactions").insert([{email:user.email,type:"p2p_pending_admin",amount:a,note:sendTo.value+" fee2% net="+(a*.98)}]);
+ alert(r.error?"❌ "+r.error.message:"✅ P2P sent to admin. Fee 2%, receiver £"+(a*.98).toFixed(2));
+}
+async function loadPhoto(e){
+ if(!user)return alert("Login first");
+ let f=e.target.files[0];if(!f)return;
+ let path=user.id+"/"+Date.now()+"-"+f.name;
+ let up=await sb.storage.from("avatars").upload(path,f,{upsert:true});
+ if(up.error)return alert("❌ "+up.error.message);
+ let url=sb.storage.from("avatars").getPublicUrl(path).data.publicUrl;
+ await sb.from("profiles").update({avatar_url:url}).eq("id",user.id);
+ avatar.src=avatarBig.src=photo.src=url;localStorage.photo=url;
+ alert("✅ Avatar saved. Admin can see it.");
+}
+calc();
+</script>
