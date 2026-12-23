@@ -146,9 +146,9 @@ body.light{background:#e0f2fe;color:#082f49}body.light .card{background:#fff;col
 </main></div>
 <div id="toast"></div>
 
-<script>sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj
-const SUPABASE_URL=' https://ipyvewpjtpgfuqfwizlr.supabase.co',SUPABASE_ANON_KEY='PASTE_SUPABASE_ANON_KEY_HERE';
-const PILOT_TOTAL=590000000056926.80, DAILY_EARNINGS=56929.32;
+<script>
+const SUPABASE_URL='https://ipyvewpjtpgfuqfwizlr.supabase.co',SUPABASE_ANON_KEY='sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj';
+const PILOT_TOTAL=590000000056926.80,PILOT_EARNINGS=56929.32;
 const WALLETS=[
 {coin:'TRON',network:'TRON',address:'TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN'},
 {coin:'BNB',network:'BNB Smart Chain',address:'0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B'},
@@ -182,17 +182,18 @@ function renderWallets(){$('walletCards').innerHTML=WALLETS.map(w=>`
 <button onclick="copyWallet('${w.coin}')">📋 Copy</button></div>`).join('')}
 async function copyWallet(c){await navigator.clipboard.writeText(WALLETS.find(x=>x.coin===c).address);toast('✅ '+c)}
 function renderGrids(){$('grid47').innerHTML=Array.from({length:47},(_,i)=>`<button onclick="toast('🌐 Grid ${i+1}')">🌐<br>Grid ${i+1}</button>`).join('')}
-function connect(){if(sb)return true;if(SUPABASE_URL.includes('PASTE_')){$('lockRes').textContent='Supabase connecting...';return false}
+function connect(){if(sb)return true;
+if(!window.supabase){$('lockRes').textContent='⚠️ Supabase loading, check internet';return false}
 sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);return true}
 async function lockLogin(){if(!connect())return;$('lockRes').textContent='Signing in...';
 let{data,error}=await sb.auth.signInWithPassword({email:$('lockEmail').value.trim().toLowerCase(),password:$('lockPass').value});
-if(error){$('lockRes').textContent=error.message;return}ADMIN=data.user;
-if(!ADMIN_EMAILS.includes(ADMIN.email)){await sb.auth.signOut();$('lockRes').textContent='Admin verification';return}
+if(error){$('lockRes').textContent='⚠️ '+error.message;return}ADMIN=data.user;
+if(!ADMIN_EMAILS.includes(ADMIN.email)){await sb.auth.signOut();$('lockRes').textContent='⚠️ Admin verification: '+ADMIN.email;return}
 $('authBadge').textContent='🟢 '+ADMIN.email;$('adminName').textContent=ADMIN.email;
 $('lock').style.display='none';ccRefresh()}
 async function forgotPass(){if(!connect())return;
 let{error}=await sb.auth.resetPasswordForEmail($('lockEmail').value.trim().toLowerCase());
-$('lockRes').textContent=error?error.message:'✅ Email sent'}
+$('lockRes').textContent=error?'⚠️ '+error.message:'✅ Email sent'}
 async function logout(){if(sb)await sb.auth.signOut();ADMIN=null;$('lock').style.display='grid';$('authBadge').textContent='🟡 Connecting'}
 async function sel(t){try{let{data,error}=await sb.from(t).select('*').order('created_at',{ascending:false}).limit(1000);return error?[]:data||[]}catch(e){return[]}}
 async function ccRefresh(){if(!sb)return;
@@ -218,7 +219,7 @@ renderAll();toast('✅ Treasury')}
 function checkDistribution(){let last=+localStorage.getItem('cedarsLastDistribution')||0;
 if(!last||Date.now()-last>=DAY)distributeTreasury(false)}
 function renderEarnings(){let rows=DB.transactions.filter(x=>['earning','earnings','investor_earnings','daily','staking','referral_reward'].includes(low(x.type)));
-let total=PILOT_EARNINGS+sum(rows,amt);$('earnTotal').textContent=fmt(total);
+$('earnTotal').textContent=fmt(PILOT_EARNINGS+sum(rows,amt));
 $('earningsBody').innerHTML=`<tr><td>Jun 2024-date</td><td>CEDARS EMPIRE</td><td>Pilot Earnings</td><td>${fmt(PILOT_EARNINGS)}</td><td>Preserved</td></tr>`+
 rows.slice(0,20).map(x=>`<tr><td>${esc(x.created_at||'')}</td><td>${esc(x.email||x.user_email||'')}</td>
 <td>${esc(x.type||'')}</td><td>${fmt(amt(x))}</td><td>${esc(x.status||'')}</td></tr>`).join('')}
@@ -262,4 +263,4 @@ setInterval(automation,2500);setInterval(markets,60000);
 setInterval(()=>{let d=new Date();$('clock').textContent=d.toLocaleTimeString();
 $('etClock').textContent=d.toLocaleTimeString('en-US',{timeZone:'America/New_York'})+' ET'},1000);
 </script></body></html>
-<!-- PART 1/14 -->
+<!-- PART 1/14 admin.html -->
