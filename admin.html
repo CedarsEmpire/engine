@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CEDARS EMPIRE™</title>
+<title>CEDARS EMPIRE™ ADMIN</title>
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
 <style>
@@ -31,8 +31,8 @@ body{margin:0;color:#E9F6FF;background:radial-gradient(1000px 600px at 85% -10%,
 .kpi,.card{padding:15px;border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.03));border:1px solid rgba(0,212,255,.55);backdrop-filter:blur(14px);transition:.25s;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
 .card:hover{transform:translateY(-3px);box-shadow:0 0 30px rgba(0,212,255,.55)}
 .kpi small,.card small{color:#9BEEFF;letter-spacing:1px;font-size:11px;font-weight:800}
-.kpi b,.card b{display:block;color:#FFD34D;font-size:20px;margin:7px 0;word-break:break-all}
-.card b{color:#fff}.card p{color:#B9D2EE;font-size:12px;margin:4px 0;word-break:break-all;line-height:1.6}
+.kpi b,.card b{display:block;color:#FFD34D;font-size:clamp(15px,1.35vw,20px);margin:7px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card b{color:#fff}.card p{color:#B9D2EE;font-size:12px;margin:4px 0;line-height:1.6}
 h2{color:#9BEEFF;letter-spacing:2px;font-size:13px;margin:26px 0 11px}
 .centre{grid-row:span 3;text-align:center;padding:20px;border-radius:22px;background:radial-gradient(circle at 50% 48%,rgba(0,212,255,.32),transparent 62%),rgba(255,255,255,.05);border:1px solid #00D4FF;backdrop-filter:blur(14px)}
 #globe{width:330px;height:330px;max-width:82vw}
@@ -68,16 +68,41 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px s
 .clock{text-align:center}.clock b{color:#3DFF88;font-size:24px}
 .verify{margin-top:10px;padding:10px;border-radius:12px;background:rgba(0,0,0,.45);border:1px dashed #FFD34D;font-size:12px;line-height:1.7}
 @media(max-width:1100px){.hero{grid-template-columns:1fr 1fr}.centre{grid-column:span 2}.strip{grid-template-columns:1fr 1fr}.factory{grid-template-columns:1fr}.systems{grid-template-columns:repeat(15,1fr)}}
-@media(max-width:820px){#sidebar{transform:translateX(-105%);width:270px}#sidebar.open{transform:translateX(0)}#main{margin-left:0;padding:10px}#menuBtn{display:inline-block}.hero{grid-template-columns:1fr}.centre{grid-column:span 1}.strip{grid-template-columns:1fr 1fr}.kpi b{font-size:16px}}
+@media(max-width:820px){#sidebar{transform:translateX(-105%);width:270px}#sidebar.open{transform:translateX(0)}#main{margin-left:0;padding:10px}#menuBtn{display:inline-block}.hero{grid-template-columns:1fr}.centre{grid-column:span 1}.strip{grid-template-columns:1fr 1fr}}
 </style></head><body>
 <canvas id="cobweb"></canvas><canvas id="wave"></canvas>
 
 <aside id="sidebar">
 <div class="logo">CEDARS <span>EMPIRE™</span></div>
-<div class="sub">🤖 ROBOT GLOBAL OPERATIONS</div>
+<div class="sub">🤖 ROBOT ADMIN CONTROL CENTER</div>
 <div class="admin">cryptome2030@gmail.com</div>
 <div style="margin-top:10px"><span class="live">● LIVE</span> <span id="sideClock"></span></div>
-<nav id="nav"></nav>
+<nav id="nav">
+<button class="on" onclick="menu(this,'Dashboard')">🤖 Robot Dashboard</button>
+<button onclick="menu(this,'Admin Control')">👑 Admin Control Center</button>
+<button onclick="menu(this,'User App')">📱 User App · index.html</button>
+<button onclick="menu(this,'Balances')">💰 Robot Balances</button>
+<button onclick="menu(this,'Reserved')">🔒 Robot Reserved</button>
+<button onclick="menu(this,'Claims')">📋 Claims</button>
+<button onclick="menu(this,'Reg+Ref')">👥 Reg + Referrals</button>
+<button onclick="menu(this,'People Ops')">🧑‍🤝‍🧑 People Ops</button>
+<button onclick="menu(this,'Index Sync')">🔄 Index Sync</button>
+<button onclick="menu(this,'174 Systems')">⚙️ 174 Robot Systems</button>
+<button onclick="menu(this,'CRYPTO')">₿ Crypto + Wallets</button>
+<button onclick="menu(this,'47 Grids')">🌍 47 World Grids</button>
+<button onclick="menu(this,'Users')">👤 Users</button>
+<button onclick="menu(this,'Money')">🏦 Money</button>
+<button onclick="menu(this,'Tasks')">✅ Tasks</button>
+<button onclick="menu(this,'Casino')">🎰 Casino</button>
+<button onclick="menu(this,'Membership')">💎 Membership</button>
+<button onclick="menu(this,'Earn')">📈 Earn</button>
+<button onclick="menu(this,'Forms')">📝 Forms</button>
+<button onclick="menu(this,'Support')">🎧 Support</button>
+<button onclick="menu(this,'Control')">🎛️ Control</button>
+<button onclick="menu(this,'APIs')">🔌 APIs + Data Sources</button>
+<button onclick="menu(this,'Activity')">📡 Robot Activity</button>
+<button onclick="menu(this,'Settings')">⚙️ Settings</button>
+</nav>
 <div class="sidebox"><b>🤖 ROBOT DATA SOURCES</b><br>
 <span class="dot wait" id="dotMarkets"></span>CoinGecko Markets<br>
 <span class="dot wait" id="dotAtlas"></span>World Atlas<br>
@@ -85,11 +110,8 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px s
 <span class="dot wait" id="dotDb"></span>Supabase Treasury<br>
 <span class="dot wait" id="dotVerify"></span>Robot Balance Verification</div>
 <div class="sidebox"><b>🤖 ROBOT TREASURY</b><br>
-Treasury: £590,000,000,057,867.90<br>
-Operational: £236,000,000,023,147.16<br>
-Spendable: £177,000,000,017,360.37<br>
-Reserved: £118,000,000,011,573.58<br>
-Earnings: £57,869.72</div>
+Treasury: £590,000,000,057,867.90<br>Operational: £236,000,000,023,147.16<br>
+Spendable: £177,000,000,017,360.37<br>Reserved: £118,000,000,011,573.58<br>Earnings: £57,869.72</div>
 <div class="sidebox"><b>🤖 ROBOT SYSTEM</b><br>47 World Grids<br>174 Systems<br>99% Robotic<br>
 Packets: <span id="sidePackets">0</span><br>API Calls: <span id="sideCalls">0</span></div>
 </aside>
@@ -98,8 +120,23 @@ Packets: <span id="sidePackets">0</span><br>API Calls: <span id="sideCalls">0</s
 <div id="topbar">
 <button id="menuBtn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ MENU</button>
 <span class="logo" style="font-size:20px"> CEDARS <span>EMPIRE™</span></span><span class="live"> ● LIVE</span>
-<div class="sub"><span id="clock"></span> · <span id="apiStatus">🤖 Robot connecting data sources...</span></div>
-<div class="ticker"><span id="ticker">🤖 CEDARS EMPIRE™ · Robot connecting ·</span></div>
+<div class="sub">👑 ADMIN CONTROL CENTER · MANAGES USER APP index.html · <span id="clock"></span> · <span id="apiStatus">🤖 Robot connecting...</span></div>
+<div class="ticker"><span id="ticker">🤖 CEDARS EMPIRE™ ADMIN · Robot connecting ·</span></div>
+</div>
+
+<h2>👑 ADMIN CONTROL CENTER · MANAGES USER APP index.html</h2>
+<div class="grid">
+<div class="card"><small>📱 USER APP · index.html</small><b id="userAppStatus">● ONLINE</b><p>Users see: Dashboard, Earn, Membership, Tasks, Wallet</p><span class="badge ok">ROBOT SYNCED</span><br>
+<button class="btn" onclick="adminAction('Publish to index.html')">🚀 Publish</button>
+<button class="btn" onclick="adminAction('Maintenance mode')">🛠️ Maintenance</button></div>
+<div class="card"><small>📢 ANNOUNCEMENT TO USERS</small><input id="announce" placeholder="Message for index.html users">
+<button class="btn" onclick="adminAction('Announcement: '+document.getElementById('announce').value)">Send to User App</button></div>
+<div class="card"><small>🎛️ USER APP CONTROLS</small><p>Deposits <b style="display:inline;font-size:13px">ON</b> · Withdrawals <b style="display:inline;font-size:13px">ON</b><br>
+Earn 1.2% <b style="display:inline;font-size:13px">ON</b> · Casino <b style="display:inline;font-size:13px">ON</b><br>
+Membership <b style="display:inline;font-size:13px">ON</b> · Referrals <b style="display:inline;font-size:13px">ON</b></p>
+<button class="btn" onclick="adminAction('User app controls updated')">Apply to index.html</button></div>
+<div class="card"><small>🔄 INDEX SYNC</small><b id="syncStatus">Waiting Robot sync...</b><p>Admin changes → Supabase → index.html user app</p>
+<button class="btn" onclick="adminAction('Index sync started')">Sync Now</button></div>
 </div>
 
 <div class="strip">
@@ -114,15 +151,10 @@ Packets: <span id="sidePackets">0</span><br>API Calls: <span id="sideCalls">0</s
 <h2>🤖 ROBOT TREASURY BALANCES · CEDARS EMPIRE™</h2>
 <div class="grid" id="balances">
 <div class="card" onclick="showBalance(this)"><small>🤖 ROBOT 1 · TOTAL TREASURY BALANCE</small><b data-amount="590000000057867.90">£590,000,000,057,867.90</b><p>Total value of all treasury assets. Overall financial position, not a spending wallet.</p><span class="badge ok">✓ ROBOT RECORDED</span><div class="verify">🤖 Robot Treasury Monitor: checks total assets<br>Rule: do not spend directly from Treasury</div></div>
-
 <div class="card" onclick="showBalance(this)"><small>🤖 ROBOT 2 · OPERATIONAL BALANCE · 40%</small><b data-amount="236000000023147.16">£236,000,000,023,147.16</b><p>Company running costs: salaries, servers, APIs, administration, offices, maintenance, infrastructure.</p><span class="badge ok">✓ ROBOT ALLOCATED</span><div class="verify">🤖 Robot Operations Monitor: tracks operating expenditure<br>40% × Treasury = £236,000,000,023,147.16</div></div>
-
 <div class="card" onclick="showBalance(this)"><small>🤖 ROBOT 3 · SPENDABLE BALANCE · 30%</small><b data-amount="177000000017360.37">£177,000,000,017,360.37</b><p>Cleared, unrestricted funds for approved payments, transfers and expenditure only.</p><span class="badge ok">✓ ROBOT CLEARED</span><div class="verify">🤖 Robot Spendability Monitor: verifies cleared available funds<br>30% × Treasury = £177,000,000,017,360.37</div></div>
-
 <div class="card" onclick="showBalance(this)"><small>🤖 ROBOT 4 · RESERVED BALANCE · 20%</small><b data-amount="118000000011573.58">£118,000,000,011,573.58</b><p>Protected for future commitments, emergencies, investments, staking and contractual obligations.</p><span class="badge ok">✓ ROBOT PROTECTED</span><div class="verify">🤖 Robot Reserve Monitor: protects allocated funds<br>20% × Treasury = £118,000,000,011,573.58</div></div>
-
 <div class="card" onclick="showBalance(this)"><small>🤖 ROBOT 5 · EARNINGS BALANCE</small><b data-amount="57869.72">£57,869.72</b><p>Income from business activities, services, investments and other revenue. May already be inside Treasury.</p><span class="badge">ROBOT RECORDED</span><span class="badge grey">DO NOT ADD AGAIN</span><div class="verify">🤖 Robot Earnings Monitor: tracks revenue and profitability</div></div>
-
 <div class="card" onclick="showBalance(this)"><small>🤖 ROBOT 6 · UNALLOCATED BUFFER · 10%</small><b data-amount="59000000005786.79">£59,000,000,005,786.79</b><p>Remaining Treasury not yet classified. Not spendable until Robot assigns it to a balance.</p><span class="badge">ROBOT HELD</span><div class="verify">🤖 Robot Allocation Monitor: prevents double-counting<br>40% + 30% + 20% + 10% = 100%</div></div>
 </div>
 
@@ -138,7 +170,6 @@ Packets: <span id="sidePackets">0</span><br>API Calls: <span id="sideCalls">0</s
 </div>
 
 <div class="card" style="margin-top:12px"><small>🤖 ROBOT ACCOUNTING RULE</small><p>One underlying Robot ledger. Treasury is the total. Operational, Spendable, Reserved and Buffer are classifications of Treasury. Earnings is income recorded inside Treasury. Robot must never add them together twice.</p></div>
-
 <h2 id="detailTitle">🤖 ROBOT BALANCE DETAIL</h2>
 <div class="card" id="detail"><b>Tap any Robot balance above</b><p>Full detail, source and Robot verification will show here.</p></div>
 <!-- PART 1 FULL END. PART 2 GOES BELOW THIS LINE -->
