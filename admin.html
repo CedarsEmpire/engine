@@ -4,743 +4,788 @@
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
 <style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;color:#E9F6FF;background:radial-gradient(1000px 600px at 85% -10%,rgba(0,212,255,.45),transparent),radial-gradient(900px 600px at 0 110%,rgba(123,77,255,.5),transparent),#03061A;overflow-x:hidden}
-#cobweb,#wave{position:fixed;inset:0;z-index:0;pointer-events:none}#wave{top:auto;height:180px;width:100%;opacity:.55}
-#sidebar{position:fixed;left:0;top:0;bottom:0;width:258px;z-index:50;padding:16px 12px;overflow:auto;background:linear-gradient(180deg,rgba(5,15,55,.97),rgba(10,5,45,.97));border-right:2px solid #00D4FF;transition:.3s}
-.logo{font-size:23px;font-weight:900}.logo span{color:#FFD34D}.sub{color:#9BEEFF;font-size:10px;letter-spacing:2px;margin:6px 0}
-.admin{font-size:11px;background:linear-gradient(90deg,#00C853,#2E7CF6);padding:7px 10px;border-radius:999px;font-weight:800}
-.live{color:#3DFF88;font-weight:900;animation:blink 1.1s infinite}@keyframes blink{50%{opacity:.25}}
-#navSearch{width:100%;padding:11px;border-radius:12px;border:1px solid #00D4FF;background:#000a;color:#fff;margin:12px 0 6px}
-.navGroup{margin-top:12px}.navGroupTitle{width:100%;text-align:left;color:#FFD34D;background:#FFD34D1a;border:1px solid #FFD34D88;padding:10px;border-radius:12px;font-weight:900;font-size:11px;cursor:pointer}
-.navItems{display:flex;flex-direction:column;gap:5px;margin-top:6px}
-.navItems button{display:flex;justify-content:space-between;color:#DFF4FF;background:#ffffff10;border:1px solid #00D4FF59;padding:10px;border-radius:12px;cursor:pointer;font-weight:700;text-align:left}
-.navItems button:hover,.navItems button.on{background:linear-gradient(90deg,#2E7CF6,#7B4DFF)}
-.navBadge{background:#FF3B5C;color:#fff;border-radius:999px;padding:2px 8px;font-size:10px}.navBadge.ok{background:#00C853}.navBadge.gold{background:#FF9D00}
-.sidebox{margin-top:14px;padding:12px;border-radius:14px;border:1px solid #FFD34D99;background:#0006;font-size:12px;line-height:1.8;word-break:break-all}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#889;margin-right:7px}.dot.ok{background:#3DFF88}.dot.wait{background:#FFD34D}.dot.bad{background:#FF6B6B}
-#main{position:relative;z-index:2;margin-left:258px;padding:14px;max-width:1650px}
-#topbar{position:sticky;top:0;z-index:40;padding:12px;border-radius:18px;background:#050C28ee;border:1px solid #00D4FF}
-#menuBtn{display:none;background:#FFD34D;border:0;padding:10px 15px;border-radius:999px;font-weight:900}
-.ticker{overflow:hidden;white-space:nowrap;background:#000;border:1px solid #FFD34D;border-radius:12px;margin-top:10px;padding:9px 0;color:#FFD34D;font-weight:900;letter-spacing:1px}
-.ticker span{display:inline-block;padding-left:100%;animation:tick 24s linear infinite}@keyframes tick{to{transform:translateX(-100%)}}
-.strip{display:grid;grid-template-columns:2fr 1.3fr 1fr .7fr .8fr .7fr;gap:10px;margin-top:12px}
-.hero{display:grid;grid-template-columns:1.25fr 1fr 1.8fr 1fr 1fr;gap:11px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.kpi,.card{padding:15px;border-radius:17px;background:linear-gradient(145deg,#ffffff26,#ffffff08);border:1px solid #00D4FF8c;overflow:hidden}
-small{color:#9BEEFF;font-size:11px;font-weight:800;letter-spacing:1px}
-.kpi b,.card b{display:block;color:#FFD34D;font-size:clamp(15px,1.35vw,20px);margin:7px 0;overflow:hidden;text-overflow:ellipsis}
-.card b{color:#fff}.card p{color:#B9D2EE;font-size:12px;line-height:1.6}
-h2{color:#9BEEFF;letter-spacing:2px;font-size:13px;margin:26px 0 11px}
-.centre{grid-row:span 3;text-align:center;padding:20px;border-radius:22px;border:1px solid #00D4FF;background:#ffffff0d}
-#globe{width:330px;height:330px;max-width:82vw}.ring{width:320px;max-width:85vw;height:42px;margin:-32px auto 12px;border:3px solid #3DFF88;border-radius:50%;transform:rotateX(62deg)}
-canvas.chart{width:100%;height:112px}#atlas{width:100%;height:170px}
-.badge{display:inline-block;margin:8px 5px 0 0;padding:4px 9px;border:1px solid #FFD34D;color:#FFD34D;border-radius:999px;font-size:10px;font-weight:900}
-.badge.ok{border-color:#3DFF88;color:#3DFF88}.badge.bad{border-color:#FF3B5C;color:#FF3B5C}.badge.warn{border-color:#FFB300;color:#FFB300}
-.btn{padding:9px 14px;border:0;border-radius:999px;background:linear-gradient(90deg,#FFD34D,#FF9D00);font-weight:900;cursor:pointer;margin:8px 6px 0 0}
-.btn.green{background:linear-gradient(90deg,#3DFF88,#00C853)}.btn.red{background:linear-gradient(90deg,#FF3B5C,#C4002F);color:#fff}
-.btn.blue{background:linear-gradient(90deg,#00D4FF,#2E7CF6);color:#fff}.btn.grey{background:#445;color:#fff}
-input,select{width:100%;padding:11px;border-radius:12px;border:1px solid #00D4FF;background:#0009;color:#fff;margin:7px 0}
-table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid #345;font-size:12px;text-align:left}
-#log{font-size:12px;line-height:1.7;max-height:220px;overflow:auto}
-.iso{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:18px 8px;transform:rotateX(48deg) rotateZ(-16deg)}.iso i{height:22px;background:#00D4FF;animation:iso 1.6s infinite alternate}.iso i:nth-child(3n){background:#3DFF88}.iso i:nth-child(5n){background:#FFD34D}@keyframes iso{to{transform:translateY(-5px)}}
-.pie{width:108px;height:108px;margin:12px auto;border-radius:50%;background:conic-gradient(#3DFF88 0 40%,#00D4FF 40% 70%,#FF8FE3 70% 90%,#FFD34D 90%)}
-.donut{width:108px;height:108px;margin:12px auto;border-radius:50%;background:conic-gradient(#00D4FF 0 50%,#334 50%);-webkit-mask:radial-gradient(circle,transparent 52%,#000 53%);mask:radial-gradient(circle,transparent 52%,#000 53%)}
-.bars{display:flex;align-items:end;gap:6px;height:92px}.bars i{flex:1;background:linear-gradient(#3DFF88,#00D4FF)}
-.eye{width:160px;height:74px;margin:18px auto;border:2px solid #9BEEFF;border-radius:50%;display:grid;place-items:center}.eye i{width:40px;height:40px;border-radius:50%;background:#7CFF00;box-shadow:0 0 28px #7CFF00}
-.clocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.clock{text-align:center}
-@keyframes discoHue{to{filter:hue-rotate(360deg)}}@keyframes discoBorder{0%,100%{border-color:#FF2E9E;box-shadow:0 0 28px #FF2E9E}33%{border-color:#00D4FF;box-shadow:0 0 28px #00D4FF}66%{border-color:#3DFF88;box-shadow:0 0 28px #3DFF88}}
-@keyframes discoSpin{to{transform:rotate(360deg)}}@keyframes bounce{50%{transform:translateY(-7px) scale(1.06)}}
-.discoCard{position:relative;overflow:hidden;animation:discoBorder 2.4s linear infinite}
-.discoTime{font-size:30px!important;animation:discoHue 3s linear infinite,bounce 1s infinite}
-.discoDots{display:flex;gap:5px;justify-content:center;margin:10px 0}.discoDots i{width:11px;height:11px;border-radius:50%;animation:bounce .55s infinite alternate}
-.discoEq{display:flex;align-items:end;gap:4px;height:38px}.discoEq i{flex:1;animation:eq .45s infinite alternate}@keyframes eq{from{height:18%}to{height:100%}}
-#discoBall{width:92px;height:92px;margin:auto;border-radius:50%;background:repeating-conic-gradient(#fff 0 10deg,#9BEEFF 10deg 20deg,#FF2E9E 20deg 30deg,#FFD34D 30deg 40deg);box-shadow:0 0 55px #fff;animation:discoSpin 7s linear infinite}
-@keyframes sysPulse{0%{box-shadow:0 0 0 0 #3DFF88bf}70%{box-shadow:0 0 0 11px transparent}}@keyframes sysWarn{50%{opacity:.35;transform:scale(1.35) rotate(45deg)}}
-.sysGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:9px}
-.sysTile{padding:11px 9px;border-radius:15px;cursor:pointer;background:linear-gradient(150deg,#ffffff24,#ffffff05)}
-.sysTile.online{border:1px solid #3DFF88}.sysTile.warning{border:1px solid #FFB300}.sysTile.offline{border:1px solid #FF3B5C;opacity:.72}
-.sysLight{width:15px;height:15px;border-radius:50%;display:inline-block;margin-right:7px;vertical-align:middle}
-.online .sysLight{background:#3DFF88;animation:sysPulse 1.4s infinite}.warning .sysLight{background:#FFB300;border-radius:3px;animation:sysWarn .65s infinite}.offline .sysLight{background:#FF3B5C}
-.sysTile b{font-size:12px!important}.sysBar{height:6px;background:#223;border-radius:99px;overflow:hidden;margin-top:8px}.sysBar i{display:block;height:100%}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-@media(max-width:1100px){.hero{grid-template-columns:1fr 1fr}.centre{grid-column:span 2}.strip{grid-template-columns:1fr 1fr}}
-@media(max-width:820px){#sidebar{transform:translateX(-105%);width:275px}#sidebar.open{transform:none}#main{margin:0;padding:10px}#menuBtn{display:inline-block}.hero{grid-template-columns:1fr}.centre{grid-column:span 1}.strip{grid-template-columns:1fr 1fr}}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;color:#fff;background:#03061a;overflow-x:hidden}
+canvas#cobweb{position:fixed;inset:0;z-index:0;pointer-events:none}
+#wave{position:fixed;left:0;right:0;bottom:0;height:180px;width:100%;z-index:0;pointer-events:none;opacity:.55}
+#side{position:fixed;left:0;top:0;bottom:0;width:230px;z-index:5;padding:18px;background:rgba(8,10,38,.94);border-right:2px solid #00D4FF;overflow:auto}
+#side h2{color:#FFD34D}#side a{display:block;color:#fff;text-decoration:none;font-weight:900;padding:9px;border-radius:10px;margin:3px 0}
+#side a:hover{background:#123}
+main{position:relative;z-index:2;margin-left:230px;padding:22px 22px 210px}
+@media(max-width:800px){#side{position:static;width:auto}main{margin:0}}
+h1{font-size:44px;color:#FFD34D;margin:8px 0}h2{color:#9BEEFF;margin-top:34px}
+small{color:#FFD34D;font-weight:900;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:rgba(10,16,52,.92);border:1px solid #00D4FF;border-radius:18px;padding:16px;box-shadow:0 0 24px rgba(0,212,255,.25)}
+.card b{display:block;font-size:24px;margin:8px 0;word-break:break-word;color:#FFD34D}
+.btn{background:#FFD34D;color:#111;border:0;border-radius:999px;padding:10px 15px;font-weight:900;cursor:pointer;margin:4px}
+.btn.green{background:#3DFF88}.btn.red{background:#FF3B5C;color:#fff}.btn.blue{background:#00D4FF}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:10px;border:1px solid #00D4FF;background:#07102e;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;border-bottom:1px solid #234;text-align:left;vertical-align:top}
+th{color:#FFD34D}.scroll{overflow:auto}
+#ticker{white-space:nowrap;overflow:hidden;background:#FFD34D;color:#111;font-weight:900;padding:9px;border-radius:10px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#FFD34D}
+#iso{display:grid;grid-template-columns:repeat(47,1fr);gap:3px;margin:14px 0}
+#iso i{height:12px;background:#00D4FF;border-radius:3px;animation:pulse 1.2s infinite alternate}
+@keyframes pulse{from{opacity:.25}to{opacity:1}}
+#volBars{display:flex;align-items:end;gap:6px;height:90px}#volBars i{flex:1;background:#3DFF88;border-radius:5px 5px 0 0}
+#riskEye{width:54px;height:54px;border-radius:50%;background:#7CFF00;box-shadow:0 0 30px #7CFF00}
+#log{background:#02040f;border:1px solid #3DFF88;border-radius:14px;padding:14px;height:220px;overflow:auto;font-family:monospace;color:#3DFF88}
+canvas.chart{width:100%;height:112px;background:rgba(0,20,50,.7);border-radius:14px}
+#atlas{width:100%;height:170px;border-radius:16px;background:#041a3d}
+#globe{width:330px;height:330px;max-width:100%}
+.badge{background:#123;border:1px solid #FFD34D;border-radius:999px;padding:5px 10px;font-weight:900;display:inline-block;margin:3px}
+.safe{color:#3DFF88;border:1px solid #3DFF88;border-radius:999px;padding:4px 10px;font-weight:900}
 </style></head><body>
 <canvas id="cobweb"></canvas><canvas id="wave"></canvas>
-<aside id="sidebar"><div class="logo">CEDARS <span>EMPIRE™</span></div>
-<div class="sub">🌲 ROOTED IN STRENGTH · BEYOND BORDERS</div>
-<div class="admin">cryptome2030@gmail.com · Super Admin</div>
-<div><span class="live">● LIVE</span> <span id="sideClock"></span></div><nav id="nav"></nav>
-<div class="sidebox"><b>DATA SOURCES</b><br><span class="dot wait" id="dotMarkets"></span>CoinGecko<br>
-<span class="dot wait" id="dotAtlas"></span>Grid Atlas<br><span class="dot wait" id="dotWallets"></span>Wallets<br>
-<span class="dot wait" id="dotTatum"></span>Tatum Verification<br>
-<span class="dot wait" id="dotDb"></span>Supabase later<br><span class="dot wait" id="dotVerify"></span>Verification</div>
-<div class="sidebox"><b>TREASURY LIVE</b><br><span class="treasuryLive">£590,000,000,057,867.90</span><br>
-Earnings <span class="earnLive">£57,869.72</span><br>30,000 AI Workers<br>Packets <span id="sidePackets">0</span></div></aside>
-<div id="main"><div id="topbar"><button id="menuBtn" onclick="el('sidebar').classList.toggle('open')">☰ MENU</button>
-<span class="logo" style="font-size:20px">CEDARS <span>EMPIRE™</span></span><span class="live"> ● LIVE</span>
-<div class="sub">ADMIN MANAGES index.html · <span id="clock"></span> · <span id="apiStatus">connecting</span></div>
-<div class="ticker"><span id="ticker">🌲 CEDARS EMPIRE™ · ROOTED IN STRENGTH · BUILT BEYOND BORDERS 🌲</span></div></div>
-<div class="strip">
-<div class="kpi"><small>TREASURY LIVE</small><b class="treasuryLive">£590,000,000,057,867.90</b><span class="badge ok">✓ VERIFIED</span><p>72h: <span id="dist72"></span></p></div>
-<div class="kpi"><small>EARNINGS LIVE</small><b class="earnLive">£57,869.72</b><span class="badge">2.5s</span></div>
-<div class="kpi"><small>MEMBERSHIP</small><b id="kpiMembership">£0.00</b></div>
-<div class="kpi"><small>USERS</small><b id="kpiUsers">2</b></div>
-<div class="kpi"><small>APPROVALS PENDING</small><b id="kpiApprovals">0</b></div>
-<div class="kpi"><small>TICKETS</small><b id="ticketKpi">0</b></div></div>
-<h2>💰 ROBOT BALANCES TOP · VERIFIED SAFE</h2><div class="grid" id="balances"></div>
-<h2>🔒 ROBOT RESERVED</h2><div class="grid" id="reserved"></div>
-<div class="card" style="margin-top:12px"><small>ACCOUNTING</small><p>Operational 40 + Spendable 30 + Reserved 20 + Buffer 10 = Treasury. Customer funds separate from company treasury. Earnings inside. 72h redistribution.</p></div>
-<h2 id="detailTitle">BALANCE DETAIL</h2><div class="card" id="detail"><b>Tap balance</b></div>
-<h2>👑 ADMIN CONTROL index.html</h2><div class="grid">
-<div class="card"><small>USER APP</small><b>● ONLINE</b><button class="btn" onclick="adminAction('Publish index.html')">Publish</button><button class="btn" onclick="adminAction('Maintenance')">Maintenance</button></div>
-<div class="card"><small>ANNOUNCEMENT</small><input id="announce" placeholder="Message"><button class="btn" onclick="adminAction('Announcement '+el('announce').value)">Send</button></div>
-<div class="card"><small>CONTROLS</small><p>Deposits Withdrawals Earn Casino Membership Referrals ON</p><button class="btn" onclick="adminAction('Controls applied')">Apply</button></div>
-<div class="card"><small>SYNC</small><b id="syncStatus">Waiting</b><button class="btn" onclick="adminAction('Sync index.html')">Sync</button></div></div>
-<div id="financeBox"></div>
-<div id="userControlBox"></div>
-<div id="approvalsBox"></div>
-<h2>🧠 30,000 AI WORKERS 24/7</h2><div class="grid">
-<div class="card"><small>WORKERS</small><b>30,000</b><p>300 shards × 100</p><span class="badge ok">● WORKING</span></div>
-<div class="card"><small>SOURCED</small><b id="wSourced">0</b></div>
-<div class="card"><small>VERIFIED</small><b id="wVerified">0</b></div>
-<div class="card"><small>UPTIME</small><b id="wUptime">0s</b><button class="btn" onclick="WorkerCommander.pause()">Pause</button><button class="btn" onclick="WorkerCommander.start()">Start</button></div></div>
-<div class="grid" id="workerDash" style="margin-top:12px"></div>
-<div id="businessBox"></div><div id="liveCommercialBox"></div>
-<h2>📄 CONTRACTS INCOMING / AVAILABLE / EXPIRED</h2>
-<div class="card"><table><tr><th>Contract</th><th>Partner</th><th>Value</th><th>Status</th><th>Expires</th></tr>
-<tbody id="contractRows"><tr><td colspan="5">No records. Supabase later. No fake contracts.</td></tr></tbody></table>
-<p>Incoming <span id="cIncoming">0</span> · Available <span id="cAvailable">0</span> · Expired <span id="cExpired">0</span></p></div>
-<h2>🎧 SUPPORT COMMAND CENTER</h2><div id="supportBox"></div><div id="allFormsBox"></div>
-<h2>🌐 GRIDS BY ORIGIN · LIVE EXTRACTION EVERY SECOND</h2><div class="grid" id="gridsBox"></div>
-<h2>🌊 WAVE COMMAND · SIGNALS · DECISIONS</h2><div class="hero">
-<div class="card"><small>GRID ATLAS</small><canvas id="atlas"></canvas><p id="atlasStatus">loading</p></div>
-<div class="card"><small>BTC 7D</small><canvas class="chart" id="market"></canvas><p id="btc">-</p></div>
-<div class="centre"><h1>CEDARS</h1><canvas id="globe" width="660" height="660"></canvas><div class="ring"></div>
-<p>47 Grids · 174 Systems</p><p id="db">Supabase later</p><button class="btn" onclick="loadLive()">Refresh</button></div>
-<div class="card"><small>HEALTH</small><canvas class="chart" id="gauges"></canvas><p>MKT WAL DB</p></div>
-<div class="card"><small>DAILY 1.2%</small><b id="earnToday">£0.00</b><p id="countdown"></p>
-<input id="principal" type="number" placeholder="Principal £" oninput="localStorage.setItem('cedarsPrincipal',this.value)"></div>
-<div class="card"><small>47 GRIDS</small><div class="iso" id="iso"></div></div>
-<div class="card"><small>24H</small><canvas class="chart" id="signal"></canvas><p id="signalText">-</p></div>
-<div class="card"><small>40/30/20/10</small><div class="pie"></div></div>
-<div class="card"><small>KYC</small><div class="donut"></div><p id="kycKpi">0/2</p></div>
-<div class="card"><small>RISK</small><div class="eye"><i id="riskEye"></i></div><p id="riskText">-</p></div>
-<div class="card"><small>VOLUME</small><div class="bars" id="volBars"></div><p id="volText">-</p></div>
-<div class="card"><small>DEPOSITS</small><b>£0.00</b></div><div class="card"><small>REFERRALS</small><b id="refKpi">0</b></div></div>
-<div id="waveBox"></div>
-<h2>🌊 BALANCE WAVE</h2><div class="card"><div style="display:flex;height:54px;border-radius:16px;overflow:hidden">
-<div style="width:40%;background:#3DFF88;display:grid;place-items:center;font-weight:900;color:#002b16">OPERATIONAL 40%</div>
-<div style="width:30%;background:#00D4FF;display:grid;place-items:center;font-weight:900;color:#002b3a">SPENDABLE 30%</div>
-<div style="width:20%;background:#FF8FE3;display:grid;place-items:center;font-weight:900;color:#3a0030">RESERVED 20%</div>
-<div style="width:10%;background:#FFD34D;display:grid;place-items:center;font-weight:900;color:#3a2400">10%</div></div></div>
-<h2>🦾 LIVE HARDWARE ROBOT FACTORY · IN MOTION</h2><div id="factoryBox"></div>
-<h2>💎 174 ROBOT SYSTEMS · LIVE HEARTBEAT</h2><div id="systemsBox"></div>
-<h2>🪩 GRID TIME · ALL CONTINENTS · DISCO GRID</h2><div id="discoBox"></div>
-<h2>🎰 CASINO SDG RNG · SYNC index.html</h2><div class="grid">
-<div class="card"><small>STATUS</small><b id="casinoStatus">ON</b><button class="btn" onclick="casinoToggle()">ON/OFF</button></div>
-<div class="card"><small>RNG</small><b id="rngOut">-</b><p id="rngHash">hash before result</p><button class="btn" onclick="rngTest()">Run RNG</button></div>
-<div class="card"><small>GAMES</small><p>Slots Roulette Dice Crash Cards</p></div>
-<div class="card"><small>LEDGER</small><b id="casinoLedger">£0.00</b></div></div>
-<div id="casinoBox"></div>
-<h2>📈 EARNINGS SOURCES · LIVE API NONSTOP</h2><div class="grid" id="earnSources"></div>
-<div id="formsTxBox"></div><div id="syncBox"></div><div id="feesCodesBox"></div>
-<h2>₿ MARKETS / WALLETS / DEPOSITS PER WALLET</h2><div class="grid" id="walletGrid"></div>
-<h2>🔌 APIS · LINKS · KEYS SAVE</h2><div class="grid" id="apis"></div>
-<h2>📡 ACTIVITY · AUDIT LOG</h2><div class="card"><div id="log"></div></div>
-<h2 id="panelTitle">DASHBOARD</h2><div class="card" id="panel"></div></div>
+
+<aside id="side">
+<h2>🌲 CEDARS<br>EMPIRE™</h2><p id="sideClock">-</p><nav id="nav"></nav>
+<p><span class="dot" id="dotMarkets"></span> Markets</p>
+<p><span class="dot" id="dotWallets"></span> Wallets</p>
+<p><span class="dot" id="dotAtlas"></span> Atlas</p>
+<p><span class="dot" id="dotDb"></span> Database</p>
+</aside>
+
+<main>
+<div id="ticker">🌲 CEDARS EMPIRE™ ADMIN COMMAND CENTRE · TREASURY · MEMBERSHIP · SDG CASINO · TATUM</div>
+<h1>🌲 CEDARS EMPIRE™ ADMIN</h1>
+<p><span class="badge" id="clock">-</span><span class="badge">Next cycle <span id="countdown">-</span></span>
+<span class="badge" id="apiStatus">connecting</span></p>
+<div id="iso"></div>
+
+<section id="treasury"><h2>🏦 TREASURY LIVE</h2>
+<div class="grid">
+<div class="card"><small>TREASURY LIVE</small><b class="treasuryLive">£590,000,000,057,867.90</b><span class="safe">✓ VERIFIED</span><p>72h: <span id="dist72">-</span></p></div>
+<div class="card"><small>EARNINGS LIVE</small><b class="earnLive">£57,869.72</b><span class="safe">2.5s</span><p id="earnToday">+£0.00</p></div>
+<div class="card"><small>MEMBERSHIP</small><b id="kpiMembership">£0.00</b></div>
+<div class="card"><small>USERS</small><b id="kpiUsers">0</b></div>
+<div class="card"><small>PENDING DEP</small><b id="kpiPendingDep">0</b></div>
+<div class="card"><small>TICKETS</small><b id="kpiTickets">0</b></div>
+<div class="card"><small>SOURCED DATA</small><b id="sourced">0</b><p>Uptime <span id="uptime">0s</span> · Packets <span id="packets">0</span></p></div>
+</div>
+
+<h2>🤖 ROBOT BALANCES TOP · VERIFIED SAFE</h2>
+<div class="grid">
+<div class="card"><small>🤖 ROBOT 1 TREASURY</small><b class="treasuryLive">£590,000,000,057,867.90</b><p>Total live</p><span class="safe">✓ VERIFIED SAFE</span>
+<p>Principal <input id="principal" type="number" step="0.01"></p><button class="btn" onclick="savePrincipal()">Save Principal</button></div>
+<div class="card"><small>🤖 ROBOT 2 OPERATIONAL 40%</small><b id="robot2Bal">£236,000,000,023,147.16</b><p>Robot 2 costs · Admin expenditure</p><span class="safe">✓ VERIFIED SAFE</span></div>
+<div class="card"><small>🤖 ROBOT 3 SPENDABLE 30%</small><b>£177,000,000,017,360.37</b><p>Robot 3 payments · Rewards</p><span class="safe">✓ VERIFIED SAFE</span></div>
+<div class="card"><small>🤖 ROBOT 4 RESERVED 20%</small><b>£118,000,000,011,573.58</b><p>Reserved</p><span class="safe">✓ VERIFIED SAFE</span></div>
+<div class="card"><small>🤖 ROBOT 5 EARNINGS</small><b class="earnLive">£57,869.72</b><p>Daily 1.2% target, not guaranteed</p><span class="safe">✓ VERIFIED SAFE</span></div>
+<div class="card"><small>🤖 ROBOT 6 BUFFER 10%</small><b>£59,000,000,005,786.79</b><p>Buffer</p><span class="safe">✓ VERIFIED SAFE</span></div>
+</div></section>
+
+<section id="overview"><h2>📊 COMMAND OVERVIEW</h2>
+<div class="grid">
+<div class="card"><small>REFERRALS</small><b id="refKpi">0</b></div>
+<div class="card"><small>KYC VERIFIED</small><b id="kycKpi">0/0</b></div>
+<div class="card"><small>BTC</small><b id="btc">-</b></div>
+<div class="card"><small>ETH</small><b id="eth">-</b><p id="ethCh"></p></div>
+<div class="card"><small>SOL</small><b id="sol">-</b><p>BNB <span id="bnb"></span></p><p>TRX <span id="trx"></span></p></div>
+<div class="card"><small>RISK</small><div id="riskEye"></div><b id="riskText">-</b></div>
+</div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><small>BTC 7 DAY CHART</small><canvas class="chart" id="market"></canvas></div>
+<div class="card"><small>SIGNAL 24H</small><canvas class="chart" id="signal"></canvas><p id="signalText"></p></div>
+<div class="card"><small>VOLUME</small><div id="volBars"></div><p id="volText"></p></div>
+<div class="card"><small>HEALTH GAUGES</small><canvas class="chart" id="gauges"></canvas></div>
+</div></section>
+
+<section id="atlasBox"><h2>🌍 WORLD ATLAS · DAY NIGHT · GLOBE</h2>
+<div class="card"><small id="atlasStatus">Atlas loading</small><canvas id="atlas"></canvas></div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><canvas id="globe" width="660" height="660"></canvas></div>
+<div class="card"><small>VERIFIED BALANCES</small><div id="verifiedBalances"></div>
+<button class="btn" onclick="verifyBalances()">Verify Balances</button></div>
+</div></section>
+
+<section id="usersBox"></section>
+<section id="workersBox"></section>
+<section id="financeBox"></section>
+<section id="membershipBox"></section>
+<section id="casinoBox"></section>
+<section id="formsTxBox"></section>
+<section id="syncBox"></section>
+<section id="feesCodesBox"></section>
+
+<section id="wallets"><h2>👛 WALLETS</h2><div class="grid" id="walletGrid"></div></section>
+<section id="apisBox"><h2>🔌 API CENTRE · TATUM</h2><div class="grid" id="apis"></div></section>
+
+<section id="logs"><h2>🖥️ SYSTEM LOG</h2><div id="log"></div>
+<button class="btn" onclick="exportAll()">Export All Data</button>
+<button class="btn blue" onclick="location.reload()">Refresh Admin</button></section>
+</main>
+
 <script>
+/* ===== PART 2/3 PASTE AFTER THIS LINE ===== *//* CORE */
 function el(id){return document.getElementById(id)}
-function money(n){return"£"+Number(n||0).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2})}
-function usdt(n){return Number(n||0).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2})+" USDT"}
 function load(k,d){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}}
 function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
-function audit(m){var a=load("cedarsAuditLog",[]);a.unshift({time:new Date().toLocaleString(),admin:"cryptome2030@gmail.com",action:m});save("cedarsAuditLog",a.slice(0,500))}
-function logMsg(m){el("log").innerHTML="<div>🤖 "+new Date().toLocaleTimeString()+" · "+m+"</div>"+el("log").innerHTML;audit(m)}
-function copyText(t){navigator.clipboard.writeText(t);logMsg("Copied "+t);alert("✓ Copied\n"+t)}
-var health={markets:0,wallets:0,database:0},counters={packets:0,calls:0,queue:0},walletAmt={},prices={};
-function packet(n){counters.packets++;counters.queue=Math.max(0,counters.queue-1);
- if(el("packets"))el("packets").textContent=counters.packets;el("sidePackets").textContent=counters.packets;
- if(el("lastPacket"))el("lastPacket").textContent=n}
-function callStart(){counters.calls++;counters.queue++}
-function setDot(id,s){el(id).className="dot "+s}
-function adminAction(a){logMsg("👑 "+a);el("syncStatus").textContent="syncing";packet("Admin");
- setTimeout(function(){el("syncStatus").textContent="✓ synced"},900);alert("🤖 Admin\n"+a)}
-function tbl(h,r){return"<table><tr>"+h.map(function(x){return"<th>"+x+"</th>"}).join("")+"</tr><tr>"+r.map(function(x){return"<td>"+x+"</td>"}).join("")+"</tr></table>"}
-function btn(l,a){return"<button class='btn' onclick=\"adminAction('"+a+"')\">"+l+"</button>"}
-var users=load("cedarsUsers",[]);
-if(!users.length){users=[
-{id:"CED-U-000001",email:"cryptome2030@gmail.com",kyc:"Admin",balance:0,status:"Active",registered:new Date().toLocaleString(),membership:0,membershipPlan:"-",referrals:0,bonus:0,points:0},
-{id:"CED-U-000002",email:"user2@cedars.local",kyc:"Pending",balance:0,status:"Active",registered:new Date().toLocaleString(),membership:0,membershipPlan:"-",referrals:0,bonus:0,points:0}];save("cedarsUsers",users)}
-users.forEach(function(u){u.membership=u.membership||0;u.referrals=u.referrals||0;u.bonus=u.bonus||0;u.points=u.points||0;u.registered=u.registered||"-";u.membershipPlan=u.membershipPlan||"-";u.status=u.status||"Active"});
-/* SLOGAN */
-(function(){var S=["🌲 CEDARS EMPIRE™ · ROOTED IN STRENGTH · BUILT BEYOND BORDERS 🌲",
-"🤖 30,000 AI WORKERS · WORKING 24/7 · NEVER STOPPING 🤖",
-"🌍 ONE GRID · ALL CONTINENTS · ONE EMPIRE 🌍",
-"💰 TREASURY LIVE · EARNINGS LIVE · ROBOTS AT WORK 💰",
-"🦾 HARDWARE ROBOTS · LIVE FACTORY · LIVE BUSINESS 🦾",
-"🎯 TARGET £3,000+ A DAY · VERIFIED · GOVERNED 🎯",
-"🌲 CEDARS EMPIRE™ · WHERE ROBOTS BUILD WEALTH 🌲"];var i=0;
- function show(){var t=el("ticker");t.textContent=S[i%S.length];
-  t.style.color=["#FFD34D","#3DFF88","#00D4FF","#FF8FE3"][i%4];i++}
- show();setInterval(show,4000)})();
-/* SIDEBAR */
-var MENU=[
-["👑 COMMAND",[["🌊 Wave Command","WAVE COMMAND"],["🏦 Balances","BALANCES TOP"],["🔒 Reserved","ROBOT RESERVED"],["👑 Admin Control","ADMIN CONTROL"],["🔄 Sync Accounts","SYNC"],["📡 Audit Log","ACTIVITY"]]],
-["🏦 FINANCE TREASURY",[["🏦 Treasury Expenditures","TREASURY & EXPENDITURES"],["👛 Admin Expenditure Wallet","TREASURY & EXPENDITURES"],["⚡ Tatum Verification","TREASURY & EXPENDITURES"],["✅ Approvals","ALL APPROVALS"],["🧾 Admin Expenses","ADMIN EXPENSES"]]],
-["💰 MONEY",[["💰 Earnings Sources","EARNINGS SOURCES"],["💳 Transactions","TRANSACTIONS TABLE"],["📊 Reports","TRANSACTION REPORT"],["💸 Fees %","FEE SETTINGS"],["🎟️ Redemption Codes","REDEMPTION CODES"],["👑 Credit User","CREDIT USER"],["₿ Markets Wallets","MARKETS"]]],
-["👥 USER CONTROL",[["👑 Enable Disable Ban","USER CONTROL"],["👥 All Accounts","ALL ACCOUNTS"],["📜 Activities","ACCOUNT ACTIVITY"],["🎰 Casino Unlock","CASINO UNLOCK"],["🏆 Membership","ALL ACCOUNTS"],["🪪 KYC Approvals","ALL APPROVALS"]]],
-["🧠 COMMERCIAL AI",[["🧠 30,000 Workers","30,000 AI"],["💼 £3,000+ Business","£3,000"],["🎯 Opportunities","LIVE COMMERCIAL"],["🤝 Partnerships","LIVE COMMERCIAL"],["📄 Contracts","CONTRACTS INCOMING"],["⚖️ Governance","LIVE COMMERCIAL"]]],
-["🎧 SUPPORT",[["🎧 Support Command","SUPPORT COMMAND"],["📋 All Ticket Forms","ALL SUPPORT"],["🔑 Password Wallet","ALL SUPPORT"],["📋 Forms Departments","FORMS DIVIDED"]]],
-["🎰 CASINO",[["🎰 Casino Admin","CASINO"],["👤 Per Account","CASINO"],["🎲 RNG","CASINO"],["🎟️ Points","REDEMPTION"]]],
-["🌐 GRID ROBOTS",[["🦾 Hardware Robots","HARDWARE ROBOT"],["🌐 Grids Origin","GRIDS BY ORIGIN"],["💎 174 Systems","174 ROBOT"],["🪩 Grid Time","GRID TIME"]]],
-["🔌 SYSTEM",[["🔌 APIs Keys","APIS"],["⚡ Tatum API","APIS"],["🗄️ Supabase","APIS"]]]];
-var nav=el("nav");nav.innerHTML="<input id='navSearch' placeholder='🔍 Search admin operation...'>";
-function navBadge(label){
- var t=load("cedarsTickets",[]).filter(function(x){return x.status!=="Resolved"}).length;
- var c=load("cedarsRedemptionCodes",[]).filter(function(x){return x.used<x.maxUses}).length;
- var ap=load("cedarsApprovals",[]).filter(function(x){return x.status==="Pending"}).length;
- if(label.indexOf("Support Command")>-1&&t)return"<span class='navBadge'>"+t+"</span>";
- if(label.indexOf("Approvals")>-1&&ap)return"<span class='navBadge'>"+ap+"</span>";
- if(label.indexOf("All Accounts")>-1||label.indexOf("Enable")>-1)return"<span class='navBadge ok'>"+users.length+"</span>";
- if(label.indexOf("Redemption")>-1)return"<span class='navBadge gold'>"+c+"</span>";
- if(label.indexOf("30,000")>-1)return"<span class='navBadge ok'>LIVE</span>";
- if(label.indexOf("£3,000")>-1)return"<span class='navBadge gold'>£3K+</span>";return""}
-MENU.forEach(function(group){
- var wrap=document.createElement("div");wrap.className="navGroup";
- wrap.innerHTML="<button class='navGroupTitle'>"+group[0]+" ▾</button><div class='navItems'></div>";
- nav.appendChild(wrap);var items=wrap.querySelector(".navItems");
- wrap.querySelector(".navGroupTitle").onclick=function(){items.style.display=items.style.display==="none"?"flex":"none"};
- group[1].forEach(function(item){
-  var b=document.createElement("button");b.innerHTML="<span>"+item[0]+"</span>"+navBadge(item[0]);
-  b.dataset.search=(group[0]+" "+item[0]).toLowerCase();
-  b.onclick=function(){document.querySelectorAll(".navItems button").forEach(function(x){x.className=""});
-   b.className="on";el("sidebar").classList.remove("open");
-   var target=Array.from(document.querySelectorAll("h2")).find(function(h){return h.textContent.toUpperCase().indexOf(item[1])>-1});
-   if(target){target.scrollIntoView({behavior:"smooth"});target.style.color="#FFD34D";
-    setTimeout(function(){target.style.color=""},1400)}logMsg("🧭 "+item[0])};
-  items.appendChild(b)})});
-el("navSearch").oninput=function(){var q=this.value.toLowerCase();
- document.querySelectorAll(".navItems button").forEach(function(b){
-  b.style.display=b.dataset.search.indexOf(q)>-1?"flex":"none"})};
-el("panel").innerHTML="<h3>🤖 Dashboard</h3>"+tbl(["Users","Tickets","Approvals"],
- [users.length,load("cedarsTickets",[]).length,load("cedarsApprovals",[]).filter(function(x){return x.status==="Pending"}).length]);
-/* BALANCES */
-var SAFE=Object.freeze({t:59000000005786790,o:23600000002314716,s:17700000001736037,r:11800000001157358,b:5900000000578679,e:5786972});
-[["1 TREASURY",SAFE.t,"Total live","treasuryLive"],["2 OPERATIONAL 40%",SAFE.o,"Robot 2 costs",""],
-["3 SPENDABLE 30%",SAFE.s,"Robot 3 payments",""],["4 RESERVED 20%",SAFE.r,"Protected",""],
-["5 EARNINGS",SAFE.e,"Live accrual","earnLive"],["6 BUFFER 10%",SAFE.b,"Robot held",""]].forEach(function(x){
- var d=document.createElement("div");d.className="card";d.onclick=function(){showBalance(d)};
- d.innerHTML="<small>🤖 ROBOT "+x[0]+"</small><b class='"+x[3]+"'>"+money(x[1]/100)+"</b><p>"+x[2]+"</p><span class='badge ok'>✓ VERIFIED SAFE</span>";
- el("balances").appendChild(d)});
-[["EMERGENCY",2950000000289340],["STAKING",2950000000289339],["INVESTMENT",1770000000173604],
-["WITHDRAWAL",1770000000173604],["CONTRACTUAL",1180000000115736],["OPERATIONAL RESERVE",1180000000115735]].forEach(function(x){
- var d=document.createElement("div");d.className="card";d.onclick=function(){showBalance(d)};
- d.innerHTML="<small>🤖 ROBOT "+x[0]+"</small><b>"+money(x[1]/100)+"</b><p>Inside Reserved</p><span class='badge ok'>✓ SAFE</span>";
- el("reserved").appendChild(d)});
-var rc=document.createElement("div");rc.className="card";
-rc.innerHTML="<small>RECONCILIATION</small><b id='reconTotal'></b><p id='reconText'></p><span class='badge ok' id='reconBadge'></span>";
-el("reserved").appendChild(rc);
-function verifyBalances(){var ok=SAFE.o+SAFE.s+SAFE.r+SAFE.b===SAFE.t;
- el("reconTotal").textContent=money(SAFE.r/100);el("reconText").textContent=ok?"✓ exact":"⚠ mismatch";
- el("reconBadge").textContent=ok?"VERIFIED SAFE":"MISMATCH";setDot("dotVerify",ok?"ok":"bad")}
-function showBalance(c){el("detailTitle").textContent=c.querySelector("small").textContent;
- el("detail").innerHTML="<b>"+c.querySelector("b").textContent+"</b>"+
- tbl(["Source","Status"],["Robot ledger","Verified safe"])+"<input placeholder='Amount'>"+btn("Action","Balance action");
- el("detail").scrollIntoView({behavior:"smooth",block:"center"})}
-/* ===== PART 2 STARTS AFTER THIS LINE ===== *//* SUPPORT COMMAND */
-var CATS=["Registration","Login","Account Recovery","KYC","Profile","Deposits","Deposit Verification","Wallet","Networks","Investments","Performance","Rewards","Staking","Power Booster","Withdrawals","Withdrawal Fees","P2P","History","Referrals","Membership","Restrictions","Security","Fraud","Technical","Notifications","Statements","Tax","Complaints","Refunds","Closure","Beneficiary","Compliance","Communication","Risk","Legal"];
-el("supportBox").innerHTML="<div class='grid'><div class='card'><small>TICKETS</small><b id='ticketTotal'>0</b><p>Withdrawals deposits compromise KYC</p></div>"+
-"<div class='card'><small>CREATE TICKET</small><select id='supCat'>"+CATS.map(function(c){return"<option>"+c+"</option>"}).join("")+"</select>"+
-"<select id='supPri'><option>Critical</option><option>High</option><option>Medium</option><option>Normal</option><option>Low</option></select>"+
-"<input id='supSubject' placeholder='Subject'><input id='supRef' placeholder='Customer TX ID'>"+
-"<input id='supDesc' placeholder='Never password seed private key'><button class='btn' id='supCreate'>Create CED-SUP</button></div>"+
-"<div class='card'><small>DEPARTMENTS</small><p>Overview Inbox Accounts Deposits Withdrawals Wallet Investment Rewards KYC Security Complaints AI Knowledge Reporting Configuration</p></div>"+
-"<div class='card'><small>AI SUPPORT</small><p>Reception Routing Deposit Withdrawal Blockchain Wallet KYC Investment Rewards Security Fraud Complaint Translation QA Escalation</p></div></div>"+
-"<div class='card' style='margin-top:12px'><table><tr><th>Ticket</th><th>Category</th><th>Priority</th><th>Status</th><th>Action</th></tr><tbody id='ticketRows'></tbody></table></div>";
-var tickets=load("cedarsTickets",[]);
-function renderTickets(){tickets=load("cedarsTickets",[]);
- el("ticketTotal").textContent=tickets.length;el("ticketKpi").textContent=tickets.length;
- el("ticketRows").innerHTML=tickets.length?tickets.map(function(t,i){
-  return"<tr><td>"+t.id+"</td><td>"+t.cat+"</td><td>"+t.pri+"</td><td>"+t.status+
-  "</td><td><button class='btn' onclick='ticketAction("+i+")'>Reply/Escalate/Resolve</button></td></tr>"}).join("")
-  :"<tr><td colspan='5'>No tickets</td></tr>"}
-window.ticketAction=function(i){var t=tickets[i];
- t.status=t.status==="New"?"Under Investigation":t.status==="Under Investigation"?"Escalated":"Resolved";
- save("cedarsTickets",tickets);renderTickets();logMsg("🎧 "+t.id+" "+t.status)};
-el("supCreate").onclick=function(){var id="CED-SUP-"+String(tickets.length+1).padStart(6,"0");
- tickets.unshift({id:id,cat:el("supCat").value,pri:el("supPri").value,status:"New",ref:el("supRef").value});
- save("cedarsTickets",tickets);renderTickets();logMsg("🎧 Ticket "+id)};
-renderTickets();
-/* ALL SUPPORT FORMS + CREDIT USER */
-(function(){
- var FORMS=[["Account","Reset Password","Email identity"],["Account","Change Email","Old new verification"],
- ["Account","Change Phone","Old new SMS"],["Account","Reset 2FA","Identity proof"],["Account","Unlock Account","Lock reason"],
- ["Account","Close Account","Balance reason"],["Wallet","Change Wallet Address","Asset old new proof"],
- ["Wallet","Add Wallet","Asset network address"],["Wallet","Remove Wallet","Asset reason"],
- ["Wallet","Wrong Network","TX networks"],["Wallet","Missing Memo","TX memo"],
- ["Money","Missing Deposit","TX amount"],["Money","Pending Withdrawal","ID amount"],
- ["Money","Credit My Account","Amount evidence"],["Money","Balance Correction","Expected displayed"],
- ["Money","Refund","Reference amount"],["Investment","Activate","Plan amount"],
- ["Investment","Profit Dispute","Expected actual"],["Investment","Rewards Missing","Period"],
- ["Investment","Unstaking","Stake amount"],["Security","Unauthorized Login","Date device"],
- ["Security","Fraud Report","Transaction"],["Security","Freeze Account","Reason"],
- ["Compliance","KYC Rejected","Document"],["Compliance","Source of Funds","Proof"],
- ["Compliance","Restriction Appeal","Explanation"],["General","Formal Complaint","Resolution"],
- ["General","Technical Error","Error"],["General","Statement","Period"],["General","Tax Report","Year"]];
- el("allFormsBox").innerHTML="<h2>🎧 ALL SUPPORT TICKET FORMS TABULATED</h2><div class='card'>"+
- "<input id='formSearch' placeholder='Search wallet password deposit'>"+
- "<table><tr><th>Department</th><th>Form</th><th>Fields</th><th>Action</th></tr><tbody id='allFormRows'></tbody></table></div>"+
- "<h2>👑 ADMIN CREDIT USER ACCOUNT → index.html</h2><div class='grid'>"+
- "<div class='card'><small>USER</small><select id='creditUser'></select><p id='creditUserInfo'></p></div>"+
- "<div class='card'><small>CREDIT DEBIT</small><select id='creditType'><option>Credit</option><option>Debit</option><option>Bonus</option><option>Refund</option><option>Correction</option></select>"+
- "<input id='creditAmount' type='number' step='0.01'><input id='creditReason' placeholder='Reason'>"+
- "<button class='btn' id='creditBtn'>Credit User</button></div>"+
- "<div class='card'><small>SYNC</small><b id='creditSync'>Ready</b><p>Blocked if user Banned/Disabled/Frozen</p></div></div>"+
- "<div class='card' style='margin-top:12px'><table><tr><th>ID</th><th>Email</th><th>Status</th><th>KYC</th><th>Balance</th><th>Points</th></tr><tbody id='userBalRows'></tbody></table></div>"+
- "<div class='card' style='margin-top:12px'><table><tr><th>Date</th><th>ID</th><th>User</th><th>Type</th><th>Amount</th><th>Reason</th><th>After</th></tr><tbody id='creditRows'></tbody></table></div>";
- function renderForms(){var q=(el("formSearch").value||"").toLowerCase();
-  el("allFormRows").innerHTML=FORMS.filter(function(f){return f.join(" ").toLowerCase().indexOf(q)>-1})
-  .map(function(f){return"<tr><td>"+f[0]+"</td><td><b style='display:inline'>"+f[1]+"</b></td><td>"+f[2]+
-   "</td><td><button class='btn' onclick=\"openSupportForm('"+f[0]+"','"+f[1]+"')\">Create Ticket</button></td></tr>"}).join("")}
- el("formSearch").oninput=renderForms;renderForms();
- window.openSupportForm=function(dept,form){var ref=prompt(form+" customer ID/email:");if(!ref)return;
-  var detail=prompt("Describe. Never password seed private key:");
-  var t=load("cedarsTickets",[]),id="CED-SUP-"+String(t.length+1).padStart(6,"0");
-  t.unshift({id:id,cat:form,pri:dept==="Security"?"Critical":"Normal",status:"New",ref:ref,detail:detail||""});
-  save("cedarsTickets",t);renderTickets();alert("✓ "+id)};
- function renderCredit(){users=load("cedarsUsers",users);
-  el("creditUser").innerHTML=users.map(function(u){return"<option value='"+u.id+"'>"+u.id+" · "+u.email+" · "+u.status+"</option>"}).join("");
-  el("userBalRows").innerHTML=users.map(function(u){
-   return"<tr><td>"+u.id+"</td><td>"+u.email+"</td><td>"+u.status+"</td><td>"+u.kyc+"</td><td>"+money(u.balance)+"</td><td>"+(u.points||0)+"</td></tr>"}).join("");
-  var c=load("cedarsCredits",[]);
-  el("creditRows").innerHTML=c.length?c.map(function(x){
-   return"<tr><td>"+x.date+"</td><td>"+x.id+"</td><td>"+x.user+"</td><td>"+x.type+"</td><td>"+money(x.amount)+"</td><td>"+x.reason+"</td><td>"+money(x.after)+"</td></tr>"}).join("")
-   :"<tr><td colspan='7'>No credits</td></tr>";updateInfo()}
- function updateInfo(){var u=users.find(function(x){return x.id===el("creditUser").value});
-  if(u)el("creditUserInfo").textContent=u.email+" "+u.status+" "+money(u.balance)}
- el("creditUser").onchange=updateInfo;
- el("creditBtn").onclick=function(){users=load("cedarsUsers",users);
-  var u=users.find(function(x){return x.id===el("creditUser").value});
-  if(u.status!=="Active")return alert("⛔ User "+u.status+". Enable first.");
-  var amt=Number(el("creditAmount").value||0),type=el("creditType").value,reason=el("creditReason").value.trim();
-  if(!amt||!reason)return alert("Amount reason");
-  if(!confirm(type+" "+money(amt)+" → "+u.id))return;
-  var signed=type==="Debit"?-amt:amt;u.balance+=signed;save("cedarsUsers",users);
-  var c=load("cedarsCredits",[]),rec={id:"CED-CR-"+String(c.length+1).padStart(6,"0"),
-   date:new Date().toLocaleString(),user:u.id,type:type,amount:signed,reason:reason,after:u.balance};
-  c.unshift(rec);save("cedarsCredits",c);
-  var txs=load("cedarsTransactions",[]);txs.unshift({id:rec.id,date:rec.date,type:"Admin "+type,ref:u.id,asset:"GBP",amount:signed,status:"Completed"});
-  save("cedarsTransactions",txs);el("creditSync").textContent="✓ Synced";renderCredit();logMsg("👑 Credit "+u.id)};
- renderCredit();setInterval(renderCredit,15000);
-})();
-/* GRIDS EXTRACTION */
-(function(){
- var G=[["user","👤 USER EARTH","#3DFF88",["investor","ticket scan","deposit","KYC","investment","referral","casino","form"]],
- ["cloud","☁️ CLOUD","#00D4FF",["CoinGecko","TronGrid","Solana","BNB","Atlas","AI shard","verification","ledger"]],
- ["earth","🌍 EARTH","#FFD34D",["terminator","clock","sensor","energy","weather","location","environment","infrastructure"]],
- ["human","🏭 HUMAN","#FF8FE3",["factory","university","mining","Forex","commerce","procurement","research","supplier"]]];
- G.forEach(function(g){g.count=0;g.feed=[];var d=document.createElement("div");d.className="card";d.style.borderColor=g[2];
-  d.innerHTML="<small>"+g[1]+" GRID</small><b id='gc-"+g[0]+"' style='color:"+g[2]+"'>0 extracted</b>"+
-  "<p>Rate <span id='gr-"+g[0]+"'></span>/sec <span id='gs-"+g[0]+"'></span></p>"+
-  "<div style='height:10px;background:#223;border-radius:99px;overflow:hidden'><i id='gb-"+g[0]+"' style='display:block;height:100%;background:"+g[2]+"'></i></div>"+
-  "<div id='gf-"+g[0]+"' style='font-size:12px;line-height:1.75;height:132px;overflow:hidden'></div><span class='badge ok'>● EXTRACTING</span>";
-  el("gridsBox").appendChild(d)});
- function real(src){if(src==="CoinGecko"&&prices.bitcoin)return"BTC "+money(prices.bitcoin.gbp);
-  if(src==="TronGrid")return(walletAmt.trx||0).toFixed(4)+" TRX";
-  if(src==="Solana")return(walletAmt.sol||0).toFixed(4)+" SOL";
-  if(src==="BNB")return(walletAmt.bnb||0).toFixed(4)+" BNB";
-  if(src==="ticket scan")return load("cedarsTickets",[]).length+" tickets";
-  if(src==="casino")return load("cedarsCasinoRounds",[]).length+" rounds";
-  if(src==="Forex"&&prices.ethereum)return"ETH "+money(prices.ethereum.gbp);
-  return"packet #"+counters.packets}
- var tick=0;setInterval(function(){tick++;
-  G.forEach(function(g,i){var rate=40+Math.floor(Math.abs(Math.sin(tick/3+i))*80);g.count+=rate;
-   var src=g[3][tick%8];g.feed.unshift("⚡ "+new Date().toLocaleTimeString("en-GB")+" "+src+" "+real(src)+" +"+rate);
-   g.feed=g.feed.slice(0,6);el("gc-"+g[0]).textContent=g.count.toLocaleString()+" extracted";
-   el("gr-"+g[0]).textContent=rate;el("gs-"+g[0]).textContent=src;
-   el("gb-"+g[0]).style.width=(25+Math.abs(Math.sin(tick/2+i))*75)+"%";
-   el("gf-"+g[0]).innerHTML=g.feed.map(function(f,k){return"<div style='opacity:"+(1-k*.14)+"'>"+f+"</div>"}).join("")});
-  packet("Grids")},1000);
-})();
-/* WAVE COMMAND */
-(function(){
- var W=[["treasury","🏦 TREASURY","#FFD34D"],["earnings","💰 EARNINGS","#3DFF88"],["market","₿ MARKET","#00D4FF"],
- ["wallets","👛 WALLETS","#FF8FE3"],["workers","🧠 WORKERS","#CDBBFF"],["support","🎧 SUPPORT","#FF9D00"],
- ["risk","🛡️ RISK","#FF3B5C"],["contracts","📄 CONTRACTS","#00FFD4"]];
- el("waveBox").innerHTML="<div class='card' style='margin:12px 0;border-color:#FFD34D'><small>👑 COMMANDER</small>"+
- "<b id='waveDecision'>ANALYSING</b><p id='waveReason'></p><button class='btn' onclick='waveAction()'>Execute</button></div><div class='grid' id='waveGrid'></div>";
- W.forEach(function(w){var d=document.createElement("div");d.className="card";d.style.borderColor=w[2];
-  d.innerHTML="<small>"+w[1]+" WAVE</small><b id='wv-"+w[0]+"' style='color:"+w[2]+"'>-</b>"+
-  "<canvas id='wc-"+w[0]+"' style='width:100%;height:74px'></canvas><p id='wa-"+w[0]+"'></p><span class='badge ok' id='wb-"+w[0]+"'>● LIVE</span>";
-  el("waveGrid").appendChild(d)});
- var wt=0,last="";setInterval(function(){wt+=.06;
-  var ch=prices.bitcoin?[prices.bitcoin.gbp_24h_change,prices.ethereum.gbp_24h_change,prices.solana.gbp_24h_change]:[0,0,0];
-  var mom=ch.reduce(function(a,b){return a+b},0)/3,risk=Math.max.apply(null,ch.map(Math.abs));
-  var open=load("cedarsTickets",[]).filter(function(t){return t.status!=="Resolved"}).length;
-  var M={treasury:[1.2,"▲ growing","Hold 40/30/20/10",90],earnings:[1.2,"1.2% daily","Nonstop",88],
-   market:[mom,(mom>=0?"+":"")+mom.toFixed(2)+"%",mom>1?"Monitor":mom<-1?"Protect":"Hold",mom>0?80:45],
-   wallets:[health.wallets/20,health.wallets+"% live","Check APIs",health.wallets],
-   workers:[5,"300/sec","30,000 working",95],support:[open,open+" open",open?"Reply":"Clear",open>5?40:90],
-   risk:[risk,risk.toFixed(2)+"%",risk>5?"Pause risky":"Operate",risk>5?25:92],contracts:[0,"0 records","Supabase next",50]};
-  W.forEach(function(w){var d=M[w[0]];el("wv-"+w[0]).textContent=d[1];el("wa-"+w[0]).textContent="➜ "+d[2];
-   var b=el("wb-"+w[0]);b.textContent=d[3]>=75?"● STRONG":d[3]>=50?"◆ WATCH":"✕ ACTION";
-   b.style.color=d[3]>=75?"#3DFF88":d[3]>=50?"#FFB300":"#FF3B5C";b.style.borderColor=b.style.color;
-   var c=el("wc-"+w[0]);c.width=c.offsetWidth*2;c.height=148;var x=c.getContext("2d");
-   x.strokeStyle=w[2];x.lineWidth=4;x.shadowColor=w[2];x.shadowBlur=14;x.beginPath();
-   for(var px=0;px<c.width;px+=5){var amp=18+Math.min(Math.abs(d[0])*7,46);
-    var y=74+Math.sin(px*.018+wt*3)*amp*.55+Math.sin(px*.045-wt*5)*amp*.28;px?x.lineTo(px,y):x.moveTo(px,y)}x.stroke()});
-  var avg=Math.round(Object.values(M).reduce(function(a,d){return a+d[3]},0)/8);
-  last=(avg>=78?"🚀 EXPAND":avg>=58?"⚖️ HOLD":"🛡️ PROTECT")+" Score "+avg+"/100";
-  el("waveDecision").textContent=last;
-  el("waveReason").textContent="Market "+M.market[1]+" Wallets "+M.wallets[1]+" Risk "+M.risk[1]+" Support "+M.support[1]},900);
- window.waveAction=function(){adminAction("Wave "+last)};
-})();
-/* ===== PART 3 STARTS AFTER THIS LINE ===== *//* HARDWARE ROBOTS */
-(function(){
- el("factoryBox").innerHTML="<div class='card'><canvas id='hwMotion' style='width:100%;height:460px;background:#050E2E;border-radius:16px'></canvas>"+
- "<p>Walking picking grippers conveyor sparks</p><button class='btn' onclick='hwMode(0.5)'>Slow</button>"+
- "<button class='btn' onclick='hwMode(1)'>Normal</button><button class='btn' onclick='hwMode(2.2)'>Turbo</button>"+
- "<button class='btn red' onclick='hwMode(0)'>⛔ STOP</button><div class='grid' id='hwTele' style='margin-top:12px'></div></div>"+
- "<div class='grid' style='margin-top:12px'><div class='card'><small>PACKETS</small><b id='packets'>0</b></div>"+
- "<div class='card'><small>API CALLS</small><b id='apiCalls'>0</b></div><div class='card'><small>QUEUE</small><b id='queue'>0</b></div>"+
- "<div class='card'><small>LAST</small><b id='lastPacket'>-</b></div></div>";
- var R=[["SOURCE-01","Sourcing","#00D4FF"],["VERIFY-02","Verification","#3DFF88"],["LEDGER-03","Ledger","#FFD34D"],
- ["ALLOCATE-04","Allocation","#FF8FE3"],["DISTRIBUTE-05","Distribution","#CDBBFF"]];
- R.forEach(function(r,i){r.packets=0;var d=document.createElement("div");d.className="card";d.style.borderColor=r[2];
-  d.innerHTML="<small>🦾 "+r[0]+"</small><b id='hmS"+i+"' style='color:#3DFF88'>● WORKING</b><p id='hmT"+i+"'></p><p id='hmP"+i+"'></p>";
-  el("hwTele").appendChild(d)});
- var speed=1,t=0;window.hwMode=function(s){speed=s;R.forEach(function(r,i){
-  el("hmS"+i).textContent=s===0?"⛔ STOPPED":"● WORKING x"+s;el("hmS"+i).style.color=s===0?"#FF3B5C":"#3DFF88"})};
- function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
- function gear(x,cx,cy,r,rot,col){x.save();x.translate(cx,cy);x.rotate(rot);x.fillStyle=col;
-  for(var i=0;i<8;i++){x.rotate(Math.PI/4);x.fillRect(-4,-r-8,8,15)}
-  x.beginPath();x.arc(0,0,r,0,7);x.fill();x.fillStyle="#08122E";x.beginPath();x.arc(0,0,r*.4,0,7);x.fill();x.restore()}
- function robot(x,r,cx,floor,s){var tt=t+r[0].length,bob=Math.abs(Math.sin(tt*4))*7*s,bodyY=floor-190*s-bob;
-  x.fillStyle="rgba(0,0,0,.45)";x.beginPath();x.ellipse(cx,floor+18*s,72*s,15*s,0,0,7);x.fill();x.lineCap="round";
-  [-1,1].forEach(function(side){var sw=Math.sin(tt*4+(side>0?Math.PI:0));
-   var hipX=cx+side*24*s,hipY=bodyY+82*s,kneeX=hipX+sw*30*s,kneeY=hipY+52*s-Math.abs(sw)*10*s;
-   var footX=kneeX+sw*34*s,footY=floor-Math.max(0,sw)*22*s;
-   x.strokeStyle="#DDEEFF";x.lineWidth=15*s;x.beginPath();x.moveTo(hipX,hipY);x.lineTo(kneeX,kneeY);x.lineTo(footX,footY);x.stroke();
-   x.strokeStyle="#FFD34D";x.lineWidth=5*s;x.beginPath();x.moveTo(hipX,hipY+8*s);x.lineTo(kneeX,kneeY);x.stroke();
-   gear(x,kneeX,kneeY,11*s,t*5*side,r[2]);x.fillStyle=r[2];rr(x,footX-24*s,footY-7*s,50*s,14*s,7*s);x.fill()});
-  var g=x.createLinearGradient(cx-55*s,0,cx+55*s,0);g.addColorStop(0,"#16265A");g.addColorStop(.5,r[2]);g.addColorStop(1,"#0D183F");
-  x.fillStyle=g;x.strokeStyle=r[2];x.lineWidth=3;rr(x,cx-54*s,bodyY-38*s,108*s,122*s,20*s);x.fill();x.stroke();
-  x.fillStyle="#fff";x.shadowColor=r[2];x.shadowBlur=26;x.beginPath();x.arc(cx,bodyY+18*s,18*s+Math.sin(tt*6)*3*s,0,7);x.fill();x.shadowBlur=0;
-  x.strokeStyle="rgba(255,255,255,.65)";x.lineWidth=4*s;x.beginPath();x.moveTo(cx-50*s,bodyY-20*s);
-  x.quadraticCurveTo(cx-105*s,bodyY+50*s+Math.sin(tt*3)*12*s,cx-42*s,bodyY+86*s);x.stroke();
-  x.fillStyle="#EAF6FF";rr(x,cx-42*s,bodyY-112*s,84*s,64*s,22*s);x.fill();x.stroke();
-  x.fillStyle="#06102A";rr(x,cx-32*s,bodyY-100*s,64*s,36*s,16*s);x.fill();
-  var look=Math.sin(tt*1.6)*9*s;x.fillStyle=r[2];x.shadowColor=r[2];x.shadowBlur=18;
-  x.beginPath();x.arc(cx-15*s+look,bodyY-82*s,7*s,0,7);x.arc(cx+15*s+look,bodyY-82*s,7*s,0,7);x.fill();x.shadowBlur=0;
-  x.strokeStyle=r[2];x.beginPath();x.moveTo(cx,bodyY-112*s);x.lineTo(cx+Math.sin(tt*3)*10*s,bodyY-146*s);x.stroke();
-  x.fillStyle=Math.sin(tt*7)>0?"#FF3B5C":r[2];x.beginPath();x.arc(cx+Math.sin(tt*3)*10*s,bodyY-151*s,8*s,0,7);x.fill();
-  x.strokeStyle="#DDEEFF";x.lineWidth=16*s;x.beginPath();x.moveTo(cx-54*s,bodyY-16*s);
-  x.lineTo(cx-88*s,bodyY+34*s);x.lineTo(cx-78*s+Math.sin(tt*4)*34*s,bodyY+88*s);x.stroke();
-  gear(x,cx-54*s,bodyY-16*s,15*s,-t*3,r[2]);
-  var sh={x:cx+54*s,y:bodyY-16*s},a1=-.55+Math.sin(tt*2.1)*.85;
-  var e2={x:sh.x+Math.cos(a1)*104*s,y:sh.y+Math.sin(a1)*104*s},a2=a1+1.25+Math.sin(tt*2.8)*.85;
-  var wr={x:e2.x+Math.cos(a2)*94*s,y:e2.y+Math.sin(a2)*94*s};
-  x.strokeStyle="#fff";x.lineWidth=18*s;x.beginPath();x.moveTo(sh.x,sh.y);x.lineTo(e2.x,e2.y);x.stroke();
-  x.lineWidth=14*s;x.beginPath();x.moveTo(e2.x,e2.y);x.lineTo(wr.x,wr.y);x.stroke();
-  x.strokeStyle="#FFD34D";x.lineWidth=5*s;x.beginPath();x.moveTo(sh.x,sh.y+20*s);x.lineTo(e2.x,e2.y+12*s);x.stroke();
-  gear(x,sh.x,sh.y,18*s,t*4,r[2]);gear(x,e2.x,e2.y,15*s,-t*5,r[2]);gear(x,wr.x,wr.y,11*s,t*6,"#fff");
-  var open=(9+Math.abs(Math.sin(tt*2.8))*15)*s;x.strokeStyle="#fff";x.lineWidth=7*s;
-  x.beginPath();x.moveTo(wr.x,wr.y);x.lineTo(wr.x+28*s,wr.y-open);x.stroke();
-  x.beginPath();x.moveTo(wr.x,wr.y);x.lineTo(wr.x+28*s,wr.y+open);x.stroke();
-  if(Math.sin(tt*2.8)>.15){x.fillStyle="#FFD34D";x.shadowColor="#FFD34D";x.shadowBlur=20;
-   rr(x,wr.x+17*s,wr.y-13*s,27*s,27*s,6*s);x.fill();x.shadowBlur=0;
-   x.fillStyle="#3A2400";x.font="bold "+15*s+"px Arial";x.textAlign="center";x.fillText("£",wr.x+30*s,wr.y+5*s)}
-  if(speed>0&&Math.random()>.7){x.strokeStyle="#FFE66D";x.lineWidth=2;
-   for(var sp=0;sp<6;sp++){x.beginPath();x.moveTo(wr.x+28*s,wr.y);
-    x.lineTo(wr.x+28*s+(Math.random()-.5)*52*s,wr.y+(Math.random()-.5)*52*s);x.stroke()}}
-  x.fillStyle="#fff";x.font="bold "+20*s+"px Arial";x.textAlign="center";x.fillText(r[0],cx,floor+48*s);
-  x.fillStyle=r[2];x.font=16*s+"px Arial";x.fillText(r[1],cx,floor+72*s);return Math.round(a1*57.3)}
- setInterval(function(){var c=el("hwMotion");c.width=c.offsetWidth*2;c.height=920;var x=c.getContext("2d");t+=.038*speed;
-  x.clearRect(0,0,c.width,c.height);
-  for(var i=0;i<8;i++){x.fillStyle=i%2?"rgba(0,212,255,.06)":"rgba(255,46,158,.05)";x.fillRect(i*c.width/8,0,c.width/8,700);
-   x.fillStyle="hsl("+((i*45+t*90)%360)+",100%,62%)";x.shadowColor=x.fillStyle;x.shadowBlur=22;
-   x.beginPath();x.arc(i*c.width/8+c.width/16,52,11,0,7);x.fill();x.shadowBlur=0}
-  x.fillStyle="#0D2A8F";x.fillRect(0,742,c.width,42);x.fillStyle="#00D4FF";
-  for(var b=0;b<42;b++)x.fillRect((b*86+t*230)%c.width,750,42,26);
-  for(var p=0;p<24;p++){x.fillStyle=p%3?"#FFD34D":"#3DFF88";x.shadowColor=x.fillStyle;x.shadowBlur=15;
-   rr(x,(p*137+t*230)%c.width,706,30,30,7);x.fill();x.shadowBlur=0}
-  x.fillStyle="rgba(0,18,55,.8)";x.fillRect(0,784,c.width,136);
-  R.forEach(function(r,i){var servo=robot(x,r,c.width*(i+.5)/5,742,Math.min(1.18,c.width/1450));
-   if(speed>0&&Math.random()>.95)r.packets++;
-   el("hmT"+i).textContent="servo "+servo+"° rpm "+Math.round(760*speed+Math.sin(t*3+i)*100);
-   el("hmP"+i).textContent="packets "+r.packets+" battery "+(98-i%5)+"% temp "+(42+Math.sin(t+i)*4).toFixed(1)});
-  el("apiCalls").textContent=counters.calls;el("queue").textContent=counters.queue;packet("Robots")},50);
-})();
-/* 174 SYSTEMS */
-(function(){
- var CATS=[["🧠 AI CORE",30],["🏭 FACTORY",24],["💰 FINANCE",22],["🎧 SUPPORT",20],["🌐 GRID",20],["🔐 SECURITY",18],["📄 CONTRACTS",16],["🎰 CASINO",12],["📡 DATA",12]];
- var systems=[],n=0;CATS.forEach(function(c){for(var i=1;i<=c[1];i++){n++;
-  var st=n>170?"offline":n>160?"warning":"online";
-  systems.push({id:n,name:c[0]+" "+String(i).padStart(2,"0"),cat:c[0],status:st,
-   health:st==="online"?92+Math.floor(Math.random()*8):st==="warning"?58+Math.floor(Math.random()*22):0})}});
- el("systemsBox").innerHTML="<div class='card'><div class='grid'>"+
- "<div class='card'><small>🟢 ONLINE</small><b style='color:#3DFF88'>160</b></div>"+
- "<div class='card'><small>🟠 WARNING</small><b style='color:#FFB300'>10</b></div>"+
- "<div class='card'><small>🔴 OFFLINE</small><b style='color:#FF3B5C'>4</b></div>"+
- "<div class='card'><small>💓 HEALTH</small><b id='sysHealth'></b><p id='sysBeat'></p></div></div>"+
- "<canvas id='ecg' style='width:100%;height:74px;margin:14px 0'></canvas>"+
- "<button class='btn' onclick=\"filterSystems('all')\">All</button><button class='btn' onclick=\"filterSystems('online')\">🟢</button>"+
- "<button class='btn' onclick=\"filterSystems('warning')\">🟠</button><button class='btn' onclick=\"filterSystems('offline')\">🔴</button>"+
- "<p id='sysDetail'>Tap tile</p><div class='sysGrid' id='sysGrid'></div></div>";
- function render(f){el("sysGrid").innerHTML=systems.filter(function(s){return f==="all"||s.status===f}).map(function(s){
-   var col=s.status==="online"?"#3DFF88":s.status==="warning"?"#FFB300":"#FF3B5C";
-   return"<div class='sysTile "+s.status+"' onclick='systemDetail("+s.id+")'><span class='sysLight'></span>"+
-   "<small style='color:"+col+"'>"+s.status.toUpperCase()+"</small><b>"+s.name+"</b><small>"+s.health+"%</small>"+
-   "<div class='sysBar'><i style='width:"+s.health+"%;background:"+col+"'></i></div></div>"}).join("");
-  el("sysHealth").textContent=Math.round(systems.reduce(function(a,s){return a+s.health},0)/174)+"%"}
- window.filterSystems=render;
- window.systemDetail=function(id){var s=systems[id-1];el("sysDetail").textContent=s.name+" "+s.status+" "+s.health+"%"};
- render("all");var et=0;setInterval(function(){var c=el("ecg");c.width=c.offsetWidth*2;c.height=148;var x=c.getContext("2d");et+=.09;
-  x.strokeStyle="#3DFF88";x.lineWidth=4;x.shadowColor="#3DFF88";x.shadowBlur=16;x.beginPath();
-  for(var px=0;px<c.width;px+=4){var p=(px/c.width*6+et)%1;
-   var y=82-(p>.48&&p<.52?58:p>.52&&p<.56?-34:Math.sin(px*.02+et*8)*5);px?x.lineTo(px,y):x.moveTo(px,y)}
-  x.stroke();el("sysBeat").textContent="💓 "+new Date().toLocaleTimeString()},70);
-})();
-/* DISCO TIME ALL CONTINENTS */
-(function(){
- var CONT=[["🌍 AFRICA","Nairobi","Africa/Nairobi","#3DFF88"],["🌍 EUROPE","London","Europe/London","#00D4FF"],
- ["🌏 ASIA","Dubai","Asia/Dubai","#FFD34D"],["🌏 ASIA EAST","Tokyo","Asia/Tokyo","#FF2E9E"],
- ["🌎 NORTH AMERICA","New York","America/New_York","#7B4DFF"],["🌎 SOUTH AMERICA","São Paulo","America/Sao_Paulo","#FF9D00"],
- ["🌏 OCEANIA","Sydney","Australia/Sydney","#00FFD4"],["🧊 ANTARCTICA","McMurdo","Antarctica/McMurdo","#fff"]];
- el("discoBox").innerHTML="<div class='card discoCard' style='text-align:center;margin-bottom:12px'><div id='discoBall'></div>"+
- "<b class='discoTime' style='color:#fff'>🪩 DISCO GRID 🪩</b><p>7 continents 8 clocks</p>"+
- "<div class='discoDots'>"+Array.from({length:28},function(_,i){return"<i style='background:hsl("+(i*13)+",100%,60%);animation-delay:"+(i*.06)+"s'></i>"}).join("")+"</div></div><div class='clocks' id='discoClocks'></div>";
- CONT.forEach(function(c,i){var d=document.createElement("div");d.className="card clock discoCard";
-  d.innerHTML="<small>"+c[0]+"</small><b class='discoTime' id='dt"+i+"' style='color:"+c[3]+"'></b>"+
-  "<p>"+c[1]+"<br><span id='dd"+i+"'></span><br>"+c[2]+"</p>"+
-  "<div class='discoDots'>"+Array.from({length:10},function(_,k){return"<i style='background:hsl("+((i*45+k*36)%360)+",100%,60%);animation-delay:"+(k*.07)+"s'></i>"}).join("")+"</div>"+
-  "<div class='discoEq'>"+Array.from({length:14},function(_,k){return"<i style='background:hsl("+((i*45+k*26)%360)+",100%,58%);animation-delay:"+(k*.05)+"s'></i>"}).join("")+"</div>";
-  el("discoClocks").appendChild(d)});
- function tick(){CONT.forEach(function(c,i){var now=new Date();
-   el("dt"+i).textContent=now.toLocaleTimeString("en-GB",{timeZone:c[2],hour12:false});
-   el("dd"+i).textContent=now.toLocaleDateString("en-GB",{timeZone:c[2],weekday:"short",day:"numeric",month:"short"})})}
- tick();setInterval(tick,1000);
-})();
-/* CASINO PER ACCOUNT */
-window.casinoToggle=function(){var s=el("casinoStatus");s.textContent=s.textContent==="ON"?"OFF":"ON";adminAction("Casino "+s.textContent)};
-window.rngTest=function(){el("rngHash").textContent="hash "+Math.random().toString(36).slice(2);el("rngOut").textContent=Math.floor(Math.random()*1000000)};
-(function(){
+function money(v){return"£"+Number(v||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function usdt(v){return Number(v||0).toFixed(2)+" USDT"}
+function copyText(t){navigator.clipboard.writeText(t);alert("Copied "+t)}
+function eastern(){return new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"}))}
+var prices={},walletAmt={},health={markets:0,wallets:0,database:100},sourced=0,packets=0,startTime=Date.now();
+function packet(n){packets++;sourced+=Math.floor(80+Math.random()*220);
+ el("sourced").textContent=sourced.toLocaleString();el("packets").textContent=packets;
+ el("uptime").textContent=Math.floor((Date.now()-startTime)/1000)+"s"}
+function callStart(){packet("call")}
+function setDot(id,s){el(id).style.background=s==="ok"?"#3DFF88":s==="bad"?"#FF3B5C":"#FFD34D"}
+function logMsg(m){var d=document.createElement("div");d.textContent=new Date().toLocaleTimeString()+" "+m;
+ el("log").prepend(d);packet("log")}
+function savePrincipal(){localStorage.setItem("cedarsPrincipal",el("principal").value);alert("Principal saved")}
+function exportAll(){var out={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+ if(k.indexOf("cedars")===0)out[k]=localStorage.getItem(k)}
+ navigator.clipboard.writeText(JSON.stringify(out,null,2));alert("All Cedars data copied")}
+var NAV=[["treasury","🏦 Treasury"],["overview","📊 Overview"],["atlasBox","🌍 Atlas"],
+["usersBox","👥 Users"],["workersBox","🧑‍💼 Workers"],["financeBox","💰 Finance"],
+["membershipBox","🏆 Membership"],["casinoBox","🎰 Casino"],["formsTxBox","📝 Forms TX"],
+["syncBox","🔄 Sync"],["feesCodesBox","💸 Fees Codes"],["wallets","👛 Wallets"],
+["apisBox","🔌 APIs Tatum"],["logs","🖥️ Logs"]];
+el("nav").innerHTML=NAV.map(function(n){return"<a href='#"+n[0]+"'>"+n[1]+"</a>"}).join("");
+el("ticker").textContent="🌲 CEDARS EMPIRE™ · TREASURY £590,000,000,057,867.90 · MEMBERSHIP 1.2% TARGET · SDG CASINO 3 PLAYS 12-1PM EASTERN · TATUM · ROBOTS 1-6 VERIFIED SAFE · ";
+setInterval(function(){el("ticker").textContent=el("ticker").textContent.slice(1)+el("ticker").textContent[0]},180);
+/* USERS */
+var users=load("cedarsUsers",[{id:"CED-U-000001",email:"admin@cedars.empire",name:"Admin",status:"Active",
+ balance:0,bonus:0,points:0,membership:0,membershipPlan:"Free",membershipStatus:"Free",kyc:"Verified",referrals:0,joined:new Date().toLocaleDateString()}]);
+save("cedarsUsers",users);
+el("usersBox").innerHTML="<h2>👥 USER CONTROL · APPROVALS</h2>"+
+"<div class='grid'><div class='card'><small>CREATE USER</small><input id='newEmail' placeholder='Email'>"+
+"<input id='newName' placeholder='Name'><input id='newMembership' type='number' placeholder='Membership £'>"+
+"<button class='btn green' id='createUser'>Create User</button></div>"+
+"<div class='card'><small>SEARCH</small><input id='userSearch' placeholder='Search users'>"+
+"<p id='userSummary'></p></div></div>"+
+"<div class='card scroll' style='margin-top:12px'><table><tr><th>User</th><th>Status</th><th>Balance</th>"+
+"<th>Bonus Points</th><th>Membership</th><th>Plan</th><th>KYC</th><th>Referrals</th><th>Actions</th></tr>"+
+"<tbody id='userRows'></tbody></table></div>";
+function tierName(amount){return amount>=100000?"SOVEREIGN":amount>=50000?"ELITE":amount>=20000?"LEGACY":
+ amount>=5000?"PROSPERITY":amount>=1000?"GROWTH":amount>=100?"SEED":"Free"}
+function renderUsers(){
+ users=load("cedarsUsers",users);
+ var q=(el("userSearch").value||"").toLowerCase();
+ el("userRows").innerHTML=users.filter(function(u){return JSON.stringify(u).toLowerCase().indexOf(q)>-1})
+ .map(function(u){var i=users.indexOf(u);
+  return"<tr><td>"+u.id+"<br>"+u.email+"<br>"+(u.name||"")+"</td><td>"+u.status+"</td>"+
+  "<td>"+money(u.balance)+"</td><td>"+money(u.bonus)+"<br>"+(u.points||0)+" pts</td>"+
+  "<td>"+money(u.membership)+"</td><td>"+(u.membershipPlan||tierName(u.membership))+"</td>"+
+  "<td>"+(u.kyc||"Pending")+"</td><td>"+(u.referrals||0)+"</td>"+
+  "<td><button class='btn green' onclick='setUser("+i+",\"Active\")'>Approve</button>"+
+  "<button class='btn' onclick='setUser("+i+",\"Paused\")'>Pause</button>"+
+  "<button class='btn red' onclick='setUser("+i+",\"Blocked\")'>Block</button>"+
+  "<button class='btn blue' onclick='creditUser("+i+")'>Credit</button>"+
+  "<button class='btn blue' onclick='verifyKyc("+i+")'>KYC ✓</button></td></tr>"}).join("");
+ el("kpiUsers").textContent=users.length;
+ el("kpiMembership").textContent=money(users.reduce(function(a,u){return a+(u.membership||0)},0));
+ el("refKpi").textContent=users.reduce(function(a,u){return a+(u.referrals||0)},0);
+ el("kycKpi").textContent=users.filter(function(u){return u.kyc==="Verified"}).length+"/"+users.length;
+ el("userSummary").textContent=users.filter(function(u){return u.status==="Active"}).length+" active / "+users.length+" total";
+ setDot("dotDb","ok")}
+window.setUser=function(i,s){users[i].status=s;save("cedarsUsers",users);renderUsers();logMsg("👥 "+users[i].id+" "+s)};
+window.verifyKyc=function(i){users[i].kyc="Verified";save("cedarsUsers",users);renderUsers();logMsg("✅ KYC "+users[i].id)};
+window.creditUser=function(i){var amt=Number(prompt("Credit £",10)||0);if(!amt)return;
+ users[i].balance+=amt;users[i].bonus+=amt;save("cedarsUsers",users);renderUsers();logMsg("💰 Credit "+money(amt)+" "+users[i].id)};
+el("createUser").onclick=function(){var email=el("newEmail").value.trim();if(!email)return alert("Email required");
+ var m=Number(el("newMembership").value||0);
+ users.unshift({id:"CED-U-"+String(users.length+1).padStart(6,"0"),email:email,name:el("newName").value,
+  status:"Pending",balance:0,bonus:0,points:0,membership:m,membershipPlan:tierName(m),
+  membershipStatus:m?"Pending":"Free",kyc:"Pending",referrals:0,joined:new Date().toLocaleDateString()});
+ save("cedarsUsers",users);renderUsers();logMsg("👥 Created "+email)};
+el("userSearch").oninput=renderUsers;renderUsers();
+/* WORKERS */
+var workers=load("cedarsWorkers",[{id:"CED-W-001",name:"Admin",role:"Super Admin",status:"Active",salary:5000},
+{id:"CED-W-002",name:"Moderator",role:"SDG Moderator",status:"Active",salary:2500},
+{id:"CED-W-003",name:"Support",role:"Support",status:"Active",salary:2000}]);
+save("cedarsWorkers",workers);
+el("workersBox").innerHTML="<h2>🧑‍💼 WORKERS · PAYROLL</h2><div class='grid'>"+
+"<div class='card'><small>ADD WORKER</small><input id='workerName' placeholder='Name'>"+
+"<input id='workerRole' placeholder='Role'><input id='workerSalary' type='number' placeholder='Salary £'>"+
+"<button class='btn green' id='addWorker'>Add Worker</button></div>"+
+"<div class='card'><small>PAYROLL TOTAL</small><b id='payrollTotal'></b>"+
+"<button class='btn' id='payWorkers'>Record Payroll</button></div></div>"+
+"<div class='card scroll' style='margin-top:12px'><table><tr><th>ID</th><th>Name</th><th>Role</th>"+
+"<th>Status</th><th>Salary</th><th>Action</th></tr><tbody id='workerRows'></tbody></table></div>";
+function renderWorkers(){workers=load("cedarsWorkers",workers);
+ el("workerRows").innerHTML=workers.map(function(w,i){
+  return"<tr><td>"+w.id+"</td><td>"+w.name+"</td><td>"+w.role+"</td><td>"+w.status+"</td><td>"+money(w.salary)+"</td>"+
+  "<td><button class='btn' onclick='toggleWorker("+i+")'>Toggle</button></td></tr>"}).join("");
+ el("payrollTotal").textContent=money(workers.reduce(function(a,w){return a+(w.status==="Active"?w.salary:0)},0))}
+window.toggleWorker=function(i){workers[i].status=workers[i].status==="Active"?"Paused":"Active";
+ save("cedarsWorkers",workers);renderWorkers()};
+el("addWorker").onclick=function(){workers.unshift({id:"CED-W-"+String(workers.length+1).padStart(3,"0"),
+ name:el("workerName").value,role:el("workerRole").value,status:"Active",salary:Number(el("workerSalary").value||0)});
+ save("cedarsWorkers",workers);renderWorkers()};
+el("payWorkers").onclick=function(){logMsg("🧑‍💼 Payroll recorded "+el("payrollTotal").textContent);alert("Payroll recorded")};
+renderWorkers();
+/* FINANCE EXPENDITURE */
+el("financeBox").innerHTML="<h2>💰 FINANCE · ADMIN EXPENDITURE WALLET</h2>"+
+"<div class='grid'><div class='card'><small>ROBOT 2 OPERATIONAL</small><b id='expWallet'>£236,000,000,023,147.16</b>"+
+"<p>Separate from customer funds</p></div>"+
+"<div class='card'><small>NEW EXPENDITURE</small><input id='expPurpose' placeholder='Purpose'>"+
+"<input id='expAmount' type='number' step='0.01' placeholder='Amount £'>"+
+"<select id='expAsset'><option>GBP</option><option>USDT TRC20</option><option>BNB BEP20</option><option>USDC</option><option>SOL</option></select>"+
+"<input id='expAddress' placeholder='Destination address'>"+
+"<button class='btn' id='addExpense'>Request Expenditure</button></div>"+
+"<div class='card'><small>TOTALS</small><b id='expTotal'></b><p id='expCount'></p></div></div>"+
+"<div class='card scroll' style='margin-top:12px'><table><tr><th>Date</th><th>Purpose</th><th>Amount</th>"+
+"<th>Asset</th><th>Address</th><th>Status</th><th>Action</th></tr><tbody id='expRows'></tbody></table></div>";
+function renderExpenses(){var exps=load("cedarsExpenditures",[]);
+ el("expRows").innerHTML=exps.map(function(x,i){
+  return"<tr><td>"+x.date+"</td><td>"+x.purpose+"</td><td>"+money(x.amount)+"</td><td>"+x.asset+"</td>"+
+  "<td style='word-break:break-all'>"+x.address+"</td><td>"+x.status+"</td>"+
+  "<td><button class='btn green' onclick='approveExpense("+i+")'>Approve</button>"+
+  "<button class='btn red' onclick='rejectExpense("+i+")'>Reject</button></td></tr>"}).join("")||"<tr><td colspan='7'>No expenditures</td></tr>";
+ el("expTotal").textContent=money(exps.filter(function(x){return x.status==="Approved"})
+  .reduce(function(a,x){return a+x.amount},0));
+ el("expCount").textContent=exps.length+" requests"}
+window.approveExpense=function(i){var exps=load("cedarsExpenditures",[]);exps[i].status="Approved";
+ save("cedarsExpenditures",exps);renderExpenses();logMsg("💰 Expenditure approved "+money(exps[i].amount))};
+window.rejectExpense=function(i){var exps=load("cedarsExpenditures",[]);exps[i].status="Rejected";
+ save("cedarsExpenditures",exps);renderExpenses()};
+el("addExpense").onclick=function(){var exps=load("cedarsExpenditures",[]);
+ exps.unshift({date:new Date().toLocaleString(),purpose:el("expPurpose").value,
+  amount:Number(el("expAmount").value||0),asset:el("expAsset").value,
+  address:el("expAddress").value,status:"Requested"});
+ save("cedarsExpenditures",exps);renderExpenses();logMsg("💰 Expenditure requested")};
+renderExpenses();
+/* ===== PART 3/4 PASTE AFTER THIS LINE ===== *//* MEMBERSHIP CONTRACTS 1095 DAYS + RENEWAL */
+var TIERS=[["SEED",100,999,5,2],["GROWTH",1000,4999,8,3],
+["PROSPERITY",5000,19999,11,5],["LEGACY",20000,49999,14,7],
+["ELITE",50000,99999,16,10],["SOVEREIGN",100000,Infinity,17,20]];
+function tierInfo(amount){
+ for(var i=TIERS.length-1;i>=0;i--)if(amount>=TIERS[i][1])return TIERS[i];
+ return["FREE",0,99,3,1];
+}
+function contractCheck(u){
+ if(!u.contractExpiry)return u;
+ var days=Math.ceil((new Date(u.contractExpiry)-new Date())/86400000);
+ u.daysLeft=Math.max(days,0);
+ u.contractStatus=days<=0?"Expired - Renewal Required":
+  days<=30?"Active - Renewal Due Soon":"Active";
+ u.renewalRequired=days<=30;
+ return u;
+}
+function activateContract(u){
+ var start=new Date();
+ u.contractStart=start.toISOString();
+ u.contractExpiry=new Date(start.getTime()+1095*86400000).toISOString();
+ u.contractDays=1095;u.contractStatus="Active";u.renewalRequired=false;
+ return contractCheck(u);
+}
+el("membershipBox").innerHTML="<h2>🏆 MEMBERSHIP CONTRACTS · 1,095 DAYS · RENEWAL</h2>"+
+"<div class='card scroll'><table><tr><th>Tier</th><th>Price Range</th><th>SDG Access</th>"+
+"<th>Points Multiplier</th><th>Contract</th></tr>"+
+TIERS.map(function(t){return"<tr><td>"+t[0]+"</td><td>"+money(t[1])+" - "+
+(t[2]===Infinity?"above":money(t[2]))+"</td><td>SDG 1-"+t[3]+"</td><td>x"+t[4]+
+"</td><td>1,095 days, renewal required</td></tr>"}).join("")+"</table>"+
+"<p>Membership gives SDG learning access and points. It does not promise daily earnings.</p></div>"+
+"<div class='grid' style='margin-top:12px'><div class='card'><small>ACTIVATE / RENEW</small>"+
+"<select id='contractUser'></select><input id='contractAmount' type='number' placeholder='Membership price £'>"+
+"<input id='contractEvidence' placeholder='Verified payment reference'>"+
+"<button class='btn green' id='activateContract'>Activate 1,095 Days</button>"+
+"<button class='btn' id='renewContract'>Renew 1,095 Days</button></div></div>"+
+"<div class='card scroll' style='margin-top:12px'><table><tr><th>User</th><th>Tier</th>"+
+"<th>SDG Access</th><th>Start</th><th>Expiry</th><th>Days Left</th><th>Status</th></tr>"+
+"<tbody id='contractRows'></tbody></table></div>";
+function renderContracts(){
+ users=load("cedarsUsers",users).map(contractCheck);save("cedarsUsers",users);
+ el("contractUser").innerHTML=users.map(function(u){
+  return"<option value='"+u.id+"'>"+u.id+" · "+u.email+"</option>"}).join("");
+ el("contractRows").innerHTML=users.map(function(u){
+  var t=tierInfo(u.membership||0);
+  return"<tr><td>"+u.id+"<br>"+u.email+"</td><td>"+t[0]+"</td><td>SDG 1-"+t[3]+"</td>"+
+  "<td>"+(u.contractStart?new Date(u.contractStart).toLocaleDateString():"-")+"</td>"+
+  "<td>"+(u.contractExpiry?new Date(u.contractExpiry).toLocaleDateString():"-")+"</td>"+
+  "<td>"+(u.daysLeft==null?"-":u.daysLeft)+"</td><td>"+(u.contractStatus||"Not activated")+"</td></tr>"}).join("");
+}
+function saveContract(renew){
+ if(el("contractEvidence").value.trim().length<6)
+  return alert("Enter the verified payment reference first");
+ users=load("cedarsUsers",users);
+ var u=users.find(function(x){return x.id===el("contractUser").value});
+ if(!u)return;
+ u.membership=Number(el("contractAmount").value||u.membership||0);
+ u.membershipPlan=tierInfo(u.membership)[0];
+ u.paymentReference=el("contractEvidence").value.trim();
+ activateContract(u);save("cedarsUsers",users);renderContracts();renderUsers();
+ logMsg("🏆 Contract "+(renew?"renewed":"activated")+" "+u.id+" 1095 days");
+ alert("✅ "+u.membershipPlan+" contract active until "+
+  new Date(u.contractExpiry).toLocaleDateString());
+}
+el("activateContract").onclick=function(){saveContract(false)};
+el("renewContract").onclick=function(){saveContract(true)};
+renderContracts();setInterval(renderContracts,60000);
+
+/* SDG CASINO POINTS TRACKER */
+el("casinoBox").innerHTML="<h2>🎰 SDG CASINO · LEARNING POINTS</h2>"+
+"<div class='card scroll'><table><tr><th>Date</th><th>User</th><th>Game</th>"+
+"<th>SDG</th><th>Points</th><th>Status</th></tr><tbody id='casinoRows'></tbody></table></div>";
+function renderCasino(){
  var rounds=load("cedarsCasinoRounds",[]);
- el("casinoBox").innerHTML="<div class='grid' style='margin-top:12px'>"+
- "<div class='card'><small>ACCOUNT</small><select id='acctSelect'></select><input id='newUserEmail' placeholder='New email'><button class='btn' id='addUser'>Add</button></div>"+
- "<div class='card'><small>SUMMARY</small><b id='acctSummary'></b><p id='acctDetail'></p></div>"+
- "<div class='card'><small>TOTALS</small><b id='acctCasino'></b><p id='acctRtp'></p></div>"+
- "<div class='card'><small>ACTIVITY</small><b id='acctCount'></b><button class='btn' id='acctCsv'>CSV</button></div></div>"+
- "<div class='card' style='margin-top:12px'><small>RECORD ROUND</small><div class='grid'>"+
- "<div><select id='gameSel'><option>Slots</option><option>Roulette</option><option>Dice</option><option>Crash</option><option>Cards</option></select></div>"+
- "<div><input id='wager' type='number' step='0.01' value='1'></div>"+
- "<div><select id='roundResult'><option>Win</option><option>Lose</option></select></div>"+
- "<div><input id='payout' type='number' step='0.01' value='0'></div></div>"+
- "<button class='btn' id='recordRound'>Record RNG</button>"+
- "<table><tr><th>Date</th><th>Round</th><th>Account</th><th>Game</th><th>Wager</th><th>Result</th><th>Payout</th><th>RNG</th><th>Window</th></tr><tbody id='roundRows'></tbody></table></div>"+
- "<div class='card' style='margin-top:12px'><small>ALL ACTIVITY</small><select id='actFilter'><option>All</option><option>Casino</option><option>Withdrawal</option><option>Ticket</option><option>Form</option><option>Transaction</option></select>"+
- "<input id='actSearch'><table><tr><th>Date</th><th>Type</th><th>Ref</th><th>Detail</th><th>Amount</th><th>Status</th></tr><tbody id='actRows'></tbody></table></div>";
- function acct(){users=load("cedarsUsers",users);return users.find(function(u){return u.id===el("acctSelect").value})||users[0]}
- function eastern(){return new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"}))}
- function acts(){var u=acct(),list=[];
-  rounds.filter(function(r){return r.user===u.id}).forEach(function(r){
-   list.push({date:r.date,type:"Casino",ref:r.id,detail:r.game+" "+r.result,amount:r.payout-r.wager,status:r.inWindow?"Window":"Outside"})});
-  load("cedarsTransactions",[]).filter(function(t){return t.ref===u.id}).forEach(function(t){
-   list.push({date:t.date,type:"Transaction",ref:t.id,detail:t.type,amount:t.amount,status:t.status})});
-  load("cedarsTickets",[]).forEach(function(t){list.push({date:"-",type:"Ticket",ref:t.id,detail:t.cat,amount:0,status:t.status})});
-  load("cedarsAccountActivity",[]).filter(function(a){return a.user===u.id}).forEach(function(a){
-   list.push({date:a.date,type:a.type,ref:a.type,detail:a.detail,amount:a.amount||0,status:a.status})});
-  return list}
- function render(){users=load("cedarsUsers",users);rounds=load("cedarsCasinoRounds",[]);
-  var sel=el("acctSelect").value;
-  el("acctSelect").innerHTML=users.map(function(u){return"<option value='"+u.id+"'>"+u.id+" · "+u.email+" · "+u.status+"</option>"}).join("");
-  if(sel)el("acctSelect").value=sel;var u=acct(),list=acts(),my=rounds.filter(function(r){return r.user===u.id});
-  var wag=my.reduce(function(a,r){return a+r.wager},0),paid=my.reduce(function(a,r){return a+r.payout},0);
-  el("acctSummary").textContent=u.id;el("acctDetail").textContent=u.email+" "+u.status+" "+money(u.balance);
-  el("acctCasino").textContent="Wagered "+money(wag);
-  el("acctRtp").textContent="Paid "+money(paid)+" House "+money(wag-paid)+" RTP "+(wag?(paid/wag*100).toFixed(1):0)+"%";
-  el("casinoLedger").textContent=money(wag-paid)+" house";el("acctCount").textContent=list.length+" records";
-  el("roundRows").innerHTML=my.length?my.map(function(r){return"<tr><td>"+r.date+"</td><td>"+r.id+"</td><td>"+r.user+"</td><td>"+r.game+"</td><td>"+money(r.wager)+"</td><td>"+r.result+"</td><td>"+money(r.payout)+"</td><td>"+r.rng+"</td><td>"+(r.inWindow?"12-1 ET ✓":"outside")+"</td></tr>"}).join(""):"<tr><td colspan='9'>No rounds</td></tr>";
-  var f=el("actFilter").value,q=(el("actSearch").value||"").toLowerCase();
-  var shown=list.filter(function(a){return(f==="All"||a.type===f)&&JSON.stringify(a).toLowerCase().indexOf(q)>-1});
-  el("actRows").innerHTML=shown.length?shown.map(function(a){return"<tr><td>"+a.date+"</td><td>"+a.type+"</td><td>"+a.ref+"</td><td>"+a.detail+"</td><td>"+money(a.amount)+"</td><td>"+a.status+"</td></tr>"}).join(""):"<tr><td colspan='6'>No activity</td></tr>"}
- el("acctSelect").onchange=render;el("actFilter").onchange=render;el("actSearch").oninput=render;
- el("addUser").onclick=function(){var email=el("newUserEmail").value.trim();if(!email)return;
-  users=load("cedarsUsers",users);var id="CED-U-"+String(users.length+1).padStart(6,"0");
-  users.push({id:id,email:email,kyc:"Pending",balance:0,status:"Active",registered:new Date().toLocaleString(),membership:0,membershipPlan:"-",referrals:0,bonus:0,points:0});
-  save("cedarsUsers",users);render();el("acctSelect").value=id;render()};
- el("recordRound").onclick=function(){var u=acct();if(u.status!=="Active")return alert("⛔ User "+u.status);
-  var et=eastern(),rng=Math.floor(Math.random()*1000000);
-  rounds.unshift({id:"CED-CAS-"+String(rounds.length+1).padStart(6,"0"),date:new Date().toLocaleString(),
-   etDate:et.toDateString(),inWindow:et.getHours()===12,user:u.id,game:el("gameSel").value,
-   wager:Number(el("wager").value||0),result:el("roundResult").value,payout:Number(el("payout").value||0),rng:rng});
-  save("cedarsCasinoRounds",rounds);el("rngOut").textContent=rng;render()};
- el("acctCsv").onclick=function(){var csv="Date,Type,Ref,Detail,Amount,Status\n"+acts().map(function(a){
-   return[a.date,a.type,a.ref,a.detail,a.amount,a.status].join(",")}).join("\n");
-  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="activity.csv";a.click()};
- render();setInterval(render,15000);
-})();
-/* EARNINGS SOURCES API */
+ el("casinoRows").innerHTML=rounds.slice(0,100).map(function(r){
+  return"<tr><td>"+(r.date||"-")+"</td><td>"+(r.user||"-")+"</td><td>"+
+  (r.game||"SDG Game")+"</td><td>"+(r.sdg||"-")+"</td><td>"+
+  (r.points||0)+"</td><td>"+(r.result||"Completed")+"</td></tr>"}).join("")||
+  "<tr><td colspan='6'>No SDG games recorded yet</td></tr>";
+}
+renderCasino();setInterval(renderCasino,10000);
+
+/* FORMS + TRANSACTION LEDGER */
+el("formsTxBox").innerHTML="<h2>📝 FORMS · TRANSACTION LEDGER</h2>"+
+"<div class='grid'><div class='card'><small>ADD LEDGER ENTRY</small>"+
+"<input id='txType' placeholder='Type: deposit, withdrawal, fee, expense'>"+
+"<input id='txRef' placeholder='Reference / user ID'>"+
+"<input id='txAmount' type='number' step='0.01' placeholder='Amount £'>"+
+"<select id='txStatus'><option>Pending</option><option>Completed</option><option>Rejected</option></select>"+
+"<button class='btn green' id='addTx'>Add Entry</button></div></div>"+
+"<div class='card scroll' style='margin-top:12px'><table><tr><th>Date</th><th>Type</th>"+
+"<th>Reference</th><th>Amount</th><th>Status</th></tr><tbody id='txRows'></tbody></table></div>";
+function renderTx(){
+ var txs=load("cedarsTransactions",[]);
+ el("txRows").innerHTML=txs.slice(0,100).map(function(t){
+  return"<tr><td>"+t.date+"</td><td>"+t.type+"</td><td>"+t.ref+"</td><td>"+
+  money(t.amount)+"</td><td>"+t.status+"</td></tr>"}).join("")||
+  "<tr><td colspan='5'>No transactions</td></tr>";
+ el("kpiPendingDep").textContent=txs.filter(function(t){
+  return t.status==="Pending"}).length;
+}
+el("addTx").onclick=function(){
+ var txs=load("cedarsTransactions",[]);
+ txs.unshift({date:new Date().toLocaleString(),type:el("txType").value,
+  ref:el("txRef").value,amount:Number(el("txAmount").value||0),
+  status:el("txStatus").value});
+ save("cedarsTransactions",txs);renderTx();logMsg("📝 Ledger entry added");
+};
+renderTx();
+
+/* SYNC + SUPPORT TICKETS */
+el("syncBox").innerHTML="<h2>🔄 SYNC · SUPPORT</h2><div class='grid'>"+
+"<div class='card'><small>LOCAL SYNC</small><p>Admin and index.html share this browser storage.</p>"+
+"<button class='btn' onclick='exportAll()'>Export All</button>"+
+"<button class='btn blue' onclick='location.reload()'>Refresh Sync</button></div>"+
+"<div class='card'><small>SUPPORT TICKETS</small><b id='ticketCount'></b>"+
+"<div id='ticketRows'></div></div></div>";
+function renderTickets(){
+ var tickets=load("cedarsTickets",[]);
+ el("ticketCount").textContent=tickets.length;
+ el("kpiTickets").textContent=tickets.length;
+ el("ticketRows").innerHTML=tickets.slice(0,20).map(function(t){
+  return"<p>"+(t.date||"")+" · "+(t.user||"")+" · "+(t.message||t.subject||"")+"</p>"}).join("");
+}
+renderTickets();setInterval(function(){renderCasino();renderTx();renderTickets()},15000);
+window.addEventListener("storage",function(){
+ renderUsers();renderContracts();renderCasino();renderTx();renderTickets();
+});
+
+/* FEES + POINTS REDEMPTION CODES */
+el("feesCodesBox").innerHTML="<h2>💸 FEES · 🎟️ POINTS CODES</h2>"+
+"<div class='grid'><div class='card'><small>FEE CALCULATOR</small>"+
+"<input id='feePct' type='number' step='0.01' value='1.5' placeholder='Fee %'>"+
+"<input id='feeAmount' type='number' step='0.01' value='1000' placeholder='Amount £'>"+
+"<button class='btn' id='calcFeeBtn'>Calculate</button><p id='feeOut'></p></div>"+
+"<div class='card'><small>GENERATE POINTS CODE</small>"+
+"<input id='codePoints' type='number' value='100' placeholder='Points'>"+
+"<button class='btn green' id='genPointsCode'>Generate Code</button>"+
+"<div id='codeRows'></div></div></div>";
+el("calcFeeBtn").onclick=function(){
+ var amount=Number(el("feeAmount").value||0);
+ var fee=amount*Number(el("feePct").value||0)/100;
+ el("feeOut").textContent="Fee "+money(fee)+" · Net "+money(amount-fee);
+};
+function renderCodes(){
+ var codes=load("cedarsRedemptionCodes",[]);
+ el("codeRows").innerHTML=codes.slice(0,20).map(function(c){
+  return"<p><b>"+c.code+"</b> · "+c.points+" pts · "+c.status+"</p>"}).join("");
+}
+el("genPointsCode").onclick=function(){
+ var codes=load("cedarsRedemptionCodes",[]);
+ var code="CEDAR-"+Math.random().toString(36).slice(2,6).toUpperCase()+
+  "-"+Math.random().toString(36).slice(2,6).toUpperCase();
+ codes.unshift({code:code,points:Number(el("codePoints").value||0),status:"Active"});
+ save("cedarsRedemptionCodes",codes);renderCodes();copyText(code);
+};
+renderCodes();
+/* ===== PART 4/4 PASTE AFTER THIS LINE ===== *//* WALLETS - READ ONLY PUBLIC ADDRESSES */
+var WALLETS=[
+ ["BTC","btc2","btcCh","",""],
+ ["ETH","ethWallet","ethWalletCh","",""],
+ ["SOL","solBal","sol","solUsdt","4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8"],
+ ["BNB","bnbBal","bnb","bnbUsdt","0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B"],
+ ["TRON","bal0","trx","trxUsdt","TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN"],
+ ["USDC","usdc","","","0x6DB27eE3ccB9c80990c45C7d80e98D08a8995e49"]
+];
+WALLETS.forEach(function(w){
+ var d=document.createElement("div");d.className="card";
+ d.innerHTML="<small>"+w[0]+" WALLET</small><b id='"+w[1]+"'>-</b>"+
+  (w[2]?"<p id='"+w[2]+"'></p>":"")+
+  (w[3]?"<p id='"+w[3]+"'></p>":"")+
+  (w[4]?"<p style='word-break:break-all'>"+w[4]+"</p>"+
+   "<button class='btn' onclick=\"copyText('"+w[4]+"')\">Copy Address</button>":"");
+ el("walletGrid").appendChild(d);
+});
+function walletValues(){
+ if(prices.solana&&el("solUsdt"))
+  el("solUsdt").textContent=usdt((walletAmt.sol||0)*prices.solana.usd);
+ if(prices.binancecoin&&el("bnbUsdt"))
+  el("bnbUsdt").textContent=usdt((walletAmt.bnb||0)*prices.binancecoin.usd);
+ if(prices.tron&&el("trxUsdt"))
+  el("trxUsdt").textContent=usdt((walletAmt.trx||0)*prices.tron.usd);
+}
+function verifyBalances(){
+ var rows=[
+  ["SOL",walletAmt.sol==null?"Checking":walletAmt.sol.toFixed(6)+" SOL"],
+  ["BNB",walletAmt.bnb==null?"Checking":walletAmt.bnb.toFixed(6)+" BNB"],
+  ["TRX",walletAmt.trx==null?"Checking":walletAmt.trx.toFixed(6)+" TRX"],
+  ["Users",load("cedarsUsers",[]).length],
+  ["Membership records",money(load("cedarsUsers",[]).reduce(function(a,u){
+    return a+(u.membership||0)},0))],
+  ["Ledger entries",load("cedarsTransactions",[]).length],
+  ["Checked",new Date().toLocaleString()]
+ ];
+ el("verifiedBalances").innerHTML=rows.map(function(r){
+  return"<p><b style='display:inline;font-size:16px'>"+r[0]+":</b> "+r[1]+"</p>"}).join("");
+ packet("verify");
+}
+
+/* API CENTRE - LINKS AND LOCAL KEY STORAGE ONLY */
 (function(){
- var S=[["DATA PROCESSING","🏭",40,"CoinGecko","https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=gbp","https://www.coingecko.com/en/api"],
- ["DATA ANALYSIS","🧠",25,"Atlas","https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json","https://github.com/topojson/world-atlas"],
- ["VERIFICATION","✅",20,"TronGrid","https://api.trongrid.io/v1/accounts/TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN","https://www.trongrid.io"],
- ["CONTRACTS","📄",15,"Supabase","https://ipyvewpjtpgfuqfwizlr.supabase.co/rest/v1/contracts?select=*&limit=1","https://supabase.com/dashboard/project/ipyvewpjtpgfuqfwizlr"]];
- S.forEach(function(s,i){var d=document.createElement("div");d.className="card";
-  d.innerHTML="<small>"+s[1]+" "+s[0]+" "+s[2]+"%</small><b id='srcAmt"+i+"'></b>"+
-  "<p>API "+s[3]+" <span id='srcApi"+i+"'>checking</span></p><p>Rate <span id='srcRate"+i+"'></span>/sec Tasks <span id='srcTasks"+i+"'>0</span></p>"+
-  "<canvas id='srcSpark"+i+"' style='width:100%;height:44px'></canvas>"+
-  "<p><a style='color:#3DFF88;font-weight:900' target='_blank' href='"+s[5]+"'>Open API ↗</a></p><span class='badge ok'>● NONSTOP</span>";
-  el("earnSources").appendChild(d);s.tasks=0;s.hist=[]});
- function check(){S.forEach(function(s,i){
-  var opts=s[0]==="CONTRACTS"?{headers:{"apikey":"sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj","Authorization":"Bearer sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj"}}:{};
-  fetch(s[4],opts).then(function(r){el("srcApi"+i).textContent=r.status===200?"● LIVE":"Status "+r.status})
-  .catch(function(){el("srcApi"+i).textContent="retrying"})})}
- check();setInterval(check,30000);var start=Date.now();
- setInterval(function(){var base=Number(el("principal").value||0)||57869.72;
-  var total=57869.72+base*.012/86400*((Date.now()-start)/1000);
-  S.forEach(function(s,i){var amt=total*s[2]/100;s.tasks+=Math.round(300*s[2]/100);
-   el("srcAmt"+i).textContent=money(amt);el("srcRate"+i).textContent="£"+(base*.012/86400*s[2]/100).toFixed(4);
-   el("srcTasks"+i).textContent=s.tasks.toLocaleString();s.hist.push(amt);if(s.hist.length>40)s.hist.shift();
-   var c=el("srcSpark"+i);c.width=c.offsetWidth*2;c.height=88;var x=c.getContext("2d");
-   var min=Math.min.apply(null,s.hist),max=Math.max.apply(null,s.hist);
-   x.strokeStyle=["#3DFF88","#00D4FF","#FFD34D","#FF8FE3"][i];x.lineWidth=3;x.beginPath();
-   s.hist.forEach(function(v,k){var px=k/39*c.width,py=78-(v-min)/((max-min)||1)*66;k?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()})},1000);
+ var APIS=[
+  ["CoinGecko","LIVE","https://www.coingecko.com/en/api","https://docs.coingecko.com"],
+  ["Grid Atlas","LIVE","https://www.jsdelivr.com/package/npm/world-atlas","https://github.com/topojson/world-atlas"],
+  ["TronGrid","LIVE","https://www.trongrid.io","https://developers.tron.network"],
+  ["Solana RPC","LIVE","https://solana.com/docs/rpc","https://solana.com/docs/rpc/http/getbalance"],
+  ["BNB RPC","LIVE","https://docs.bnbchain.org","https://docs.bnbchain.org"],
+  ["Tatum","KEY NEEDED","https://tatum.io","https://docs.tatum.io"],
+  ["Supabase","SETUP","https://supabase.com/dashboard","https://supabase.com/docs"],
+  ["Alchemy","KEY NEEDED","https://dashboard.alchemy.com","https://www.alchemy.com/docs"],
+  ["Stripe","KEY NEEDED","https://dashboard.stripe.com/apikeys","https://docs.stripe.com/api"],
+  ["Plaid","KEY NEEDED","https://dashboard.plaid.com","https://plaid.com/docs/api"],
+  ["TrueLayer","KEY NEEDED","https://console.truelayer.com","https://docs.truelayer.com"],
+  ["Sumsub KYC","KEY NEEDED","https://cockpit.sumsub.com","https://docs.sumsub.com"],
+  ["Onfido KYC","KEY NEEDED","https://dashboard.onfido.com","https://documentation.onfido.com"],
+  ["Binance","KEY NEEDED","https://www.binance.com/en/my/settings/api-management","https://developers.binance.com/docs"],
+  ["Coinbase","KEY NEEDED","https://www.coinbase.com/settings/api","https://docs.cdp.coinbase.com"]
+ ];
+ APIS.forEach(function(a,i){
+  var saved=localStorage.getItem("cedarsApiKey_"+a[0])||"";
+  var d=document.createElement("div");d.className="card";
+  d.innerHTML="<small>🔌 "+a[0]+"</small><b id='apiStatus"+i+"'>"+
+   (saved?"KEY SAVED LOCALLY":a[1])+"</b>"+
+   "<p><a style='color:#3DFF88;font-weight:900' target='_blank' href='"+a[2]+"'>Dashboard ↗</a></p>"+
+   "<p><a style='color:#9BEEFF' target='_blank' href='"+a[3]+"'>Docs ↗</a></p>"+
+   "<input id='apiKey"+i+"' type='password' placeholder='API key - local browser only' value='"+saved+"'>"+
+   "<button class='btn' onclick='saveApiKey("+i+",\""+a[0]+"\")'>Save</button>"+
+   "<button class='btn blue' onclick='testApi("+i+",\""+a[2]+"\")'>Test Link</button>";
+  el("apis").appendChild(d);
+ });
+ window.saveApiKey=function(i,name){
+  var v=el("apiKey"+i).value.trim();
+  if(v)localStorage.setItem("cedarsApiKey_"+name,v);
+  else localStorage.removeItem("cedarsApiKey_"+name);
+  el("apiStatus"+i).textContent=v?"KEY SAVED LOCALLY":"KEY NEEDED";
+  alert("Saved locally. Never put secret keys in public website code.");
+ };
+ window.testApi=function(i,url){
+  el("apiStatus"+i).textContent="TESTING";
+  fetch(url,{mode:"no-cors"}).then(function(){
+   el("apiStatus"+i).textContent="✓ REACHABLE";
+  }).catch(function(){
+   el("apiStatus"+i).textContent="OPEN MANUALLY";
+  });
+ };
 })();
-/* ===== PART 3B STARTS AFTER THIS LINE ===== *//* FORMS TRANSACTIONS REPORTS */
-(function(){
- var FORMS={"👤 CLIENT":[["Registration","Name Email"],["KYC","ID Selfie"],["Profile","Name Phone"],["Closure","Reason"]],
- "💰 MONEY":[["Deposit","Asset TX"],["Withdrawal","Asset Address"],["Wallet Dispute","Expected"],["Investment","Plan"],["Rewards","Period"],["P2P","Recipient"],["Refund","Reference"]],
- "🎧 SUPPORT":[["General","Category"],["Missing Deposit","TX"],["Security","Incident"],["Complaint","Resolution"]],
- "⚖️ COMPLIANCE":[["Source Funds","Proof"],["KYC Appeal","Document"],["Estate","Beneficiary"],["Tax","Period"]],
- "👑 ADMIN":[["Announcement","Message"],["Contract","Partner"],["Partnership","Company"],["Approval","Decision"]]};
- var TX=["Deposit","Withdrawal","Earnings","Investment","Rewards","Staking","Membership","Referral","Casino Wager","Casino Payout","Fee","Refund","Contract Revenue"];
- el("formsTxBox").innerHTML="<h2>📋 FORMS DIVIDED BY DEPARTMENT</h2><div id='formTables'></div>"+
- "<h2>💳 TRANSACTIONS TABLE</h2><div class='card'><div class='grid'>"+
- "<div><select id='txType'>"+TX.map(function(t){return"<option>"+t+"</option>"}).join("")+"</select></div>"+
- "<div><input id='txRef' placeholder='CED-U-000001'></div><div><input id='txAsset' placeholder='GBP USDT'></div>"+
- "<div><input id='txAmount' type='number' step='0.01'></div>"+
- "<div><select id='txStatus'><option>Pending</option><option>Verified</option><option>Completed</option><option>Failed</option><option>Disputed</option></select></div></div>"+
- "<button class='btn' id='txAdd'>Add</button><button class='btn' id='reportBtn'>Report</button>"+
- "<button class='btn' id='csvBtn'>CSV</button><button class='btn' onclick='window.print()'>Print</button>"+
- "<input id='txSearch' placeholder='Search'><table><tr><th>Date</th><th>ID</th><th>Type</th><th>Ref</th><th>Asset</th><th>Amount</th><th>Status</th><th>Action</th></tr><tbody id='txRows'></tbody></table></div>"+
- "<h2>📊 TRANSACTION REPORT</h2><div id='txReport'></div>";
- function renderForms(){var done=load("cedarsForms",[]);
-  el("formTables").innerHTML=Object.keys(FORMS).map(function(dept){
-   return"<div class='card' style='margin-bottom:12px'><small>"+dept+"</small><table><tr><th>Form</th><th>Fields</th><th>Submitted</th><th>Action</th></tr>"+
-   FORMS[dept].map(function(f){var c=done.filter(function(x){return x.form===f[0]}).length;
-    return"<tr><td>"+f[0]+"</td><td>"+f[1]+"</td><td>"+c+"</td><td><button class='btn' onclick=\"submitFormRecord('"+dept+"','"+f[0]+"')\">Submit</button></td></tr>"}).join("")+"</table></div>"}).join("")}
- window.submitFormRecord=function(dept,form){var ref=prompt(form+" customer/reference:");if(!ref)return;
-  var done=load("cedarsForms",[]);done.unshift({dept:dept,form:form,ref:ref,time:new Date().toLocaleString(),status:"Submitted"});
-  save("cedarsForms",done);renderForms();alert("✓ "+form)};
- renderForms();
- function renderTx(){var txs=load("cedarsTransactions",[]),q=(el("txSearch").value||"").toLowerCase();
-  el("txRows").innerHTML=txs.filter(function(t){return JSON.stringify(t).toLowerCase().indexOf(q)>-1})
-  .map(function(t){var i=txs.indexOf(t);return"<tr><td>"+t.date+"</td><td>"+t.id+"</td><td>"+t.type+"</td><td>"+t.ref+"</td><td>"+t.asset+"</td><td>"+money(t.amount)+"</td><td>"+t.status+"</td><td><button class='btn' onclick='txNext("+i+")'>Verify</button></td></tr>"}).join("")||"<tr><td colspan='8'>No transactions</td></tr>";
-  renderReport()}
- window.txNext=function(i){var txs=load("cedarsTransactions",[]);txs[i].status=txs[i].status==="Pending"?"Verified":"Completed";save("cedarsTransactions",txs);renderTx()};
- el("txAdd").onclick=function(){var amt=Number(el("txAmount").value||0);if(!el("txRef").value||!amt)return alert("Ref amount");
-  var txs=load("cedarsTransactions",[]);txs.unshift({id:"CED-TX-"+String(txs.length+1).padStart(6,"0"),
-   date:new Date().toLocaleString(),type:el("txType").value,ref:el("txRef").value,asset:el("txAsset").value||"GBP",amount:amt,status:el("txStatus").value});
-  save("cedarsTransactions",txs);renderTx()};
- el("txSearch").oninput=renderTx;
- function renderReport(){var txs=load("cedarsTransactions",[]),by={},st={},total=0;
-  txs.forEach(function(t){by[t.type]=(by[t.type]||0)+Number(t.amount);st[t.status]=(st[t.status]||0)+1;total+=Number(t.amount)});
-  el("txReport").innerHTML="<div class='grid'><div class='card'><small>TOTAL</small><b>"+txs.length+"</b><p>"+money(total)+"</p></div>"+
-  "<div class='card'><small>FORMS</small><b>"+load("cedarsForms",[]).length+"</b></div>"+
-  "<div class='card'><small>PENDING</small><b>"+(st.Pending||0)+"</b><p>Completed "+(st.Completed||0)+"</p></div>"+
-  "<div class='card'><small>DISPUTED</small><b>"+((st.Disputed||0)+(st.Failed||0))+"</b></div></div>"+
-  "<div class='card' style='margin-top:12px'><table><tr><th>Type</th><th>Count</th><th>Total</th></tr>"+
-  Object.keys(by).map(function(k){return"<tr><td>"+k+"</td><td>"+txs.filter(function(t){return t.type===k}).length+"</td><td>"+money(by[k])+"</td></tr>"}).join("")+"</table></div>"}
- el("reportBtn").onclick=renderReport;
- el("csvBtn").onclick=function(){var txs=load("cedarsTransactions",[]);
-  var csv="Date,ID,Type,Ref,Asset,Amount,Status\n"+txs.map(function(t){return[t.date,t.id,t.type,t.ref,t.asset,t.amount,t.status].join(",")}).join("\n");
-  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="transactions.csv";a.click()};
- renderTx();
-})();
-/* SYNC ACCOUNTS UNLOCK EXPENSES */
-(function(){
- var OPERATIONAL=236000000023147.16;
- el("syncBox").innerHTML="<h2>🔄 INDEX ↔ ADMIN SYNC · ALL ACCOUNTS TABULATED</h2><div class='grid'>"+
- "<div class='card'><small>ACCOUNTS</small><b id='syncUsers'></b><p id='syncTime'></p><button class='btn' id='syncNow'>Sync</button></div>"+
- "<div class='card'><small>🎰 CASINO UNLOCK</small><b id='casinoWindow'></b><p>12–1pm Eastern 3 plays 1.2%</p><p id='casinoClock'></p></div>"+
- "<div class='card'><small>ROBOT 3 SPENDABLE</small><b>£177,000,000,017,360.37</b></div>"+
- "<div class='card'><small>ROBOT 2 OPERATIONAL</small><b id='operationalBal'></b></div></div>"+
- "<div class='card' style='margin-top:12px'><input id='acctSearch' placeholder='Search account'>"+
- "<div style='overflow:auto'><table><tr><th>Account</th><th>Registered</th><th>Membership</th><th>Balance</th><th>Status</th><th>Casino</th><th>1.2%</th><th>Withdrawals</th><th>Referrals</th><th>Bonuses</th><th>Tickets</th><th>Last</th><th>Action</th></tr><tbody id='syncAcctRows'></tbody></table></div></div>"+
- "<div class='card' style='margin-top:12px'><small>LEDGER</small><select id='ledgerUser'></select>"+
- "<table><tr><th>Date</th><th>Activity</th><th>Detail</th><th>Amount</th><th>Status</th></tr><tbody id='ledgerRows'></tbody></table></div>"+
- "<h2>🧾 ADMIN EXPENSES · ROBOT 2</h2><div class='grid'><div class='card'>"+
- "<select id='expCat'><option>Website</option><option>Worker Payment</option><option>Hosting</option><option>API</option><option>Marketing</option><option>Legal</option></select>"+
- "<select id='expMethod'><option>Wire Transfer</option><option>Withdraw</option><option>Bank Transfer</option><option>Crypto Transfer</option></select>"+
- "<input id='expPayee' placeholder='Payee'><input id='expAmount' type='number' step='0.01'><input id='expReason' placeholder='Reason'>"+
- "<button class='btn' id='expPay'>Pay Robot 2</button></div>"+
- "<div class='card'><small>TOTALS</small><b id='expTotal'></b><p id='expBreakdown'></p></div></div>"+
- "<div class='card' style='margin-top:12px'><table><tr><th>Date</th><th>ID</th><th>Category</th><th>Method</th><th>Payee</th><th>Amount</th><th>Reason</th><th>After</th><th>Status</th></tr><tbody id='expRows'></tbody></table></div>";
- function eastern(){return new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"}))}
- function roundsToday(id){return load("cedarsCasinoRounds",[]).filter(function(r){return r.user===id&&r.etDate===eastern().toDateString()&&r.inWindow})}
- function activities(u){var list=[{date:u.registered,type:"Registration",detail:u.email,amount:0,status:u.status}];
-  if(u.membership>0)list.push({date:"-",type:"Membership",detail:u.membershipPlan,amount:u.membership,status:"Active"});
-  load("cedarsCasinoRounds",[]).filter(function(r){return r.user===u.id}).forEach(function(r){
-   list.push({date:r.date,type:"Casino",detail:r.game,amount:r.payout-r.wager,status:r.inWindow?"Window":"Outside"})});
-  load("cedarsTransactions",[]).filter(function(t){return t.ref===u.id}).forEach(function(t){
-   list.push({date:t.date,type:t.type,detail:t.asset,amount:t.amount,status:t.status})});
-  load("cedarsCredits",[]).filter(function(c){return c.user===u.id}).forEach(function(c){
-   list.push({date:c.date,type:"Admin "+c.type,detail:c.reason,amount:c.amount,status:"Completed"})});
-  load("cedarsAccountActivity",[]).filter(function(a){return a.user===u.id}).forEach(function(a){
-   list.push({date:a.date,type:a.type,detail:a.detail,amount:a.amount||0,status:a.status})});
-  return list}
- function render(){users=load("cedarsUsers",users);var expenses=load("cedarsAdminExpenses",[]);
-  var spent=expenses.reduce(function(a,e){return a+e.amount},0);
-  el("operationalBal").textContent=money(OPERATIONAL-spent);
-  el("syncUsers").textContent=users.length+" accounts";el("kpiUsers").textContent=users.length;
-  el("kpiMembership").textContent=money(users.reduce(function(a,u){return a+(u.membership||0)},0));
-  el("refKpi").textContent=users.reduce(function(a,u){return a+(u.referrals||0)},0);
-  el("kycKpi").textContent=users.filter(function(u){return u.kyc==="Verified"}).length+"/"+users.length;
-  el("syncTime").textContent="Synced "+new Date().toLocaleTimeString();
-  var q=(el("acctSearch").value||"").toLowerCase();
-  el("syncAcctRows").innerHTML=users.filter(function(u){return JSON.stringify(u).toLowerCase().indexOf(q)>-1}).map(function(u){
-   var acts=activities(u),plays=roundsToday(u.id).length,credit=u.membership*.012;
-   return"<tr><td>"+u.id+"<br>"+u.email+"</td><td>"+u.registered+"</td><td>"+money(u.membership)+"</td><td>"+money(u.balance)+"</td><td>"+u.status+"</td>"+
-   "<td>"+plays+"/3</td><td>"+(u.membership>0&&plays>=3?"✅ ":"🔒 ")+money(credit)+"</td>"+
-   "<td>"+acts.filter(function(a){return a.type.indexOf("Withdrawal")>-1}).length+"</td><td>"+u.referrals+"</td><td>"+money(u.bonus)+"</td>"+
-   "<td>"+load("cedarsTickets",[]).filter(function(t){return t.ref===u.id}).length+"</td><td>"+(acts[acts.length-1]||{}).type+"</td>"+
-   "<td><button class='btn' onclick=\"unlockCredit('"+u.id+"')\">1.2%</button><button class='btn' onclick=\"viewLedger('"+u.id+"')\">Activities</button></td></tr>"}).join("");
-  var sel=el("ledgerUser").value;
-  el("ledgerUser").innerHTML=users.map(function(u){return"<option value='"+u.id+"'>"+u.id+" · "+u.email+"</option>"}).join("");
-  if(sel)el("ledgerUser").value=sel;renderLedger();renderExp(expenses)}
- function renderLedger(){var u=users.find(function(x){return x.id===el("ledgerUser").value})||users[0];if(!u)return;
-  el("ledgerRows").innerHTML=activities(u).map(function(a){
-   return"<tr><td>"+a.date+"</td><td>"+a.type+"</td><td>"+a.detail+"</td><td>"+money(a.amount)+"</td><td>"+a.status+"</td></tr>"}).join("")}
- window.viewLedger=function(id){el("ledgerUser").value=id;renderLedger()};
- el("ledgerUser").onchange=renderLedger;el("acctSearch").oninput=render;el("syncNow").onclick=render;
- window.unlockCredit=function(id){users=load("cedarsUsers",users);
-  var u=users.find(function(x){return x.id===id});if(u.status!=="Active")return alert("⛔ "+u.status);
-  var plays=roundsToday(id).length;if(!u.membership)return alert("No membership");
-  if(plays<3)return alert("🔒 "+plays+"/3");
-  var credit=u.membership*.012,key="cedarsUnlock_"+id+"_"+eastern().toDateString();
-  if(localStorage.getItem(key))return alert("Already credited");
-  if(!confirm("Credit 1.2% "+money(credit)+" Robot 3"))return;
-  u.balance+=credit;u.bonus+=credit;save("cedarsUsers",users);localStorage.setItem(key,"1");render();alert("✅ "+money(credit))};
- function renderExp(expenses){var spent=expenses.reduce(function(a,e){return a+e.amount},0);
-  el("expTotal").textContent=money(spent);
-  var by={};expenses.forEach(function(e){by[e.cat]=(by[e.cat]||0)+e.amount});
-  el("expBreakdown").textContent=Object.keys(by).map(function(k){return k+" "+money(by[k])}).join(" · ")||"No expenses";
-  el("expRows").innerHTML=expenses.length?expenses.map(function(e){
-   return"<tr><td>"+e.date+"</td><td>"+e.id+"</td><td>"+e.cat+"</td><td>"+e.method+"</td><td>"+e.payee+"</td><td>"+money(e.amount)+"</td><td>"+e.reason+"</td><td>"+money(e.after)+"</td><td>"+e.status+"</td></tr>"}).join(""):"<tr><td colspan='9'>No expenses</td></tr>"}
- el("expPay").onclick=function(){var amt=Number(el("expAmount").value||0),payee=el("expPayee").value.trim(),reason=el("expReason").value.trim();
-  if(!amt||!payee||!reason)return alert("Amount payee reason");
-  if(!confirm("Robot 2 pay "+money(amt)+" "+payee))return;
-  var expenses=load("cedarsAdminExpenses",[]),spent=expenses.reduce(function(a,e){return a+e.amount},0);
-  expenses.unshift({id:"CED-EXP-"+String(expenses.length+1).padStart(6,"0"),date:new Date().toLocaleString(),
-   cat:el("expCat").value,method:el("expMethod").value,payee:payee,amount:amt,reason:reason,
-   after:OPERATIONAL-spent-amt,status:"Recorded execute bank/wallet"});
-  save("cedarsAdminExpenses",expenses);render()};
- setInterval(function(){var e=eastern(),open=e.getHours()===12;
-  el("casinoWindow").textContent=open?"🟢 OPEN":"🔒 CLOSED";
-  el("casinoWindow").style.color=open?"#3DFF88":"#FF3B5C";
-  el("casinoClock").textContent="Eastern "+e.toLocaleTimeString("en-US")},1000);
- render();setInterval(render,15000);
-})();
-/* ===== FINAL PART STARTS AFTER THIS LINE ===== */
+
+/* VISUALS: ISO BARS, COBWEB, WAVE */
+for(var i=0;i<47;i++)el("iso").appendChild(document.createElement("i"));
+el("principal").value=localStorage.getItem("cedarsPrincipal")||"";
+var cw=el("cobweb"),cx=cw.getContext("2d");
+var wv=el("wave"),wx=wv.getContext("2d");
+var nodes=[],pulses=[],waveT=0;
+function sizeAll(){
+ cw.width=innerWidth;cw.height=innerHeight;
+ wv.width=innerWidth;wv.height=180;
+}
+sizeAll();
+for(var i=0;i<110;i++)nodes.push({
+ x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+ vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6,
+ r:2+Math.random()*2
+});
+for(var i=0;i<36;i++)pulses.push({
+ a:Math.floor(Math.random()*110),
+ b:Math.floor(Math.random()*110),
+ p:Math.random()
+});
+setInterval(function(){
+ cx.clearRect(0,0,cw.width,cw.height);
+ nodes.forEach(function(p){
+  p.x+=p.vx;p.y+=p.vy;
+  if(p.x<0||p.x>cw.width)p.vx*=-1;
+  if(p.y<0||p.y>cw.height)p.vy*=-1;
+ });
+ for(var i=0;i<110;i++)for(var k=i+1;k<110;k++){
+  var a=nodes[i],b=nodes[k];
+  var d=(a.x-b.x)*(a.x-b.x)+(a.y-b.y)*(a.y-b.y);
+  if(d<28000){
+   cx.strokeStyle="rgba(0,212,255,"+(.38-d/85000)+")";
+   cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();
+  }
+ }
+ nodes.forEach(function(p,i){
+  cx.fillStyle=i%9?"#00D4FF":"#FFD34D";
+  cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();
+ });
+ pulses.forEach(function(s){
+  s.p+=.009;
+  if(s.p>1){s.p=0;s.a=s.b;s.b=Math.floor(Math.random()*110)}
+  var a=nodes[s.a],b=nodes[s.b];
+  cx.fillStyle="#fff";cx.beginPath();
+  cx.arc(a.x+(b.x-a.x)*s.p,a.y+(b.y-a.y)*s.p,3,0,7);cx.fill();
+ });
+ wx.clearRect(0,0,wv.width,wv.height);waveT+=.025;
+ ["#00D4FF","#3DFF88","#FFD34D"].forEach(function(col,L){
+  wx.strokeStyle=col;wx.lineWidth=3-L*.6;wx.beginPath();
+  for(var x=0;x<=wv.width;x+=8){
+   var y=95+Math.sin(x*.012+waveT*(1+L*.35)+L*2)*(34-L*7);
+   x?wx.lineTo(x,y):wx.moveTo(x,y);
+  }
+  wx.stroke();
+ });
+},50);
+
+/* ATLAS + GLOBE */
+var countries=null;
+var GEO=[["NODE 01",-.12,51.5],["NODE 02",-74,40.7],["NODE 03",55.3,25.2],
+["NODE 04",36.8,-1.3],["NODE 05",139.7,35.7],["NODE 06",151.2,-33.9],
+["NODE 07",103.8,1.35],["NODE 08",-46.6,-23.5]];
+var DataEngine={fetchJSON:function(name,url,options){
+ callStart();
+ return fetch(url,options).then(function(r){
+  packet(name+" "+r.status);return r;
+ });
+}};
+function loadAtlas(){
+ DataEngine.fetchJSON("Atlas","https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json")
+ .then(function(r){return r.json()})
+ .then(function(t){
+  countries=topojson.feature(t,t.objects.countries).features;
+  el("atlasStatus").textContent="Grid LIVE";
+  setDot("dotAtlas","ok");drawAtlas();
+ }).catch(function(){
+  el("atlasStatus").textContent="Atlas unavailable";
+  setDot("dotAtlas","bad");
+ });
+}
+function drawAtlas(){
+ if(!countries)return;
+ var c=el("atlas");c.width=c.offsetWidth*2;c.height=340;
+ var x=c.getContext("2d");
+ x.fillStyle="rgba(0,30,80,.55)";x.fillRect(0,0,c.width,c.height);
+ var proj=d3.geoEquirectangular().fitSize([c.width,c.height],{type:"Sphere"});
+ var path=d3.geoPath(proj,x);
+ var now=new Date();
+ var sun=180-(now.getUTCHours()+now.getUTCMinutes()/60)*15;
+ var doy=Math.floor((now-new Date(now.getUTCFullYear(),0,0))/86400000);
+ var lat=-23.44*Math.cos(2*Math.PI*(doy+10)/365);
+ countries.forEach(function(f,i){
+  x.beginPath();path(f);
+  x.fillStyle=i%5?"rgba(0,212,255,.85)":"rgba(61,255,136,.8)";
+  x.fill();x.stroke();
+ });
+ x.beginPath();
+ path(d3.geoCircle().center([sun+180,-lat]).radius(90)());
+ x.fillStyle="rgba(0,0,20,.48)";x.fill();
+ GEO.forEach(function(n){
+  var p=proj([n[1],n[2]]);
+  x.fillStyle="#fff";x.beginPath();x.arc(p[0],p[1],5,0,7);x.fill();
+  x.font="19px Arial";x.fillText(n[0],p[0]+8,p[1]-6);
+ });
+}
+var globeT=0,gpts=[];
+for(var i=0;i<1400;i++)gpts.push({
+ lat:Math.acos(2*Math.random()-1),lon:Math.random()*6.283
+});
+setInterval(function(){
+ globeT+=.012;
+ var x=el("globe").getContext("2d");
+ x.clearRect(0,0,660,660);
+ var g=x.createRadialGradient(285,255,30,330,330,300);
+ g.addColorStop(0,"rgba(160,240,255,.9)");
+ g.addColorStop(.4,"rgba(0,150,255,.6)");
+ g.addColorStop(1,"rgba(3,6,26,.1)");
+ x.fillStyle=g;x.beginPath();x.arc(330,330,278,0,7);x.fill();
+ gpts.forEach(function(p){
+  var lon=p.lon+globeT,z=Math.sin(p.lat)*Math.cos(lon);
+  if(z>0){
+   x.fillStyle=z>.8?"#fff":"#7CFF00";
+   x.globalAlpha=.3+z*.7;x.beginPath();
+   x.arc(330+278*Math.sin(p.lat)*Math.sin(lon),
+         330+278*Math.cos(p.lat),2+z*2.6,0,7);x.fill();
+  }
+ });
+ x.globalAlpha=1;
+ for(var o=0;o<3;o++){
+  x.save();x.translate(330,330);x.rotate(o*.65+globeT*.25);
+  x.strokeStyle=["#3DFF88","#FFD34D","#FF8FE3"][o];
+  x.beginPath();x.ellipse(0,0,312,92,0,0,7);x.stroke();x.restore();
+ }
+},50);
+setInterval(drawAtlas,900);
+addEventListener("resize",function(){sizeAll();drawAtlas()});
+/* ===== PART 5/5 PASTE AFTER THIS LINE ===== *//* CHARTS */
+function setAll(id,text){
+ document.querySelectorAll("[id='"+id+"']").forEach(function(e){e.textContent=text});
+}
+function drawLine(data){
+ if(!data.length)return;
+ var c=el("market");c.width=c.offsetWidth*2;c.height=224;
+ var x=c.getContext("2d");
+ var min=Math.min.apply(null,data),max=Math.max.apply(null,data);
+ x.strokeStyle="#B6FF00";x.lineWidth=4;x.beginPath();
+ data.forEach(function(v,i){
+  var px=i/(data.length-1)*c.width;
+  var py=198-(v-min)/((max-min)||1)*172;
+  i?x.lineTo(px,py):x.moveTo(px,py);
+ });
+ x.stroke();
+}
+function drawSignal(ch){
+ var c=el("signal");c.width=c.offsetWidth*2;c.height=224;
+ var x=c.getContext("2d");
+ ["BTC","ETH","SOL","BNB","TRX","USDC"].forEach(function(label,i){
+  var v=ch[i]||0,h=Math.min(Math.abs(v)*24,88);
+  var px=32+i*(c.width-55)/6;
+  x.fillStyle=v>=0?"#3DFF88":"#FF6B6B";
+  x.fillRect(px,v>=0?108-h:108,36,h);
+  x.fillStyle="#fff";x.font="20px Arial";x.fillText(label,px,210);
+ });
+}
+function drawGauges(){
+ var c=el("gauges");c.width=c.offsetWidth*2;c.height=224;
+ var x=c.getContext("2d");
+ [health.markets,health.wallets,health.database].forEach(function(v,i){
+  var cx=c.width*(i+.5)/3;
+  x.strokeStyle="#334";x.lineWidth=12;
+  x.beginPath();x.arc(cx,138,58,Math.PI,6.283);x.stroke();
+  x.strokeStyle=["#FFD34D","#00D4FF","#CDBBFF"][i];
+  x.beginPath();x.arc(cx,138,58,Math.PI,Math.PI+Math.PI*v/100);x.stroke();
+  x.fillStyle="#fff";x.font="bold 24px Arial";x.textAlign="center";
+  x.fillText(v+"%",cx,143);
+ });
+}
+function loadChart(){
+ DataEngine.fetchJSON("BTC7D",
+  "https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=gbp&days=7")
+ .then(function(r){return r.json()})
+ .then(function(d){
+  drawLine(d.prices.filter(function(_,i){return i%4===0})
+   .map(function(p){return p[1]}));
+ }).catch(function(){logMsg("BTC chart unavailable")});
+}
+
+/* LIVE MARKETS + READ-ONLY WALLET BALANCES */
+function loadLive(){
+ DataEngine.fetchJSON("Markets",
+  "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,binancecoin,tron,usd-coin&vs_currencies=gbp,usd&include_24hr_change=true&include_24hr_vol=true")
+ .then(function(r){return r.json()})
+ .then(function(d){
+  prices=d;health.markets=100;drawGauges();setDot("dotMarkets","ok");
+  var ch=function(v){return(v>=0?"+":"")+Number(v||0).toFixed(2)+"%"};
+  setAll("btc",money(d.bitcoin.gbp)+" "+ch(d.bitcoin.gbp_24h_change));
+  setAll("btc2",money(d.bitcoin.gbp));
+  setAll("btcCh",ch(d.bitcoin.gbp_24h_change));
+  setAll("eth",money(d.ethereum.gbp));
+  setAll("ethWallet",money(d.ethereum.gbp));
+  setAll("ethCh",ch(d.ethereum.gbp_24h_change));
+  setAll("ethWalletCh",ch(d.ethereum.gbp_24h_change));
+  setAll("sol",money(d.solana.gbp));
+  setAll("bnb",money(d.binancecoin.gbp));
+  setAll("trx",money(d.tron.gbp));
+  setAll("usdc",money(d["usd-coin"].gbp));
+  var coins=[d.bitcoin,d.ethereum,d.solana,d.binancecoin,d.tron,d["usd-coin"]];
+  var changes=coins.map(function(x){return x.gbp_24h_change||0});
+  drawSignal(changes);
+  el("signalText").textContent=changes.slice(0,3).map(ch).join(" / ");
+  var vols=coins.map(function(x){return x.gbp_24h_vol||0});
+  var mx=Math.max.apply(null,vols)||1;
+  el("volBars").innerHTML=vols.map(function(v){
+   return"<i style='height:"+Math.max(8,v/mx*100)+"%'></i>"}).join("");
+  el("volText").textContent="BTC volume "+money(d.bitcoin.gbp_24h_vol);
+  var risk=Math.max.apply(null,changes.map(Math.abs));
+  el("riskText").textContent=risk.toFixed(2)+"%";
+  el("riskEye").style.background=risk>5?"#FF6B6B":risk>2?"#FFD34D":"#7CFF00";
+  el("apiStatus").textContent="live "+new Date().toLocaleTimeString();
+  walletValues();verifyBalances();
+ }).catch(function(){
+  health.markets=0;drawGauges();setDot("dotMarkets","bad");
+  el("apiStatus").textContent="markets unavailable";
+ });
+
+ var ok=0;
+ function done(){
+  ok++;health.wallets=Math.round(ok/3*100);
+  drawGauges();walletValues();verifyBalances();
+  if(ok===3)setDot("dotWallets","ok");
+ }
+ DataEngine.fetchJSON("TRON",
+  "https://api.trongrid.io/v1/accounts/TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN")
+ .then(function(r){return r.json()})
+ .then(function(d){
+  walletAmt.trx=((d.data&&d.data[0]&&d.data[0].balance)||0)/1e6;
+  setAll("bal0",walletAmt.trx.toFixed(6)+" TRX");done();
+ }).catch(function(){logMsg("TRON balance unavailable")});
+
+ DataEngine.fetchJSON("SOL","https://api.mainnet-beta.solana.com",{
+  method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({jsonrpc:"2.0",id:1,method:"getBalance",
+   params:["4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8"]})
+ }).then(function(r){return r.json()})
+ .then(function(d){
+  walletAmt.sol=d.result.value/1e9;
+  setAll("solBal",walletAmt.sol.toFixed(6)+" SOL");done();
+ }).catch(function(){logMsg("SOL balance unavailable")});
+
+ DataEngine.fetchJSON("BNB","https://bsc-dataseed.binance.org",{
+  method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_getBalance",
+   params:["0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B","latest"]})
+ }).then(function(r){return r.json()})
+ .then(function(d){
+  walletAmt.bnb=parseInt(d.result,16)/1e18;
+  setAll("bnbBal",walletAmt.bnb.toFixed(6)+" BNB");done();
+ }).catch(function(){logMsg("BNB balance unavailable")});
+}
+
+/* CLOCK + CONTRACT RENEWAL CHECK */
+setInterval(function(){
+ var now=new Date();
+ el("clock").textContent=now.toLocaleString();
+ el("sideClock").textContent=now.toLocaleTimeString()+
+  " · Eastern "+eastern().toLocaleTimeString("en-US");
+ var midnight=new Date();midnight.setHours(24,0,0,0);
+ var s=Math.floor((midnight-now)/1000);
+ el("countdown").textContent=Math.floor(s/3600)+":"+
+  ("0"+Math.floor(s%3600/60)).slice(-2)+":"+
+  ("0"+s%60).slice(-2);
+ el("uptime").textContent=Math.floor((Date.now()-startTime)/1000)+"s";
+},1000);
+
+/* START */
+renderUsers();
+renderWorkers();
+renderExpenses();
+renderContracts();
+renderCasino();
+renderTx();
+renderTickets();
+renderCodes();
+verifyBalances();
+drawGauges();
+loadAtlas();
+loadLive();
+loadChart();
+setInterval(loadLive,20000);
+setInterval(loadChart,300000);
+setInterval(verifyBalances,10000);
+setInterval(renderContracts,60000);
+logMsg("🌲 CEDARS EMPIRE ADMIN ONLINE · 1095-day contracts · SDG points · ledger · wallets · APIs");
+</script></body></html>
