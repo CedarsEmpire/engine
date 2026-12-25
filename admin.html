@@ -2570,6 +2570,85 @@ renderAdmin360();setInterval(renderAdmin360,5000);
 addEventListener("storage",renderAdmin360);
 console.log("✅ ADMIN 360 User Control loaded");
 </script>
-<!-- ===== END ADMIN PART A ===== -->
+<!-- ===== END ADMIN PART A ===== --><!-- ===== FILE 2 ADMIN · REFERRAL + DUPLICATE CONTROL ===== -->
+<div class="card" style="margin:24px">
+<h2>👥 Referral Control · 10% / 7% / 3%</h2>
+<input id="refSearch" placeholder="Search user..."
+oninput="renderAdminReferral()" style="width:100%;padding:12px">
+<div id="refAdminStats"></div>
+<div style="overflow:auto"><table border="1" cellpadding="7"
+style="width:100%;border-collapse:collapse">
+<thead><tr><th>User</th><th>Team G1/G2/G3</th><th>Ref Earned</th>
+<th>IP / Device</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="refAdminBody"></tbody></table></div>
+<h3>Recent Referral Bonuses</h3><div id="refAdminTx"></div>
+</div>
+<script>
+/* ADMIN REFERRAL + DUPLICATE · synced with index.html */
+function teamOf(id){
+ let users=Ausers();
+ let g1=users.filter(x=>x.referrerId===id);
+ let g2=users.filter(x=>g1.some(a=>a.id===x.referrerId));
+ let g3=users.filter(x=>g2.some(a=>a.id===x.referrerId));
+ return[g1,g2,g3]}
+function renderAdminReferral(){
+ let q=(refSearch.value||"").toLowerCase(),users=Ausers(),
+ tx=Aload("cedarsReferralTx",[]);
+ refAdminStats.innerHTML="<p>Total referral paid: <b>"+
+  Amoney(tx.reduce((a,t)=>a+Number(t.bonus||0),0))+
+  "</b> · Blocked duplicates: <b>"+
+  users.filter(u=>u.duplicateFlag).length+"</b></p>";
+ refAdminBody.innerHTML=users
+ .filter(u=>JSON.stringify(u).toLowerCase().includes(q))
+ .map(u=>{let t=teamOf(u.id);return `<tr>
+ <td><b>${u.name||"-"}</b><br>${u.email||""}<br>
+ <small>Referred by: ${u.referrerId||"-"}</small></td>
+ <td>${t[0].length} / ${t[1].length} / ${t[2].length}</td>
+ <td>${Amoney(u.referralEarnings)}<br><small>
+ G1 ${Amoney(u.refGen1Earned)} · G2 ${Amoney(u.refGen2Earned)}
+ · G3 ${Amoney(u.refGen3Earned)}</small></td>
+ <td>${u.ipAddress||"-"}<br><small>${u.deviceId||"-"}</small></td>
+ <td>${u.duplicateFlag?"⛔ DUPLICATE: "+(u.duplicateReason||""):
+  u.status||"Active"}</td>
+ <td>
+ <button onclick="manualRefCredit('${u.id}')">💸 Manual Credit</button>
+ ${u.duplicateFlag?`<button onclick="unblockDuplicate('${u.id}')">
+ ✅ Verify & Unblock</button>`:""}
+ <button onclick="viewUser360('${u.id}')">👁 360</button>
+ </td></tr>`}).join("");
+ refAdminTx.innerHTML=tx.slice(0,30).map(t=>
+  "<p>"+t.date+" · Gen "+t.generation+" · "+t.fromEmail+
+  " → "+t.toEmail+" · <b>"+Amoney(t.bonus)+"</b> · "+
+  t.status+"</p>").join("")||"No referral bonuses yet"}
+function manualRefCredit(id){
+ let amt=+prompt("Manual referral credit £ (after verification)","10");
+ if(!amt)return;
+ let reason=prompt("Reason / verification note","Missed bonus verified");
+ let users=Ausers(),u=users.find(x=>x.id===id);if(!u)return;
+ u.balance=Number(u.balance||0)+amt;
+ u.referralEarnings=Number(u.referralEarnings||0)+amt;
+ Asave("cedarsUsers",users);
+ let tx=Aload("cedarsReferralTx",[]);
+ tx.unshift({id:"REFMAN"+Date.now(),fromEmail:"ADMIN",
+  toUserId:id,toEmail:u.email,generation:0,bonus:amt,
+  status:"Manual Credit: "+reason,
+  date:new Date().toLocaleString()});
+ Asave("cedarsReferralTx",tx);
+ alert("✅ "+Amoney(amt)+" credited to "+u.email);
+ renderAdminReferral();renderAdmin360()}
+function unblockDuplicate(id){
+ if(!confirm("Verified this is a real separate person? Unblock?"))return;
+ let users=Ausers(),u=users.find(x=>x.id===id);if(!u)return;
+ u.duplicateFlag=false;u.duplicateReason="";
+ u.status="Active";u.frozen=false;u.adminVerified=true;
+ Asave("cedarsUsers",users);
+ alert("✅ Account unblocked");
+ renderAdminReferral();renderAdmin360()}
+renderAdminReferral();
+setInterval(renderAdminReferral,5000);
+addEventListener("storage",renderAdminReferral);
+console.log("✅ ADMIN Referral + Duplicate Control");
+</script>
+<!-- ===== END FILE 2 ADMIN ===== -->
 </body>
 </html>
