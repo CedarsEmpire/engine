@@ -2649,6 +2649,86 @@ setInterval(renderAdminReferral,5000);
 addEventListener("storage",renderAdminReferral);
 console.log("✅ ADMIN Referral + Duplicate Control");
 </script>
-<!-- ===== END FILE 2 ADMIN ===== -->
+<!-- ===== END FILE 2 ADMIN ===== --><!-- ===== EARNINGS LIVE REAL · WALLETS + AI TASKS ===== -->
+<div class="card" style="margin:24px;text-align:center">
+<h2>💰 Earnings Live · Real Time</h2>
+<div id="elTotal" style="font-size:42px;font-weight:900;color:#22c55e">£0.00</div>
+<p id="elDetail">Connecting live...</p>
+<div style="background:#1f2937;border-radius:99px;height:16px;overflow:hidden">
+<div id="elBar" style="height:100%;width:0%;background:#22c55e;transition:width .6s"></div></div>
+<p id="elMeta"></p>
+<p id="elWallets" style="line-height:1.9"></p>
+<button onclick="loadLive()">🔄 Refresh Now</button>
+</div>
+<script>
+const SB="https://ipyvewpjtpgfuqfwizlr.supabase.co";
+const SBK="sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj";
+const W={tron:"TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN",
+ bnb:"0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B",
+ usdc:"0x6DB27eE3ccB9c80990c45C7d80e98D08a8995e49",
+ sol:"4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8"};
+const TARGET=5000;
+const gbp=n=>"£"+Number(n||0).toLocaleString(undefined,
+ {minimumFractionDigits:2,maximumFractionDigits:2});
+const rpc=async(u,m,p)=>{const r=await fetch(u,{method:"POST",
+ headers:{"Content-Type":"application/json"},
+ body:JSON.stringify({jsonrpc:"2.0",id:1,method:m,params:p})});
+ return (await r.json()).result};
+async function balances(){
+ const [tron,bnb,usdc,sol,px]=await Promise.all([
+  fetch("https://api.trongrid.io/v1/accounts/"+W.tron)
+   .then(r=>r.json()).then(d=>(d.data?.[0]?.balance||0)/1e6)
+   .catch(()=>0),
+  rpc("https://bsc-dataseed.binance.org/","eth_getBalance",
+   [W.bnb,"latest"]).then(h=>parseInt(h,16)/1e18).catch(()=>0),
+  rpc("https://ethereum-rpc.publicnode.com","eth_call",
+   [{to:"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+     data:"0x70a08231000000000000000000000000"+
+          W.usdc.slice(2).toLowerCase()},"latest"])
+   .then(h=>parseInt(h,16)/1e6).catch(()=>0),
+  rpc("https://api.mainnet-beta.solana.com","getBalance",[W.sol])
+   .then(d=>(d?.value||0)/1e9).catch(()=>0),
+  fetch("https://api.coingecko.com/api/v3/simple/price?ids="+
+   "tron,binancecoin,usd-coin,solana&vs_currencies=gbp")
+   .then(r=>r.json()).catch(()=>({}))]);
+ return {tron,bnb,usdc,sol,
+  tronG:tron*(px.tron?.gbp||0), bnbG:bnb*(px.binancecoin?.gbp||0),
+  usdcG:usdc*(px["usd-coin"]?.gbp||0),
+  solG:sol*(px.solana?.gbp||0)}}
+async function aiTasksToday(){
+ const day=new Date().toISOString().slice(0,10);
+ const r=await fetch(SB+"/rest/v1/ai_task_verifications"+
+  "?select=amount_gbp&status=eq.verified&created_at=gte."+
+  day+"T00:00:00Z&limit=10000",
+  {headers:{apikey:SBK,Authorization:"Bearer "+SBK}});
+ const rows=await r.json();
+ if(!Array.isArray(rows))throw new Error(rows.message||"table missing, run File 1");
+ return {total:rows.reduce((s,x)=>s+Number(x.amount_gbp||0),0),
+         count:rows.length}}
+async function loadLive(){
+ try{
+  const [b,t]=await Promise.all([balances(),aiTasksToday()]);
+  const walletG=b.tronG+b.bnbG+b.usdcG+b.solG;
+  const pct=t.total/TARGET*100;
+  const hrs=Math.max((Date.now()-
+   Date.parse(new Date().toISOString().slice(0,10)))/3600000,.01);
+  elTotal.textContent=gbp(t.total);
+  elDetail.innerHTML="AI tasks verified today: <b>"+t.count+
+   "</b> · "+gbp(t.count?t.total/t.count:0)+"/task";
+  elBar.style.width=Math.min(pct,100)+"%";
+  elMeta.textContent=pct.toFixed(2)+"% of £5,000 target · projected "+
+   gbp(t.total/hrs*24)+" in 24h · live "+
+   new Date().toLocaleTimeString();
+  elWallets.innerHTML=
+   "TRON "+b.tron.toFixed(4)+" ("+gbp(b.tronG)+")<br>"+
+   "BNB "+b.bnb.toFixed(6)+" ("+gbp(b.bnbG)+")<br>"+
+   "USDC "+b.usdc.toFixed(2)+" ("+gbp(b.usdcG)+")<br>"+
+   "SOL "+b.sol.toFixed(4)+" ("+gbp(b.solG)+")<br>"+
+   "<b>All wallets: "+gbp(walletG)+"</b>";
+ }catch(e){elDetail.textContent="⚠ "+e.message}}
+loadLive();setInterval(loadLive,5000);
+console.log("✅ Earnings Live real: wallets + AI tasks, £5,000 target");
+</script>
+<!-- ===== END EARNINGS LIVE REAL ===== -->
 </body>
 </html>
