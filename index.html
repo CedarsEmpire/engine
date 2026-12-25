@@ -1296,5 +1296,105 @@ addEventListener("storage",renderCasinoGate);
 renderCasinoGate();
 console.log("✅ PART 5/5 Casino Activation · 1.2% all plans · 3 plays · 1095 days");
 </script>
-<!-- ===== END PART 5/5 ===== -->
+<!-- ===== END PART 5/5 ===== --><!-- ===== PART 6 BUY WITH BALANCE OR FRESH DEPOSIT ===== -->
+<div id="buyChoice" style="display:none;position:fixed;inset:0;z-index:4000;background:rgba(0,0,0,.82);place-items:center;padding:14px">
+<div class="card" style="max-width:560px;width:100%;text-align:center">
+<h2>🎰 Buy <span id="buyPlanName">SEED</span> Casino Membership</h2>
+<p id="buyPlanRange"></p>
+<p>Your settled balance: <b id="buyBalance" style="color:var(--gold)">£0.00</b></p>
+<label>How much do you want to put in? (£)</label>
+<input id="buyAmount" type="number" placeholder="e.g. 500" oninput="renderBuyChoice()">
+<p>1.2% daily target = <b id="buyDaily">£0.00</b> / 24h for 1095 days<br>
+<small>Target, not guaranteed. Casino activation + 3 plays unlocks it.</small></p>
+<button class="join" id="buyWithBalanceBtn" style="width:100%;margin:8px 0"
+onclick="buyMembershipWithBalance()">💰 Buy Using My Balance</button>
+<button style="width:100%;margin:8px 0"
+onclick="buyMembershipFreshDeposit()">🏦 Make Fresh Deposit</button>
+<button style="width:100%" onclick="buyChoice.style.display='none'">✕ Cancel</button>
+<p id="buyMsg"></p>
+</div></div>
+
+<script>
+/* PART 6 · BALANCE OR FRESH DEPOSIT · ADMIN SYNCED */
+const PLAN_RANGES={SEED:[100,999],GROWTH:[1000,4999],
+PROSPERITY:[5000,19999],LEGACY:[20000,49999],
+ELITE:[50000,99999],SOVEREIGN:[100000,100000000]};
+let buyingPlan="SEED";
+const _choosePlan=choosePlan;
+choosePlan=function(p){
+ if(localStorage.getItem("cedarsSwitchMembership")==="OFF")
+  return toast("⛔ Membership paused by Admin");
+ buyingPlan=p;selectedPlan.textContent=p;
+ buyPlanName.textContent=p;
+ buyPlanRange.textContent="Range: "+money(PLAN_RANGES[p][0])+
+  (p==="SOVEREIGN"?" and above":" to "+money(PLAN_RANGES[p][1]));
+ buyAmount.value=PLAN_RANGES[p][0];
+ buyMsg.textContent="";
+ buyChoice.style.display="grid";
+ renderBuyChoice();logActivity("buy_choice_open",p)};
+function renderBuyChoice(){
+ let amt=+buyAmount.value||0;
+ buyBalance.textContent=money(bal);
+ buyDaily.textContent=money(amt*0.012);
+ let ok=bal>=amt&&amt>=PLAN_RANGES[buyingPlan][0];
+ buyWithBalanceBtn.disabled=!ok;
+ buyWithBalanceBtn.textContent=ok?
+  "💰 Buy Using My Balance ("+money(amt)+")":
+  "💰 Balance Too Low: "+money(bal)+" available";
+ buyWithBalanceBtn.style.opacity=ok?1:.45}
+function validBuyAmount(){
+ let amt=+buyAmount.value||0,r=PLAN_RANGES[buyingPlan];
+ if(amt<r[0]||amt>r[1]){
+  buyMsg.textContent="❌ Enter "+money(r[0])+" to "+money(r[1])+
+  " for "+buyingPlan;return 0}
+ return amt}
+function buyMembershipWithBalance(){
+ if(!user){buyChoice.style.display="none";
+  return openPortal("register")}
+ let amt=validBuyAmount();if(!amt)return;
+ if(bal<amt)return buyMsg.textContent=
+  "❌ Insufficient balance. Choose Fresh Deposit.";
+ if(!confirm("Use "+money(amt)+" from your balance to buy "+
+  buyingPlan+" casino membership?\n\nBalance after: "+
+  money(bal-amt)+"\nAdmin must approve before casino activates."))
+  return;
+ /* deduct from settled balance in Admin record */
+ let users=load("cedarsUsers",[]),u=myAdminUser();
+ let me=users.find(x=>x.id===u.id);
+ if(!me||Number(me.balance||0)+earnTotal+refTotal<amt)
+  return buyMsg.textContent="❌ Balance changed. Refresh and retry.";
+ me.balance=Number(me.balance||0)-amt;
+ me.membershipPlan=buyingPlan;me.membership=amt;
+ me.planStatus="Pending";me.paidFrom="balance";
+ save("cedarsUsers",users);
+ adminTx("Membership (Paid From Balance)","GBP",amt,"Pending",
+  {plan:buyingPlan,paidFrom:"balance"});
+ sync("deposits",{coin:"BALANCE",amount:amt,txid:"BALANCE-"+Date.now(),
+  plan:buyingPlan,daily_rate:.012,status:"pending"});
+ sync("memberships",{plan:buyingPlan,amount:amt,paid_from:"balance",
+  daily_rate:.012,contract_days:1095,status:"pending_admin"});
+ buyChoice.style.display="none";
+ applause(5);
+ moderator("Membership purchased from your balance! "+
+  "Waiting for Admin approval to activate your casino!");
+ toast("✅ "+buyingPlan+" bought from balance. Admin approval pending.");
+ learningEvent("membership_balance",
+  "bought "+buyingPlan+" membership from balance 💰");
+ applyAdminSync(true);render();renderCasinoGate()}
+function buyMembershipFreshDeposit(){
+ let amt=validBuyAmount();if(!amt)return;
+ buyChoice.style.display="none";
+ selectedPlan.textContent=buyingPlan;
+ depAmt.value=amt;
+ openPortal("membership");updatePlanQR();
+ toast("🏦 Fresh deposit: pay "+money(amt)+
+  " for "+buyingPlan+", enter TXID, Admin verifies.");
+ moderator("Make your fresh deposit, enter your transaction ID, "+
+  "and Admin will activate your casino!");
+ logActivity("buy_fresh_deposit",buyingPlan+" "+amt)}
+setInterval(()=>{if(buyChoice.style.display==="grid")
+ renderBuyChoice()},1000);
+console.log("✅ PART 6 Balance or Fresh Deposit · Admin synced");
+</script>
+<!-- ===== END PART 6 ===== -->
 </body></html>
