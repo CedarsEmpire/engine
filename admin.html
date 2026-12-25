@@ -2791,6 +2791,36 @@ async function loadPlans(){
 loadPlans();setInterval(loadPlans,10000);
 console.log("✅ Admin plans synced");
 </script>
-<!-- ===== END ADMIN PLANS ===== -->
+<!-- ===== END ADMIN PLANS ===== --><div class="card" style="margin:24px">
+<h2>💎 Membership Requests · Live</h2>
+<div id="mrList">Loading...</div>
+<button onclick="loadRequests()">🔄 Refresh</button>
+</div>
+<script>
+async function decide(id,fn){
+  const {data,error}=await sbAdmin.rpc(fn,{p_id:id});
+  alert(error?"⚠ "+error.message:"✅ "+data);
+  loadRequests(); if(window.loadPlans)loadPlans();
+}
+async function loadRequests(){
+  const {data,error}=await sbAdmin.from("membership_requests")
+    .select("id,plan,amount_gbp,payment_method,payment_reference,status,created_at,profiles(email)")
+    .order("created_at",{ascending:false});
+  if(error){mrList.textContent="⚠ "+error.message;return;}
+  mrList.innerHTML=data.map(r=>
+    "<p><b>"+(r.profiles?.email||"")+"</b> · "+r.plan+
+    " · £"+r.amount_gbp+" · "+r.payment_method+
+    "<br>Ref: "+r.payment_reference+
+    " · <b>"+r.status+"</b> · "+
+    new Date(r.created_at).toLocaleString()+
+    (r.status==="pending"
+      ? ' <button onclick="decide(\''+r.id+
+        '\',\'approve_membership\')">✅ Approve</button>'+
+        ' <button onclick="decide(\''+r.id+
+        '\',\'reject_membership\')">❌ Reject</button>'
+      : "")+"</p>").join("")||"<p>No requests yet.</p>";
+}
+loadRequests();setInterval(loadRequests,10000);
+</script>
 </body>
 </html>
