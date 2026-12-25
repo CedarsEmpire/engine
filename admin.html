@@ -2155,5 +2155,46 @@ logMsg("🤖 FULL FILE Part1-7 online · Part 8 closing next");
 
 logMsg("🤖 CEDARS EMPIRE ADMIN FULL FILE 1-8 ONLINE");
 </script>
+ <style>
+/* FIX SLIDE + OVERLAP */
+#topbar{position:relative!important;top:auto!important}
+.ticker{overflow:visible!important;white-space:normal!important;padding:10px!important}
+.ticker span{animation:none!important;padding-left:0!important;display:block!important}
+#marketStrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+#marketStrip div{background:#07102e;border:1px solid #00D4FF;border-radius:12px;padding:9px;text-align:center}
+#marketStrip small{color:#9BEEFF}#marketStrip b{display:block;color:#FFD34D;font-size:16px}
+#announceFade{margin-top:8px;text-align:center;color:#3DFF88;font-weight:900;transition:opacity .6s}
+#cineRobot{opacity:.32!important;z-index:0!important}
+#cobweb{z-index:0!important}#wave{z-index:0!important;opacity:.35!important}
+#main{position:relative;z-index:2}
+.card,.kpi{background:linear-gradient(145deg,rgba(10,25,70,.92),rgba(5,10,40,.92))!important}
+</style>
+<script>
+/* REPLACE SLIDE WITH LIVE MARKET STRIP */
+(function(){
+ var t=el("ticker");
+ t.innerHTML="<div id='marketStrip'>"+
+  ["BTC","ETH","SOL","BNB","TRX"].map(function(s){
+   return"<div><small>"+s+"</small><b id='strip"+s+"'>-</b></div>"}).join("")+
+  "</div><div id='announceFade'>🌲 CEDARS EMPIRE™ BORDERLESS ROBOT GRID</div>";
+ var msgs=["🌲 CEDARS EMPIRE™ BORDERLESS ROBOT GRID",
+  "🤖 30,000 AI WORKERS LIVE","🏦 BALANCES SAFE 40/30/20/10",
+  "🎰 CASINO SDG LIVE","🗄️ SUPABASE SYNC LIVE",
+  "👛 TRON · BNB · USDC · SOL"];
+ var mi=0;
+ setInterval(function(){
+  var a=el("announceFade");a.style.opacity=0;
+  setTimeout(function(){
+   mi=(mi+1)%msgs.length;a.textContent=msgs[mi];a.style.opacity=1},600)},4000);
+ setInterval(function(){
+  if(!prices.bitcoin)return;
+  el("stripBTC").textContent=money(prices.bitcoin.gbp);
+  el("stripETH").textContent=money(prices.ethereum.gbp);
+  el("stripSOL").textContent=money(prices.solana.gbp);
+  el("stripBNB").textContent=money(prices.binancecoin.gbp);
+  el("stripTRX").textContent=money(prices.tron.gbp)},1000);
+ logMsg("✅ Slide replaced with live market strip, robot dimmed, overlap fixed");
+})();
+</script>
 </body>
 </html>
