@@ -1396,5 +1396,157 @@ setInterval(()=>{if(buyChoice.style.display==="grid")
  renderBuyChoice()},1000);
 console.log("✅ PART 6 Balance or Fresh Deposit · Admin synced");
 </script>
-<!-- ===== END PART 6 ===== -->
+<!-- ===== END PART 6 ===== --><!-- ===== PART 10 PRO FILE · AUTO-CREDIT + WITHDRAW £100 + CRYPTO ===== -->
+<div id="cryptoBox" class="card" style="max-width:900px;margin:24px auto;text-align:center">
+<h2>🔄 Exchange Balance To Crypto & Withdraw</h2>
+<p>Balance: <b id="cryptoBal" style="color:var(--gold)">£0.00</b> •
+Minimum withdraw: <b>£100</b></p>
+<select id="exCoin">
+<option>USDT</option><option>BTC</option><option>ETH</option>
+<option>BNB</option><option>SOL</option><option>XRP</option>
+<option>DOGE</option><option>ADA</option><option>TRX</option>
+<option>LTC</option></select>
+<input id="exAmt" type="number" placeholder="Amount in £, minimum 100"
+oninput="renderExchange()">
+<input id="exWallet" placeholder="Paste your crypto wallet address">
+<p id="exRate">Loading live rate...</p>
+<p>You receive approx: <b id="exReceive" style="color:#22c55e">0</b>
+<span id="exCoinName">USDT</span><br>
+<small>Minus withdrawal fee set by Admin. Final amount confirmed by Admin before sending.</small></p>
+<button class="join" style="width:100%" onclick="exchangeAndWithdraw()">
+🚀 Exchange & Withdraw To My Wallet</button>
+<p id="exMsg"></p>
+</div>
+
+<script>
+/* ============================================================
+PART 10 PRO · AUTO-CREDIT 1.2% AFTER PLAY
+WITHDRAW MIN £100 · EXCHANGE TO CRYPTO · ADMIN SYNCED
+============================================================ */
+let cryptoRatesGBP=load("cedarsCryptoRates",
+ {USDT:0.79,BTC:67000,ETH:2600,BNB:460,SOL:140,
+  XRP:1.9,DOGE:0.24,ADA:0.75,TRX:0.21,LTC:82});
+async function loadLiveRates(){
+ try{
+  let ids={USDT:"tether",BTC:"bitcoin",ETH:"ethereum",
+  BNB:"binancecoin",SOL:"solana",XRP:"ripple",DOGE:"dogecoin",
+  ADA:"cardano",TRX:"tron",LTC:"litecoin"};
+  let r=await fetch("https://api.coingecko.com/api/v3/simple/price?ids="+
+   Object.values(ids).join(",")+"&vs_currencies=gbp");
+  let j=await r.json();
+  Object.keys(ids).forEach(c=>{
+   if(j[ids[c]]&&j[ids[c]].gbp)cryptoRatesGBP[c]=j[ids[c]].gbp});
+  save("cedarsCryptoRates",cryptoRatesGBP);
+ }catch(e){/* offline: use last Admin/saved rates */}
+ renderExchange()}
+function renderExchange(){
+ if(!window.exCoin)return;
+ let coin=exCoin.value,amt=+exAmt.value||0,
+ rate=cryptoRatesGBP[coin]||0,fee=fees().withdrawal,
+ net=amt-(amt*fee/100);
+ cryptoBal.textContent=money(bal);
+ exCoinName.textContent=coin;
+ exRate.textContent="1 "+coin+" = "+money(rate)+
+  " · Fee "+fee+"% · Net "+money(net);
+ exReceive.textContent=rate?(net/rate).toFixed(8):"0"}
+exCoin.onchange=renderExchange;
+
+/* AFTER PLAY: 1.2% credits straight into balance, once per day */
+claimDailyEarning=function(){
+ let s=casinoState(),base=productiveBase();
+ if(protectionMode())
+  return toast("🛡️ PROTECTION MODE. Contact Support.");
+ if(!s.unlocked)
+  return toast("🔒 Activate casino + play 3 times first");
+ let day=currentDayIndex(s);
+ if(day>=1095)return toast("🏁 1095-day contract complete");
+ if(!playedToday(s)){
+  toast("🎰 Play today 1-2 PM Eastern first");
+  return go("education")}
+ if(s.claimedForDay===day)
+  return toast("✅ Today's 1.2% already in your balance");
+ let amount=+(base*0.012).toFixed(2);
+ s.claimedForDay=day;s.lastEarningAt=Date.now();
+ s.earningsClaimed=(s.earningsClaimed||0)+1;
+ saveCasinoState(s);
+ /* credit user balance in Admin record */
+ let users=load("cedarsUsers",[]),u=myAdminUser(),
+ me=users.find(x=>x.id===u.id);
+ if(me){me.balance=Number(me.balance||0)+amount;
+  me.totalEarned=Number(me.totalEarned||0)+amount;
+  me.lastEarning=amount;me.lastEarningDay=day+1;
+  save("cedarsUsers",users)}
+ adminTx("Daily Earning 1.2% Credited","GBP",amount,"Completed",
+  {plan:plan,casino:s.casino,dayNumber:day+1,contractDays:1095});
+ sync("daily_earnings",{plan:plan,casino:s.casino,amount:amount,
+  daily_rate:.012,day_number:day+1,status:"credited"});
+ applause(7);
+ moderator("Congratulations! Your one point two percent, "+
+  amount+" pounds, is now in your balance!");
+ toast("💰 +"+money(amount)+" credited. Day "+(day+1)+"/1095");
+ learningEvent("daily_earning_credited",
+  "earned "+money(amount)+" Day "+(day+1)+" 💰");
+ applyAdminSync(true);render();renderExchange();renderCasinoGate()};
+/* auto-credit immediately after the daily play */
+const _registerPlay10=registerCasinoPlay;
+registerCasinoPlay=function(game){
+ _registerPlay10(game);
+ let s=casinoState();
+ if(s.unlocked&&playedToday(s)&&
+    s.claimedForDay!==currentDayIndex(s))
+  setTimeout(claimDailyEarning,800)};
+
+/* WITHDRAW: minimum £100, existing form, Admin sends payout */
+withdraw=async function(){
+ if(protectionMode())
+  return alert("🛡️ PROTECTION MODE. Contact Support.");
+ if(localStorage.getItem("cedarsSwitchWithdrawals")==="OFF")
+  return toast("⛔ Withdrawals paused by Admin");
+ let amt=+wAmt.value||0,u=myAdminUser();
+ if(amt<100)return alert("❌ Minimum withdraw is £100");
+ if(amt>bal)return alert("❌ Insufficient balance: "+money(bal));
+ if(!wAddr.value.trim())return alert("Enter wallet address");
+ if(u.withdrawalLocked||u.frozen)
+  return alert("🔒 Withdrawals locked by Admin");
+ let fee=amt*fees().withdrawal/100,net=amt-fee,
+ rate=cryptoRatesGBP[wCoin.value]||0;
+ /* hold funds immediately so user cannot double-spend */
+ let users=load("cedarsUsers",[]),
+ me=users.find(x=>x.id===u.id);
+ if(me){me.balance=Number(me.balance||0)-amt;
+  me.totalWithdrawn=Number(me.totalWithdrawn||0)+amt;
+  save("cedarsUsers",users)}
+ adminTx("Crypto Withdrawal",wCoin.value,amt,"Pending",
+  {address:wAddr.value,fee:fee,netGBP:net,
+   cryptoAmount:rate?+(net/rate).toFixed(8):0,rateGBP:rate});
+ await sync("withdrawals",{coin:wCoin.value,
+  address:wAddr.value,amount:amt,fee:fee,net_amount:net,
+  crypto_amount:rate?net/rate:0,status:"pending"});
+ applause(5);
+ alert("✅ Withdrawal requested\n"+money(amt)+" → "+
+  (rate?(net/rate).toFixed(8):"")+" "+wCoin.value+
+  "\nAdmin will send to your wallet.");
+ applyAdminSync(true);render();renderExchange()};
+
+/* EXCHANGE + WITHDRAW in one action */
+function exchangeAndWithdraw(){
+ let amt=+exAmt.value||0;
+ if(amt<100)return exMsg.textContent="❌ Minimum £100";
+ if(amt>bal)return exMsg.textContent=
+  "❌ Insufficient balance: "+money(bal);
+ if(exWallet.value.trim().length<10)
+  return exMsg.textContent="❌ Paste a valid wallet address";
+ if(!confirm("Exchange "+money(amt)+" to "+exCoin.value+
+  " and withdraw to:\n"+exWallet.value+
+  "\n\nYou receive approx "+exReceive.textContent+
+  " "+exCoin.value))return;
+ wCoin.value=exCoin.value;wAmt.value=amt;
+ wAddr.value=exWallet.value.trim();calc();
+ withdraw();
+ exMsg.textContent="✅ Sent to Admin for crypto payout."}
+loadLiveRates();setInterval(loadLiveRates,60000);
+setInterval(renderExchange,2000);renderExchange();
+console.log("✅ PART 10 PRO Auto-credit · Min £100 · Crypto exchange");
+</script>
+<!-- ===== END PART 10 PRO FILE ===== -->
 </body></html>
