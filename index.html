@@ -1872,5 +1872,40 @@ loadCasino();
 sb.auth.onAuthStateChange(()=>loadCasino());
 console.log("✅ Cedars SDG Casino clean file loaded");
 </script>
-<!-- ===== END CEDARS SDG CASINO CLEAN ===== -->
+<!-- ===== END CEDARS SDG CASINO CLEAN ===== --><!-- ===== HEADER SYNC · REAL USER FROM SUPABASE ===== -->
+<script>
+async function syncHeader(){
+  const {data:{user}} = await sb.auth.getUser();
+  const pills=[...document.querySelectorAll("button,a,span,div")]
+    .filter(el=>el.children.length===0);
+  const balanceEl=pills.find(el=>
+    /^Balance\s*£/.test(el.textContent.trim()));
+  const userEl=pills.find(el=>
+    el.textContent.trim()==="cryptome2030" ||
+    el.textContent.includes("@"));
+  if(!user){
+    if(balanceEl) balanceEl.textContent="⭐ Sign in";
+    if(userEl) userEl.textContent="👤 Guest";
+    return;
+  }
+  const {data:me,error}=await sb.from("profiles")
+    .select("email,plan,learning_points,learning_seconds,learning_date,referral_code")
+    .eq("id",user.id).single();
+  if(error){console.error(error);return;}
+  const today=new Date().toISOString().slice(0,10);
+  const sec=me.learning_date===today?(me.learning_seconds||0):0;
+  const mm=String(Math.floor(sec/60)).padStart(2,"0");
+  const ss=String(sec%60).padStart(2,"0");
+  if(userEl) userEl.textContent="👋 "+me.email;
+  if(balanceEl) balanceEl.textContent=
+    "⭐ "+(me.learning_points||0)+" · "+(me.plan||"Free")+
+    " · 📚 "+mm+":"+ss;
+  console.log("✅ Header synced:",me.email,me.plan,
+              me.learning_points+" stars","ref",me.referral_code);
+}
+syncHeader();
+setInterval(syncHeader,10000);
+sb.auth.onAuthStateChange(()=>syncHeader());
+</script>
+<!-- ===== END HEADER SYNC ===== -->
 </body></html>
