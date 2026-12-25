@@ -2745,5 +2745,52 @@ async function loadAllUsers(){
 }
 loadAllUsers(); setInterval(loadAllUsers,30000);
 </script>
+ <!-- ===== ADMIN PLANS + LEARNING TIME ===== -->
+<div class="card" style="margin:24px">
+<h2>🎓 Plans & Learning Time · Live</h2>
+<p id="planSummary">Loading...</p>
+<div id="planUsers"></div>
+<button onclick="loadPlans()">🔄 Refresh</button>
+</div>
+<script>
+const PLAN_LIST=["Free","SEED","GROWTH","PROSPERITY",
+                 "LEGACY","ELITE","SOVEREIGN"];
+async function setPlan(id,plan){
+  const {error}=await sbAdmin.from("profiles")
+    .update({plan}).eq("id",id);
+  alert(error ? "⚠ "+error.message
+              : "✅ Plan changed to "+plan+
+                ". User refreshes and new SDGs unlock.");
+  loadPlans();
+}
+async function loadPlans(){
+  const {data,error}=await sbAdmin.from("profiles")
+    .select("id,email,plan,learning_points,learning_seconds,learning_date")
+    .order("created_at",{ascending:false});
+  if(error){planSummary.textContent="⚠ "+error.message;return;}
+  const today=new Date().toISOString().slice(0,10);
+  const done=data.filter(u=>u.learning_date===today &&
+    u.learning_seconds>=600).length;
+  planSummary.innerHTML="Users: <b>"+data.length+
+    "</b> · Completed 10 min today: <b>"+done+"</b> · "+
+    new Date().toLocaleTimeString();
+  planUsers.innerHTML=data.map(u=>{
+    const sec=u.learning_date===today?(u.learning_seconds||0):0;
+    const mm=String(Math.floor(sec/60)).padStart(2,"0");
+    const ss=String(sec%60).padStart(2,"0");
+    return "<p><b>"+u.email+"</b> · ⭐ "+u.learning_points+
+      " · 📚 "+mm+":"+ss+" / 10:00"+
+      (sec>=600?" ✅":"")+
+      ' · <select onchange="setPlan(\''+u.id+
+      '\',this.value)">'+
+      PLAN_LIST.map(p=>'<option '+
+        (p===(u.plan||"Free")?"selected":"")+">"+p+
+        "</option>").join("")+"</select></p>";
+  }).join("")||"<p>No users yet.</p>";
+}
+loadPlans();setInterval(loadPlans,10000);
+console.log("✅ Admin plans synced");
+</script>
+<!-- ===== END ADMIN PLANS ===== -->
 </body>
 </html>
