@@ -2416,6 +2416,160 @@ logMsg("👑 Command Center control people → index.html online");
 logMsg("🗄️ Supabase "+SUPABASE_REST);
 logMsg("🌐 User app "+SITE_URL+" · Admin "+ADMIN_URL);
 logMsg("👑 CEDARS EMPIRE ADMIN MAGICAL GLASS 1-6 ONLINE");
+</script><!-- ===== ADMIN PART A · 360 USER CONTROL ===== -->
+<div class="card" id="admin360" style="margin:24px">
+<h2>👑 360° User Control · Every Account</h2>
+<input id="a360Search" placeholder="Search name, email, phone, ID, plan..."
+oninput="renderAdmin360()" style="width:100%;padding:12px">
+<select id="a360Filter" onchange="renderAdmin360()">
+<option value="">All Users</option>
+<option value="pending">⏳ Pending Membership / SDG Not Open</option>
+<option value="protection">🛡️ Protection Mode</option>
+<option value="disabled">⛔ Disabled</option>
+<option value="pendingTx">💸 Pending Deposit / Withdraw</option>
+<option value="ticket">🎫 Open Tickets</option></select>
+<div id="a360Stats"></div>
+<div style="overflow:auto"><table border="1" cellpadding="7"
+style="width:100%;border-collapse:collapse">
+<thead><tr><th>User</th><th>Plan / Paid</th><th>Balance</th>
+<th>SDG</th><th>Casino</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="a360Body"></tbody></table></div>
+<div id="a360Detail"></div>
+</div>
+<script>
+/* ADMIN 360 · reads same keys index.html writes */
+const Aload=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const Asave=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const Ausers=()=>Aload("cedarsUsers",[]);
+const Atx=()=>Aload("cedarsAdminTx",Aload("cedarsTransactions",[]));
+const Atickets=()=>Aload("cedarsTickets",[]);
+const Amoney=n=>"£"+Number(n||0).toLocaleString(undefined,
+ {minimumFractionDigits:2,maximumFractionDigits:2});
+const SDG_BY_PLAN={Free:3,SEED:5,GROWTH:8,PROSPERITY:11,
+ LEGACY:14,ELITE:16,SOVEREIGN:17};
+function a360Badges(u){
+ let tx=Atx().filter(t=>t.userId===u.id||t.email===u.email),
+ pend=tx.filter(t=>t.status==="Pending").length,
+ tick=Atickets().filter(t=>(t.userId===u.id||t.email===u.email)&&
+  t.status!=="Closed").length;
+ return{pend,tick}}
+function renderAdmin360(){
+ let q=(a360Search.value||"").toLowerCase(),f=a360Filter.value,
+ users=Ausers();
+ a360Stats.innerHTML="<p><b>"+users.length+"</b> users · "+
+  users.filter(u=>u.planStatus==="Pending").length+" pending · "+
+  users.filter(u=>u.protectionMode).length+" protection · "+
+  Atx().filter(t=>t.status==="Pending").length+" pending money · "+
+  Atickets().filter(t=>t.status!=="Closed").length+" open tickets</p>";
+ let rows=users.filter(u=>{
+  let b=a360Badges(u),hay=JSON.stringify(u).toLowerCase();
+  if(q&&!hay.includes(q))return false;
+  if(f==="pending")return u.planStatus==="Pending"||
+   (u.membershipPlan&&u.membershipPlan!=="Free"&&
+    (u.sdgUnlockedUpTo||3)<SDG_BY_PLAN[u.membershipPlan]);
+  if(f==="protection")return u.protectionMode;
+  if(f==="disabled")return u.status==="Disabled"||u.disabled;
+  if(f==="pendingTx")return b.pend>0;
+  if(f==="ticket")return b.tick>0;
+  return true});
+ a360Body.innerHTML=rows.map(u=>{let b=a360Badges(u);return `<tr>
+ <td><b>${u.name||"-"}</b><br>${u.email||""}<br>${u.phone||""}<br>
+ <small>ID: ${u.id||""} · KYC: ${u.kycStatus||u.idStatus||"Pending"}</small></td>
+ <td>${u.membershipPlan||"Free"}<br>${Amoney(u.membership)}<br>
+ <small>${u.planStatus||""} · paid: ${u.paidFrom||"deposit"}</small></td>
+ <td>${Amoney(u.balance)}<br><small>Earned ${Amoney(u.totalEarned)}</small></td>
+ <td>1-${u.sdgUnlockedUpTo||3}<br><small>should be 1-${
+  SDG_BY_PLAN[u.membershipPlan||"Free"]}</small></td>
+ <td>${u.casinoChoice||"-"}<br>Plays ${u.casinoPlays||0}/3<br>
+ <small>${u.earningUnlocked?"🟢 1.2% Day "+(u.earningDay||1)+"/1095":
+ "🔒 locked"} · missed ${u.missedStreak||0}/3</small></td>
+ <td>${u.protectionMode?"🛡️ Protection":u.status||"Active"}<br>
+ <small>⏳${b.pend} money · 🎫${b.tick} tickets</small></td>
+ <td><button onclick="viewUser360('${u.id}')">👁 View 360</button></td>
+ </tr>`}).join("")||"<tr><td colspan=7>No users found</td></tr>"}
+function saveUser360(id,fn){
+ let users=Ausers(),u=users.find(x=>x.id===id);
+ if(!u)return;fn(u);Asave("cedarsUsers",users);
+ renderAdmin360();viewUser360(id)}
+function approveMembership360(id){saveUser360(id,u=>{
+ u.planStatus="Approved";u.status="Active";
+ u.sdgUnlockedUpTo=SDG_BY_PLAN[u.membershipPlan||"Free"];
+ u.sdgUnlocked=Array.from({length:u.sdgUnlockedUpTo},(_,i)=>i+1);
+ u.sdgUnlockedAt=new Date().toLocaleString();
+ u.approvedAt=u.sdgUnlockedAt});
+ alert("✅ Membership approved. SDG unlocked on user app.")}
+function manualUnlockSDG360(id){
+ let n=+prompt("Unlock SDG up to which number? 3-17","17");
+ if(!n||n<3||n>17)return;
+ saveUser360(id,u=>{u.sdgUnlockedUpTo=n;
+  u.sdgUnlocked=Array.from({length:n},(_,i)=>i+1);
+  u.manualSDGUnlock=true;
+  u.sdgUnlockedAt=new Date().toLocaleString()});
+ alert("✅ SDG 1-"+n+" manually unlocked")}
+function toggleDisable360(id){saveUser360(id,u=>{
+ u.disabled=!u.disabled;
+ u.status=u.disabled?"Disabled":"Active"})}
+function releaseProtection360(id){saveUser360(id,u=>{
+ u.protectionMode=false;u.frozen=false;
+ u.status="Active";u.missedStreak=0});
+ alert("✅ Protection released")}
+function toggleWithdrawLock360(id){saveUser360(id,u=>{
+ u.withdrawalLocked=!u.withdrawalLocked})}
+function adjustBalance360(id){
+ let amt=+prompt("Add amount £ (use minus to deduct)","100");
+ if(!amt)return;saveUser360(id,u=>{
+  u.balance=Number(u.balance||0)+amt})}
+function decideTx360(i,ok){
+ let tx=Atx(),t=tx[i];if(!t)return;
+ t.status=ok?"Approved":"Rejected";
+ t.decidedAt=new Date().toLocaleString();
+ Asave("cedarsAdminTx",tx);Asave("cedarsTransactions",tx);
+ /* approved deposit settles in balance; rejected withdraw refunds */
+ let users=Ausers(),u=users.find(x=>x.id===t.userId||x.email===t.email);
+ if(u&&ok&&/deposit|membership/i.test(t.type||"")&&
+    !/balance/i.test(t.type||""))
+  u.balance=Number(u.balance||0)+Number(t.amount||0);
+ if(u&&!ok&&/withdraw/i.test(t.type||""))
+  u.balance=Number(u.balance||0)+Number(t.amount||0);
+ Asave("cedarsUsers",users);renderAdmin360();
+ if(u)viewUser360(u.id)}
+function viewUser360(id){
+ let u=Ausers().find(x=>x.id===id);if(!u)return;
+ let tx=Atx().map((t,i)=>({...t,_i:i}))
+  .filter(t=>t.userId===id||t.email===u.email),
+ tick=Atickets().filter(t=>t.userId===id||t.email===u.email),
+ log=Aload("cedarsActivity",[]).filter(a=>
+  a.userId===id||a.email===u.email);
+ a360Detail.innerHTML=`<hr><h3>👁 ${u.name||""} · ${u.email||""}</h3>
+ <p>Registered: ${u.registeredAt||u.createdAt||"-"} ·
+ Last login: ${u.lastLogin||"-"} · Country: ${u.country||"-"} ·
+ Referrer: ${u.referrer||"-"}<br>
+ ID/KYC: <b>${u.kycStatus||u.idStatus||"Pending"}</b> ·
+ Plan: <b>${u.membershipPlan||"Free"}</b> ${Amoney(u.membership)}
+ (${u.planStatus||""}, paid by ${u.paidFrom||"deposit"}) ·
+ Balance: <b>${Amoney(u.balance)}</b></p>
+ <button onclick="approveMembership360('${id}')">✅ Approve Membership + Unlock SDG</button>
+ <button onclick="manualUnlockSDG360('${id}')">🔓 Manual SDG Unlock</button>
+ <button onclick="releaseProtection360('${id}')">🛡️ Release Protection</button>
+ <button onclick="toggleDisable360('${id}')">${u.disabled?"✅ Enable":"⛔ Disable"} Account</button>
+ <button onclick="toggleWithdrawLock360('${id}')">${u.withdrawalLocked?"🔓 Unlock":"🔒 Lock"} Withdrawals</button>
+ <button onclick="adjustBalance360('${id}')">💰 Adjust Balance</button>
+ <h4>💸 Deposits / Withdrawals / Earnings</h4>
+ ${tx.map(t=>`<p>${t.date||""} · <b>${t.type||""}</b> ${Amoney(t.amount)}
+ ${t.coin||""} · ${t.status||""} ${t.address||t.txid||""}
+ ${t.status==="Pending"?`<button onclick="decideTx360(${t._i},true)">✅ Approve</button>
+ <button onclick="decideTx360(${t._i},false)">❌ Reject</button>`:""}</p>`).join("")||"None"}
+ <h4>🎫 Support Tickets</h4>
+ ${tick.map(t=>`<p><b>${t.subject||t.category||""}</b> · ${t.status||"Open"}<br>${t.message||""}</p>`).join("")||"None"}
+ <h4>🕘 Login / Casino Activity</h4>
+ ${log.slice(-30).reverse().map(a=>`<p>${a.date||a.at||""} · ${a.action||a.type||""} ${a.detail||""}</p>`).join("")||"No activity logged yet"}
+ <details><summary>Full raw user record</summary>
+ <pre style="white-space:pre-wrap">${JSON.stringify(u,null,2)}</pre></details>`;
+ a360Detail.scrollIntoView({behavior:"smooth"})}
+renderAdmin360();setInterval(renderAdmin360,5000);
+addEventListener("storage",renderAdmin360);
+console.log("✅ ADMIN 360 User Control loaded");
 </script>
+<!-- ===== END ADMIN PART A ===== -->
 </body>
 </html>
