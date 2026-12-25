@@ -1140,4 +1140,161 @@ updatePlanQR();render();calc();loadApprovedMoney();
 setInterval(loadApprovedMoney,30000);
 logActivity("page_view","index");
 console.log("✅ CEDARS index.html USER APP · 360° synced to admin.html · worldwide");
-</script></body></html>
+</script><!-- ===== PART 5/5 CASINO ACTIVATION · 1.2% ALL PLANS ===== -->
+<div id="casinoGate" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:3000;max-width:760px;margin:auto;background:linear-gradient(90deg,#450a0a,#713f12,#052e16);border:3px solid #facc15;border-radius:22px;padding:16px;box-shadow:0 0 40px #facc15;text-align:center;backdrop-filter:blur(14px)">
+<h3 style="margin:4px">🎰 <span id="gateTitle">Balance Unproductive</span></h3>
+<p id="gateText" style="margin:6px"></p>
+<div class="learnBar"><div class="learnFill" id="gateFill"></div></div>
+<p><b id="gatePlays">Plays 0/3</b> • Plan <b id="gatePlan">Free</b> •
+Daily target <b>1.2%</b> • <b id="gateDaily">£0.00</b>/24h •
+<span id="gateCountdown"></span></p>
+<select id="gateCasino" style="max-width:340px">
+<option>SDG Slot Machine</option><option>SDG Roulette Wheel</option>
+<option>SDG Jackpot Quiz</option><option>SDG Lesson Casino</option></select>
+<button class="join" id="gateBtn" onclick="activateMyCasino()">🎰 Activate My Casino</button>
+<button onclick="go('education')">▶ Go Play</button>
+<button onclick="casinoGate.style.display='none'">✕</button>
+</div>
+
+<script>
+/* ============================================================
+PART 5/5 · CASINO ACTIVATION ENGINE
+ALL PLANS 1.2% · 3 PLAYS · 24H · 1095 DAYS · ADMIN SYNCED
+Balance unproductive until casino activated + 3 plays done.
+Earnings are a target, not guaranteed. Admin approves settlement.
+============================================================ */
+const DAILY_RATE=0.012, CONTRACT_DAYS=1095, PLAYS_REQUIRED=3;
+function casinoState(){
+ let u=myAdminUser(),all=load("cedarsCasinoState",{});
+ if(!all[u.id])all[u.id]={activated:false,casino:"",plays:0,
+ unlocked:false,unlockedAt:null,lastEarningAt:null,earningsClaimed:0};
+ return all[u.id]}
+function saveCasinoState(s){
+ let u=myAdminUser(),all=load("cedarsCasinoState",{});
+ all[u.id]=s;save("cedarsCasinoState",all);
+ /* mirror onto user record so admin.html sees it */
+ let users=load("cedarsUsers",[]),me=users.find(x=>x.id===u.id);
+ if(me){me.casinoActivated=s.activated;me.casinoChoice=s.casino;
+ me.casinoPlays=s.plays;me.earningUnlocked=s.unlocked;
+ me.earningUnlockedAt=s.unlockedAt;me.lastEarningAt=s.lastEarningAt;
+ me.productive=s.unlocked;save("cedarsUsers",users)}}
+function productiveBase(){
+ /* only Admin-approved membership money can become productive */
+ let u=myAdminUser();
+ return (u.planStatus==="Approved"&&plan!=="Free")?
+ Number(approvedDeposit||u.membership||0):0}
+function renderCasinoGate(){
+ let s=casinoState(),base=productiveBase(),daily=base*DAILY_RATE;
+ gatePlan.textContent=plan;
+ gateDaily.textContent=money(daily);
+ gatePlays.textContent="Plays "+Math.min(s.plays,3)+"/3";
+ gateFill.style.width=Math.min(100,s.plays/3*100)+"%";
+ if(plan==="Free"||!base){
+  gateTitle.textContent="🔒 Balance Unproductive";
+  gateText.innerHTML="Buy membership and wait for <b>Admin approval</b>. "+
+  "Your money settles in balance, then you activate your casino.";
+  gateBtn.textContent="💎 Buy Membership";
+  gateCountdown.textContent="Casino locked"}
+ else if(!s.activated){
+  gateTitle.textContent="🔒 Balance Unproductive: "+money(bal);
+  gateText.innerHTML="Your <b>"+plan+"</b> money has settled, but it earns "+
+  "<b>nothing</b> until you activate your casino of choice below.";
+  gateBtn.textContent="🎰 Activate My "+plan+" Casino";
+  gateCountdown.textContent="Not activated"}
+ else if(!s.unlocked){
+  gateTitle.textContent="🎰 Casino Active: "+s.casino;
+  gateText.innerHTML="Play <b>"+(3-s.plays)+" more time(s)</b> to unlock "+
+  "your 1.2% daily earning cycle for 1095 days.";
+  gateBtn.textContent="▶ Play Now ("+s.plays+"/3)";
+  gateCountdown.textContent="Unlocking..."}
+ else{
+  gateTitle.textContent="🟢 Balance Productive";
+  gateText.innerHTML="✅ <b>"+s.casino+"</b> unlocked. 1.2% target every "+
+  "24 hours for 1095 days. Each earning settles after Admin approval.";
+  gateBtn.textContent="💰 Check / Claim 24h Earning";
+  let next=(s.lastEarningAt||s.unlockedAt)+86400000,
+  rem=Math.max(0,next-Date.now());
+  gateCountdown.textContent=rem<=0?"24h earning READY":
+  "Next in "+[rem/36e5,rem/6e4%60,rem/1e3%60]
+  .map(x=>String(Math.floor(x)).padStart(2,"0")).join(":")}}
+function activateMyCasino(){
+ let s=casinoState(),base=productiveBase();
+ if(plan==="Free"||!base)return openPortal("membership");
+ if(s.unlocked)return claimDailyEarning();
+ if(s.activated)return go("education");
+ s.activated=true;s.casino=gateCasino.value;s.plays=0;
+ saveCasinoState(s);renderCasinoGate();applause(5);
+ moderator("Congratulations! Your "+plan+" casino is activated! "+
+ "Play three times to unlock your daily earning cycle!");
+ toast("🎰 "+s.casino+" activated. Play 3 times to unlock 1.2%");
+ learningEvent("casino_activated",
+ "activated their "+plan+" casino: "+s.casino+" 🎰");
+ sync("casino_activations",{plan:plan,casino:s.casino,
+ base_amount:base,daily_rate:DAILY_RATE,status:"activated"});
+ go("education")}
+function registerCasinoPlay(game){
+ let s=casinoState();
+ if(!s.activated||s.unlocked){renderCasinoGate();return}
+ s.plays++;
+ if(s.plays>=PLAYS_REQUIRED){
+  s.unlocked=true;s.unlockedAt=Date.now();s.lastEarningAt=Date.now();
+  saveCasinoState(s);applause(8);
+  moderator("Jackpot! Three plays complete! Your balance is now "+
+  "productive! Your one point two percent daily cycle is unlocked "+
+  "for one thousand and ninety five days!");
+  toast("🏆 3/3 PLAYS! 1.2% daily cycle UNLOCKED for 1095 days");
+  learningEvent("earning_unlocked",
+  "played 3 times and unlocked the 1.2% daily cycle! 🏆");
+  sync("casino_activations",{plan:plan,casino:s.casino,plays:3,
+  daily_rate:DAILY_RATE,contract_days:CONTRACT_DAYS,
+  status:"earning_unlocked"})}
+ else{
+  saveCasinoState(s);applause(4);
+  moderator("Play "+s.plays+" of 3 complete! "+
+  (3-s.plays)+" more to unlock your daily earning!");
+  toast("🎰 Play "+s.plays+"/3 done. "+(3-s.plays)+" to unlock 1.2%")}
+ renderCasinoGate()}
+/* hook into existing Part 3 casino games, nothing removed */
+const _pullSlot=pullSlot,_spinWheel=spinWheel,
+_playSDG=playSDG,_startQuiz=startQuiz;
+pullSlot=function(){_pullSlot();registerCasinoPlay("slot")};
+spinWheel=function(){_spinWheel();registerCasinoPlay("wheel")};
+playSDG=function(n){
+ let before=access()[0];
+ _playSDG(n);
+ if(n<=before)registerCasinoPlay("sdg")};
+startQuiz=function(){_startQuiz();registerCasinoPlay("quiz")};
+function claimDailyEarning(){
+ let s=casinoState(),base=productiveBase();
+ if(!s.unlocked)return toast("🔒 Play 3 times first to unlock");
+ let start=s.unlockedAt,now=Date.now(),
+ daysPassed=Math.floor((now-start)/86400000);
+ if(daysPassed>=CONTRACT_DAYS)
+  return toast("🏁 1095-day contract complete");
+ let due=Math.floor((now-(s.lastEarningAt||start))/86400000);
+ if(due<1)return toast("⏳ Next 1.2% earning not ready yet. "+
+  gateCountdown.textContent);
+ let amount=base*DAILY_RATE*due;
+ s.lastEarningAt=(s.lastEarningAt||start)+due*86400000;
+ s.earningsClaimed=(s.earningsClaimed||0)+due;
+ saveCasinoState(s);
+ /* settles in balance only after Admin approves in admin.html */
+ adminTx("Daily Earning 1.2%","GBP",amount,"Pending",
+ {plan:plan,casino:s.casino,days:due,
+ dayNumber:s.earningsClaimed,contractDays:CONTRACT_DAYS});
+ sync("daily_earnings",{plan:plan,casino:s.casino,amount:amount,
+ daily_rate:DAILY_RATE,days:due,status:"pending"});
+ applause(6);
+ moderator("Your daily earning is ready and sent to Admin for settlement!");
+ toast("💰 "+money(amount)+" sent to Admin. Settles in balance on approval.");
+ learningEvent("daily_earning_claim",
+ "claimed the 24h 1.2% earning 💰");
+ renderCasinoGate()}
+/* keep gate synced with Admin approvals, phone + computer */
+setInterval(renderCasinoGate,1000);
+addEventListener("storage",renderCasinoGate);
+renderCasinoGate();
+console.log("✅ PART 5/5 Casino Activation · 1.2% all plans · 3 plays · 1095 days");
+</script>
+<!-- ===== END PART 5/5 ===== -->
+</body></html>
