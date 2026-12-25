@@ -1907,5 +1907,30 @@ syncHeader();
 setInterval(syncHeader,10000);
 sb.auth.onAuthStateChange(()=>syncHeader());
 </script>
-<!-- ===== END HEADER SYNC ===== -->
+<!-- ===== END HEADER SYNC ===== --><div class="card" style="margin:24px;text-align:center">
+<h2>💎 Activate Membership</h2>
+<select id="reqPlan">
+<option>SEED</option><option>GROWTH</option>
+<option selected>PROSPERITY</option><option>LEGACY</option>
+<option>ELITE</option><option>SOVEREIGN</option></select>
+<input id="reqAmount" type="number" placeholder="Amount £ paid">
+<input id="reqMethod" placeholder="Method: Stripe / NOWPayments / USDC">
+<input id="reqRef" placeholder="Payment reference / tx hash" style="width:90%">
+<button onclick="requestMembership()">Submit Activation Request</button>
+<p id="reqStatus"></p>
+</div>
+<script>
+async function requestMembership(){
+  const {data:{user}}=await sb.auth.getUser();
+  if(!user){reqStatus.textContent="⚠ Sign in first.";return;}
+  const {error}=await sb.from("membership_requests").insert({
+    user_id:user.id, plan:reqPlan.value,
+    amount_gbp:Number(reqAmount.value),
+    payment_method:reqMethod.value.trim(),
+    payment_reference:reqRef.value.trim()});
+  reqStatus.textContent=error
+    ? "⚠ "+error.message
+    : "✅ Request sent. Admin will verify payment and approve.";
+}
+</script>
 </body></html>
