@@ -1732,4 +1732,145 @@ sb.auth.getSession().then(({data})=>console.log(
   data.session ? "✅ Signed in: "+data.session.user.email
                : "Signed out"));
 </script>
+ <!-- ===== CEDARS SDG EDUCATION CASINO · CLEAN ===== -->
+<div class="card" style="margin:24px;text-align:center">
+<h2>🎰 CEDARS SDG EDUCATION CASINO 🎰</h2>
+<p id="casinoHead">Sign in to load your plan.</p>
+<p>Learning chips only. No money gambling.</p>
+<h3>📚 Daily Learning Target: 10 Minutes</h3>
+<p id="learnClock" style="font-size:28px;font-weight:800">00:00 / 10:00</p>
+<button onclick="timerStart()">▶ Start Learning Timer</button>
+<button onclick="timerPause()">⏸ Pause</button>
+<button onclick="speak('Welcome to Cedars SDG Education Casino. Learning is winning.')">👏 Test Voice</button>
+<h3>🎰 SDG Slot Machine</h3>
+<p id="slotOut" style="font-size:34px">🎯 🌍 🤖</p>
+<button onclick="pullLever()">🎰 PULL LEVER</button>
+<h3>🎡 SDG Roulette Wheel</h3>
+<p id="wheelOut">Spin to land on an SDG</p>
+<button onclick="spinWheel()">🎡 SPIN WHEEL</button>
+<h3>🧠 Jackpot SDG Quiz</h3>
+<p>Chip:
+<button onclick="setChip(10)">10⭐</button>
+<button onclick="setChip(25)">25⭐</button>
+<button onclick="setChip(50)">50⭐</button>
+<button onclick="setChip(100)">100⭐</button>
+<span id="chipOut">Chip: 10 ⭐</span></p>
+<button onclick="startQuiz()">▶ START QUIZ</button>
+<p id="quizOut"></p>
+<h3>👇 Click any unlocked SDG: Moderator explains it 👇</h3>
+<div id="sdgGrid2" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center"></div>
+<p id="modOut"></p>
+<button onclick="speechSynthesis.cancel()">🔇 Stop Moderator</button>
+</div>
+<script>
+const PLANS={Free:{unlock:3,mult:1},SEED:{unlock:5,mult:2},
+GROWTH:{unlock:8,mult:3},PROSPERITY:{unlock:11,mult:5},
+LEGACY:{unlock:14,mult:7},ELITE:{unlock:16,mult:10},
+SOVEREIGN:{unlock:17,mult:20}};
+const SDG2=["No Poverty","Zero Hunger","Good Health and Well-Being",
+"Quality Education","Gender Equality","Clean Water and Sanitation",
+"Affordable and Clean Energy","Decent Work and Economic Growth",
+"Industry, Innovation and Infrastructure","Reduced Inequalities",
+"Sustainable Cities and Communities",
+"Responsible Consumption and Production","Climate Action",
+"Life Below Water","Life on Land",
+"Peace, Justice and Strong Institutions","Partnerships for the Goals"];
+let myPlan="Free",chip=10,learnSec=0,timerId=null,syncTick=0;
+const unlocked=()=>PLANS[myPlan]?.unlock||3;
+const mult=()=>PLANS[myPlan]?.mult||1;
+function speak(text){
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.rate=.92;u.volume=1;speechSynthesis.speak(u);
+}
+async function loadCasino(){
+  const {data:{user}}=await sb.auth.getUser();
+  if(!user){casinoHead.textContent="⚠ Sign in first.";renderGrid();return;}
+  const {data:me}=await sb.from("profiles")
+    .select("plan,learning_points,learning_seconds,learning_date")
+    .eq("id",user.id).single();
+  myPlan=me?.plan||"Free";
+  learnSec=(me?.learning_date===new Date().toISOString().slice(0,10))
+    ?(me.learning_seconds||0):0;
+  casinoHead.innerHTML="⭐ Score: <b>"+(me?.learning_points||0)+
+    "</b> • Your Plan: <b>"+myPlan+"</b> • Unlocked SDGs: 1-"+
+    unlocked()+" • Chip Multiplier: x"+mult();
+  drawClock();renderGrid();
+}
+function renderGrid(){
+  sdgGrid2.innerHTML=SDG2.map((t,i)=>{
+    const n=i+1,open=n<=unlocked();
+    return '<button '+(open?'onclick="explainSDG('+n+')"':'disabled')+
+      ' style="padding:12px;opacity:'+(open?1:.45)+'">'+
+      (open?"🌍":"🔒")+" SDG "+n+"<br>"+t+"</button>";
+  }).join("");
+}
+async function explainSDG(n){
+  const text="SDG "+n+": "+SDG2[n-1]+
+    ". This goal is one of the seventeen United Nations "+
+    "Sustainable Development Goals. Learn it, live it, "+
+    "and teach it in your community. Small daily actions "+
+    "by many people create big change for the planet.";
+  modOut.textContent="🎙 Moderator: "+text;
+  speak(text);
+  const {data,error}=await sb.rpc("record_sdg_play",{p_sdg_id:n});
+  if(!error){const r=Array.isArray(data)?data[0]:data;
+    modOut.textContent+="  ·  Play "+r.plays+" of 3"+
+      (r.completed?" · ✅ Completed +10⭐":"");}
+  loadCasino();
+}
+function drawClock(){
+  const m=String(Math.floor(learnSec/60)).padStart(2,"0");
+  const s=String(learnSec%60).padStart(2,"0");
+  learnClock.textContent=m+":"+s+" / 10:00"+
+    (learnSec>=600?" · ✅ Daily 10 minutes COMPLETE! Admin can see you learned.":"");
+}
+function timerStart(){
+  if(timerId)return;
+  timerId=setInterval(async()=>{
+    learnSec++;drawClock();syncTick++;
+    if(syncTick>=10){syncTick=0;
+      await sb.rpc("add_learning_seconds",{p_seconds:10});}
+  },1000);
+}
+function timerPause(){clearInterval(timerId);timerId=null;}
+function randomUnlocked(){
+  return Math.floor(Math.random()*unlocked())+1;
+}
+function pullLever(){
+  const n=randomUnlocked();
+  slotOut.textContent="🎯 SDG "+n+" 🌍";
+  speak("Jackpot learning. You won SDG "+n+", "+SDG2[n-1]);
+  explainSDG(n);
+}
+function spinWheel(){
+  const n=randomUnlocked();
+  wheelOut.textContent="🎡 Landed on SDG "+n+": "+SDG2[n-1];
+  explainSDG(n);
+}
+function setChip(c){chip=c;chipOut.textContent="Chip: "+c+" ⭐";}
+async function startQuiz(){
+  const n=randomUnlocked();
+  const answer=prompt("Quiz for "+chip+"⭐\nWhat is SDG "+n+
+    " called?\nType the name:");
+  if(!answer)return;
+  const correct=SDG2[n-1].toLowerCase()
+    .includes(answer.trim().toLowerCase())&&answer.trim().length>3;
+  if(correct){
+    const win=chip*mult();
+    const {data}=await sb.rpc("award_stars",{p_stars:Math.min(win,100)});
+    quizOut.textContent="✅ Correct! +"+Math.min(win,100)+
+      "⭐ · Score now "+data+"⭐";
+    speak("Correct. Jackpot learning.");
+  }else{
+    quizOut.textContent="❌ It was: "+SDG2[n-1]+". Try again.";
+    speak("Not quite. It was "+SDG2[n-1]);
+  }
+  loadCasino();
+}
+loadCasino();
+sb.auth.onAuthStateChange(()=>loadCasino());
+console.log("✅ Cedars SDG Casino clean file loaded");
+</script>
+<!-- ===== END CEDARS SDG CASINO CLEAN ===== -->
 </body></html>
