@@ -2308,6 +2308,226 @@ letter-spacing:1px;transition:opacity .5s;line-height:1.35}
  logMsg("📢 Slide Messages Admin Control online");
 })();
 </script>
-<!-- ===== END SLIDE MESSAGES ===== -->
+<!-- ===== END SLIDE MESSAGES ===== --><!-- ===== SLIDE MESSAGES · ADMIN CONTROL ===== -->
+<style>
+#topbar{position:relative!important}
+.ticker{overflow:visible!important;white-space:normal!important;padding:14px!important;text-align:center}
+.ticker span{animation:none!important;padding-left:0!important;display:block!important}
+#slideMsg{font-size:clamp(16px,2.4vw,26px);font-weight:900;color:#FFD34D;
+letter-spacing:1px;transition:opacity .5s;line-height:1.35}
+#slideSub{color:#3DFF88;font-weight:800;font-size:12px;letter-spacing:2px;margin-top:5px}
+#cineRobot{opacity:.32!important;z-index:0!important}
+#cobweb,#wave{z-index:0!important}
+.card,.kpi{background:linear-gradient(145deg,rgba(10,25,70,.93),rgba(5,10,40,.93))!important}
+</style>
+<script>
+(function(){
+ /* 1. Replace old price slide with magnetic message */
+ var ticker=document.getElementById("ticker");
+ ticker.innerHTML="<div id='slideMsg'></div>"+
+  "<div id='slideSub'>SECURE · RELIABLE · TRUSTED</div>";
+
+ /* 2. Default messages */
+ var DEFAULTS=[
+  "YOUR FINANCIAL FUTURE, OUR TOP PRIORITY",
+  "YOUR MONEY. YOUR FUTURE. PROTECTED.",
+  "WE GROW WHEN YOU GROW",
+  "24/7 SUPPORT. WE ARE HERE FOR YOU",
+  "SECURE. RELIABLE. TRUSTED."
+ ];
+ var msgs=load("cedarsSlideMessages",null);
+ if(!msgs||!msgs.length){msgs=DEFAULTS.slice();save("cedarsSlideMessages",msgs)}
+ var idx=0,paused=false,speed=Number(localStorage.getItem("cedarsSlideSpeed")||4000);
+
+ function show(){
+  var el=document.getElementById("slideMsg");
+  el.style.opacity=0;
+  setTimeout(function(){
+   el.textContent=msgs[idx%msgs.length]||"";
+   el.style.opacity=1},450)}
+ show();
+ setInterval(function(){if(!paused&&msgs.length>1){idx++;show()}},speed);
+
+ /* 3. Admin control card */
+ var card=document.createElement("div");
+ card.innerHTML="<h2>📢 SLIDE MESSAGES · ADMIN CONTROL</h2>"+
+  "<div class='card'>"+
+  "<small>TYPE NEW MESSAGE</small>"+
+  "<input id='slideInput' placeholder='e.g. YOUR FINANCIAL FUTURE, OUR TOP PRIORITY'>"+
+  "<button class='btn' id='slideAdd'>➕ Add Message</button>"+
+  "<button class='btn' id='slidePause'>⏸ Pause</button>"+
+  "<button class='btn' id='slideNext'>⏭ Next</button>"+
+  "<select id='slideSpeed'>"+
+  "<option value='2500'>Fast 2.5s</option>"+
+  "<option value='4000'>Normal 4s</option>"+
+  "<option value='7000'>Slow 7s</option></select>"+
+  "<div class='scroll' id='slideList' style='margin-top:12px'></div>"+
+  "<p id='slideStatus'></p></div>";
+ var panel=document.getElementById("panelTitle");
+ panel.parentNode.insertBefore(card,panel);
+ document.getElementById("slideSpeed").value=String(speed);
+
+ function render(){
+  document.getElementById("slideList").innerHTML=
+   "<table><tr><th>#</th><th>Message</th><th>Action</th></tr>"+
+   msgs.map(function(m,i){
+    return"<tr><td>"+(i+1)+"</td><td>"+esc(m)+"</td>"+
+     "<td><button class='btn' onclick='slideEdit("+i+")'>✏️ Edit</button>"+
+     "<button class='btn' onclick='slideShow("+i+")'>👁 Show</button>"+
+     "<button class='btn' onclick='slideDelete("+i+")'>🗑 Delete</button></td></tr>"
+   }).join("")+"</table>";
+  document.getElementById("slideStatus").textContent=
+   "✓ "+msgs.length+" messages saved · rotating every "+(speed/1000)+"s";
+  save("cedarsSlideMessages",msgs);
+  syncSupabase();
+ }
+ function syncSupabase(){
+  /* saves to Supabase if slide_messages table exists, silent if not */
+  fetch(SUPABASE_REST+"slide_messages",{
+   method:"POST",
+   headers:{apikey:SUPABASE_KEY,
+    Authorization:"Bearer "+SUPABASE_KEY,
+    "Content-Type":"application/json",
+    Prefer:"resolution=merge-duplicates"},
+   body:JSON.stringify({id:1,messages:msgs,
+    updated_at:new Date().toISOString()})
+  }).catch(function(){});
+ }
+ window.slideEdit=function(i){
+  var m=prompt("Edit slide message:",msgs[i]);
+  if(m&&m.trim()){msgs[i]=m.trim().toUpperCase();idx=i;show();render()}};
+ window.slideShow=function(i){idx=i;show()};
+ window.slideDelete=function(i){
+  if(msgs.length<=1)return alert("Keep at least 1 message");
+  if(confirm("Delete: "+msgs[i])){msgs.splice(i,1);idx=0;show();render()}};
+
+ document.getElementById("slideAdd").onclick=function(){
+  var input=document.getElementById("slideInput");
+  var m=input.value.trim();
+  if(!m)return alert("Type a message first");
+  msgs.push(m.toUpperCase());
+  input.value="";idx=msgs.length-1;show();render();
+  logMsg("📢 Slide message added: "+m)};
+ document.getElementById("slidePause").onclick=function(){
+  paused=!paused;
+  this.textContent=paused?"▶ Play":"⏸ Pause"};
+ document.getElementById("slideNext").onclick=function(){idx++;show()};
+ document.getElementById("slideSpeed").onchange=function(){
+  speed=Number(this.value);
+  localStorage.setItem("cedarsSlideSpeed",speed);
+  alert("Speed saved. Refresh to apply.");render()};
+ render();
+ logMsg("📢 Slide Messages Admin Control online");
+})();
+</script>
+<!-- ===== END SLIDE MESSAGES ===== --><!-- ===== LIVE COMMERCIAL DETAIL + VERIFIED REVENUE ===== -->
+<script>
+(function(){
+ var box=document.createElement("div");
+ box.innerHTML="<h2>🌐 LIVE COMMERCIAL DETAIL · ORIGIN · AMOUNT · DURATION</h2>"+
+ "<div class='grid' id='commercialDetail'></div>"+
+ "<h2>✅ VERIFIED REVENUE → EARNINGS LIVE + TREASURY</h2>"+
+ "<div class='card scroll' id='verifiedFeed'>Reading live…</div>";
+ var panel=document.getElementById("panelTitle");
+ panel.parentNode.insertBefore(box,panel);
+
+ function headers(){return{apikey:SUPABASE_KEY,
+  Authorization:"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"}}
+ function get(table,query){
+  return fetch(SUPABASE_REST+table+"?"+query,{headers:headers()})
+   .then(function(r){return r.json()}).catch(function(){return[]})}
+ function days(a,b){
+  if(!a||!b)return"—";
+  return Math.max(0,Math.round((new Date(b)-new Date(a))/86400000))+" days"}
+ function card(icon,title,api,rows){
+  return"<div class='card'><h3>"+icon+" "+title+"</h3>"+
+  "<small>API "+api+" · ● LIVE · "+new Date().toLocaleTimeString()+"</small>"+
+  "<div class='scroll' style='max-height:260px'>"+rows+"</div></div>"}
+ function line(a,b,c,d){
+  return"<p><b>"+esc(a||"—")+"</b><br>"+
+  "Origin: "+esc(b||"—")+"<br>Amount: "+esc(c||"—")+
+  "<br>Duration: "+esc(d||"—")+"</p><hr>"}
+
+ function loadDetail(){
+  Promise.all([
+   get("contracts","select=*&order=created_at.desc&limit=20"),
+   get("opportunities","select=*&order=created_at.desc&limit=20"),
+   get("partnerships","select=*&order=created_at.desc&limit=20"),
+   get("governance","select=*&order=created_at.desc&limit=20"),
+   get("performance","select=*&order=created_at.desc&limit=20"),
+   get("verified_revenue","select=*&order=created_at.desc&limit=20")
+  ]).then(function(r){
+   var contracts=r[0],opps=r[1],partners=r[2],
+       gov=r[3],perf=r[4],rev=r[5];
+   function rows(list,fn){
+    return list&&list.length?list.map(fn).join(""):
+     "<p>No live records yet. Nothing invented.</p>"}
+   document.getElementById("commercialDetail").innerHTML=
+    card("📄","CONTRACTS","Supabase",rows(contracts,function(x){
+     return line(x.title,x.origin,
+      money(Number(x.amount||0))+" "+(x.currency||"GBP")+" · "+x.status,
+      (x.duration_days?x.duration_days+" days":days(x.starts_at,x.ends_at))+
+      " · "+(x.starts_at||"")+" → "+(x.ends_at||""))}))+
+    card("🎯","OPPORTUNITIES","Supabase / RemoteOK",rows(opps,function(x){
+     return line(x.title||x.name,x.origin||x.company||x.source,
+      x.amount?money(Number(x.amount)):x.salary||"See source",
+      x.duration||x.duration_days||x.type||"—")}))+
+    card("🤝","PARTNERSHIPS","Supabase / OpenAlex",rows(partners,function(x){
+     return line(x.name||x.title,x.origin||x.country||x.source,
+      x.amount?money(Number(x.amount)):"Lead, no amount yet",
+      x.duration||x.status||"—")}))+
+    card("🏛️","GOVERNANCE","Supabase",rows(gov,function(x){
+     return line(x.title||x.name,x.origin||x.source,
+      x.amount?money(Number(x.amount)):x.status||"—",
+      x.duration||x.period||"—")}))+
+    card("📈","PERFORMANCE","Supabase",rows(perf,function(x){
+     return line(x.title||x.metric||x.name,x.origin||x.source,
+      x.amount?money(Number(x.amount)):x.value||"—",
+      x.duration||x.period||"—")}))+
+    card("✅","VERIFIED REVENUE","Supabase",rows(rev,function(x){
+     return line(x.source||"Verified revenue",x.origin,
+      money(Number(x.amount))+" "+(x.currency||"GBP")+" · "+x.status,
+      new Date(x.created_at).toLocaleString())}));
+  });
+ }
+
+ /* Credit each verified row ONCE to Earnings + Treasury together */
+ var credited=load("cedarsCreditedRevenue",{});
+ function creditRevenue(){
+  get("verified_revenue",
+   "select=*&status=eq.verified&order=created_at.asc&limit=100")
+  .then(function(rows){
+   if(!rows||!rows.length)return;
+   var feed=[];
+   rows.forEach(function(x){
+    var amt=Number(x.amount||0);
+    if(!credited[x.id]&&amt>0){
+     credited[x.id]=amt;
+     earnings+=amt;          /* Earnings Live */
+     treasury+=amt;          /* Treasury, same moment */
+     if(typeof saveState==="function")saveState();
+     if(typeof renderAll==="function")renderAll();
+     logMsg("✅ Verified "+money(amt)+" from "+(x.origin||x.source)+
+      " → Earnings Live + Treasury");
+     fetch(SUPABASE_REST+"verified_revenue?id=eq."+x.id,{
+      method:"PATCH",headers:headers(),
+      body:JSON.stringify({credited:true})}).catch(function(){});
+    }
+    feed.push("<p>✅ <b>"+money(amt)+"</b> · Origin: "+
+     esc(x.origin||"—")+" · Source: "+esc(x.source||"—")+
+     " · "+new Date(x.created_at).toLocaleString()+
+     " · Credited ✓</p>");
+   });
+   save("cedarsCreditedRevenue",credited);
+   document.getElementById("verifiedFeed").innerHTML=feed.reverse().join("");
+  });
+ }
+ loadDetail();creditRevenue();
+ setInterval(loadDetail,60000);   /* detail every minute */
+ setInterval(creditRevenue,5000); /* revenue in real time */
+ logMsg("🌐 Commercial detail + verified revenue crediting online");
+})();
+</script>
+<!-- ===== END LIVE COMMERCIAL DETAIL ===== -->
 </body>
 </html>
