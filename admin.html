@@ -2528,6 +2528,129 @@ letter-spacing:1px;transition:opacity .5s;line-height:1.35}
  logMsg("🌐 Commercial detail + verified revenue crediting online");
 })();
 </script>
-<!-- ===== END LIVE COMMERCIAL DETAIL ===== -->
+<!-- ===== END LIVE COMMERCIAL DETAIL ===== --><!-- ===== COMMAND CENTER · SAFE ADD-ON ===== -->
+<script>
+(function(){
+try{
+ if(document.getElementById("commandCenter"))return;
+ var esc2=window.esc||function(s){return String(s==null?"":s)
+  .replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",
+  ">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+ var money2=window.money||function(n){
+  return"£"+Number(n||0).toLocaleString("en-GB",
+  {minimumFractionDigits:2,maximumFractionDigits:2})};
+ var log2=window.logMsg||function(m){console.log(m)};
+ function head(){return{apikey:window.SUPABASE_KEY||"",
+  Authorization:"Bearer "+(window.SUPABASE_KEY||""),
+  "Content-Type":"application/json"}}
+ function get(t,q){
+  if(!window.SUPABASE_REST)return Promise.resolve([]);
+  return fetch(SUPABASE_REST+t+"?"+q,{headers:head()})
+   .then(function(r){return r.ok?r.json():[]})
+   .catch(function(){return[]})}
+ function patch(t,id,body){
+  return fetch(SUPABASE_REST+t+"?id=eq."+encodeURIComponent(id),
+  {method:"PATCH",headers:head(),body:JSON.stringify(body)})
+  .catch(function(){})}
+ function audit(action){
+  var a=[];try{a=JSON.parse(localStorage.getItem("cedarsAudit")||"[]")}catch(e){}
+  a.unshift(new Date().toLocaleString()+" · "+action);
+  localStorage.setItem("cedarsAudit",JSON.stringify(a.slice(0,100)));
+  var el=document.getElementById("ccAudit");
+  if(el)el.innerHTML=a.slice(0,20).map(function(x){
+   return"<p>"+esc2(x)+"</p>"}).join("")}
+
+ var box=document.createElement("div");
+ box.id="commandCenter";
+ box.innerHTML=
+ "<h2>👑 COMMAND CENTER · USERS · REVENUE · SYSTEM</h2>"+
+ "<div class='grid'>"+
+  "<div class='card'><h3>👥 USERS</h3><div id='ccUserStats'>Reading…</div>"+
+  "<input id='ccSearch' placeholder='Search name or email'>"+
+  "<button class='btn' id='ccRefresh'>🔄 Refresh</button>"+
+  "<div class='scroll' id='ccUsers' style='max-height:320px'></div></div>"+
+  "<div class='card'><h3>💷 REVENUE INSIGHTS</h3>"+
+  "<div id='ccRevenue'>Reading…</div></div>"+
+  "<div class='card'><h3>🩺 SYSTEM HEALTH</h3>"+
+  "<div id='ccHealth'>Checking…</div></div>"+
+  "<div class='card'><h3>🧾 ADMIN AUDIT LOG</h3>"+
+  "<div class='scroll' id='ccAudit' style='max-height:320px'></div></div>"+
+ "</div>";
+ var anchor=document.getElementById("panelTitle");
+ if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(box,anchor);
+ else document.body.appendChild(box);
+
+ var allUsers=[],userTable="profiles";
+ window.ccToggle=function(id,current){
+  var next=current==="active"?"suspended":"active";
+  if(!confirm("Set user to "+next+"?"))return;
+  patch(userTable,id,{status:next}).then(function(){
+   audit("User "+id+" → "+next);log2("👑 User "+id+" → "+next);load()})};
+ window.ccCredit=function(id){
+  var amt=prompt("Credit amount £ to this user:");
+  if(!amt||isNaN(amt))return;
+  var u=allUsers.filter(function(x){return String(x.id)===String(id)})[0]||{};
+  var bal=Number(u.balance||0)+Number(amt);
+  patch(userTable,id,{balance:bal}).then(function(){
+   audit("Credited "+money2(amt)+" to user "+id);
+   log2("💷 Credited "+money2(amt)+" to user "+id);load()})};
+
+ function renderUsers(){
+  var q=(document.getElementById("ccSearch").value||"").toLowerCase();
+  var list=allUsers.filter(function(u){
+   return JSON.stringify(u).toLowerCase().indexOf(q)>-1});
+  var active=allUsers.filter(function(u){
+   return(u.status||"active")==="active"}).length;
+  document.getElementById("ccUserStats").innerHTML=
+   "<p>Total: <b>"+allUsers.length+"</b> · Active: <b>"+active+
+   "</b> · Suspended: <b>"+(allUsers.length-active)+"</b></p>";
+  document.getElementById("ccUsers").innerHTML=list.length?
+   list.map(function(u){
+    return"<p><b>"+esc2(u.name||u.full_name||"No name")+"</b><br>"+
+    esc2(u.email||"No email")+"<br>Balance: "+money2(u.balance||0)+
+    " · Status: "+esc2(u.status||"active")+
+    "<br>Joined: "+esc2((u.created_at||"").slice(0,10)||"—")+
+    "<br><button class='btn' onclick=\"ccToggle('"+u.id+"','"+
+    (u.status||"active")+"')\">"+
+    ((u.status||"active")==="active"?"⛔ Suspend":"✅ Activate")+
+    "</button> <button class='btn' onclick=\"ccCredit('"+u.id+
+    "')\">💷 Credit</button></p><hr>"}).join(""):
+   "<p>No users found in '"+userTable+"' table yet.</p>"}
+
+ function load(){
+  get("profiles","select=*&order=created_at.desc&limit=200")
+  .then(function(rows){
+   if(rows&&rows.length){userTable="profiles";allUsers=rows;renderUsers();return}
+   return get("users","select=*&order=created_at.desc&limit=200")
+   .then(function(r2){userTable="users";allUsers=r2||[];renderUsers()})});
+  get("verified_revenue","select=*&order=created_at.desc&limit=200")
+  .then(function(rows){
+   rows=rows||[];
+   var total=0,bySource={};
+   rows.forEach(function(x){var a=Number(x.amount||0);total+=a;
+    var s=x.origin||x.source||"Unknown";
+    bySource[s]=(bySource[s]||0)+a});
+   document.getElementById("ccRevenue").innerHTML=
+    "<p>Total verified: <b>"+money2(total)+"</b></p>"+
+    "<p>Records: <b>"+rows.length+"</b></p>"+
+    Object.keys(bySource).map(function(s){
+     return"<p>"+esc2(s)+": <b>"+money2(bySource[s])+"</b></p>"}).join("")+
+    (rows.length?"":"<p>No verified revenue yet.</p>")});
+  document.getElementById("ccHealth").innerHTML=
+   "<p>Supabase: "+(window.SUPABASE_REST?"🟢 configured":"🔴 missing")+"</p>"+
+   "<p>Earnings Live: <b>"+money2(window.earnings||0)+"</b></p>"+
+   "<p>Treasury: <b>"+money2(window.treasury||0)+"</b></p>"+
+   "<p>Workers: <b>"+(window.workers?workers.length:"—")+"</b></p>"+
+   "<p>Last check: "+new Date().toLocaleTimeString()+"</p>";
+  audit("Command Center refreshed");
+ }
+ document.getElementById("ccSearch").oninput=renderUsers;
+ document.getElementById("ccRefresh").onclick=load;
+ load();setInterval(load,60000);
+ log2("👑 Command Center online, safe mode");
+}catch(e){console.log("Command Center skipped:",e)}
+})();
+</script>
+<!-- ===== END COMMAND CENTER ===== -->
 </body>
 </html>
