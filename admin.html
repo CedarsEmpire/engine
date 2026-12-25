@@ -2729,6 +2729,64 @@ async function loadLive(){
 loadLive();setInterval(loadLive,5000);
 console.log("✅ Earnings Live real: wallets + AI tasks, £5,000 target");
 </script>
-<!-- ===== END EARNINGS LIVE REAL ===== -->
+<!-- ===== END EARNINGS LIVE REAL ===== --><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const sb = supabase.createClient(
+ "https://ipyvewpjtpgfuqfwizlr.supabase.co",
+ "sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj");
+
+const emailEl = () =>
+  document.querySelector('input[type="email"]');
+const passEl = () =>
+  document.querySelector('input[type="password"]');
+
+async function cedarRegister(){
+  const email = emailEl().value.trim();
+  const password = passEl().value;
+  const ref = new URLSearchParams(location.search).get("ref");
+  const {data,error} = await sb.auth.signUp({email,password});
+  if(error){ alert("Register failed: "+error.message); return; }
+  if(data.user){
+    await sb.from("profiles").upsert(
+      {id:data.user.id, email}, {onConflict:"id"});
+    if(ref){
+      const {data:referrer} = await sb.from("profiles")
+        .select("id").eq("referral_code",ref).single();
+      if(referrer) await sb.from("referrals").insert(
+        {referrer_id:referrer.id, referred_id:data.user.id});
+    }
+  }
+  alert("✅ Registered. Check email to confirm, then sign in.");
+}
+async function cedarSignIn(){
+  const {data,error} = await sb.auth.signInWithPassword({
+    email:emailEl().value.trim(), password:passEl().value});
+  if(error){ alert("Sign in failed: "+error.message); return; }
+  const {data:me} = await sb.from("profiles")
+    .select("*").eq("id",data.user.id).single();
+  alert("✅ Welcome "+me.email+
+        "\nYour referral code: "+me.referral_code+
+        "\nShare: https://www.cedarsempire.org/?ref="+
+        me.referral_code);
+}
+async function cedarSignOut(){
+  await sb.auth.signOut(); location.reload();
+}
+document.addEventListener("click",e=>{
+  const t=(e.target.textContent||"").trim().toLowerCase();
+  if(t==="register" && emailEl()?.value) {
+    e.preventDefault(); cedarRegister();
+  }
+  if(["sign in","login","log in"].includes(t)) {
+    e.preventDefault(); cedarSignIn();
+  }
+  if(["sign out","logout","log out"].includes(t)) {
+    e.preventDefault(); cedarSignOut();
+  }
+});
+sb.auth.getSession().then(({data})=>console.log(
+  data.session ? "✅ Signed in: "+data.session.user.email
+               : "Signed out"));
+</script>
 </body>
 </html>
