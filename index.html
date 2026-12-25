@@ -1548,5 +1548,130 @@ loadLiveRates();setInterval(loadLiveRates,60000);
 setInterval(renderExchange,2000);renderExchange();
 console.log("✅ PART 10 PRO Auto-credit · Min £100 · Crypto exchange");
 </script>
-<!-- ===== END PART 10 PRO FILE ===== -->
+<!-- ===== END PART 10 PRO FILE ===== --><!-- ===== FILE 1 INDEX · REFERRAL 10/7/3 + DUPLICATE AI GUARD ===== -->
+<div class="card" id="refBox" style="max-width:900px;margin:24px auto;text-align:center">
+<h2>👥 Referral · 3 Generations Forever</h2>
+<p>Gen 1 <b>10%</b> · Gen 2 <b>7%</b> · Gen 3 <b>3%</b><br>
+Credited instantly to balance when your team earns their 1.2%</p>
+<p>Your referral link:</p>
+<input id="refLink" readonly style="width:100%">
+<button class="join" onclick="copyRefLink()">📋 Copy My Referral Link</button>
+<p id="refStats"></p><div id="refHistory"></div>
+</div>
+<script>
+/* REFERRAL + ONE ACCOUNT GUARD · synced to admin.html */
+const REF_RATES=[0.10,0.07,0.03];
+function deviceFingerprint(){
+ let s=[navigator.userAgent,screen.width,screen.height,
+ navigator.language,navigator.platform,
+ Intl.DateTimeFormat().resolvedOptions().timeZone].join("|");
+ let h=0;for(let i=0;i<s.length;i++)
+  h=((h<<5)-h+s.charCodeAt(i))|0;
+ return "DEV-"+Math.abs(h)}
+async function stampIdentity(){
+ let users=load("cedarsUsers",[]),u=myAdminUser(),
+ me=users.find(x=>x.id===u.id);if(!me)return;
+ me.deviceId=deviceFingerprint();
+ me.lastLogin=new Date().toLocaleString();
+ me.loginCount=(me.loginCount||0)+1;
+ try{let r=await fetch("https://api.ipify.org?format=json");
+  me.ipAddress=(await r.json()).ip}catch(e){}
+ /* capture referrer from link ?ref=USERID, once only */
+ let ref=new URLSearchParams(location.search).get("ref");
+ if(ref&&ref!==me.id&&!me.referrerId)me.referrerId=ref;
+ save("cedarsUsers",users);detectDuplicates();renderReferral()}
+function detectDuplicates(){
+ let users=load("cedarsUsers",[]),u=myAdminUser(),
+ me=users.find(x=>x.id===u.id);if(!me||!me.email)return;
+ let email=me.email.toLowerCase();
+ let dupEmail=users.filter(x=>x.id!==me.id&&
+  (x.email||"").toLowerCase()===email);
+ let dupDevice=users.filter(x=>x.id!==me.id&&
+  x.deviceId&&x.deviceId===me.deviceId);
+ let dupIP=users.filter(x=>x.id!==me.id&&
+  x.ipAddress&&x.ipAddress===me.ipAddress&&
+  x.deviceId===me.deviceId);
+ if(dupEmail.length||dupDevice.length||dupIP.length){
+  me.duplicateFlag=true;
+  me.duplicateReason=dupEmail.length?"Same email":
+   "Same device/IP as another account";
+  me.status="Blocked";me.frozen=true;
+  save("cedarsUsers",users);
+  adminTx("Duplicate Account Blocked","GBP",0,"Completed",
+   {reason:me.duplicateReason,ip:me.ipAddress,device:me.deviceId});
+  sync("support_tickets",{ticket_id:"DUP-"+me.id,
+   category:"Duplicate Account",
+   subject:"Account blocked: duplicate detected",
+   message:me.duplicateReason,status:"open"});
+  alert("⛔ One person, one account, one email.\n"+
+   "This account is blocked. Contact Admin Support on this platform.")}
+}
+function referralChain(userId){
+ let users=load("cedarsUsers",[]),chain=[],cur=
+ users.find(x=>x.id===userId);
+ for(let g=0;g<3&&cur&&cur.referrerId;g++){
+  let up=users.find(x=>x.id===cur.referrerId);
+  if(!up||chain.includes(up.id))break;
+  chain.push(up.id);cur=up}
+ return chain}
+function payReferralBonuses(earningAmount,day){
+ let u=myAdminUser(),s=casinoState();
+ if(s.refPaidDay===day)return; /* never pay twice */
+ s.refPaidDay=day;saveCasinoState(s);
+ let users=load("cedarsUsers",[]),
+ chain=referralChain(u.id),
+ history=load("cedarsReferralTx",[]);
+ chain.forEach((uid,g)=>{
+  let up=users.find(x=>x.id===uid);if(!up)return;
+  let bonus=+(earningAmount*REF_RATES[g]).toFixed(2);
+  up.balance=Number(up.balance||0)+bonus;
+  up.referralEarnings=Number(up.referralEarnings||0)+bonus;
+  up["refGen"+(g+1)+"Earned"]=
+   Number(up["refGen"+(g+1)+"Earned"]||0)+bonus;
+  history.unshift({id:"REF"+Date.now()+g,fromUserId:u.id,
+   fromEmail:u.email,toUserId:uid,toEmail:up.email,
+   generation:g+1,rate:REF_RATES[g],baseEarning:earningAmount,
+   bonus:bonus,day:day+1,status:"Credited",
+   date:new Date().toLocaleString()});
+  sync("referral_bonuses",{from_user:u.email,to_user:up.email,
+   generation:g+1,rate:REF_RATES[g],bonus:bonus,status:"credited"})});
+ save("cedarsUsers",users);
+ save("cedarsReferralTx",history.slice(0,1000));
+ if(chain.length)toast("👥 Referral bonuses credited instantly: "+
+  "10% / 7% / 3%")}
+const _claimRef=claimDailyEarning;
+claimDailyEarning=function(){
+ let before=casinoState().claimedForDay;
+ _claimRef();
+ let s=casinoState();
+ if(s.claimedForDay!==before&&
+    s.claimedForDay===currentDayIndex(s))
+  payReferralBonuses(+(productiveBase()*0.012).toFixed(2),
+   s.claimedForDay);
+ renderReferral()};
+function myTeam(){
+ let users=load("cedarsUsers",[]),u=myAdminUser();
+ let g1=users.filter(x=>x.referrerId===u.id);
+ let g2=users.filter(x=>g1.some(a=>a.id===x.referrerId));
+ let g3=users.filter(x=>g2.some(a=>a.id===x.referrerId));
+ return[g1,g2,g3]}
+function renderReferral(){
+ let u=myAdminUser();if(!window.refLink)return;
+ refLink.value=location.origin+location.pathname+"?ref="+u.id;
+ let t=myTeam(),me=load("cedarsUsers",[])
+  .find(x=>x.id===u.id)||{};
+ refStats.innerHTML="Gen1: <b>"+t[0].length+"</b> · Gen2: <b>"+
+  t[1].length+"</b> · Gen3: <b>"+t[2].length+"</b><br>"+
+  "Total referral earned: <b>"+money(me.referralEarnings||0)+"</b>";
+ let h=load("cedarsReferralTx",[])
+  .filter(x=>x.toUserId===u.id).slice(0,10);
+ refHistory.innerHTML=h.map(x=>"<p>Gen "+x.generation+
+  " · +"+money(x.bonus)+" · "+x.date+"</p>").join("")}
+function copyRefLink(){
+ navigator.clipboard.writeText(refLink.value);
+ toast("📋 Referral link copied")}
+stampIdentity();setInterval(renderReferral,3000);
+console.log("✅ INDEX Referral 10/7/3 + Duplicate Guard");
+</script>
+<!-- ===== END FILE 1 INDEX ===== -->
 </body></html>
