@@ -1932,5 +1932,13 @@ async function requestMembership(){
     ? "⚠ "+error.message
     : "✅ Request sent. Admin will verify payment and approve.";
 }
+</script><script>
+/* CEDARS FIX: missing functions Part 10 needs */
+function protectionMode(){let u=myAdminUser();return !!(u.protectionMode||u.protection_mode||localStorage.getItem("cedarsProtectionMode")==="ON"||u.frozen||u.status==="Blocked")}
+function currentDayIndex(s){s=s||casinoState();let start=s.unlockedAt||s.earningUnlockedAt||Date.now();return Math.max(0,Math.floor((Date.now()-start)/86400000))}
+function playedToday(s){s=s||casinoState();return s.lastPlayDate===new Date().toISOString().slice(0,10)||s.plays>=3}
+const _regPlayFix=registerCasinoPlay;
+registerCasinoPlay=function(game){let s=casinoState();s.lastPlayDate=new Date().toISOString().slice(0,10);s.lastPlayGame=game;saveCasinoState(s);_regPlayFix(game);s=casinoState();s.lastPlayDate=new Date().toISOString().slice(0,10);saveCasinoState(s);renderCasinoGate()};
+console.log("✅ CEDARS FIX loaded: protectionMode, playedToday, currentDayIndex");
 </script>
 </body></html>
