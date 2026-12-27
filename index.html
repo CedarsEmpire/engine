@@ -1940,5 +1940,42 @@ function playedToday(s){s=s||casinoState();return s.lastPlayDate===new Date().to
 const _regPlayFix=registerCasinoPlay;
 registerCasinoPlay=function(game){let s=casinoState();s.lastPlayDate=new Date().toISOString().slice(0,10);s.lastPlayGame=game;saveCasinoState(s);_regPlayFix(game);s=casinoState();s.lastPlayDate=new Date().toISOString().slice(0,10);saveCasinoState(s);renderCasinoGate()};
 console.log("✅ CEDARS FIX loaded: protectionMode, playedToday, currentDayIndex");
+</script><script>
+// CEDAR SUPABASE SYNC - forces UI to match database
+async function cedarSync(){
+  try{
+    const {data:{user}} = await sb.auth.getUser();
+    if(!user) return;
+    const {data} = await sb.from('profiles').select('*').eq('id',user.id).single();
+    if(!data) return;
+    window.myPlan = data.plan;
+    window.myBalance = Number(data.balance||0);
+    const plans={FREE:{max:3,mult:1},PROSPERITY:{max:11,mult:20},ABUNDANCE:{max:17,mult:50}};
+    const p = plans[String(data.plan).toUpperCase()] || plans.FREE;
+    window.myMaxSDG = p.max; window.myMult = p.mult;
+    // update local user so old code stops fighting
+    let u={}; try{u=JSON.parse(localStorage.getItem('user')||'{}')}catch(e){}
+    Object.assign(u,{email:data.email,plan:data.plan,balance:window.myBalance});
+    localStorage.setItem('user',JSON.stringify(u));
+    // update every visible Balance / Plan / Unlocked text
+    document.querySelectorAll('*').forEach(el=>{
+      if(el.children.length) return;
+      let t=el.textContent;
+      if(/Balance\s*£/.test(t)) el.textContent=t.replace(/£[\d,.]+/,'£'+window.myBalance.toFixed(2));
+      if(/^Plan\s/.test(t.trim())) el.textContent='Plan '+data.plan;
+      if(/Unlocked\s*1-/.test(t)) el.textContent=t.replace(/1-\d+/,'1-'+p.max).replace(/x\d+/,'x'+p.mult);
+      if(t.trim()==='Free' && el.closest('#sdgCasino,.casino,[id*=casino i]')) el.textContent=data.plan;
+    });
+    // unlock SDG buttons up to plan max
+    document.querySelectorAll('button').forEach(b=>{
+      const m=b.textContent.match(/SDG\s*(\d+)/i);
+      if(m && +m[1]<=p.max){ b.disabled=false; b.style.opacity='1'; b.textContent=b.textContent.replace(/🔒|Locked/gi,'').trim(); }
+    });
+    if(typeof loadCasino==='function') loadCasino();
+    console.log('CEDAR SYNC',data.plan,window.myBalance,p);
+  }catch(e){console.error('CEDAR SYNC',e)}
+}
+window.addEventListener('load',()=>setTimeout(cedarSync,800));
+if(window.sb) sb.auth.onAuthStateChange(()=>setTimeout(cedarSync,500));
 </script>
 </body></html>
