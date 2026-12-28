@@ -1104,7 +1104,7 @@ function applyAdminSync(rerender=true){
  plan=u.membershipPlan;selectedPlan.textContent=plan;
  if(u.membership)approvedDeposit=Number(u.membership);
  if(u.planApprovedAt)approvedStart=u.planApprovedAt}
- else if(!approvedDeposit)plan="Free";
+ if(!approvedDeposit)plan="Free";
  if(u.points)score=Math.max(score,u.points);
  /* slide messages */
  let slides=load("cedarsSlideMessages",null);
@@ -1364,9 +1364,9 @@ function buyMembershipWithBalance(){
  if(!me||Number(me.balance||0)+earnTotal+refTotal<amt)
   return buyMsg.textContent="❌ Balance changed. Refresh and retry.";
  me.balance=Number(me.balance||0)-amt;
- me.membershipPlan=buyingPlan;me.membership=amt;
+ me.if(!approvedDeposit)plan="Free";=buyingPlan;me.membership=amt;
  me.planStatus="Pending";me.paidFrom="balance";
- save("cedarsUsers",users);
+ save("cedarsUsers",users);membership to pendingMembership
  adminTx("Membership (Paid From Balance)","GBP",amt,"Pending",
   {plan:buyingPlan,paidFrom:"balance"});
  sync("deposits",{coin:"BALANCE",amount:amt,txid:"BALANCE-"+Date.now(),
