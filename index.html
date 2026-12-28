@@ -1039,15 +1039,28 @@ function sendMoney(){
  sync("transactions",{type:"p2p_pending_admin",amount:amt,note:sendTo.value});
  alert("✅ P2P sent to Admin for approval")}
 async function withdraw(){
- if(localStorage.getItem("cedarsSwitchWithdrawals")==="OFF")
- return toast("⛔ Withdrawals paused by Admin");
- let u=myAdminUser();
- if(u.withdrawalLocked||u.frozen)return alert("🔒 Withdrawals locked by Admin");
- if(+wAmt.value>bal)return alert("Insufficient approved balance");
- adminTx("Withdrawal",wCoin.value,+wAmt.value,"Pending",{address:wAddr.value});
- await sync("withdrawals",{coin:wCoin.value,address:wAddr.value,
- amount:+wAmt.value,status:"pending"});
- alert("✅ Withdrawal requested. Admin will approve")}
+  if(localStorage.getItem("cedarsSwitchWithdrawals")==="OFF")
+    return toast("⛔ Withdrawals paused by Admin");
+  let u=myAdminUser();
+  if(u.withdrawalLocked||u.frozen)return alert("🔒 Withdrawals locked by Admin");
+  let amt=+wAmt.value;
+  if(!amt||amt<1)return alert("Enter at least 1");
+  if(!wAddr.value.trim())return alert("Enter your withdrawal address");
+  if(amt>bal)return alert("Insufficient approved balance");
+
+  /* hold funds immediately so user cannot double-spend */
+  u.balance=Number(u.balance||0)-amt;
+  bal=Number(bal||0)-amt;
+    let all=load("cedarsUsers",[]);
+  let me2=all.find(x=>x.email===u.email);
+  if(me2)me2.balance=u.balance;
+  save("cedarsUsers",all);
+
+  adminTx("Withdrawal",wCoin.value,amt,"Pending",{address:wAddr.value});
+  await sync("withdrawals",{coin:wCoin.value,address:wAddr.value,amount:amt,status:"pending"});
+  wAmt.value="";
+  alert("✅ Withdrawal requested. Admin will approve");
+}
 function submitTicket(){
  if(!ticketSubject.value||!ticketMsg.value)
  return alert("Enter subject + message");
