@@ -971,6 +971,8 @@ async function submitDeposit(){
  txid:depTx.value,plan:selectedPlan.textContent,daily_rate:.012,status:"pending"});
  alert("✅ Sent to Admin. Balance £0 until admin approves")}
 function redeem(){let code=redeemCode.value.trim().toUpperCase();
+let _us=load("cedarsUsers",[]),_me=_us.find(x=>x.email===user.email);
+if(!_me||_me.planStatus!=="Approved"||!_me.membershipPlan){alert("Activate your account first to redeem.");return}
  let codes=load("cedarsCodes",[]),c=codes.find(x=>x.code===code);
  if(!c)return redeemMsg.textContent="❌ Invalid code";
  if(c.used)return redeemMsg.textContent="❌ Code already used";
