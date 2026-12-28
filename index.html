@@ -914,6 +914,8 @@ async function loadApprovedMoney(){
  approvedStart=dep.data[0].approved_at||dep.data[0].created_at;
  plan=dep.data[0].plan||"Free";selectedPlan.textContent=plan}
  let earn=await sb.from("daily_earnings").select("*").eq("email",user.email)
+  let mem=await sb.from("memberships").select("*").eq("email",user.email).in("status",["approved","active","confirmed","Approved","Active"]);
+if(mem.data&&mem.data.length){plan=mem.data[0].plan||plan;selectedPlan.textContent=plan;let us=load("cedarsUsers",[]),me=us.find(x=>x.email===user.email);if(me){me.plan=plan;me.status="Approved";save("cedarsUsers",us)}}
  .in("status",["approved","credited","confirmed"]);
  if(earn.data)earnTotal=earn.data.reduce((s,r)=>s+(+r.amount||0),0);
  let ref=await sb.from("referral_bonuses").select("*").eq("email",user.email)
