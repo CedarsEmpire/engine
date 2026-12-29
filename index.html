@@ -1899,110 +1899,91 @@ loadCasino();
 sb.auth.onAuthStateChange(()=>loadCasino());
 console.log("✅ Cedars SDG Casino clean file loaded");
 </script>
-<!-- ===== END CEDARS SDG CASINO CLEAN ===== --><!-- ===== HEADER SYNC · REAL USER FROM SUPABASE ===== -->
+<!-- ===== END CEDARS SDG CASINO CLEAN ===== --><!-- HEADER SYNC FIXED -->
 <script>
+let _busy=false;
 async function syncHeader(){
-  const {data:{user}} = await sb.auth.getUser();
-  const pills=[...document.querySelectorAll("button,a,span,div")]
-    .filter(el=>el.children.length===0);
-  const balanceEl=pills.find(el=>
-    /^Balance\s*£/.test(el.textContent.trim()));
-  const userEl=pills.find(el=>
-    el.textContent.trim()==="cryptome2030" ||
-    el.textContent.includes("@"));
-  if(!user){
-    if(balanceEl) balanceEl.textContent="⭐ Sign in";
-    if(userEl) userEl.textContent="👤 Guest";
-    return;
-  }
-  const {data:me,error}=await sb.from("profiles")
-    .select("email,plan,learning_points,learning_seconds,learning_date,referral_code")
-    .eq("id",user.id).single();
-  if(error){console.error(error);return;}
-  const today=new Date().toISOString().slice(0,10);
-  const sec=me.learning_date===today?(me.learning_seconds||0):0;
-  const mm=String(Math.floor(sec/60)).padStart(2,"0");
-  const ss=String(sec%60).padStart(2,"0");
-  if(userEl) userEl.textContent="👋 "+me.email;
-  if(balanceEl) balanceEl.textContent=
-    "⭐ "+(me.learning_points||0)+" · "+(me.plan||"Free")+
-    " · 📚 "+mm+":"+ss;
-  console.log("✅ Header synced:",me.email,me.plan,
-              me.learning_points+" stars","ref",me.referral_code);
+if(_busy)return;
+_busy=true;
+try{
+const a=await sb.auth.getUser();
+const user=a.data.user;
+if(!user)return;
+const r=await sb.from("profiles").select("*").eq("id",user.id).single();
+if(r.error){console.error(r.error);return;}
+const me=r.data;
+window.myPlan=me.plan||"Free";
+window.myBalance=Number(me.balance||0);
+window.myProfile=me;
+let u={};
+try{u=JSON.parse(localStorage.getItem("user")||"{}")}catch(e){}
+u.email=me.email;
+u.plan=window.myPlan;
+u.balance=window.myBalance;
+u.learning_points=me.learning_points||0;
+u.referral_code=me.referral_code;
+localStorage.setItem("user",JSON.stringify(u));
+const today=new Date().toISOString().slice(0,10);
+let sec=0;
+if(me.learning_date===today)sec=me.learning_seconds||0;
+const mm=String(Math.floor(sec/60)).padStart(2,"0");
+const ss=String(sec%60).padStart(2,"0");
+const els=[...document.querySelectorAll("button,a,span,div")];
+const leaf=els.filter(el=>el.children.length===0);
+leaf.forEach(el=>{
+const t=el.textContent.trim();
+if(t.startsWith("Balance"))el.textContent="Balance £"+window.myBalance.toFixed(2);
+if(t.includes("@"))el.textContent="👋 "+me.email;
+if(t.startsWith("⭐"))el.textContent="⭐ "+(me.learning_points||0)+" · "+window.myPlan+" · 📚 "+mm+":"+ss;
+if(t.startsWith("Plan "))el.textContent="Plan "+window.myPlan;
+});
+console.log("Header synced:",me.email,window.myPlan,window.myBalance);
+await cedarSync(me);
+}catch(e){console.error(e)}
+_busy=false;
 }
-syncHeader();
-setInterval(syncHeader,10000);
-sb.auth.onAuthStateChange(()=>syncHeader());
+async function cedarSync(data){
+try{
+if(!data){
+const a=await sb.auth.getUser();
+if(!a.data.user)return;
+const r=await sb.from("profiles").select("*").eq("id",a.data.user.id).single();
+data=r.data;
+if(!data)return;
+}
+window.myPlan=data.plan||"Free";
+window.myBalance=Number(data.balance||0);
+const plans={FREE:{max:3,mult:1},SEED:{max:5,mult:5},GROWTH:{max:8,mult:10},PROSPERITY:{max:11,mult:20},LEGACY:{max:14,mult:30},ELITE:{max:17,mult:50},SOVEREIGN:{max:17,mult:50},ABUNDANCE:{max:17,mult:50}};
+const key=String(window.myPlan).toUpperCase();
+const p=plans[key]||plans.FREE;
+window.myMaxSDG=p.max;
+window.myMult=p.mult;
+const els=[...document.querySelectorAll("*")];
+els.forEach(el=>{
+if(el.children.length)return;
+const t=el.textContent.trim();
+if(t.startsWith("Balance"))el.textContent="Balance £"+window.myBalance.toFixed(2);
+if(t.startsWith("Plan "))el.textContent="Plan "+window.myPlan;
+if(t.startsWith("Unlocked"))el.textContent="Unlocked 1-"+p.max+" · x"+p.mult;
+if(t==="Free"&&el.closest("#sdgCasino"))el.textContent=window.myPlan;
+});
+document.querySelectorAll("button").forEach(b=>{
+const m=b.textContent.match(/SDG\s*(\d+)/i);
+if(!m)return;
+const n=Number(m[1]);
+if(n<=p.max){
+b.disabled=false;
+b.style.opacity="1";
+b.textContent=b.textContent.replace("🔒","").trim();
+}
+});
+if(typeof loadCasino==="function")loadCasino();
+console.log("CEDAR SYNC",window.myPlan,window.myBalance,p);
+}catch(e){console.error("CEDAR SYNC",e)}
+}
+window.addEventListener("load",()=>setTimeout(syncHeader,800));
+setInterval(syncHeader,30000);
+if(window.sb)sb.auth.onAuthStateChange(()=>setTimeout(syncHeader,500));
 </script>
-<!-- ===== END HEADER SYNC ===== --><div class="card" style="margin:24px;text-align:center">
-<h2>💎 Activate Membership</h2>
-<select id="reqPlan">
-<option>SEED</option><option>GROWTH</option>
-<option selected>PROSPERITY</option><option>LEGACY</option>
-<option>ELITE</option><option>SOVEREIGN</option></select>
-<input id="reqAmount" type="number" placeholder="Amount £ paid">
-<input id="reqMethod" placeholder="Method: Stripe / NOWPayments / USDC">
-<input id="reqRef" placeholder="Payment reference / tx hash" style="width:90%">
-<button onclick="requestMembership()">Submit Activation Request</button>
-<p id="reqStatus"></p>
-</div>
-<script>
-async function requestMembership(){
-  const {data:{user}}=await sb.auth.getUser();
-  if(!user){reqStatus.textContent="⚠ Sign in first.";return;}
-  const {error}=await sb.from("membership_requests").insert({
-    user_id:user.id, plan:reqPlan.value,
-    amount_gbp:Number(reqAmount.value),
-    payment_method:reqMethod.value.trim(),
-    payment_reference:reqRef.value.trim()});
-  reqStatus.textContent=error
-    ? "⚠ "+error.message
-    : "✅ Request sent. Admin will verify payment and approve.";
-}
-</script><script>
-/* CEDARS FIX: missing functions Part 10 needs */
-function protectionMode(){let u=myAdminUser();return !!(u.protectionMode||u.protection_mode||localStorage.getItem("cedarsProtectionMode")==="ON"||u.frozen||u.status==="Blocked")}
-function currentDayIndex(s){s=s||casinoState();let start=s.unlockedAt||s.earningUnlockedAt||Date.now();return Math.max(0,Math.floor((Date.now()-start)/86400000))}
-function playedToday(s){s=s||casinoState();return s.lastPlayDate===new Date().toISOString().slice(0,10)||s.plays>=3}
-const _regPlayFix=registerCasinoPlay;
-registerCasinoPlay=function(game){let s=casinoState();s.lastPlayDate=new Date().toISOString().slice(0,10);s.lastPlayGame=game;saveCasinoState(s);_regPlayFix(game);s=casinoState();s.lastPlayDate=new Date().toISOString().slice(0,10);saveCasinoState(s);renderCasinoGate()};
-console.log("✅ CEDARS FIX loaded: protectionMode, playedToday, currentDayIndex");
-</script><script>
-// CEDAR SUPABASE SYNC - forces UI to match database
-async function cedarSync(){
-  try{
-    const {data:{user}} = await sb.auth.getUser();
-    if(!user) return;
-    const {data} = await sb.from('profiles').select('*').eq('id',user.id).single();
-    if(!data) return;
-    window.myPlan = data.plan;
-    window.myBalance = Number(data.balance||0);
-    const plans={FREE:{max:3,mult:1},PROSPERITY:{max:11,mult:20},ABUNDANCE:{max:17,mult:50}};
-    const p = plans[String(data.plan).toUpperCase()] || plans.FREE;
-    window.myMaxSDG = p.max; window.myMult = p.mult;
-    // update local user so old code stops fighting
-    let u={}; try{u=JSON.parse(localStorage.getItem('user')||'{}')}catch(e){}
-    Object.assign(u,{email:data.email,plan:data.plan,balance:window.myBalance});
-    localStorage.setItem('user',JSON.stringify(u));
-    // update every visible Balance / Plan / Unlocked text
-    document.querySelectorAll('*').forEach(el=>{
-      if(el.children.length) return;
-      let t=el.textContent;
-      if(/Balance\s*£/.test(t)) el.textContent=t.replace(/£[\d,.]+/,'£'+window.myBalance.toFixed(2));
-      if(/^Plan\s/.test(t.trim())) el.textContent='Plan '+data.plan;
-      if(/Unlocked\s*1-/.test(t)) el.textContent=t.replace(/1-\d+/,'1-'+p.max).replace(/x\d+/,'x'+p.mult);
-      if(t.trim()==='Free' && el.closest('#sdgCasino,.casino,[id*=casino i]')) el.textContent=data.plan;
-    });
-    // unlock SDG buttons up to plan max
-    document.querySelectorAll('button').forEach(b=>{
-      const m=b.textContent.match(/SDG\s*(\d+)/i);
-      if(m && +m[1]<=p.max){ b.disabled=false; b.style.opacity='1'; b.textContent=b.textContent.replace(/🔒|Locked/gi,'').trim(); }
-    });
-    if(typeof loadCasino==='function') loadCasino();
-    console.log('CEDAR SYNC',data.plan,window.myBalance,p);
-  }catch(e){console.error('CEDAR SYNC',e)}
-}
-window.addEventListener('load',()=>setTimeout(cedarSync,800));
-if(window.sb) sb.auth.onAuthStateChange(()=>setTimeout(cedarSync,500));
-</script>
-</body></html>
+</body>
+</html>
