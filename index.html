@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cedars Empire Learning</title>
+<title>Cedars Empire</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;font-size:16px;color:#fff;background:radial-gradient(circle at top,#1d5c38,#07130c 65%)}
@@ -21,7 +21,7 @@ button{font-family:Arial,sans-serif;font-size:16px;cursor:pointer;color:#fff;bac
 button:active{transform:translateY(4px);box-shadow:0 2px 0 #05140b}
 button.join{background:linear-gradient(180deg,#ffe27a,#d4af37);color:#07130c;font-weight:bold}
 input,select{width:100%;max-width:520px;display:block;margin:10px auto;padding:14px;font-family:Arial,sans-serif;font-size:16px;border-radius:13px;border:1px solid #d4af37}
-.tableWrap{overflow-x:auto}table{width:100%;min-width:700px;border-collapse:collapse;background:#07130c}
+.tableWrap{overflow-x:auto}table{width:100%;min-width:720px;border-collapse:collapse;background:#07130c}
 th,td{border:1px solid #2e5c40;padding:11px;text-align:left}th{background:#d4af37;color:#07130c}
 #toast{position:fixed;left:12px;right:12px;bottom:14px;z-index:999;display:none;background:#d4af37;color:#07130c;font-weight:bold;text-align:center;padding:15px;border-radius:14px}
 @media(max-width:600px){.logo{font-size:19px}#headerUser{display:block;margin:2px 0 0}main{min-height:58vh;padding:10px}button{width:100%}nav button{width:auto}}
@@ -29,7 +29,7 @@ th,td{border:1px solid #2e5c40;padding:11px;text-align:left}th{background:#d4af3
 
 <header>
 <div class="logo">🌲 CEDARS <span>EMPIRE</span> 🐯</div>
-<div class="muted" id="headerUser">Guest · Free · 0 pts</div>
+<div class="muted" id="headerUser">Guest · SEED · 0 pts</div>
 <nav id="guestMenu">
 <button onclick="showPage('home')">🏠 Home</button>
 <button onclick="showPage('register')">🐯 Register</button>
@@ -37,7 +37,7 @@ th,td{border:1px solid #2e5c40;padding:11px;text-align:left}th{background:#d4af3
 </nav>
 <nav id="memberMenu" style="display:none">
 <button onclick="showPage('home')">🏠 Home</button>
-<button onclick="showPage('casino')">🎰 SDG Casino</button>
+<button onclick="showPage('casino')">🎰 Membership</button>
 <button onclick="showPage('redeem')">🎟 Redeem</button>
 <button onclick="showPage('team')">👥 Team</button>
 <button onclick="showPage('history')">🧾 History</button>
@@ -50,35 +50,39 @@ th,td{border:1px solid #2e5c40;padding:11px;text-align:left}th{background:#d4af3
 
 <main>
 <section class="page active" id="page-home">
-<div class="step" style="max-width:420px;margin:16px auto">
+<div class="step" style="max-width:900px;margin:16px auto;padding:10px">
+<img src="hero.webp" alt="Cedars Empire Tiger Teacher" style="width:100%;display:block;border-radius:16px">
 <h3>🐔 Consuming vs Investing</h3>
-<video controls playsinline preload="metadata" style="width:100%;border-radius:16px;background:#000"
+<p class="muted">Don't just collect eggs. Build the farm. 🐯</p>
+<video controls playsinline preload="metadata" poster="hero.webp"
+style="width:100%;max-width:420px;border-radius:16px;background:#000"
 src="https://ipyvewpjtpgfuqfwizlr.supabase.co/storage/v1/object/public/videos/chicken-investing.mp4"></video>
-<p class="muted">Don't just collect eggs. Build the farm. 🐯</p></div>
-<div class="card"><div style="font-size:56px">🌲🐯🎰</div>
+</div>
+<div class="card"><div style="font-size:52px">🌲🐯🎰</div>
 <h1>Learn. Play. Roar!</h1>
-<p><strong>Tiger Level = SDG = Casino Lesson</strong></p>
-<p class="muted">1 SDG · 5 Minutes · Every Day · Learning Points only</p>
+<p><strong>Tiger Membership = SDG = Casino Lesson</strong></p>
+<p class="muted">Membership fee buys lesson access only. All contracts are 1095 days. Points are for badges.</p>
 <div id="guestHome">
 <button class="join" onclick="showPage('register')">🐯 Create Free Account</button>
 <button onclick="showPage('login')">🔐 Login</button></div>
 <div id="memberHome" style="display:none">
 <h2>Normal Dashboard</h2>
 <div class="grid">
-<div class="step">🐯 Level<div class="big" id="dTier">SEED</div><span class="muted" id="dSdg">SDG 1-3</span></div>
-<div class="step">⭐ Points<div class="big" id="dPoints">0</div><span class="muted">Learning Points</span></div>
+<div class="step">🐯 Membership<div class="big" id="dTier">SEED</div><span class="muted" id="dSdg">SDG 1 unlocked</span></div>
+<div class="step">⭐ Points Balance<div class="big" id="dPoints">0</div><span class="muted">Learning Points</span></div>
 <div class="step">📚 Lessons<div class="big" id="dLessons">0</div><span class="muted">Completed</span></div>
 <div class="step">👥 Team<div class="big" id="dTeam">0</div><span class="muted">Members</span></div>
-<div class="step">🎟 Code<div class="big" id="dCode">-</div><span class="muted">Your team code</span></div>
+<div class="step">⏳ Contract Ends<div class="big" id="dCountdown">FREE</div><span class="muted" id="dExpiry">Free access</span></div>
+<div class="step">🎟 Team Code<div class="big" id="dCode">-</div><span class="muted">Share to learn together</span></div>
 </div>
-<button class="join" onclick="showPage('casino')">🎰 Start Today's Lesson</button>
+<button class="join" onclick="showPage('casino')">🎰 Membership Levels</button>
 <button onclick="showPage('redeem')">🎟 Redeem Points Code</button>
 </div></div>
 </section>
 
 <section class="page" id="page-register"><div class="card">
 <div style="font-size:48px">🐯🌲</div><h2>Register Free</h2>
-<p class="muted">One email + one telephone = one account. Confirm email after registering.</p>
+<p class="muted">One email + one telephone = one account.</p>
 <input id="regName" placeholder="Full name">
 <input id="regEmail" type="email" placeholder="Email">
 <input id="regPhone" placeholder="Telephone e.g. 07XXXXXXXX">
@@ -100,14 +104,20 @@ src="https://ipyvewpjtpgfuqfwizlr.supabase.co/storage/v1/object/public/videos/ch
 
 <section class="page" id="page-casino">
 <div class="card"><div style="font-size:48px">🐯🎰🌍</div>
-<h2>Tiger Level = SDG = Casino Lesson</h2>
-<p class="muted">Complete lessons to unlock the next SDG.</p>
+<h2>Tiger Membership = SDG = Casino Lesson</h2>
+<div class="step" style="margin:12px 0">
+<strong>🔓 How unlocking works</strong><br>
+<span class="muted">SEED is free. Click Unlock on a locked level, request goes to Admin.
+Pay membership fee, Admin approves in Supabase, level unlocks for 1095 days.</span><br>
+<strong id="unlockProgress">You are on SDG 1 of 17</strong></div>
 <div class="tableWrap"><table>
-<thead><tr><th>🐯 Tiger Level</th><th>= 🌍 SDG</th><th>= 🎰 Lesson</th><th>⭐ Points</th><th>Action</th></tr></thead>
+<thead><tr><th>🐯 Membership</th><th>= 🌍 SDG</th><th>= 🎰 Lessons</th>
+<th>💳 Fee / 1095 Days</th><th>⭐ Points</th><th>Action</th></tr></thead>
 <tbody id="tigerGrid"></tbody></table></div></div>
+
 <div class="card"><h2 id="playTitle">🎰 SDG Lesson</h2>
 <div class="big" id="slotOut">🎯 🌍 🐯</div>
-<p class="muted" id="lessonText">Click PLAY in the table.</p>
+<p class="muted" id="lessonText">Click PLAY on your unlocked level.</p>
 <button class="join" onclick="pullLever()">🎰 Pull Lever</button>
 <button onclick="startQuiz()">🧠 Quiz</button>
 <button onclick="speak(document.getElementById('lessonText').textContent)">🔊 Listen</button>
@@ -120,7 +130,6 @@ src="https://ipyvewpjtpgfuqfwizlr.supabase.co/storage/v1/object/public/videos/ch
 
 <section class="page" id="page-redeem"><div class="card">
 <div style="font-size:48px">🎟⭐</div><h2>Redeem Points Code</h2>
-<p class="muted">Enter code given by Admin.</p>
 <input id="redeemCode" placeholder="Enter code" style="text-transform:uppercase">
 <button class="join" onclick="redeem()">🎟 Redeem Points</button>
 <p id="redeemMsg"></p>
@@ -139,7 +148,7 @@ src="https://ipyvewpjtpgfuqfwizlr.supabase.co/storage/v1/object/public/videos/ch
 </div></section>
 
 <section class="page" id="page-history"><div class="card">
-<h2>🧾 Learning History</h2>
+<h2>🧾 History</h2>
 <button class="join" onclick="loadHistory()">🔄 Refresh</button>
 <div id="historyList"></div></div></section>
 
@@ -155,7 +164,8 @@ src="https://ipyvewpjtpgfuqfwizlr.supabase.co/storage/v1/object/public/videos/ch
 
 <section class="page" id="page-support"><div class="card">
 <div style="font-size:48px">🆘</div><h2>Support</h2>
-<select id="supCat"><option>Login</option><option>Lesson</option><option>Points</option><option>Other</option></select>
+<select id="supCat"><option>Login</option><option>Membership</option>
+<option>Lesson</option><option>Points</option><option>Other</option></select>
 <input id="supSubject" placeholder="Subject">
 <input id="supMsg" placeholder="Message">
 <button class="join" onclick="sendSupport()">📩 Send to Admin</button>
@@ -165,6 +175,7 @@ src="https://ipyvewpjtpgfuqfwizlr.supabase.co/storage/v1/object/public/videos/ch
 <div style="font-size:48px">👑🐯</div><h2>Admin Panel</h2>
 <button onclick="enablePush()">🔔 Push Alerts</button>
 <button class="join" onclick="loadAdmin()">🔄 Refresh Admin</button>
+<h3>💳 Pending Membership Requests</h3><div id="adminMembers"></div>
 <h3>🎟 Create Redemption Points Code</h3>
 <input id="newCode" placeholder="Code e.g. CEDAR100">
 <input id="newCodePts" type="number" placeholder="Points reward">
@@ -178,13 +189,13 @@ src="https://ipyvewpjtpgfuqfwizlr.supabase.co/storage/v1/object/public/videos/ch
 
 <footer>
 <div class="logo">🌲 CEDARS <span>EMPIRE</span></div>
-<p class="muted">Tiger Level = SDG = Casino Lesson<br>Learn in 5 minutes. Play to remember.</p>
+<p class="muted">Tiger Membership = SDG = Casino Lesson<br>Learn in 5 minutes. Play to remember.</p>
 <nav style="justify-content:center">
 <button onclick="showPage('home')">🏠 Home</button>
 <button onclick="showPage('register')">🐯 Register</button>
 <button onclick="showPage('login')">🔐 Login</button>
 </nav>
-<p class="muted"><small>Learning Points are for education and badges only.</small></p>
+<p class="muted"><small>Membership buys lesson access for 1095 days. Points are for education and badges only.</small></p>
 </footer>
 <div id="toast"></div>
 
@@ -194,13 +205,16 @@ const $=id=>document.getElementById(id);
 const sb=supabase.createClient(
 "https://ipyvewpjtpgfuqfwizlr.supabase.co",
 "sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj");
-const TIERS=[["SEED",1,"No Poverty"],["SPROUT",2,"Zero Hunger"],["ROOT",3,"Good Health"],
-["CUB",4,"Quality Education"],["PAW",5,"Gender Equality"],["STRIPE",6,"Clean Water"],
-["HUNTER",7,"Clean Energy"],["GUARDIAN",8,"Decent Work"],["WARRIOR",9,"Innovation"],
-["KING",10,"Reduced Inequalities"],["EMPEROR",11,"Sustainable Cities"],
-["LEGEND",12,"Responsible Consumption"],["TITAN",13,"Climate Action"],
-["SOVEREIGN",14,"Life Below Water"],["MONARCH",15,"Life On Land"],
-["DYNASTY",16,"Peace and Justice"],["CEDARS EMPIRE",17,"Partnerships"]];
+const CONTRACT_DAYS=1095;
+const TIERS=[["SEED",1,"No Poverty",0],["SPROUT",2,"Zero Hunger",5],
+["ROOT",3,"Good Health",8],["CUB",4,"Quality Education",10],
+["PAW",5,"Gender Equality",12],["STRIPE",6,"Clean Water",15],
+["HUNTER",7,"Clean Energy",18],["GUARDIAN",8,"Decent Work",20],
+["WARRIOR",9,"Innovation",25],["KING",10,"Reduced Inequalities",30],
+["EMPEROR",11,"Sustainable Cities",35],["LEGEND",12,"Responsible Consumption",40],
+["TITAN",13,"Climate Action",45],["SOVEREIGN",14,"Life Below Water",50],
+["MONARCH",15,"Life On Land",60],["DYNASTY",16,"Peace and Justice",75],
+["CEDARS EMPIRE",17,"Partnerships",100]];
 let user=null,profile=null,sdg=1,timer=null,sec=0,capAns=0;
 
 function showPage(n){
@@ -212,12 +226,14 @@ if(n==="admin")loadAdmin();
 if(n==="redeem")loadRedeems();
 }
 function toast(m){$("toast").textContent=m;$("toast").style.display="block";
-setTimeout(()=>$("toast").style.display="none",3000)}
+setTimeout(()=>$("toast").style.display="none",3500)}
 async function copyText(t){await navigator.clipboard.writeText(t);toast("Copied")}
 function speak(t){speechSynthesis.speak(new SpeechSynthesisUtterance(t))}
 function needLogin(){if(!user){showPage("login");toast("Login first");return true}return false}
 function newCaptcha(){const a=Math.floor(Math.random()*9)+1,b=Math.floor(Math.random()*9)+1;
 capAns=a+b;$("captchaQ").textContent="🛡 Captcha: "+a+" + "+b+" = ?"}
+function unlocked(){return Number(profile?.unlocked_sdg||1)}
+function points(){return Number(profile?.points||0)}
 
 async function register(){
 if(Number($("captchaA").value)!==capAns){newCaptcha();return $("regMsg").textContent="❌ Captcha wrong"}
@@ -246,12 +262,21 @@ async function logout(){
 await sb.auth.signOut();user=null;profile=null;
 $("guestMenu").style.display="flex";$("memberMenu").style.display="none";
 $("guestHome").style.display="block";$("memberHome").style.display="none";
-$("headerUser").textContent="Guest · Free · 0 pts";
+$("headerUser").textContent="Guest · SEED · 0 pts";
 renderTable();showPage("home");toast("Logged out");
 }
 
-function points(){return Number(profile?.points||0)}
-function unlocked(){return Number(profile?.unlocked_sdg||3)}
+function updateCountdown(){
+if(!profile?.membership_expiry){$("dCountdown").textContent="FREE";
+$("dExpiry").textContent="Free access";return}
+const left=new Date(profile.membership_expiry)-Date.now();
+$("dExpiry").textContent="Contract expires "+new Date(profile.membership_expiry).toLocaleDateString();
+if(left<=0)return $("dCountdown").textContent="EXPIRED";
+const d=Math.floor(left/864e5),h=Math.floor(left/36e5)%24,
+m=Math.floor(left/6e4)%60,s=Math.floor(left/1e3)%60;
+$("dCountdown").textContent=d+"d "+h+"h "+m+"m "+s+"s";
+}
+setInterval(updateCountdown,1000);
 
 async function loadProfile(){
 const{data}=await sb.from("profiles").select("*").eq("id",user.id).single();
@@ -259,9 +284,9 @@ profile=data;if(!profile)return;
 $("guestMenu").style.display="none";$("memberMenu").style.display="flex";
 $("guestHome").style.display="none";$("memberHome").style.display="block";
 $("adminBtn").style.display=profile.is_admin?"block":"none";
-$("headerUser").textContent=(profile.full_name||"Member")+" · "+
-TIERS[Math.min(unlocked(),17)-1][0]+" · "+points()+" pts";
-$("dTier").textContent=TIERS[Math.min(unlocked(),17)-1][0];
+const level=TIERS[Math.min(unlocked(),17)-1];
+$("headerUser").textContent=(profile.full_name||"Member")+" · "+level[0]+" · "+points()+" pts";
+$("dTier").textContent=level[0];
 $("dSdg").textContent="SDG 1-"+unlocked()+" unlocked";
 $("dPoints").textContent=points();
 $("dLessons").textContent=profile.lessons||0;
@@ -278,22 +303,24 @@ $("teamList").innerHTML=(team||[]).map(x=>
 `<div class="step" style="margin:8px;text-align:left">👥 ${x.full_name||x.email}<br>
 <small class="muted">Joined ${new Date(x.created_at).toLocaleDateString()}</small></div>`).join("")
 ||"<p class='muted'>No team members yet. Share your link.</p>";
-renderTable();
+renderTable();updateCountdown();
+const up=$("unlockProgress");
+if(up)up.textContent="You are on SDG "+unlocked()+" of 17 · "+level[0]+
+" · Next: "+(unlocked()<17?TIERS[unlocked()][0]+" SDG "+(unlocked()+1):"All unlocked 👑");
 }
 async function saveProfile(){
 const{error}=await sb.from("profiles")
 .update({full_name:$("profName").value,phone:$("profPhone").value}).eq("id",user.id);
-$("profMsg").textContent=error?"❌ "+error.message:"✅ Profile saved";
-loadProfile();
+$("profMsg").textContent=error?"❌ "+error.message:"✅ Profile saved";loadProfile();
 }
 async function changePass(){
 const{error}=await sb.auth.updateUser({password:$("newPass").value});
 $("profMsg").textContent=error?"❌ "+error.message:"✅ Password changed";
 }
 async function enablePush(){
-if(!("Notification" in window))return toast("Push not supported on this browser");
+if(!("Notification" in window))return toast("Push not supported");
 const p=await Notification.requestPermission();
-toast(p==="granted"?"🔔 Push alerts ON":"Push blocked in browser");
+toast(p==="granted"?"🔔 Push alerts ON":"Push blocked");
 if(p==="granted")new Notification("🐯 Cedars Empire",{body:"Push alerts are on"});
 }
 function shareWA(){window.open("https://wa.me/?text="+
@@ -302,9 +329,20 @@ encodeURIComponent("Learn SDGs with me on Cedars Empire 🐯 "+$("refLink").valu
 function renderTable(){
 $("tigerGrid").innerHTML=TIERS.map(t=>`<tr>
 <td><strong>🐯 ${t[0]}</strong></td><td>🌍 SDG ${t[1]}</td>
-<td>🎰 ${t[2]}</td><td>⭐ ${t[1]*10}</td>
-<td>${t[1]<=unlocked()?`<button class="join" onclick="playSDG(${t[1]},'${t[2]}')">▶ PLAY</button>`:"🔒 Locked"}</td>
+<td>🎰 ${t[2]}</td><td>${t[3]===0?"FREE":"£"+t[3]+" / 1095 days"}</td>
+<td>⭐ ${t[1]*10}</td>
+<td>${t[1]<=unlocked()
+?`<button class="join" onclick="playSDG(${t[1]},'${t[2]}')">▶ PLAY</button>`
+:`🔒 <button onclick="payMembership(${t[1]})">💳 Unlock £${t[3]}</button>`}</td>
 </tr>`).join("");
+}
+async function payMembership(sdgLevel){
+if(needLogin())return;
+const t=TIERS[sdgLevel-1];
+if(!confirm("Request "+t[0]+" membership for £"+t[3]+"?\nContract: 1095 days.\nAdmin will contact you for payment, then unlock SDG "+t[1]+"."))return;
+const{error}=await sb.from("memberships").insert({
+user_id:user.id,tier:t[0],sdg:t[1],amount:t[3],status:"pending"});
+toast(error?"❌ "+error.message:"✅ Request sent to Admin.");
 }
 function playSDG(n,name){sdg=n;
 $("playTitle").textContent="🎰 SDG "+n+": "+name;
@@ -350,19 +388,21 @@ if(!user)return;
 const{data}=await sb.from("redemptions").select("*")
 .eq("user_id",user.id).order("created_at",{ascending:false});
 $("redeemGrid").innerHTML=(data||[]).map(x=>`<tr><td>🎟 ${x.code}</td>
-<td>⭐ ${x.points||x.amount||0}</td>
-<td>${new Date(x.created_at).toLocaleDateString()}</td></tr>`).join("")
+<td>⭐ ${x.points||0}</td><td>${new Date(x.created_at).toLocaleDateString()}</td></tr>`).join("")
 ||"<tr><td colspan='3'>No redemptions yet</td></tr>";
 }
 async function loadHistory(){
 if(!user)return $("historyList").innerHTML="<p class='muted'>Login first</p>";
-const{data}=await sb.from("points_history").select("*")
-.eq("user_id",user.id).order("created_at",{ascending:false});
-$("historyList").innerHTML=(data||[]).map(x=>
-`<div class="step" style="margin:8px;text-align:left">
-<strong>⭐ +${x.points} · ${x.reason}</strong><br>
-<small class="muted">${new Date(x.created_at).toLocaleString()}</small></div>`).join("")
-||"<p class='muted'>No history yet. Complete a lesson.</p>";
+const[a,b]=await Promise.all([
+sb.from("points_history").select("*").eq("user_id",user.id),
+sb.from("memberships").select("*").eq("user_id",user.id)]);
+const rows=[...(a.data||[]).map(x=>[x.created_at,"⭐ +"+x.points+" · "+x.reason]),
+...(b.data||[]).map(x=>[x.created_at,"💳 "+x.tier+" SDG "+x.sdg+" £"+x.amount+" · 1095 days · "+x.status])]
+.sort((x,y)=>new Date(y[0])-new Date(x[0]));
+$("historyList").innerHTML=rows.map(r=>
+`<div class="step" style="margin:8px;text-align:left"><strong>${r[1]}</strong><br>
+<small class="muted">${new Date(r[0]).toLocaleString()}</small></div>`).join("")
+||"<p class='muted'>No history yet.</p>";
 }
 async function sendSupport(){
 if(needLogin())return;
@@ -378,21 +418,35 @@ points:Number($("newCodePts").value),
 max_uses:Number($("newCodeUses").value||1)});
 $("codeMsg").textContent=error?"❌ "+error.message:"✅ Points code created";
 }
+async function adminMember(id,fn){
+const{error}=await sb.rpc(fn,{p_id:id});
+toast(error?"❌ "+error.message:"✅ Done");
+loadAdmin();loadProfile();
+}
 async function loadAdmin(){
 if(!profile?.is_admin)return;
-const[u,s]=await Promise.all([
+const[mem,u,s]=await Promise.all([
+sb.from("memberships").select("*").eq("status","pending").order("created_at",{ascending:false}),
 sb.from("profiles").select("*").order("created_at",{ascending:false}),
 sb.from("support").select("*").order("created_at",{ascending:false})]);
+$("adminMembers").innerHTML=(mem.data||[]).map(x=>`
+<div class="step" style="margin:8px">
+💳 <strong>${x.tier} SDG ${x.sdg} · £${x.amount} · 1095 days</strong><br>
+<small class="muted">${new Date(x.created_at).toLocaleString()}</small><br>
+<button class="join" onclick="adminMember('${x.id}','admin_activate_membership')">✅ Payment Received, Unlock 1095 Days</button>
+<button onclick="adminMember('${x.id}','admin_reject_membership')">❌ Reject</button>
+</div>`).join("")||"<p class='muted'>No pending memberships</p>";
 $("adminUsers").innerHTML=(u.data||[]).map(x=>
 `<div class="step" style="margin:8px;text-align:left">
-${x.full_name||"Member"} · 🐯 ${TIERS[Math.min(x.unlocked_sdg||3,17)-1][0]} · ⭐ ${x.points||0}<br>
+${x.full_name||"Member"} · 🐯 ${TIERS[Math.min(x.unlocked_sdg||1,17)-1][0]} · ⭐ ${x.points||0}<br>
 <small class="muted">${x.email} · ${x.phone||""}</small></div>`).join("");
 $("adminSupport").innerHTML=(s.data||[]).map(x=>
 `<div class="step" style="margin:8px;text-align:left">
 🆘 ${x.category}: ${x.subject}<br><small class="muted">${x.message}</small></div>`).join("")
 ||"<p class='muted'>No support messages</p>";
-if(s.data?.length&&"Notification" in window&&Notification.permission==="granted")
-new Notification("🐯 Cedars Admin",{body:s.data.length+" support messages"});
+const pending=(mem.data?.length||0)+(s.data?.length||0);
+if(pending&&"Notification" in window&&Notification.permission==="granted")
+new Notification("👑 Cedars Admin",{body:pending+" pending items"});
 }
 
 window.onload=async()=>{
