@@ -34,7 +34,14 @@ body.state-guest .dashPanel{filter:grayscale(.35)}
 table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff}th,td{border:1px solid #e2e8f0;padding:10px;text-align:left}
 th{background:#07111f;color:#fff}tr.disabled{opacity:.45;background:#f1f5f9}tr.enabled{background:#fff7d6}
 .statusOpen{color:#15803d;font-weight:bold}.statusClosed{color:#64748b;font-weight:bold}
-.robotCard{overflow:hidden;padding:0}.robotCard img{width:100%;height:210px;object-fit:cover;display:block}.robotBody{padding:20px}
+.robotCard{overflow:hidden;padding:0}.robotBody{padding:20px}
+.robotImgWrap{position:relative;overflow:hidden;height:220px;background:#07111f}
+.robotImgWrap img{width:100%;height:100%;object-fit:cover;animation:robotMove 7s ease-in-out infinite alternate}
+@keyframes robotMove{0%{transform:scale(1.05) translateX(-12px)}50%{transform:scale(1.12) translateY(-8px)}100%{transform:scale(1.05) translateX(12px)}}
+.scanLine{position:absolute;left:0;right:0;height:4px;background:#f5c542;box-shadow:0 0 18px #f5c542;animation:scan 2.8s ease-in-out infinite}
+@keyframes scan{0%{top:8%}50%{top:88%}100%{top:8%}}
+.robotFloat{animation:floatCard 4s ease-in-out infinite}
+@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .robotStatusBar{display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;margin:12px 0;font-weight:bold;font-size:18px}
 .bigLight{width:34px;height:34px;min-width:34px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.15);display:inline-block}
 .light-online{background:#22c55e;animation:pulse 1.2s infinite}.light-awaiting{background:#f59e0b;animation:pulse 1.8s infinite}
@@ -71,11 +78,11 @@ footer{background:#07111f;color:#fff;text-align:center;padding:30px}footer span{
 <section class="hero" id="home"><h1>CEDARS EMPIRE<br>Robots That Work Daily</h1>
 <p>Robots for hotels, malls, hospitals, factories and industries. Units $100 to $100,000, daily revenue shared, referral 10%.</p>
 <a class="btn" href="#register">Register</a><a class="btn dark" href="#dashboard">Dashboard</a>
-<p id="userStatus">Not logged in - Guest view</p><p id="antiPhishingShow"></p></section>
-<div class="tickerBar"><div id="usersTicker" class="tickerTrack">Loading live activity...</div></div>
+<p id="userStatus"></p><p id="antiPhishingShow"></p></section>
+<div class="tickerBar"><div id="usersTicker" class="tickerTrack">CEDARS EMPIRE • Live Robots • Data Verification Robot • Referral 10% • Daily 6AM ET</div></div>
 
 <main class="wrap">
-<section id="robots"><h2>Live Robots - Online Availability</h2><p id="robotUpdated">Loading robots...</p>
+<section id="robots"><h2>Live Robots - Online Availability</h2><p id="robotUpdated"></p>
 <div class="grid" id="robotGrid"></div></section>
 
 <section class="card" id="verification" style="margin-top:20px">
@@ -90,6 +97,7 @@ footer{background:#07111f;color:#fff;text-align:center;padding:30px}footer span{
 <tr><td>Earnings</td><td>Venue payment proof</td><td>Admin confirms</td><td>No proof, no credit</td></tr>
 <tr><td>Data Sourcing</td><td>Dataset, GPS, consent</td><td>Date, location check</td><td>Verified dataset only</td></tr>
 <tr><td>Verification</td><td>Scan result, exception log</td><td>Human review mismatch</td><td>Review before action</td></tr>
+<tr><td>Data Verification</td><td>Source document, record match</td><td>Match report</td><td>Verified records only</td></tr>
 </tbody></table></div></section>
 
 <section class="card" id="packages"><h2>Packages - Units Plans</h2>
@@ -318,7 +326,8 @@ footer{background:#07111f;color:#fff;text-align:center;padding:30px}footer span{
 <option>Factory</option><option>Industry</option><option>Warehouse</option></select>
 <select id="robotType"><option>Delivery Robot</option><option>Guide Robot</option>
 <option>Cleaning Robot</option><option>Advertising Robot</option>
-<option>Data Sourcing Robot</option><option>Verification Robot</option></select>
+<option>Data Sourcing Robot</option><option>Verification Robot</option>
+<option>Data Verification Robot</option></select>
 <textarea id="message" placeholder="Job for robot"></textarea></div></div>
 <button onclick="bookPilot()">Submit Pilot</button><p id="bookMsg"></p></section>
 
@@ -328,7 +337,7 @@ footer{background:#07111f;color:#fff;text-align:center;padding:30px}footer span{
 </main>
 <footer><b>CEDARS <span>EMPIRE</span></b><p>Real robots. Real revenue. Daily discipline.</p></footer>
 <div id="footerNotice"><button onclick="prevNotice()">‹</button>
-<div id="noticeText">Loading...</div><button onclick="nextNotice()">›</button></div>
+<div id="noticeText">CEDARS EMPIRE</div><button onclick="nextNotice()">›</button></div>
 
 <script>
 const SUPABASE_URL="https://ipyvewpjtpgfuqfwizlr.supabase.co";
@@ -366,16 +375,15 @@ reg=["tabOverview","tabDeposit","tabActivate","tabProfile","tabWallet","tabKyc",
 document.querySelectorAll(".dashBtn").forEach(b=>{let locked=
 (accountState==="guest"&&!guest.includes(b.dataset.tab))||
 (accountState==="registered"&&!reg.includes(b.dataset.tab));
-b.classList.toggle("locked",locked);
-b.textContent=b.dataset.label+(locked?" 🔒":"")})}
+b.classList.toggle("locked",locked);b.textContent=b.dataset.label+(locked?" 🔒":"")})}
 function updateAccountState(){let funded=(myDepositBal+myEarningsBal)>0,active=myUnitsTotal>0;
 accountState=!currentUser?"guest":active?"active":funded?"funded":"registered";
 document.body.className="state-"+accountState;
 el("accountStatusBar").className="status-"+accountState;
-let t={guest:["GUEST VIEW","Passerby view. Register or login to unlock."],
-registered:["REGISTERED USER","Logged in: "+currentUser.email+" - Fund to activate."],
-funded:["FUNDED ACCOUNT","Activate units to start mission and earnings."],
-active:["ACTIVE PLAN RUNNING","Logged in: "+currentUser.email+" - "+planName(myUnitsTotal)]};
+let t={guest:["GUEST VIEW","Register or login to unlock dashboard"],
+registered:["REGISTERED USER","Logged in: "+(currentUser?currentUser.email:"")+" - Fund to activate"],
+funded:["FUNDED ACCOUNT","Activate units to start mission and earnings"],
+active:["ACTIVE PLAN RUNNING","Logged in: "+(currentUser?currentUser.email:"")+" - "+planName(myUnitsTotal)]};
 setText("accountStatusTitle",t[accountState][0]);setText("accountStatusText",t[accountState][1]);
 el("loginDot").className="bigLight "+(accountState==="guest"?"light-offline":
 accountState==="registered"?"light-awaiting":accountState==="funded"?"light-maintenance":"light-online");
@@ -383,8 +391,7 @@ el("stepRegistered").className=currentUser?"done":"";
 el("stepVerified").className=currentUser&&currentUser.email_confirmed_at?"done":"";
 el("stepFunded").className=funded||active?"done":"";
 el("stepActivated").className=active?"done":"";
-el("stepKyc").className=kycApproved?"done":"";
-lockMenus();updateBalanceBar()}
+el("stepKyc").className=kycApproved?"done":"";lockMenus();updateBalanceBar()}
 const MISSIONS=[
 {title:"Robot Learning",text:"How does delivery robot avoid people?",options:["Sensors and cameras","Magic","Closes eyes"]},
 {title:"Kindness",text:"Help someone, clean workspace, call family.",options:["Done","Will do today"]},
@@ -433,11 +440,10 @@ setText("etCountdown",[Math.floor(diff/3600),Math.floor(diff%3600/60),diff%60].m
 setText("etNow","ET now "+o.hour+":"+o.minute+":"+o.second)}
 const TITLES={tabOverview:"Dashboard - Overview",tabDeposit:"Dashboard - Deposit",tabActivate:"Dashboard - Activate",tabMission:"Dashboard - Daily Mission",tabP2p:"Dashboard - P2P",tabWithdraw:"Dashboard - Withdraw",tabProfile:"Dashboard - Profile",tabWallet:"Dashboard - My Wallet",tabKyc:"Dashboard - KYC",tabContract:"Dashboard - Contract",tabDaily:"Dashboard - Daily Earnings",tabReferral:"Dashboard - Referral",tabHistory:"Dashboard - Transactions",tabNotifications:"Dashboard - Notifications",tabSupport:"Dashboard - Live Support"};
 const FEATURE_ORDER=["tabOverview","tabDeposit","tabActivate","tabMission","tabDaily","tabP2p","tabWithdraw","tabReferral","tabHistory","tabWallet","tabKyc","tabContract","tabProfile","tabNotifications","tabSupport"];
-function nextFeature(){let i=FEATURE_ORDER.indexOf(currentFeature);
-showTab(FEATURE_ORDER[(i+1)%FEATURE_ORDER.length])}
+function nextFeature(){showTab(FEATURE_ORDER[(FEATURE_ORDER.indexOf(currentFeature)+1)%FEATURE_ORDER.length])}
 function showTab(id){let guest=["tabOverview"],
 reg=["tabOverview","tabDeposit","tabActivate","tabProfile","tabWallet","tabKyc","tabReferral","tabSupport"];
-if(accountState==="guest"&&!guest.includes(id)){alert("Guest locked. Register or login.");
+if(accountState==="guest"&&!guest.includes(id)){alert("Register or login first.");
 document.getElementById("register").scrollIntoView({behavior:"smooth"});return}
 if(accountState==="registered"&&!reg.includes(id)){alert("Fund and activate to unlock.");id="tabDeposit"}
 currentFeature=id;
@@ -459,8 +465,10 @@ Guide:"https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=900&auto=f
 Cleaning:"https://images.unsplash.com/photo-1589254065878-42c9da997008?w=900&auto=format&fit=crop",
 Advertising:"https://images.unsplash.com/photo-1518314916381-77a37c2a49ae?w=900&auto=format&fit=crop",
 Data:"https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&auto=format&fit=crop",
-Verification:"https://images.unsplash.com/photo-1563986768609-322da13575f3?w=900&auto=format&fit=crop"};
+Verification:"https://images.unsplash.com/photo-1563986768609-322da13575f3?w=900&auto=format&fit=crop",
+DataVerification:"https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&auto=format&fit=crop"};
 function robotImage(t,u){if(u)return u;t=(t||"").toLowerCase();
+if(t.includes("data verification"))return ROBOT_IMAGES.DataVerification;
 if(t.includes("data"))return ROBOT_IMAGES.Data;if(t.includes("verif"))return ROBOT_IMAGES.Verification;
 if(t.includes("guide"))return ROBOT_IMAGES.Guide;if(t.includes("clean"))return ROBOT_IMAGES.Cleaning;
 if(t.includes("advert"))return ROBOT_IMAGES.Advertising;return ROBOT_IMAGES.Delivery}
@@ -471,16 +479,19 @@ if(x.online_status==="busy")return{key:"busy",label:"BUSY",avail:"Book next slot
 if(x.online_status==="maintenance")return{key:"maintenance",label:"MAINTENANCE",avail:"Unavailable"};
 if(x.online_status==="offline")return{key:"offline",label:"OFFLINE",avail:"Unavailable"};
 return{key:"awaiting",label:"AWAITING DEPLOYMENT",avail:"Book pilot to deploy"}}
-async function loadRobots(){const r=await db.from("robots").select("*").order("created_at",{ascending:false});
-let robots=r.data||[];if(!robots.length)robots=[
+const DEFAULT_ROBOTS=[
 {name:"Delivery Robot",type:"Delivery",location:"Hotels, hospitals, factories",status:"awaiting_deployment",data_source:"Contract + telemetry",verification_status:"pending"},
 {name:"Guide Robot",type:"Guide",location:"Malls and exhibitions",status:"awaiting_deployment",data_source:"Contract + visitor log",verification_status:"pending"},
 {name:"Cleaning Robot",type:"Cleaning",location:"Warehouses and airports",status:"awaiting_deployment",data_source:"Operator log",verification_status:"pending"},
 {name:"Advertising Robot",type:"Advertising",location:"Promotion screens",status:"awaiting_deployment",data_source:"Campaign report",verification_status:"pending"},
 {name:"Data Sourcing Robot",type:"Data Sourcing",location:"Surveys, foot traffic, inventory, mapping",status:"awaiting_deployment",data_source:"Dataset, GPS, consent",verification_status:"pending"},
-{name:"Verification Robot",type:"Verification",location:"ID, ticket, stock, attendance",status:"awaiting_deployment",data_source:"Scan + exception log",verification_status:"pending"}];
-el("robotGrid").innerHTML=robots.map(x=>{let s=robotStatus(x),live=s.key==="online"||s.key==="busy";
-return `<div class="card robotCard"><img src="${robotImage(x.type,x.image_url)}">
+{name:"Verification Robot",type:"Verification",location:"ID, ticket, stock, attendance",status:"awaiting_deployment",data_source:"Scan + exception log",verification_status:"pending"},
+{name:"Data Verification Robot",type:"Data Verification",location:"Data checking, document verification, record matching",status:"awaiting_deployment",data_source:"Source document + match report",verification_status:"pending"}];
+function renderRobots(robots){el("robotGrid").innerHTML=robots.map(x=>{
+let s=robotStatus(x),live=s.key==="online"||s.key==="busy";
+return `<div class="card robotCard robotFloat">
+<div class="robotImgWrap"><img src="${robotImage(x.type,x.image_url)}" alt="${x.name}"
+onerror="this.src='${ROBOT_IMAGES.Delivery}'"><div class="scanLine"></div></div>
 <div class="robotBody"><h2>${x.name}</h2>
 <div class="robotStatusBar status-${s.key}"><span class="bigLight light-${s.key}"></span>
 <span>${s.label}<br><span class="availabilityText">${s.avail}</span></span></div>
@@ -495,7 +506,13 @@ return `<div class="card robotCard"><img src="${robotImage(x.type,x.image_url)}"
 <div>Availability<br><b>${s.avail}</b></div></div>
 <button onclick="bookThisRobot('${x.type||x.name}')">${s.key==="online"?"Book Available Robot":"Book This Robot"}</button>
 </div></div>`}).join("");
-setText("robotUpdated","Online status updated "+new Date().toLocaleTimeString())}
+setText("robotUpdated","Robots updated "+new Date().toLocaleTimeString())}
+async function loadRobots(){renderRobots(DEFAULT_ROBOTS);try{
+const r=await Promise.race([db.from("robots").select("*").order("created_at",{ascending:false}),
+new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),5000))]);
+if(r.data&&r.data.length){let names=r.data.map(x=>x.name.toLowerCase());
+renderRobots([...r.data,...DEFAULT_ROBOTS.filter(x=>!names.includes(x.name.toLowerCase()))])}
+}catch(e){setText("robotUpdated","Showing available robots")}}
 function bookThisRobot(t){el("robotType").value=t.includes("Robot")?t:t+" Robot";
 document.getElementById("book").scrollIntoView({behavior:"smooth"})}
 const DEFAULT_PACKAGES=[
@@ -504,20 +521,22 @@ const DEFAULT_PACKAGES=[
 {name:"Partner",amount:5000,units:50,is_enabled:false},{name:"Business",amount:10000,units:100,is_enabled:false},
 {name:"Corporate",amount:25000,units:250,is_enabled:false},{name:"Industry",amount:50000,units:500,is_enabled:false},
 {name:"Industrial Pro",amount:75000,units:750,is_enabled:false},{name:"Factory",amount:100000,units:1000,is_enabled:false}];
-async function loadPackages(){const r=await db.from("packages").select("*").order("sort_order");
-let data=(r.data&&r.data.length)?r.data:[STRIPPED]
-enabledPackage=data.find(x=>x.is_enabled)||null;
+function renderPackages(data){enabledPackage=data.find(x=>x.is_enabled)||null;
 el("packageTable").innerHTML=data.map((x,i)=>{let d=x.amount*.012;
 return `<tr class="${x.is_enabled?"enabled":"disabled"}"><td>${i+1}</td><td><b>${x.name}</b></td>
 <td>${money(x.amount)}</td><td>${x.units}</td><td>${money(d)}</td><td>${money(d*30)}</td><td>${money(d*1095)}</td>
 <td class="${x.is_enabled?"statusOpen":"statusClosed"}">${x.is_enabled?"OPEN":"CLOSED"}</td>
 <td><button ${x.is_enabled?"":"disabled"} onclick="selectPlan(${x.units})">${x.is_enabled?"Select":"Closed"}</button></td></tr>`}).join("")}
+async function loadPackages(){renderPackages(DEFAULT_PACKAGES);try{
+const r=await db.from("packages").select("*").order("sort_order");
+if(r.data&&r.data.length)renderPackages(r.data)}catch(e){}}
 function selectPlan(u){if(!enabledPackage||enabledPackage.units!==u){alert("Plan closed");return}
 el("depositUnits").value=u;el("activateUnits").value=u;updateDepositPreview();updateActivatePreview();
 document.getElementById("dashboard").scrollIntoView({behavior:"smooth"});showTab("tabDeposit")}
-let notices=[],noticeIndex=0,noticeTimer=null;
-async function loadFooterNotices(){const r=await db.from("site_announcements").select("*").eq("is_active",true).order("sort_order");
-notices=r.data||[];if(!notices.length)notices=[{title:"CEDARS EMPIRE",message:"Real robots. Real revenue. Daily discipline."}];
+let notices=[{title:"CEDARS EMPIRE",message:"Real robots. Real revenue. Daily discipline."}],
+noticeIndex=0,noticeTimer=null;
+async function loadFooterNotices(){try{const r=await db.from("site_announcements").select("*").eq("is_active",true).order("sort_order");
+if(r.data&&r.data.length)notices=r.data}catch(e){}
 noticeIndex=0;showNotice();startNoticeShow()}
 function showNotice(){let n=notices[noticeIndex];if(!n)return;let b=el("noticeText");b.style.opacity=0;
 setTimeout(()=>{b.innerHTML="<small>"+(n.title||"ANNOUNCEMENT")+"</small>"+
@@ -525,8 +544,8 @@ setTimeout(()=>{b.innerHTML="<small>"+(n.title||"ANNOUNCEMENT")+"</small>"+
 function nextNotice(){noticeIndex=(noticeIndex+1)%notices.length;showNotice();startNoticeShow()}
 function prevNotice(){noticeIndex=(noticeIndex-1+notices.length)%notices.length;showNotice();startNoticeShow()}
 function startNoticeShow(){clearInterval(noticeTimer);noticeTimer=setInterval(()=>{noticeIndex=(noticeIndex+1)%notices.length;showNotice()},4000)}
-async function refresh(){const r=await db.auth.getUser();currentUser=r.data.user;
-setText("userStatus",currentUser?"Logged in: "+currentUser.email:"Not logged in - Guest view");
+async function refresh(){try{const r=await db.auth.getUser();currentUser=r.data.user}catch(e){currentUser=null}
+setText("userStatus",currentUser?"Logged in: "+currentUser.email:"");
 updateAccountState();return currentUser}
 async function registerUser(){if(!el("ageConfirm").checked){setText("regMsg","Confirm 18+");return}
 if(!el("regCountry").value){setText("regMsg","Select country");return}
@@ -537,15 +556,15 @@ if(r.data.user){let code="CE"+r.data.user.id.slice(0,8).toUpperCase();
 await db.from("profiles").insert({id:r.data.user.id,full_name:el("fullName").value,email:el("regEmail").value,
 phone:el("phone").value,city:el("city").value,country:el("regCountry").value,referral_code:code,
 referred_by:el("referralCode").value||null,anti_phishing_code:el("regAntiPhishing").value||null})}
-el("regMsg").innerHTML="<b>REGISTRATION SUCCESSFUL</b><br>Status: Registered, email verification pending.<br>Next: verify, login, deposit, activate.";
+el("regMsg").innerHTML="<b>REGISTRATION SUCCESSFUL</b><br>Verify email, login, deposit, activate.";
 document.getElementById("login").scrollIntoView({behavior:"smooth"})}
 async function loginUser(){const r=await db.auth.signInWithPassword({email:el("loginEmail").value,password:el("loginPassword").value});
-el("loginMsg").innerHTML=r.error?r.error.message:"<b>LOGIN SUCCESSFUL</b><br>Registered dashboard unlocked.";
+el("loginMsg").innerHTML=r.error?r.error.message:"<b>LOGIN SUCCESSFUL</b>";
 await refresh();initUser()}
 async function logoutUser(){await db.auth.signOut();currentUser=null;myDepositBal=0;myEarningsBal=0;
 myUnitsTotal=0;myDaysLeft=0;earnYesterdayAmt=0;totalEarnedAmt=0;kycApproved=false;
-updateAccountState();setText("userStatus","Logged out - Guest view");
-el("loginMsg").innerHTML="<b>LOGGED OUT</b><br>Private dashboard locked. Guest view only.";
+setText("userStatus","");updateAccountState();
+el("loginMsg").innerHTML="<b>LOGGED OUT</b><br>Private dashboard locked.";
 showTab("tabOverview");document.getElementById("dashboard").scrollIntoView({behavior:"smooth"})}
 async function forgotPassword(){if(!el("loginEmail").value){setText("loginMsg","Enter email");return}
 const r=await db.auth.resetPasswordForEmail(el("loginEmail").value);
@@ -659,10 +678,10 @@ el("contractList").innerHTML=(r.data||[]).map(x=>"<p>"+planName(x.units)+" $"+x.
 async function signContract(){if(!el("agreeContract").checked){setText("contractMsg","Tick agreement");return}
 const r=await db.from("subscriptions").update({contract_status:"signed",contract_signed_at:new Date().toISOString()}).eq("user_id",currentUser.id);
 setText("contractMsg",r.error?r.error.message:"Signed");loadContract()}
-async function loadDaily(){const r=await db.from("daily_revenue").select("*").order("revenue_date",{ascending:false}).limit(30);
+async function loadDaily(){try{const r=await db.from("daily_revenue").select("*").order("revenue_date",{ascending:false}).limit(30);
 el("dailyTable").innerHTML=(r.data||[]).map(x=>`<tr><td>${x.revenue_date}</td><td>${x.venue}</td>
 <td>${money(x.gross)}</td><td>${money(x.per_unit)}</td><td>${myUnitsTotal}</td>
-<td>${money((+x.per_unit||0)*myUnitsTotal)}</td></tr>`).join("")||"<tr><td colspan='6'>No revenue yet</td></tr>"}
+<td>${money((+x.per_unit||0)*myUnitsTotal)}</td></tr>`).join("")||"<tr><td colspan='6'>No revenue yet</td></tr>"}catch(e){}}
 async function makeMyQr(){await refresh();if(!currentUser)return;setText("walletId",currentUser.id);
 setQr("myQr",JSON.stringify({type:"cedars_empire_wallet",user_id:currentUser.id,email:currentUser.email}))}
 async function loadReferral(){await refresh();if(!currentUser)return;
@@ -679,16 +698,16 @@ let rows=[];const profile=await db.from("profiles").select("*").eq("id",currentU
 if(profile.data){rows.push(txRow(profile.data.created_at,"registration","Registered "+(profile.data.country||""),0,0,0,"completed",profile.data.referral_code));
 if(profile.data.kyc_submitted_at)rows.push(txRow(profile.data.kyc_submitted_at,"kyc","KYC submitted",0,0,0,profile.data.kyc_status,"KYC"));
 if(profile.data.wallet_changed_at)rows.push(txRow(profile.data.wallet_changed_at,"kyc","Wallet saved",0,0,0,"saved",profile.data.withdraw_address))}
-const q=async(t,c)=>{const r=await db.from(t).select("*").eq(c,currentUser.id);return r.data||[]};
+const q=async(t,c)=>{try{const r=await db.from(t).select("*").eq(c,currentUser.id);return r.data||[]}catch(e){return[]}};
 (await q("wallet_transactions","user_id")).forEach(x=>rows.push(txRow(x.created_at,"deposit","Deposit "+x.network+" "+x.units_selected+" units",x.status==="confirmed"?x.amount:0,0,0,x.status,x.reference)));
 (await q("unit_activations","user_id")).forEach(x=>rows.push(txRow(x.created_at,"activation","Activate "+x.units+" units",0,x.status==="approved"?x.amount:0,0,x.status,"ACT-"+x.id)));
 (await q("subscriptions","user_id")).forEach(x=>rows.push(txRow(x.created_at||x.start_date,"activation","Plan "+planName(x.units),0,0,0,x.status,x.robot_serial||x.id)));
 (await q("wallet_credits","user_id")).forEach(x=>rows.push(txRow(x.created_at,"daily","Daily earnings",x.amount,0,0,"credited","DAY-"+x.id)));
-try{(await q("daily_claims","user_id")).forEach(x=>rows.push(txRow(x.claimed_at||x.created_at,"claim","Daily claimed",x.amount,0,0,x.status,x.claim_date)))}catch(e){}
-try{(await q("family_mission_logs","user_id")).forEach(x=>rows.push(txRow(x.created_at,"claim","Mission "+x.mission_title,0,0,0,"completed",x.answer)))}catch(e){}
+(await q("daily_claims","user_id")).forEach(x=>rows.push(txRow(x.claimed_at||x.created_at,"claim","Daily claimed",x.amount,0,0,x.status,x.claim_date)));
+(await q("family_mission_logs","user_id")).forEach(x=>rows.push(txRow(x.created_at,"claim","Mission "+x.mission_title,0,0,0,"completed",x.answer)));
 (await q("p2p_transfers","sender_id")).forEach(x=>rows.push(txRow(x.created_at,"p2p","P2P sent "+x.receiver_identifier,0,x.amount,x.fee,x.status,"P2P-"+x.id)));
-if(profile.data){const rec=await db.from("p2p_transfers").select("*").or("receiver_identifier.eq."+currentUser.email+",receiver_identifier.eq."+(profile.data.referral_code||"none"));
-(rec.data||[]).forEach(x=>rows.push(txRow(x.created_at,"p2p","P2P received",x.status==="approved"?x.receiver_amount:0,0,x.fee,x.status,"P2P-"+x.id)));
+if(profile.data){try{const rec=await db.from("p2p_transfers").select("*").or("receiver_identifier.eq."+currentUser.email+",receiver_identifier.eq."+(profile.data.referral_code||"none"));
+(rec.data||[]).forEach(x=>rows.push(txRow(x.created_at,"p2p","P2P received",x.status==="approved"?x.receiver_amount:0,0,x.fee,x.status,"P2P-"+x.id)))}catch(e){}
 const refs=await db.from("profiles").select("full_name,created_at").eq("referred_by",profile.data.referral_code);
 (refs.data||[]).forEach(x=>rows.push(txRow(x.created_at,"referral","Referral "+(x.full_name||"User"),0,0,0,"joined",profile.data.referral_code)))}
 (await q("withdrawals","user_id")).forEach(x=>rows.push(txRow(x.created_at,"withdraw","Withdraw "+x.method,0,x.amount,x.fee,x.status,x.account)));
@@ -720,15 +739,15 @@ async function bookPilot(){await refresh();const r=await db.from("pilot_requests
 user_id:currentUser?currentUser.id:null,business_name:el("business").value,phone:el("bookPhone").value,
 business_type:el("bizType").value,robot_type:el("robotType").value,location:el("loc").value,message:el("message").value});
 setText("bookMsg",r.error?r.error.message:"Pilot submitted")}
-async function loadTicker(){let items=[];const r=await db.from("daily_revenue").select("*").order("revenue_date",{ascending:false}).limit(5);
-(r.data||[]).forEach(x=>items.push("Robot "+x.venue+" earned $"+x.gross));
-if(!items.length)items=["CEDARS EMPIRE","Mission after activation","Referral 10%","Book pilot","Daily 6AM ET"];
-setText("usersTicker",items.join(" • "))}
+async function loadTicker(){try{const r=await db.from("daily_revenue").select("*").order("revenue_date",{ascending:false}).limit(5);
+if(r.data&&r.data.length)setText("usersTicker",r.data.map(x=>"Robot "+x.venue+" earned $"+x.gross).join(" • "))}catch(e){}}
 let ref=new URLSearchParams(location.search).get("ref");if(ref)el("referralCode").value=ref;
 let bar=el("footerNotice");bar.addEventListener("mouseenter",()=>clearInterval(noticeTimer));
 bar.addEventListener("mouseleave",startNoticeShow);
-loadMission();updateAccountState();updateDepositPreview();updateActivatePreview();
-updateP2pPreview();updateWithdrawPreview();updateETCountdown();setInterval(updateETCountdown,1000);
+loadMission();renderRobots(DEFAULT_ROBOTS);renderPackages(DEFAULT_PACKAGES);
+showNotice();startNoticeShow();updateAccountState();
+updateDepositPreview();updateActivatePreview();updateP2pPreview();updateWithdrawPreview();
+updateETCountdown();setInterval(updateETCountdown,1000);
 loadRobots();loadPackages();loadFooterNotices();loadTicker();
 setInterval(loadRobots,30000);setInterval(loadPackages,30000);
 setInterval(loadFooterNotices,60000);setInterval(loadTicker,60000);
