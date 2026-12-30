@@ -1,331 +1,185 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cedars Empire | Tiger SDG Casino</title>
-<meta name="description" content="Cedars Empire: 1 SDG, 5 minutes a day. Play, learn all 17 UN goals, earn points.">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cedars Empire</title>
 <style>
-:root{
-  --gold:#f5c518; --green:#16a34a; --pink:#db2777; --blue:#0284c7;
-  --dark:#0f172a; --muted:#e5e7eb;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0; color:#ffffff; min-height:100vh;
-  font-family:Arial, Helvetica, sans-serif; /* normal website font */
-  font-size:16px; line-height:1.6;
-  background:
-    radial-gradient(circle at 15% 0, #9a3412, transparent 38%),
-    radial-gradient(circle at 90% 8%, #9d174d, transparent 38%),
-    linear-gradient(180deg,#020617,#1e1b4b 55%,#020617);
-}
-a{color:var(--gold)}
-.wrap{width:100%;max-width:1100px;margin:0 auto;padding:16px}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;font-size:16px;color:#fff;background:radial-gradient(circle at top,#1d5c38,#07130c 65%)}
+header{position:sticky;top:0;z-index:99;text-align:center;padding:14px 10px;background:linear-gradient(180deg,#14532d,#0b2416);border-bottom:3px solid #d4af37;box-shadow:0 10px 25px rgba(0,0,0,.55)}
+.logo{font-size:30px;font-weight:bold;text-shadow:2px 3px 0 #000}.logo span{color:#d4af37}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+main{max-width:1100px;margin:auto;padding:16px;perspective:1000px}
+footer{text-align:center;padding:26px 12px;background:linear-gradient(0deg,#14532d,#0b2416);border-top:3px solid #d4af37}
+.page{display:none}.page.active{display:block;animation:pop .35s}
+@keyframes pop{from{opacity:0;transform:rotateX(8deg) translateY(14px)}to{opacity:1}}
+.card{text-align:center;margin:16px 0;padding:22px;border-radius:20px;background:linear-gradient(145deg,#17452c,#0a2114);border:1px solid #d4af37;box-shadow:0 18px 35px rgba(0,0,0,.55)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.step{padding:16px;border-radius:16px;background:linear-gradient(145deg,#123a24,#07130c);border:1px solid #2e5c40;box-shadow:0 12px 22px rgba(0,0,0,.5);transition:.2s;text-align:center}
+.step:hover{transform:translateY(-5px) rotateX(4deg)}
+.big{font-size:30px;font-weight:bold;color:#d4af37}.muted{color:#cfe3d5}
+button{font-family:Arial,sans-serif;font-size:16px;cursor:pointer;color:#fff;background:linear-gradient(180deg,#256b42,#123a24);border:1px solid #d4af37;border-radius:13px;padding:13px 16px;margin:5px;box-shadow:0 6px 0 #05140b}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 #05140b}
+button.join{background:linear-gradient(180deg,#ffe27a,#d4af37);color:#07130c;font-weight:bold}
+input,select{width:100%;max-width:520px;display:block;margin:10px auto;padding:14px;font-family:Arial,sans-serif;font-size:16px;border-radius:13px;border:1px solid #d4af37}
+.tableWrap{overflow-x:auto}table{width:100%;min-width:760px;border-collapse:collapse;background:#07130c}
+th,td{border:1px solid #2e5c40;padding:11px;text-align:left}th{background:#d4af37;color:#07130c}
+#toast{position:fixed;left:12px;right:12px;bottom:14px;z-index:999;display:none;background:#d4af37;color:#07130c;font-weight:bold;text-align:center;padding:15px;border-radius:14px}
+@media(max-width:600px){.logo{font-size:25px}main{padding:10px}button{width:100%}nav button{width:auto;padding:11px}}
+</style></head><body>
 
-/* Header */
-header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.92);
-  border-bottom:3px solid var(--gold)}
-.bar{max-width:1100px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;
-  gap:10px;align-items:center;justify-content:space-between}
-.logo{font-size:24px;font-weight:bold;letter-spacing:.5px}
-.logo span{color:var(--gold)}
-.pill{display:inline-block;background:rgba(255,255,255,.12);
-  border:1px solid rgba(255,255,255,.25);padding:7px 12px;
-  border-radius:999px;font-size:14px;font-weight:bold;margin:2px}
+<header><div class="logo">🌲 CEDARS <span>EMPIRE</span> 🐯</div>
+<div class="muted" id="headerUser">Guest · Free · 0 pts · £0.00</div>
+<nav id="guestMenu"><button onclick="showPage('home')">🏠 Home</button>
+<button onclick="showPage('register')">🐯 Register</button>
+<button class="join" onclick="showPage('login')">🔐 Login</button></nav>
+<nav id="memberMenu" style="display:none">
+<button onclick="showPage('home')">🏠 Home</button><button onclick="showPage('casino')">🎰 Casino</button>
+<button onclick="showPage('deposit')">🏦 Deposit</button><button onclick="showPage('withdraw')">💸 Withdraw</button>
+<button onclick="showPage('p2p')">🤝 P2P</button><button onclick="showPage('referrals')">👥 Referrals</button>
+<button onclick="showPage('history')">🧾 History</button><button onclick="showPage('profile')">👤 Profile</button>
+<button onclick="showPage('support')">🆘 Support</button>
+<button id="adminBtn" style="display:none" onclick="showPage('admin')">👑 Admin</button>
+<button onclick="logout()">🚪 Logout</button></nav></header>
 
-/* Cards and text */
-.card{margin:20px 0;padding:32px 24px;text-align:center;border-radius:24px;
-  border:2px solid rgba(245,197,24,.45);
-  background:linear-gradient(145deg,#312e81,#0f172a 58%,#701a3d);
-  box-shadow:0 18px 45px rgba(0,0,0,.55)}
-h1{font-size:64px;line-height:1.05;margin:16px 0 10px}
-h2{font-size:36px;line-height:1.2;margin:14px 0}
-h3{font-size:21px;margin:10px 0}
-p{margin:10px 0}
-.muted{color:var(--muted)}
-.heroIcons{font-size:72px;line-height:1.1}
-.big{font-size:34px;font-weight:bold;color:var(--gold)}
-.ok{color:#4ade80;font-weight:bold}
-.err{color:#fb7185;font-weight:bold}
+<main>
+<!-- HOME = DASHBOARD -->
+<section class="page active" id="page-home"><div class="card">
+<div style="font-size:64px">🌲🐯🎰</div><h1>Learn. Play. Roar!</h1>
+<p><strong>Tiger Fee = SDG = Casino</strong></p>
+<p class="muted">1 SDG · 5 Minutes · Every 24 Hours · 1,095 Days<br>Daily target 1.2% of Tiger in Learning Points only.</p>
+<div id="guestHome"><button class="join" onclick="showPage('register')">🐯 Create Free Account</button>
+<button onclick="showPage('login')">🔐 Login</button></div>
+<div id="memberHome" style="display:none"><div class="grid">
+<div class="step">🐯 Tiger<div class="big" id="dTier">Free</div><span class="muted" id="dTiger">£0.00</span></div>
+<div class="step">⭐ Daily Points<div class="big" id="dDaily">0</div><span class="muted">Points only</span></div>
+<div class="step">👥 Team<div class="big" id="dTeam">0</div><span class="muted">Members</span></div>
+<div class="step">💰 Balance<div class="big" id="dBalance">£0.00</div><span class="muted" id="dDay">Day 0/1095</span></div>
+</div><button class="join" onclick="showPage('casino')">🎰 Enter Casino</button>
+<button onclick="showPage('deposit')">🏦 Deposit</button><button onclick="showPage('p2p')">🤝 P2P</button></div>
+</div></section>
 
-/* Buttons and forms: normal size, easy to tap */
-button,input,select{
-  font-family:Arial, Helvetica, sans-serif;font-size:16px;
-  padding:14px 20px;margin:6px;border-radius:12px;
-  border:1px solid rgba(255,255,255,.3);
-  background:rgba(255,255,255,.12);color:#ffffff;
-}
-input,select{display:block;width:100%;max-width:450px;margin:9px auto;background:#020617}
-button{cursor:pointer;font-weight:bold}
-button:hover{filter:brightness(1.2)}
-button:disabled{opacity:.45;cursor:not-allowed}
-.join{background:linear-gradient(90deg,#22c55e,var(--gold),#f97316);
-  color:#000000;border:0}
+<!-- REGISTER -->
+<section class="page" id="page-register"><div class="card"><div style="font-size:52px">🐯🌲</div>
+<h2>Register Free</h2><p class="muted">One email + one telephone = one account.</p>
+<input id="regName" placeholder="Full name"><input id="regEmail" type="email" placeholder="Email">
+<input id="regPhone" placeholder="Telephone e.g. 07XXXXXXXX">
+<input id="regPass" type="password" placeholder="Password">
+<button class="join" onclick="register()">🐯 Register Free</button>
+<button onclick="showPage('login')">Already have account? Login</button><p id="regMsg"></p></div></section>
 
-/* Grids: computer */
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.step{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);
-  border-radius:18px;padding:22px 16px;text-align:center}
-.step:nth-child(1){border-top:6px solid #22c55e}
-.step:nth-child(2){border-top:6px solid var(--gold)}
-.step:nth-child(3){border-top:6px solid var(--pink)}
-.step:nth-child(4){border-top:6px solid var(--blue)}
+<!-- LOGIN -->
+<section class="page" id="page-login"><div class="card"><div style="font-size:52px">🔐🐯</div>
+<h2>Login</h2><input id="loginEmail" type="email" placeholder="Email">
+<input id="loginPass" type="password" placeholder="Password">
+<button class="join" onclick="login()">🔐 Login</button>
+<button onclick="forgot()">Forgot Password</button>
+<button onclick="showPage('register')">New? Register</button><p id="loginMsg"></p></div></section>
 
-/* One casino table */
-.tableWrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-table{width:100%;min-width:780px;border-collapse:collapse;text-align:left}
-th,td{padding:13px;font-size:15px}
-th{background:linear-gradient(90deg,#f59e0b,#ec4899);color:#000000}
+<!-- PROFILE -->
+<section class="page" id="page-profile"><div class="card"><h2>👤 My Profile</h2>
+<p class="muted" id="profileInfo">Login first</p>
+<input id="profName" placeholder="Full name"><input id="profPhone" placeholder="Telephone">
+<button class="join" onclick="saveProfile()">💾 Save Profile</button>
+<input id="newPass" type="password" placeholder="New password">
+<button onclick="changePass()">🔑 Change Password</button><p id="profMsg"></p></div></section>
 
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);
-  z-index:99;display:none;background:#000000;border:2px solid var(--gold);
-  border-radius:999px;padding:13px 20px;font-weight:bold;
-  max-width:92vw;text-align:center}
+<!-- CASINO: ONE TABLE ONLY -->
+<section class="page" id="page-casino"><div class="card">
+<div style="font-size:52px">🐯🎰🌍</div><h2>Tiger Fee = SDG = Casino</h2>
+<p class="muted">Fee = 50% Tiger + 50% Casino · Upgrade starts new 1,095 days · Admin approves</p>
+<div class="tableWrap"><table><thead><tr><th>🐯 Tiger Tier</th><th>= 🌍 SDG</th>
+<th>= 🎰 Casino</th><th>💎 Fee</th><th>50% / 50%</th><th>⭐ Pts/Day</th><th>Action</th></tr></thead>
+<tbody id="tigerGrid"></tbody></table></div></div>
+<div class="card"><h2 id="playTitle">🎰 Play SDG Casino</h2><div class="big" id="slotOut">🎯 🌍 🐯</div>
+<p class="muted" id="modOut">Click PLAY in the table.</p>
+<button class="join" onclick="pullLever()">🎰 Pull Lever</button>
+<button onclick="spinWheel()">🎡 Spin Wheel</button><button onclick="startQuiz()">🧠 Quiz</button>
+<button onclick="speak('Welcome to Cedars Empire')">🔊 Voice</button><p id="playResult"></p>
+<h3>📚 Daily Learning 5 Minutes</h3><div class="big" id="timerDisplay">00:00 / 05:00</div>
+<button class="join" onclick="startTimer()">▶ Start</button><button onclick="pauseTimer()">⏸ Pause</button></div>
+<div class="card" id="subscribeBox" style="display:none"><h2 id="subTitle">Subscribe</h2>
+<p class="muted" id="subInfo"></p><input id="subAmt" type="number" oninput="calcSub()">
+<p>50% Tiger <strong id="subTiger"></strong> · 50% Casino <strong id="subCasino"></strong><br>
+Daily <strong id="subDaily"></strong></p>
+<button class="join" onclick="subscribeBalance()">💰 Upgrade Using Balance</button>
+<button onclick="subscribeDeposit()">🏦 Fresh Deposit QR</button><p id="subMsg"></p></div></section>
 
-/* Tablet */
-@media (max-width:900px){
-  .grid,.steps{grid-template-columns:repeat(2,1fr)}
-  h1{font-size:50px} h2{font-size:32px}
-}
-/* Mobile */
-@media (max-width:600px){
-  body{font-size:15px}
-  .wrap{padding:10px}
-  .bar{justify-content:center;text-align:center}
-  .logo{width:100%;font-size:22px}
-  .card{padding:26px 16px;border-radius:20px}
-  h1{font-size:42px} h2{font-size:29px} h3{font-size:19px}
-  .heroIcons{font-size:54px}
-  button{display:block;width:100%;max-width:450px;margin:8px auto;padding:15px}
-  .pill{font-size:13px;padding:6px 10px}
-}
-/* Small mobile */
-@media (max-width:420px){
-  .grid,.steps{grid-template-columns:1fr}
-  h1{font-size:38px}
-}
-</style>
-</head>
-<body>
+<!-- DEPOSIT QR -->
+<section class="page" id="page-deposit"><div class="card"><div style="font-size:52px">🏦📷🐯</div>
+<h2>Deposit / Upgrade</h2><p class="muted">Tier <strong id="selectedPlan">SEED</strong> · Balance <strong id="depBalance">£0.00</strong></p>
+<select id="planCoin" onchange="showQR()"><option>TRX</option><option>BNB</option><option>USDC</option><option>SOL</option></select>
+<input id="depAmt" type="number" placeholder="Amount (£)">
+<img id="qrImg" style="width:230px;height:230px;background:#fff;padding:10px;border-radius:16px">
+<p><strong id="qrCoin"></strong></p><p class="muted" id="qrAddress" style="word-break:break-all"></p>
+<button onclick="copyText($('qrAddress').textContent)">📋 Copy Address</button>
+<p class="muted">⚠ Check coin and network. Wrong network = lost funds.</p>
+<input id="depTx" placeholder="Paste TXID after paying">
+<button class="join" onclick="submitDeposit()">✅ I Have Paid, Send to Admin</button><p id="depMsg"></p></div></section>
 
-<header>
-  <div class="bar">
-    <div class="logo">🌲 CEDARS <span>EMPIRE</span></div>
-    <div>
-      <span class="pill" id="userTop">👋 Guest</span>
-      <span class="pill" id="planTop">🐯 Free</span>
-      <span class="pill" id="starTop">⭐ 0 pts</span>
-      <span class="pill" id="balTop">💰 £0.00</span>
-    </div>
-    <div id="authBar">
-      <button onclick="showLogin()">Login</button>
-      <button class="join" onclick="showRegister()">Join Free</button>
-    </div>
-  </div>
-</header>
+<!-- WITHDRAW -->
+<section class="page" id="page-withdraw"><div class="card"><div style="font-size:52px">💸🏦</div>
+<h2>Withdraw Request</h2><p class="muted">Balance <strong id="wdBalance">£0.00</strong><br>
+Points cannot be withdrawn. Admin approves every request.</p>
+<input id="wdAmt" type="number" placeholder="Amount (£)">
+<select id="wdCoin"><option>TRX</option><option>BNB</option><option>USDC</option><option>SOL</option></select>
+<input id="wdAddress" placeholder="Your wallet address">
+<button class="join" onclick="requestWithdraw()">💸 Send to Admin</button><p id="wdMsg"></p></div></section>
 
-<div class="wrap">
-  <section class="card">
-    <div class="heroIcons">🐯 🎰 🌍</div>
-    <h1>Learn. Play. Roar!</h1>
-    <p><strong>1 SDG · 5 Minutes · Every Day</strong></p>
-    <p class="muted">Welcome to Cedars Empire Tiger SDG Casino.<br>
-    Play, learn all 17 UN Goals, earn Learning Points, invite friends.</p>
-    <button class="join" onclick="goTo('casinoTable')">🎰 Enter Casino</button>
-    <button onclick="showRegister()">🌱 Create Free Account</button>
-    <p class="muted" id="clock"></p>
-  </section>
+<!-- P2P -->
+<section class="page" id="page-p2p"><div class="card"><div style="font-size:52px">🤝💰🐯</div>
+<h2>P2P Buy / Sell Balance</h2><p class="muted">Seller balance is locked in escrow. Admin releases after payment is confirmed.</p>
+<h3>🤝 Sell My Balance</h3><input id="p2pAmt" type="number" placeholder="Balance amount to sell (£)">
+<input id="p2pPrice" type="number" placeholder="Price buyer pays (£)">
+<button class="join" onclick="createP2P()">🤝 Create Sell Offer</button><p id="p2pMsg"></p>
+<h3>🛒 Buy Offers</h3><button onclick="loadP2P()">🔄 Refresh Offers</button>
+<div id="p2pList"></div></div></section>
 
-  <section class="steps">
-    <div class="step"><div style="font-size:40px">1️⃣ 🌱</div><h3>Join Free</h3>
-      <p class="muted">Register, confirm email, then login.</p></div>
-    <div class="step"><div style="font-size:40px">2️⃣ 🐯</div><h3>Choose Tiger Tier</h3>
-      <p class="muted">Higher tier unlocks more SDG casinos.</p></div>
-    <div class="step"><div style="font-size:40px">3️⃣ 🎰</div><h3>Play 5 Minutes</h3>
-      <p class="muted">One SDG casino every 24 hours.</p></div>
-    <div class="step"><div style="font-size:40px">4️⃣ ⭐</div><h3>Earn Points</h3>
-      <p class="muted">Daily target: 1.2% of Tiger, in points.</p></div>
-  </section>
+<!-- REFERRALS -->
+<section class="page" id="page-referrals"><div class="card"><div style="font-size:52px">👥🌲🐯</div>
+<h2>My Referrals</h2><div class="big" id="refTeam">0 Team Members</div>
+<input id="refLink" readonly>
+<button class="join" onclick="copyText($('refLink').value)">📋 Copy Link</button>
+<button onclick="shareWA()">💬 Share WhatsApp</button><div id="teamList"></div></div></section>
 
-  <!-- 👇 PASTE PART 2 HERE 👇 -->  <!-- ===== PART 2 START ===== -->
+<!-- HISTORY -->
+<section class="page" id="page-history"><div class="card"><h2>🧾 All Transaction History</h2>
+<p class="muted">Deposits · Tigers · Withdrawals · P2P</p>
+<button class="join" onclick="loadHistory()">🔄 Refresh</button><div id="historyList"></div></div></section>
 
-  <!-- REGISTER: new people only -->
-  <section class="card" id="registerBox">
-    <div style="font-size:52px">🌲 🌱 🐯</div>
-    <h2>Create Free Account</h2>
-    <p class="muted" id="inviteMsg">
-      Register → Confirm Email → Login → Landing Page
-    </p>
-    <p><strong>🔒 One email and one telephone number = one account only.</strong></p>
+<!-- SUPPORT -->
+<section class="page" id="page-support"><div class="card"><div style="font-size:52px">🆘🌲</div>
+<h2>Support</h2><p class="muted">Never send your password.</p>
+<select id="supCat"><option>Login</option><option>Deposit</option><option>Withdraw</option>
+<option>P2P</option><option>Tiger Casino</option><option>Other</option></select>
+<input id="supSubject" placeholder="Subject"><input id="supMsg" placeholder="Message">
+<button class="join" onclick="sendSupport()">📩 Send to Admin</button><p id="supOut"></p></div></section>
 
-    <input id="regName" placeholder="Full name" autocomplete="name">
-    <input id="regEmail" type="email" placeholder="Email address (one email, one account)" autocomplete="email">
-    <input id="regPhone" type="tel" placeholder="Telephone / WhatsApp (one number, one account)" autocomplete="tel">
-    <p class="muted"><small>Use your own email and telephone. They cannot be used to create a second account.</small></p>
-    <input id="regCountry" placeholder="Country">
-    <input id="regPass" type="password" placeholder="Create password (8+ characters, 1 number)" autocomplete="new-password">
-    <input id="regPass2" type="password" placeholder="Repeat password" autocomplete="new-password">
+<!-- ADMIN -->
+<section class="page" id="page-admin"><div class="card"><div style="font-size:52px">👑🐯</div>
+<h2>Admin Panel</h2><button class="join" onclick="loadAdmin()">🔄 Refresh Admin</button>
+<h3>🏦 Pending Deposits</h3><div id="adminDeps"></div>
+<h3>🐯 Pending Tigers</h3><div id="adminTigers"></div>
+<h3>💸 Pending Withdrawals</h3><div id="adminWds"></div>
+<h3>🤝 P2P Escrow</h3><div id="adminP2P"></div>
+<h3>👥 All Users</h3><div id="adminUsers"></div>
+<h3>🆘 Support</h3><div id="adminSupport"></div></div></section>
+</main>
 
-    <button class="join" id="regBtn" onclick="register()">✅ Register Free</button>
-    <p id="regMsg"></p>
-    <p class="muted">Already a member?
-      <a href="#" onclick="showLogin();return false"><strong>Go to Login →</strong></a>
-    </p>
-  </section>
+<footer><div class="logo">🌲 CEDARS <span>EMPIRE</span></div>
+<p class="muted">Tiger Fee = SDG = Casino<br>Learn in 5 minutes. Play to remember. Act to earn points.</p>
+<nav><button onclick="showPage('home')">🏠 Home</button><button onclick="showPage('register')">🐯 Register</button>
+<button onclick="showPage('login')">🔐 Login</button></nav>
+<p class="muted"><small>Learning Points are not money and cannot be withdrawn.</small></p></footer>
+<div id="toast"></div>
 
-  <!-- LOGIN: members only -->
-  <section class="card" id="loginBox" style="display:none">
-    <div style="font-size:52px">🌲 🔐 🐯</div>
-    <h2>Welcome Back</h2>
-    <p class="muted">Login with your registered email. It takes you straight to your Landing Page.</p>
-    <input id="logEmail" type="email" placeholder="Email address" autocomplete="email">
-    <input id="logPass" type="password" placeholder="Your password" autocomplete="current-password">
-    <button class="join" id="logBtn" onclick="login()">🚀 Login to Cedars Empire</button>
-    <p id="logMsg"></p>
-    <p class="muted">
-      <a href="#" onclick="resetPass();return false">Forgot password?</a> ·
-      New here? <a href="#" onclick="showRegister();return false"><strong>Create account →</strong></a>
-    </p>
-  </section>
-
-  <!-- LANDING: only after login -->
-  <section class="card" id="landing" style="display:none">
-    <div style="font-size:56px">🎉 🐯 🌲</div>
-    <h2 id="welcomeTitle">Welcome to Cedars Empire!</h2>
-    <p class="muted">You are safely logged in. Choose where to go:</p>
-    <button class="join" onclick="goTo('casinoTable')">🎰 Play SDG Casino</button>
-    <button onclick="goTo('account')">👤 My Account</button>
-    <button onclick="goTo('referral')">👥 Invite Friends</button>
-    <button onclick="goTo('support')">🆘 Support</button>
-    <button onclick="logout()">🔒 Logout Safely</button>
-  </section>
-
-  <!-- MY ACCOUNT -->
-  <section class="card" id="account">
-    <h2>👤 My Cedars Empire Account</h2>
-    <div class="grid">
-      <div class="step"><p class="muted">🐯 Tiger Tier</p><div class="big" id="myPlan">Free</div></div>
-      <div class="step"><p class="muted">💰 Balance</p><div class="big" id="myBalance">£0.00</div></div>
-      <div class="step"><p class="muted">⭐ Learning Points</p><div class="big" id="myStars">0</div></div>
-      <div class="step"><p class="muted">🔓 SDGs Unlocked</p><div class="big" id="myUnlocked">1-3</div></div>
-    </div>
-    <p class="muted" id="myEmail">Login to see your account.</p>
-    <p class="muted" id="myPhone"></p>
-  </section>
-
-  <!-- REFERRAL -->
-  <section class="card" id="referral">
-    <div style="font-size:48px">👥 🌍 🐯</div>
-    <h2>Invite Friends</h2>
-    <p class="muted">Share your link. Each friend must use their own email and telephone number.</p>
-    <input id="refLink" readonly placeholder="Login to get your referral link">
-    <button class="join" onclick="copyText(refLink.value)">📋 Copy My Link</button>
-    <button onclick="shareRef()">📲 Share on WhatsApp</button>
-  </section>
-
-  <!-- ===== PART 2 END ===== -->
-  <!-- 👇 PASTE PART 3 HERE: ONE CASINO TABLE 👇 -->  <!-- ===== PART 3 START: ONE TABLE ONLY ===== -->
-  <section class="card" id="casinoTable">
-    <div style="font-size:52px">🐯 🎰 🌍</div>
-    <h2>Cedars Empire: Tiger Fee = SDG = Casino</h2>
-    <p><strong>One table. Choose your Tiger fee, it unlocks the SDG, you play that Casino.</strong></p>
-    <p><strong>1 SDG · 5 Minutes · Every 24 Hours · 1,095 Days</strong></p>
-    <p class="muted">
-      Fee = 50% Tiger + 50% Casino ·
-      Daily target = 1.2% of Tiger in Learning Points<br>
-      Points only, not money, not withdrawable, not guaranteed ·
-      Upgrade starts a new 1,095-day contract
-    </p>
-
-    <div class="grid">
-      <div class="step"><p class="muted">🐯 My Tier</p><div class="big" id="tigerTier">Free</div></div>
-      <div class="step"><p class="muted">🔓 Unlocked</p><div class="big" id="tigerUnlocked">1-3</div></div>
-      <div class="step"><p class="muted">🎰 Today</p><div class="big" id="todayPlay">0 / 1</div></div>
-      <div class="step"><p class="muted">📅 Contract Day</p><div class="big" id="contractDay">0 / 1095</div></div>
-    </div>
-
-    <p class="muted" id="tigerMsg">Login to see your unlocked SDGs. Click PLAY or Subscribe.</p>
-
-    <!-- THE ONLY TABLE IN THE WHOLE WEBSITE -->
-    <div class="tableWrap">
-      <table>
-        <thead>
-          <tr>
-            <th>🐯 Tiger Fee Tier</th>
-            <th>= 🌍 SDG Unlocked</th>
-            <th>= 🎰 Casino You Play</th>
-            <th>💎 Fee Range</th>
-            <th>50% Tiger / 50% Casino</th>
-            <th>⭐ Points / Day</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="tigerGrid">
-          <tr><td colspan="7">Loading Tiger Fee = SDG = Casino...</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p><strong>Learn in 5 minutes. Play to remember. Act to earn points.</strong></p>
-  </section>
-
-  <!-- PLAY AREA: not a table, opens from the one table -->
-  <section class="card" id="playArea">
-    <h2 id="playTitle">🎰 Play Your Unlocked SDG Casino</h2>
-    <div class="big" id="slotOut">🎯 🌍 🐯</div>
-    <p class="muted" id="modOut">Click PLAY in the one table above.</p>
-    <button class="join" onclick="pullLever()">🎰 Pull Lever</button>
-    <button onclick="spinWheel()">🎡 Spin Wheel</button>
-    <button onclick="startQuiz()">🧠 Quiz</button>
-    <button onclick="speak('Welcome to Cedars Empire. Tiger Fee equals SDG equals Casino.')">🔊 Voice</button>
-    <p id="playResult"></p>
-    <h3>📚 Daily Learning: 5 Minutes</h3>
-    <div class="big" id="timerDisplay">00:00 / 05:00</div>
-    <button class="join" onclick="startTimer()">▶ Start Learning</button>
-    <button onclick="pauseTimer()">⏸ Pause</button>
-  </section>
-
-  <!-- SUBSCRIBE: not a table, opens from the one table -->
-  <section class="card" id="subscribeBox" style="display:none">
-    <div style="font-size:48px">🐯 💎 🎰</div>
-    <h2 id="subTitle">Subscribe</h2>
-    <p class="muted" id="subInfo"></p>
-    <input id="subAmt" type="number" placeholder="Tiger Fee amount (£)" oninput="calcSub()">
-    <p>50% Tiger: <strong id="subTiger">£0.00</strong> ·
-       50% Casino: <strong id="subCasino">£0.00</strong><br>
-       Daily Learning Points: <strong id="subDaily">0 pts</strong></p>
-    <p class="muted"><small>Admin must approve before SDG unlocks. You cannot activate yourself.</small></p>
-    <button class="join" onclick="subscribeFromBalance()">💰 Subscribe Using Balance</button>
-    <button onclick="subscribeFresh()">🏦 Fresh Deposit</button>
-    <button onclick="subscribeBox.style.display='none'">✖ Close</button>
-    <p id="subMsg"></p>
-  </section>
-  <!-- ===== PART 3 END ===== -->
-  <!-- 👇 PASTE PART 4 HERE 👇 --><!-- ===== PART 5 START: JAVASCRIPT ===== -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=id=>document.getElementById(id);
-const sb=supabase.createClient(
- "https://ipyvewpjtpgfuqfwizlr.supabase.co",
- "sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj"
-);
-
-const WALLETS={
- TRX:"TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN",
- BNB:"0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B",
- USDC:"0x6DB27eE3ccB9c80990c45C7d80e98D08a8995e49",
- SOL:"4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8"
-};
-const NETWORKS={TRX:"Tron chain only · Memo: none",BNB:"BNB Smart Chain (BEP20)",
-USDC:"Ethereum (ERC20)",SOL:"Solana chain only"};
-
-/* Tiger Fee = SDG = Casino */
-const TIERS=[
-["SEED",1,"No Poverty",10,99],["SPROUT",2,"Zero Hunger",100,299],
+const sb=supabase.createClient("https://ipyvewpjtpgfuqfwizlr.supabase.co",
+"sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj");
+const WALLETS={TRX:"TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN",
+BNB:"0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B",
+USDC:"0x6DB27eE3ccB9c80990c45C7d80e98D08a8995e49",
+SOL:"4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8"};
+const TIERS=[["SEED",1,"No Poverty",10,99],["SPROUT",2,"Zero Hunger",100,299],
 ["ROOT",3,"Good Health",300,599],["CUB",4,"Quality Education",600,999],
 ["PAW",5,"Gender Equality",1000,1999],["STRIPE",6,"Clean Water",2000,3499],
 ["HUNTER",7,"Clean Energy",3500,4999],["GUARDIAN",8,"Decent Work",5000,7499],
@@ -333,264 +187,169 @@ const TIERS=[
 ["EMPEROR",11,"Sustainable Cities",15000,19999],["LEGEND",12,"Responsible Consumption",20000,29999],
 ["TITAN",13,"Climate Action",30000,39999],["SOVEREIGN",14,"Life Below Water",40000,49999],
 ["MONARCH",15,"Life On Land",50000,74999],["DYNASTY",16,"Peace and Justice",75000,99999],
-["CEDARS EMPIRE",17,"Partnerships",100000,100000]
-];
-
-let user=null,profile=null,selectedTier=TIERS[0],currentSDG=1,timer=null,seconds=0;
-
-function toast(m){const t=$("toast");if(t){t.textContent=m;t.style.display="block";
-setTimeout(()=>t.style.display="none",3500)}}
-function goTo(id){$(id)?.scrollIntoView({behavior:"smooth"})}
-function money(n){return "£"+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2})}
-async function copyText(t){await navigator.clipboard.writeText(t);toast("Copied: "+t)}
+["CEDARS EMPIRE",17,"Partnerships",100000,100000]];
+let user=null,profile=null,sel=TIERS[0],sdg=1,timer=null,sec=0;
+const money=n=>"£"+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2});
+function showPage(n){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+$("page-"+n).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});
+if(n==="p2p")loadP2P();if(n==="history")loadHistory();if(n==="admin")loadAdmin()}
+function toast(m){$("toast").textContent=m;$("toast").style.display="block";
+setTimeout(()=>$("toast").style.display="none",3500)}
+async function copyText(t){await navigator.clipboard.writeText(t);toast("Copied")}
 function speak(t){speechSynthesis.speak(new SpeechSynthesisUtterance(t))}
+function needLogin(){if(!user){showPage("login");toast("Login first");return true}return false}
 
-/* QR DEPOSIT */
-function showQR(){
- const coin=$("planCoin").value,addr=WALLETS[coin]||"";
- $("qrCoin").textContent=coin+" Deposit QR Code";
- $("qrAddress").textContent=addr;
- $("qrImg").src="https://api.qrserver.com/v1/create-qr-code/?size=460x460&data="+encodeURIComponent(addr);
- toast(NETWORKS[coin]||"Check network before sending");
-}
+function renderTable(){const un=profile?.unlocked_sdg||3;
+$("tigerGrid").innerHTML=TIERS.map(t=>`<tr><td><strong>🐯 ${t[0]}</strong></td>
+<td>🌍 SDG ${t[1]}</td><td>🎰 ${t[2]} Casino</td><td>${money(t[3])}-${money(t[4])}</td>
+<td>${money(t[3]/2)}/${money(t[3]/2)}</td><td>⭐ ${(t[3]*.012).toFixed(2)}</td>
+<td>${t[1]<=un?`<button class="join" onclick="playSDG(${t[1]},'${t[2]}')">▶ PLAY</button>`:"🔒"}
+<button onclick="openSub('${t[0]}')">Subscribe</button></td></tr>`).join("")}
+function showQR(){const c=$("planCoin").value,a=WALLETS[c];
+$("qrCoin").textContent=c+" Deposit QR";$("qrAddress").textContent=a;
+$("qrImg").src="https://api.qrserver.com/v1/create-qr-code/?size=460x460&data="+encodeURIComponent(a)}
 
-/* ONE TABLE */
-function renderTable(){
- const unlocked=profile?.unlocked_sdg||3;
- $("tigerGrid").innerHTML=TIERS.map(t=>{
-  const open=t[1]<=unlocked||t[1]<=3;
-  return `<tr>
-   <td><strong>🐯 ${t[0]}</strong></td><td>🌍 SDG ${t[1]}</td>
-   <td>🎰 ${t[2]} Casino</td><td>${money(t[3])} - ${money(t[4])}</td>
-   <td>${money(t[3]/2)} / ${money(t[3]/2)}</td>
-   <td>⭐ ${(t[3]*0.012).toFixed(2)}</td>
-   <td>${open?`<button class="join" onclick="playSDG(${t[1]},'${t[2]}')">▶ PLAY</button>`:"🔒 Locked"}
-   <button onclick="openSubscribe('${t[0]}')">🐯 Subscribe</button></td></tr>`}).join("");
-}
-
-/* REGISTER: one email + one telephone */
-async function register(){
- const name=$("regName")?.value.trim(),email=$("regEmail").value.trim().toLowerCase();
- let phone=$("regPhone").value.trim().replace(/[^\d+]/g,"");
- if(phone.startsWith("0"))phone="+256"+phone.slice(1);
- const pass=$("regPass").value;
- if(!name||!email||!phone||pass.length<6)return $("regMsg").textContent="Fill all fields. Password 6+ characters.";
- const {data:exists}=await sb.rpc("check_email_phone",{p_email:email,p_phone:phone});
- if(exists)return $("regMsg").textContent="❌ Email or telephone already registered. Please login.";
- const ref=new URLSearchParams(location.search).get("ref")||"";
- const {data,error}=await sb.auth.signUp({email,password:pass,
-  options:{data:{full_name:name,phone,referred_by:ref}}});
- $("regMsg").textContent=error?"❌ "+error.message:
-  "✅ Registered. Confirm your email, then login.";
-}
-
-/* LOGIN / LOGOUT */
-async function login(){
- const {data,error}=await sb.auth.signInWithPassword({
-  email:$("loginEmail").value.trim(),password:$("loginPass").value});
- if(error)return $("loginMsg").textContent="❌ "+error.message;
- user=data.user;await loadProfile();goTo("casinoTable");
- toast("Welcome to Cedars Empire 🐯");
-}
+async function register(){let phone=$("regPhone").value.trim().replace(/[^\d+]/g,"");
+if(phone.startsWith("0"))phone="+256"+phone.slice(1);
+const email=$("regEmail").value.trim().toLowerCase();
+const{data:exists}=await sb.rpc("check_email_phone",{p_email:email,p_phone:phone});
+if(exists)return $("regMsg").textContent="❌ Email or telephone already registered. Login.";
+const{error}=await sb.auth.signUp({email,password:$("regPass").value,options:{data:{
+full_name:$("regName").value.trim(),phone,
+referred_by:new URLSearchParams(location.search).get("ref")||""}}});
+$("regMsg").textContent=error?"❌ "+error.message:"✅ Confirm your email, then Login."}
+async function login(){const{data,error}=await sb.auth.signInWithPassword({
+email:$("loginEmail").value.trim(),password:$("loginPass").value});
+if(error)return $("loginMsg").textContent="❌ "+error.message;
+user=data.user;await loadProfile();showPage("home")}
+async function forgot(){const{error}=await sb.auth.resetPasswordForEmail($("loginEmail").value.trim());
+$("loginMsg").textContent=error?"❌ "+error.message:"✅ Password reset email sent."}
 async function logout(){await sb.auth.signOut();location.reload()}
 
-async function loadProfile(){
- const {data}=await sb.from("profiles").select("*").eq("id",user.id).single();
- profile=data;if(!profile)return;
- $("tigerTier").textContent=profile.tier||"Free";
- $("tigerUnlocked").textContent="1-"+(profile.unlocked_sdg||3);
- $("walletPlan").textContent=profile.tier||"Free";
- $("walletTigerAmt").textContent="Tiger "+money(profile.tiger_amount);
- $("dailyPoints").textContent=(Number(profile.tiger_amount||0)*0.012).toFixed(2);
- $("walletBalance").textContent=money(profile.balance);
- $("depBalance").textContent=money(profile.balance);
- $("walletStatus").textContent=profile.status||"-";
- if(profile.contract_start){
-  const day=Math.min(1095,Math.floor((Date.now()-new Date(profile.contract_start))/864e5)+1);
-  $("contractDay").textContent=day+" / 1095";
- }
- const {count}=await sb.from("profiles").select("*",{count:"exact",head:true})
-  .eq("referred_by",profile.referral_code);
- $("teamCount").textContent=count||0;
- renderTable();loadHistory();
-}
+async function loadProfile(){const{data}=await sb.from("profiles").select("*").eq("id",user.id).single();
+profile=data;if(!profile)return;
+$("guestMenu").style.display="none";$("memberMenu").style.display="flex";
+$("guestHome").style.display="none";$("memberHome").style.display="block";
+$("adminBtn").style.display=profile.is_admin?"block":"none";
+$("headerUser").textContent=`${profile.full_name||"Member"} · ${profile.tier} · ${money(profile.balance)}`;
+$("dTier").textContent=profile.tier;$("dTiger").textContent="Tiger "+money(profile.tiger_amount);
+$("dDaily").textContent=(profile.tiger_amount*.012).toFixed(2);
+$("dBalance").textContent=money(profile.balance);$("depBalance").textContent=money(profile.balance);
+$("wdBalance").textContent=money(profile.balance);
+if(profile.contract_start)$("dDay").textContent="Day "+
+Math.min(1095,Math.floor((Date.now()-new Date(profile.contract_start))/864e5)+1)+"/1095";
+$("profileInfo").textContent=`${profile.email} · ${profile.phone} · Code ${profile.referral_code}`;
+$("profName").value=profile.full_name||"";$("profPhone").value=profile.phone||"";
+$("refLink").value=location.origin+location.pathname+"?ref="+profile.referral_code;
+const{data:team}=await sb.from("profiles").select("full_name,email,created_at").eq("referred_by",profile.referral_code);
+$("dTeam").textContent=team?.length||0;$("refTeam").textContent=(team?.length||0)+" Team Members";
+$("teamList").innerHTML=(team||[]).map(x=>`<div class="step">👥 ${x.full_name||x.email}</div>`).join("");
+renderTable()}
+async function saveProfile(){const{error}=await sb.from("profiles")
+.update({full_name:$("profName").value,phone:$("profPhone").value}).eq("id",user.id);
+$("profMsg").textContent=error?"❌ "+error.message:"✅ Saved";loadProfile()}
+async function changePass(){const{error}=await sb.auth.updateUser({password:$("newPass").value});
+$("profMsg").textContent=error?"❌ "+error.message:"✅ Password changed"}
+function shareWA(){window.open("https://wa.me/?text="+encodeURIComponent("Join Cedars Empire 🐯 "+$("refLink").value))}
 
-/* SUBSCRIBE / UPGRADE */
-function openSubscribe(name){
- selectedTier=TIERS.find(t=>t[0]===name);
- $("subscribeBox").style.display="block";
- $("selectedPlan").textContent=name;
- $("subTitle").textContent="🐯 "+name+" = SDG "+selectedTier[1]+" = "+selectedTier[2]+" Casino";
- $("subInfo").textContent="Fee range "+money(selectedTier[3])+" - "+money(selectedTier[4]);
- $("subAmt").value=selectedTier[3];calcSub();goTo("subscribeBox");
-}
-function calcSub(){
- const a=Number($("subAmt").value||0);
- $("subTiger").textContent=money(a/2);$("subCasino").textContent=money(a/2);
- $("subDaily").textContent=(a*0.012).toFixed(2)+" pts";
-}
-async function subscribeFromBalance(){
- if(!user)return toast("Login first");
- const a=Number($("subAmt").value);
- if(a<selectedTier[3]||a>selectedTier[4])return $("subMsg").textContent="Amount outside tier range.";
- const {error}=await sb.rpc("subscribe_from_balance",
-  {p_tier:selectedTier[0],p_sdg:selectedTier[1],p_amount:a});
- $("subMsg").textContent=error?"❌ "+error.message:"✅ Sent. Admin must approve.";
- loadProfile();
-}
-function subscribeFresh(){$("depAmt").value=$("subAmt").value;showQR();goTo("deposit")}
+function openSub(name){if(needLogin())return;sel=TIERS.find(t=>t[0]===name);
+$("subscribeBox").style.display="block";$("selectedPlan").textContent=name;
+$("subTitle").textContent=`🐯 ${name} = SDG ${sel[1]} = ${sel[2]} Casino`;
+$("subInfo").textContent=`Fee ${money(sel[3])} - ${money(sel[4])}`;
+$("subAmt").value=sel[3];calcSub();$("subscribeBox").scrollIntoView({behavior:"smooth"})}
+function calcSub(){const a=Number($("subAmt").value||0);
+$("subTiger").textContent=money(a/2);$("subCasino").textContent=money(a/2);
+$("subDaily").textContent=(a*.012).toFixed(2)+" pts"}
+async function subscribeBalance(){const a=Number($("subAmt").value);
+if(a<sel[3]||a>sel[4])return $("subMsg").textContent="❌ Amount outside tier range";
+const{error}=await sb.rpc("subscribe_from_balance",{p_tier:sel[0],p_sdg:sel[1],p_amount:a});
+$("subMsg").textContent=error?"❌ "+error.message:"✅ Sent. Admin must approve.";loadProfile()}
+function subscribeDeposit(){$("depAmt").value=$("subAmt").value;showQR();showPage("deposit")}
+async function submitDeposit(){if(needLogin())return;
+const{error}=await sb.from("deposits").insert({user_id:user.id,tier:sel[0],
+coin:$("planCoin").value,amount:Number($("depAmt").value),txid:$("depTx").value.trim()});
+$("depMsg").textContent=error?"❌ "+error.message:"✅ Sent. Admin verifies TXID."}
+async function requestWithdraw(){if(needLogin())return;const a=Number($("wdAmt").value);
+if(!a||a>profile.balance)return $("wdMsg").textContent="❌ More than your balance";
+const{error}=await sb.from("withdrawals").insert({user_id:user.id,amount:a,
+coin:$("wdCoin").value,address:$("wdAddress").value.trim()});
+$("wdMsg").textContent=error?"❌ "+error.message:"✅ Sent. Admin must approve."}
 
-async function submitDeposit(){
- if(!user)return toast("Login first");
- const {error}=await sb.from("deposits").insert({user_id:user.id,
-  tier:selectedTier[0],coin:$("planCoin").value,
-  amount:Number($("depAmt").value),txid:$("depTx").value.trim(),status:"pending"});
- $("depMsg").textContent=error?"❌ "+error.message:
-  "✅ Deposit sent. Admin will verify TXID and approve.";
- loadHistory();
-}
+async function createP2P(){if(needLogin())return;
+const{error}=await sb.rpc("create_p2p_offer",{p_amount:Number($("p2pAmt").value),
+p_price:Number($("p2pPrice").value)});
+$("p2pMsg").textContent=error?"❌ "+error.message:"✅ Offer created, balance locked in escrow.";
+loadProfile();loadP2P()}
+async function loadP2P(){const{data}=await sb.from("p2p_offers").select("*")
+.eq("status","open").order("created_at",{ascending:false});
+$("p2pList").innerHTML=(data||[]).map(x=>`<div class="step" style="margin:8px">
+🤝 Sell <strong>${money(x.amount)}</strong> balance for <strong>${money(x.price)}</strong><br>
+${user&&x.seller_id===user.id?`<button onclick="cancelP2P('${x.id}')">❌ Cancel My Offer</button>`
+:`<button class="join" onclick="buyP2P('${x.id}')">🛒 Buy</button>`}</div>`).join("")
+||"<p class='muted'>No offers yet.</p>"}
+async function buyP2P(id){if(needLogin())return;
+const{error}=await sb.rpc("buy_p2p_offer",{p_id:id});
+toast(error?"❌ "+error.message:"✅ Bought. Pay seller, Admin releases escrow.");loadP2P()}
+async function cancelP2P(id){const{error}=await sb.rpc("cancel_p2p_offer",{p_id:id});
+toast(error?"❌ "+error.message:"✅ Cancelled, balance returned");loadProfile();loadP2P()}
 
-/* ALL TRANSACTION HISTORY: list, not a table */
-async function loadHistory(){
- if(!user)return;
- const [d,m]=await Promise.all([
-  sb.from("deposits").select("*").eq("user_id",user.id).order("created_at",{ascending:false}),
-  sb.from("memberships").select("*").eq("user_id",user.id).order("created_at",{ascending:false})]);
- const rows=[...(d.data||[]).map(x=>({d:x.created_at,t:"🏦 Deposit "+x.coin+" "+money(x.amount)+" · "+x.status+" · TXID "+x.txid})),
- ...(m.data||[]).map(x=>({d:x.created_at,t:"🐯 "+x.tier+" SDG "+x.sdg+" "+money(x.amount)+" · "+x.status}))]
- .sort((a,b)=>new Date(b.d)-new Date(a.d));
- $("historyList").innerHTML=rows.length?rows.map(r=>
-  `<div class="step" style="margin:8px 0"><strong>${r.t}</strong><br>
-   <small class="muted">${new Date(r.d).toLocaleString()}</small></div>`).join("")
-  :"<p class='muted'>No transactions yet.</p>";
-}
+async function loadHistory(){if(!user)return;
+const[t,d,m,w,p]=await Promise.all([
+sb.from("deposits").select("*").eq("user_id",user.id),
+sb.from("memberships").select("*").eq("user_id",user.id),
+sb.from("withdrawals").select("*").eq("user_id",user.id),
+sb.from("p2p_offers").select("*").or(`seller_id.eq.${user.id},buyer_id.eq.${user.id}`)]);
+const rows=[...(t.data||[]).map(x=>[x.created_at,`🏦 Deposit ${x.coin} ${money(x.amount)} · ${x.status}`]),
+...(d.data||[]).map(x=>[x.created_at,`🐯 ${x.tier} SDG ${x.sdg} ${money(x.amount)} · ${x.status}`]),
+...(m.data||[]).map(x=>[x.created_at,`💸 Withdraw ${x.coin} ${money(x.amount)} · ${x.status}`]),
+...(w.data||[]).map(x=>[x.created_at,`🤝 P2P ${money(x.amount)} for ${money(x.price)} · ${x.status}`]),
+...(p.data||[]).map(x=>[x.created_at,`🤝 P2P ${money(x.amount)} · ${x.status}`])]
+.sort((a,b)=>new Date(b[0])-new Date(a[0]));
+$("historyList").innerHTML=rows.map(r=>`<div class="step" style="margin:8px;text-align:left">
+<strong>${r[1]}</strong><br><small class="muted">${new Date(r[0]).toLocaleString()}</small></div>`).join("")
+||"<p class='muted'>No transactions yet.</p>"}
+async function sendSupport(){if(needLogin())return;
+const{error}=await sb.from("support").insert({user_id:user.id,category:$("supCat").value,
+subject:$("supSubject").value,message:$("supMsg").value});
+$("supOut").textContent=error?"❌ "+error.message:"✅ Sent to Admin"}
 
-/* PLAY + 5 MINUTE TIMER */
-function playSDG(n,name){currentSDG=n;
- $("playTitle").textContent="🎰 SDG "+n+": "+name+" Casino";
- $("modOut").textContent="Learn SDG "+n+" for 5 minutes, then pull lever.";
- goTo("playArea")}
-function pullLever(){const icons=["🐯","🌍","🎯","🌲","⭐","💎"];
- $("slotOut").textContent=[0,1,2].map(()=>icons[Math.floor(Math.random()*icons.length)]).join(" ");
- $("playResult").textContent="⭐ Learning Points recorded after 5 minutes."}
-function spinWheel(){$("playResult").textContent="🎡 Wheel: SDG "+currentSDG+" learning challenge!"}
-function startQuiz(){$("playResult").textContent="🧠 Quiz: What is SDG "+currentSDG+" about?"}
-function startTimer(){clearInterval(timer);timer=setInterval(()=>{seconds++;
- $("timerDisplay").textContent=
-  String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")+" / 05:00";
- if(seconds>=300){clearInterval(timer);toast("✅ 5 minutes complete")}},1000)}
+function playSDG(n,name){sdg=n;$("playTitle").textContent=`🎰 SDG ${n}: ${name} Casino`;
+$("modOut").textContent="Learn 5 minutes, then pull lever."}
+function pullLever(){const i=["🐯","🌍","🎯","🌲","⭐","💎"];
+$("slotOut").textContent=[0,1,2].map(()=>i[Math.floor(Math.random()*i.length)]).join(" ");
+$("playResult").textContent="⭐ Complete 5 minutes to record Learning Points."}
+function spinWheel(){$("playResult").textContent="🎡 SDG "+sdg+" learning challenge!"}
+function startQuiz(){$("playResult").textContent="🧠 What is SDG "+sdg+" about?"}
+function startTimer(){clearInterval(timer);timer=setInterval(()=>{sec++;
+$("timerDisplay").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+
+String(sec%60).padStart(2,"0")+" / 05:00";
+if(sec>=300){clearInterval(timer);toast("✅ 5 minutes complete")}},1000)}
 function pauseTimer(){clearInterval(timer)}
 
-/* SUPPORT */
-async function sendSupport(){
- if(!user)return toast("Login first");
- const {error}=await sb.from("support").insert({user_id:user.id,
-  category:$("supCat").value,subject:$("supSubject").value,message:$("supMsg").value});
- $("supOut").textContent=error?"❌ "+error.message:"✅ Message sent to Admin.";
-}
+async function loadAdmin(){if(!profile?.is_admin)return;
+const[d,m,w,p,u,s]=await Promise.all([
+sb.from("deposits").select("*").eq("status","pending"),
+sb.from("memberships").select("*").eq("status","pending"),
+sb.from("withdrawals").select("*").eq("status","pending"),
+sb.from("p2p_offers").select("*").eq("status","escrow"),
+sb.from("profiles").select("*"),sb.from("support").select("*")]);
+$("adminDeps").innerHTML=(d.data||[]).map(x=>`<div class="step">🏦 ${x.coin} ${money(x.amount)} TXID ${x.txid}
+<button class="join" onclick="adminRpc('admin_approve_deposit','${x.id}')">✅ Approve</button></div>`).join("")||"None";
+$("adminTigers").innerHTML=(m.data||[]).map(x=>`<div class="step">🐯 ${x.tier} SDG ${x.sdg} ${money(x.amount)}
+<button class="join" onclick="adminRpc('admin_approve_membership','${x.id}')">✅ Approve</button>
+<button onclick="adminRpc('admin_reject_membership','${x.id}')">❌ Reject</button></div>`).join("")||"None";
+$("adminWds").innerHTML=(w.data||[]).map(x=>`<div class="step">💸 ${x.coin} ${money(x.amount)} to ${x.address}
+<button class="join" onclick="adminRpc('admin_approve_withdrawal','${x.id}')">✅ Paid</button>
+<button onclick="adminRpc('admin_reject_withdrawal','${x.id}')">❌ Reject</button></div>`).join("")||"None";
+$("adminP2P").innerHTML=(p.data||[]).map(x=>`<div class="step">🤝 ${money(x.amount)} for ${money(x.price)}
+<button class="join" onclick="adminRpc('admin_release_p2p','${x.id}')">✅ Release to Buyer</button></div>`).join("")||"None";
+$("adminUsers").innerHTML=(u.data||[]).map(x=>`<div class="step" style="text-align:left">
+${x.full_name||""} · 🐯 ${x.tier} · ${money(x.balance)}<br><small class="muted">${x.email} · ${x.phone}</small></div>`).join("");
+$("adminSupport").innerHTML=(s.data||[]).map(x=>`<div class="step" style="text-align:left">
+🆘 ${x.category}: ${x.subject}<br><small class="muted">${x.message}</small></div>`).join("")||"None"}
+async function adminRpc(fn,id){const{error}=await sb.rpc(fn,{p_id:id});
+toast(error?"❌ "+error.message:"✅ Done");loadAdmin();loadProfile()}
 
-/* START */
 window.onload=async()=>{renderTable();showQR();
- const {data}=await sb.auth.getUser();
- if(data.user){user=data.user;loadProfile()}};
-</script>
-<!-- ===== PART 5 END ===== -->
-<!-- 👇 PASTE PART 6 SUPABASE SQL HERE 👇 --><!-- ===== PART 6 START: ADMIN PANEL ===== -->
-<section class="card" id="adminPanel" style="display:none">
-  <div style="font-size:48px">👑 🐯 🌲</div>
-  <h2>Admin Panel</h2>
-  <p class="muted">Only Admin can see this. Approve deposits and Tiger subscriptions here.</p>
-  <div class="grid">
-    <div class="step"><p class="muted">👥 All Users</p><div class="big" id="adminUsers">0</div></div>
-    <div class="step"><p class="muted">🏦 Pending Deposits</p><div class="big" id="adminDeps">0</div></div>
-    <div class="step"><p class="muted">🐯 Pending Tigers</p><div class="big" id="adminTigers">0</div></div>
-    <div class="step"><p class="muted">🆘 Support</p><div class="big" id="adminSupport">0</div></div>
-  </div>
-  <button class="join" onclick="loadAdmin()">🔄 Refresh Admin Panel</button>
-
-  <h3>🏦 Pending Deposits: check TXID first</h3>
-  <div id="adminDepositList" style="text-align:left"></div>
-
-  <h3>🐯 Pending Tiger Subscriptions / Upgrades</h3>
-  <div id="adminMemberList" style="text-align:left"></div>
-
-  <h3>👥 All Users and Team Members</h3>
-  <div id="adminUserList" style="text-align:left"></div>
-
-  <h3>🆘 Support Messages</h3>
-  <div id="adminSupportList" style="text-align:left"></div>
-</section>
-
-<script>
-async function checkAdmin(){
-  if(!user||!profile)return;
-  if(profile.is_admin){$("adminPanel").style.display="block";loadAdmin()}
-}
-setInterval(checkAdmin,3000);
-
-async function loadAdmin(){
-  if(!profile?.is_admin)return;
-  const [u,d,m,s]=await Promise.all([
-    sb.from("profiles").select("*").order("created_at",{ascending:false}),
-    sb.from("deposits").select("*").eq("status","pending").order("created_at",{ascending:false}),
-    sb.from("memberships").select("*").eq("status","pending").order("created_at",{ascending:false}),
-    sb.from("support").select("*").order("created_at",{ascending:false})
-  ]);
-  $("adminUsers").textContent=u.data?.length||0;
-  $("adminDeps").textContent=d.data?.length||0;
-  $("adminTigers").textContent=m.data?.length||0;
-  $("adminSupport").textContent=s.data?.length||0;
-
-  $("adminDepositList").innerHTML=(d.data||[]).map(x=>`
-    <div class="step" style="margin:8px 0">
-      <strong>🏦 ${x.coin} ${money(x.amount)} · ${x.tier||""}</strong><br>
-      <small class="muted">TXID: ${x.txid}<br>${new Date(x.created_at).toLocaleString()}</small><br>
-      <button class="join" onclick="adminApproveDeposit('${x.id}')">✅ Approve Deposit</button>
-    </div>`).join("")||"<p class='muted'>No pending deposits.</p>";
-
-  $("adminMemberList").innerHTML=(m.data||[]).map(x=>`
-    <div class="step" style="margin:8px 0">
-      <strong>🐯 ${x.tier} = SDG ${x.sdg} · ${money(x.amount)}</strong><br>
-      <small class="muted">Daily Points: ${(x.amount*0.012).toFixed(2)} · ${x.source}<br>
-      ${new Date(x.created_at).toLocaleString()}</small><br>
-      <button class="join" onclick="adminApproveMember('${x.id}')">✅ Approve Tiger</button>
-      <button onclick="adminRejectMember('${x.id}')">❌ Reject + Refund</button>
-    </div>`).join("")||"<p class='muted'>No pending Tigers.</p>";
-
-  $("adminUserList").innerHTML=(u.data||[]).map(x=>{
-    const team=(u.data||[]).filter(y=>y.referred_by===x.referral_code).length;
-    return `<div class="step" style="margin:8px 0">
-      <strong>${x.full_name||"User"} · 🐯 ${x.tier||"Free"}</strong><br>
-      <small class="muted">${x.email} · ${x.phone}<br>
-      Balance ${money(x.balance)} · Tiger ${money(x.tiger_amount)} ·
-      Daily ${(Number(x.tiger_amount||0)*0.012).toFixed(2)} pts · 👥 Team ${team}</small>
-    </div>`}).join("");
-
-  $("adminSupportList").innerHTML=(s.data||[]).map(x=>`
-    <div class="step" style="margin:8px 0">
-      <strong>🆘 ${x.category}: ${x.subject}</strong><br>
-      <small class="muted">${x.message}</small>
-    </div>`).join("")||"<p class='muted'>No support messages.</p>";
-}
-
-async function adminApproveDeposit(id){
-  if(!confirm("Did you check this TXID in your wallet?"))return;
-  const {error}=await sb.rpc("admin_approve_deposit",{p_id:id});
-  toast(error?"❌ "+error.message:"✅ Deposit approved, balance added");
-  loadAdmin();
-}
-async function adminApproveMember(id){
-  const {error}=await sb.rpc("admin_approve_membership",{p_id:id});
-  toast(error?"❌ "+error.message:"✅ Tiger approved, SDG unlocked, 1,095 days started");
-  loadAdmin();
-}
-async function adminRejectMember(id){
-  if(!confirm("Reject and refund balance?"))return;
-  const {error}=await sb.rpc("admin_reject_membership",{p_id:id});
-  toast(error?"❌ "+error.message:"✅ Rejected and refunded");
-  loadAdmin();
-}
-</script>
-<!-- ===== PART 6 END ===== -->
-</body>
-</html>
+const{data}=await sb.auth.getUser();if(data.user){user=data.user;loadProfile()}};
+</script></body></html>
