@@ -28,8 +28,7 @@ button.secondary{background:#e8edf3}button:disabled{background:#ccc;cursor:not-a
 button.loading{opacity:.65;pointer-events:none}
 .balanceStrip{display:flex;flex-wrap:wrap;gap:16px;background:#07111f;color:#fff;border-radius:14px;padding:14px 18px;margin-bottom:16px}
 .balanceStrip b{color:#f5c542}body.state-active .balanceStrip{border:3px solid #22c55e}
-body.state-guest .dashPanel{filter:grayscale(.7);opacity:.8}
-body.state-guest .balanceStrip{background:#374151}
+body.state-guest .dashPanel{filter:grayscale(.7);opacity:.8}body.state-guest .balanceStrip{background:#374151}
 #logoutBanner{display:flex;gap:18px;align-items:center;background:linear-gradient(135deg,#450a0a,#991b1b);color:#fff;border:4px solid #ef4444;border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 0 28px rgba(239,68,68,.65);animation:logoutPulse 1.4s ease-in-out infinite}
 #logoutBanner h2{margin:0;font-size:38px;letter-spacing:2px}#logoutBanner p{margin:5px 0;font-size:17px;font-weight:bold}
 .logoutIcon{font-size:64px;animation:logoutBlink .9s steps(2,start) infinite}
@@ -44,14 +43,17 @@ body.state-guest .balanceStrip{background:#374151}
 .statusSteps span{padding:8px 12px;border-radius:20px;background:#e5e7eb;color:#6b7280;font-weight:bold;font-size:13px}
 .statusSteps span.done{background:#07111f;color:#f5c542}
 table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff}th,td{border:1px solid #e2e8f0;padding:10px;text-align:left}
-th{background:#07111f;color:#fff}tr.disabled{opacity:.45;background:#f1f5f9}tr.enabled{background:#fff7d6}
-.statusOpen{color:#15803d;font-weight:bold}.statusClosed{color:#64748b;font-weight:bold}
+th{background:#07111f;color:#fff}.statusOpen{color:#15803d;font-weight:bold}
 .robotCard{overflow:hidden;padding:0}.robotBody{padding:20px}
 .robotImgWrap{position:relative;overflow:hidden;height:220px;background:#07111f}
 .robotImgWrap img{width:100%;height:100%;object-fit:cover;animation:robotMove 7s ease-in-out infinite alternate}
 @keyframes robotMove{0%{transform:scale(1.05) translateX(-12px)}50%{transform:scale(1.12) translateY(-8px)}100%{transform:scale(1.05) translateX(12px)}}
-.scanLine{position:absolute;left:0;right:0;height:4px;background:#f5c542;box-shadow:0 0 18px #f5c542;animation:scan 2.8s ease-in-out infinite}
+.scanLine{position:absolute;left:0;right:0;height:4px;background:#f5c542;box-shadow:0 0 18px #f5c542;animation:scan 2.8s ease-in-out infinite;z-index:2}
 @keyframes scan{0%{top:8%}50%{top:88%}100%{top:8%}}
+.robotBrand{position:absolute;top:12px;left:12px;z-index:3;background:#07111f;color:#fff;padding:9px 13px;border-radius:30px;font-weight:bold;letter-spacing:1px;font-size:15px;border:2px solid #f5c542;box-shadow:0 0 18px rgba(245,197,66,.85);animation:brandGlow 1.5s ease-in-out infinite}
+.robotBrand span{color:#f5c542}@keyframes brandGlow{0%,100%{filter:brightness(.9)}50%{filter:brightness(1.3)}}
+.robotPlate{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;background:rgba(7,17,31,.92);color:#f5c542;padding:8px 16px;border-radius:10px;font-weight:bold;letter-spacing:2px;white-space:nowrap;border:2px solid #f5c542}
+.robotNameBrand{color:#b8860b;font-size:14px;letter-spacing:2px;font-weight:bold}
 .robotFloat{animation:floatCard 4s ease-in-out infinite}
 @keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .robotStatusBar{display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;margin:12px 0;font-weight:bold;font-size:18px}
@@ -63,12 +65,11 @@ th{background:#07111f;color:#fff}tr.disabled{opacity:.45;background:#f1f5f9}tr.e
 .status-offline{background:#fee2e2;color:#7f1d1d}.status-busy{background:#f3e8ff;color:#581c87}
 .status-maintenance{background:#dbeafe;color:#1e3a8a}.availabilityText{font-size:15px;font-weight:normal}
 .robotMeta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;background:#07111f;padding:12px;border-radius:16px;border:3px solid #f5c542;box-shadow:inset 0 0 22px rgba(0,0,0,.85),0 0 18px rgba(245,197,66,.35)}
-.robotMeta div{position:relative;padding:14px 12px 12px 42px;border-radius:14px;color:#07111f;font-weight:bold;font-size:14px;border:2px solid rgba(255,255,255,.85);animation:discoBlink 1.6s ease-in-out infinite;overflow:hidden}
+.robotMeta div{position:relative;padding:14px 8px 12px 38px;border-radius:14px;color:#07111f;font-weight:bold;font-size:13px;line-height:1.35;overflow-wrap:anywhere;word-break:break-word;border:2px solid rgba(255,255,255,.85);animation:discoBlink 1.6s ease-in-out infinite;overflow:hidden}
 .robotMeta div::before{content:"";position:absolute;left:12px;top:16px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid rgba(0,0,0,.25);box-shadow:0 0 14px #fff;animation:lampBlink .8s steps(2,start) infinite}
 .robotMeta div:nth-child(1){background:#fde68a}.robotMeta div:nth-child(2){background:#86efac;animation-delay:.18s}
 .robotMeta div:nth-child(3){background:#93c5fd;animation-delay:.36s}.robotMeta div:nth-child(4){background:#f9a8d4;animation-delay:.54s}
 .robotMeta div:nth-child(5){background:#c4b5fd;animation-delay:.72s}.robotMeta div:nth-child(6){background:#fca5a5;animation-delay:.9s}
-.robotMeta div:nth-child(7){background:#67e8f9;animation-delay:1.08s}.robotMeta div:nth-child(8){background:#fde047;animation-delay:1.26s}
 @keyframes discoBlink{0%,100%{filter:brightness(.72) saturate(1.2)}50%{filter:brightness(1.35) saturate(1.8);transform:scale(1.025);box-shadow:0 0 22px rgba(255,255,255,.9)}}
 @keyframes lampBlink{0%,100%{opacity:1;transform:scale(1.15)}50%{opacity:.25;transform:scale(.82)}}
 .robotBody>button{animation:bookGlow 1.4s ease-in-out infinite}
@@ -77,8 +78,7 @@ th{background:#07111f;color:#fff}tr.disabled{opacity:.45;background:#f1f5f9}tr.e
 .missionBox h3{color:#f5c542;margin-top:0}.countdown{font-size:34px;font-weight:bold;color:#f5c542}
 .shiftGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
 .shiftCard{background:#fff;color:#14213d;border-radius:16px;padding:18px;border:4px solid #ef4444}
-.shiftCard.done{border-color:#22c55e;background:#dcfce7}
-.shiftCard h3{color:#07111f}.shiftMoney{font-size:28px;font-weight:bold}
+.shiftCard.done{border-color:#22c55e;background:#dcfce7}.shiftCard h3{color:#07111f}.shiftMoney{font-size:28px;font-weight:bold}
 .progress{height:14px;background:#e2e8f0;border-radius:20px;overflow:hidden}.progress div{height:100%;background:#f5c542;width:0%}
 .dashLayout{display:grid;grid-template-columns:235px 1fr;gap:18px;align-items:start}
 .dashMenu{background:#07111f;border-radius:16px;padding:16px;position:sticky;top:88px}
@@ -101,19 +101,15 @@ footer{background:#07111f;color:#fff;text-align:center;padding:30px}footer span{
 <nav><a href="#home">Home</a><a href="#robots">Robots</a><a href="#packages">Packages</a>
 <a href="#dashboard">Dashboard</a><a href="#book">Book Pilot</a>
 <a href="#register">Register</a><a href="#login">Login</a></nav></header>
-
 <section class="hero" id="home"><h1>CEDARS EMPIRE<br>Robots That Work Daily</h1>
 <p>Robots for hotels, malls, hospitals, factories and industries.</p>
 <a class="btn" href="#register">Register</a><a class="btn dark" href="#dashboard">Dashboard</a>
 <p id="userStatus"></p><p id="antiPhishingShow"></p></section>
-<div class="tickerBar"><div id="usersTicker" class="tickerTrack">CEDARS EMPIRE • Wake Your Robot • Data Verification Robot • Daily 6AM ET</div></div>
-
+<div class="tickerBar"><div id="usersTicker" class="tickerTrack">CEDARS EMPIRE • Wake Your Robot • Verify Scout Build • Daily 6AM ET</div></div>
 <main class="wrap">
-<section id="robots"><h2>Live Robots - Online Availability</h2><p id="robotUpdated"></p>
-<div class="grid" id="robotGrid"></div></section>
-
+<section id="robots"><h2>CEDARS EMPIRE Live Robots</h2><p id="robotUpdated"></p><div class="grid" id="robotGrid"></div></section>
 <section class="card" style="margin-top:20px"><h2>Data Sourcing & Verification</h2>
-<p>Every robot, job, earning must have source and verification. No source, no LIVE.</p>
+<p>Every robot, job, earning must have source and verification. No source, no LIVE. All transactions admin approved.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>Data</th><th>Source</th><th>Verification</th><th>Rule</th></tr></thead><tbody>
 <tr><td>Robot Identity</td><td>Invoice, serial, photo</td><td>Admin checks serial</td><td>Pending until verified</td></tr>
 <tr><td>Location</td><td>Venue contract, GPS</td><td>Venue contact</td><td>Awaiting until signed</td></tr>
@@ -123,14 +119,12 @@ footer{background:#07111f;color:#fff;text-align:center;padding:30px}footer span{
 <tr><td>Verification</td><td>Scan, exception log</td><td>Human review</td><td>Review mismatch</td></tr>
 <tr><td>Data Verification</td><td>Source document, match</td><td>Match report</td><td>Verified records only</td></tr>
 </tbody></table></div></section>
-
-<section class="card" id="packages"><h2>Packages - Amount, Units, Daily Shift</h2>
-<p>Admin opens one plan at a time. Bigger amount, bigger operator responsibility.</p>
+<section class="card" id="packages"><h2>Packages - Choose Your Amount</h2>
+<p>Choose any package. Pay from Deposit, Total Earned, or Split. Admin approves before activation.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>No</th><th>Package</th><th>Amount</th><th>Units</th>
 <th>Verify 0.4%</th><th>Scout 0.4%</th><th>Build 0.4%</th><th>Total 1.2%</th><th>30 Days</th><th>1095 Days</th><th>Status</th><th>Action</th></tr></thead>
 <tbody id="packageTable"></tbody></table></div>
-<p class="small">Estimate only, earnings variable, shift must be completed.</p></section>
-
+<p class="small">Estimate only, earnings variable, operator shift + admin approval required.</p></section>
 <section class="card" id="register"><h2>Register - Adult 18+ Only</h2>
 <input id="fullName" placeholder="Full name"><input id="phone" placeholder="Phone"><input id="city" placeholder="City">
 <select id="regCountry"><option value="">Select your country *</option></select>
@@ -138,14 +132,12 @@ footer{background:#07111f;color:#fff;text-align:center;padding:30px}footer span{
 <input id="regAntiPhishing" placeholder="Anti-phishing code"><input id="referralCode" placeholder="Referral code optional">
 <label><input id="ageConfirm" type="checkbox" style="width:auto"> I confirm I am 18+</label>
 <button id="registerBtn" onclick="registerUser()">Register</button><div id="regMsg" class="authMsg"></div></section>
-
 <section class="card" id="login"><h2>Login</h2>
 <input id="loginEmail" placeholder="Email"><input id="loginPassword" type="password" placeholder="Password">
 <button id="loginBtn" onclick="loginUser()">Login</button>
 <button class="secondary" onclick="logoutUser()">Logout</button>
 <button class="secondary" onclick="forgotPassword()">Forgot Password</button>
 <div id="loginMsg" class="authMsg"></div></section>
-
 <section class="card" id="dashboard"><h2 id="dashboardTitle">Dashboard - Overview</h2>
 <div id="logoutBanner" style="display:none"><div class="logoutIcon">🔒</div><div>
 <h2>LOGGED OUT</h2><p>Your private dashboard is locked.</p><p>Login again to unlock your account.</p>
@@ -156,10 +148,9 @@ footer{background:#07111f;color:#fff;text-align:center;padding:30px}footer span{
 <div class="statusSteps"><span id="stepRegistered">1 Registered</span><span id="stepVerified">2 Email Verified</span>
 <span id="stepFunded">3 Funded</span><span id="stepActivated">4 Activated</span><span id="stepKyc">5 KYC Approved</span></div>
 <div class="balanceStrip"><span>Balance <b id="topBalance">$0.00</b></span>
-<span>Deposit <b id="topDeposit">$0.00</b></span><span>Earnings <b id="topEarnings">$0.00</b></span>
+<span>Deposit <b id="topDeposit">$0.00</b></span><span>Total Earned <b id="topEarnings">$0.00</b></span>
 <span>Plan <b id="currentPlan">No Active Plan</b></span><span>Days <b id="planDays">0 / 1095</b></span>
 <span>Anti-Phishing <b id="topAntiPhishing">Login to view</b></span></div>
-
 <div class="dashLayout"><aside class="dashMenu"><div class="menuButtons">
 <h4>Money</h4>
 <button class="dashBtn active" data-tab="tabOverview" data-label="Overview" onclick="showTab('tabOverview')">Overview</button>
@@ -181,7 +172,6 @@ footer{background:#07111f;color:#fff;text-align:center;padding:30px}footer span{
 <h4>Help</h4>
 <button class="dashBtn" data-tab="tabSupport" data-label="Live Support" onclick="showTab('tabSupport')">Live Support</button>
 </div></aside>
-
 <div><div class="dashPanel">
 <div id="tabOverview" class="tab"><div class="grid">
 <div class="stat">Current Plan<h2 id="overviewPlan">No Active Plan</h2></div>
@@ -192,8 +182,13 @@ footer{background:#07111f;color:#fff;text-align:center;padding:30px}footer span{
 <div class="stat">Total Earned<h2 id="earnTotal">$0.00</h2></div>
 <div class="stat">Days Left<h2 id="daysLeft">0</h2></div></div>
 <button class="secondary" onclick="loadBalances()">Refresh</button><div id="subList"></div></div>
-
 <div id="tabDeposit" class="tab" style="display:none">
+<select id="depositPackage" onchange="chooseDepositPackage()">
+<option value="1">Community - $100 - 1 Unit</option><option value="5">Builder - $500 - 5 Units</option>
+<option value="10">Starter Pro - $1,000 - 10 Units</option><option value="25">Growth - $2,500 - 25 Units</option>
+<option value="50">Partner - $5,000 - 50 Units</option><option value="100">Business - $10,000 - 100 Units</option>
+<option value="250">Corporate - $25,000 - 250 Units</option><option value="500">Industry - $50,000 - 500 Units</option>
+<option value="750">Industrial Pro - $75,000 - 750 Units</option><option value="1000">Factory - $100,000 - 1000 Units</option></select>
 <input id="depositUnits" type="number" value="1" oninput="updateDepositPreview()">
 <select id="coin" onchange="updateDepositPreview()"><option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option></select>
 <div class="stat"><h3 id="depositTitle"></h3>
@@ -204,47 +199,60 @@ footer{background:#07111f;color:#fff;text-align:center;padding:30px}footer span{
 <tr><td>Deposit</td><td id="calcUnits"></td><td id="calcDeposit"></td></tr>
 <tr><td>Daily 1.2%</td><td>x 1.2%</td><td id="calcDaily"></td></tr>
 <tr><td>30 Days</td><td>Daily x 30</td><td id="calc30"></td></tr>
-<tr><td>1095 Days</td><td>Daily x 1095</td><td id="calc1095"></td></tr></table>
+<tr><td>1095 Days</td><td>Daily x 1095</td><td id="calc1095"></td></tr>
+<tr><td>Status</td><td colspan="2"><b>PENDING ADMIN APPROVAL 🟡</b></td></tr></table>
 <input id="depositRef" placeholder="Transaction ID *" oninput="checkDepositReady()">
 <input id="depositProof" type="file" accept="image/*,.pdf" onchange="checkDepositReady()">
 <button id="submitDepositBtn" onclick="submitDeposit()" disabled>Attach TXID + Proof</button><p id="qrMsg"></p></div>
-
 <div id="tabActivate" class="tab" style="display:none">
+<h3>Activate Package Of Your Choice</h3>
+<select id="activatePackage" onchange="chooseActivatePackage()">
+<option value="1">Community - $100 - 1 Unit</option><option value="5">Builder - $500 - 5 Units</option>
+<option value="10">Starter Pro - $1,000 - 10 Units</option><option value="25">Growth - $2,500 - 25 Units</option>
+<option value="50">Partner - $5,000 - 50 Units</option><option value="100">Business - $10,000 - 100 Units</option>
+<option value="250">Corporate - $25,000 - 250 Units</option><option value="500">Industry - $50,000 - 500 Units</option>
+<option value="750">Industrial Pro - $75,000 - 750 Units</option><option value="1000">Factory - $100,000 - 1000 Units</option></select>
 <input id="activateUnits" type="number" value="1" oninput="updateActivatePreview()">
+<h3>Pay From - Your Choice</h3>
+<label><input type="radio" name="paySource" value="deposit" checked onchange="updateActivatePreview()" style="width:auto"> Deposit Balance <b id="payDepositBal">$0.00</b></label><br>
+<label><input type="radio" name="paySource" value="earnings" onchange="updateActivatePreview()" style="width:auto"> Total Earned Balance <b id="payEarningsBal">$0.00</b></label><br>
+<label><input type="radio" name="paySource" value="split" onchange="updateActivatePreview()" style="width:auto"> Split Deposit + Total Earned</label>
 <table><tr><th>Item</th><th>Amount</th></tr>
-<tr><td>Units</td><td id="aUnits"></td></tr><tr><td>Cost</td><td id="aCost"></td></tr>
-<tr><td>From Deposit</td><td id="aFromDeposit"></td></tr><tr><td>From Earnings</td><td id="aFromEarnings"></td></tr>
-<tr><td>Still Needed</td><td id="aNeeded"></td></tr><tr><td>Daily 1.2%</td><td id="aDaily"></td></tr>
-<tr><td>30 Days</td><td id="a30"></td></tr><tr><td>1095 Days</td><td id="a1095"></td></tr></table>
-<button onclick="activateUnits()">Activate From Balance</button><p id="activateMsg"></p></div>
-
+<tr><td>Package</td><td id="aPackage"></td></tr><tr><td>Units</td><td id="aUnits"></td></tr>
+<tr><td>Package Amount</td><td id="aCost"></td></tr>
+<tr><td>Pay From Deposit</td><td id="aFromDeposit"></td></tr>
+<tr><td>Pay From Total Earned</td><td id="aFromEarnings"></td></tr>
+<tr><td>Still Needed</td><td id="aNeeded"></td></tr>
+<tr><td>Daily 1.2%</td><td id="aDaily"></td></tr><tr><td>30 Days</td><td id="a30"></td></tr>
+<tr><td>1095 Days</td><td id="a1095"></td></tr>
+<tr><td>Status After Submit</td><td><b>PENDING ADMIN APPROVAL 🟡</b></td></tr></table>
+<button id="activateBtn" onclick="activateUnits()">Submit For Admin Approval</button><p id="activateMsg"></p>
+<h3>My Activation Requests</h3><button class="secondary" onclick="loadMyActivations()">Refresh Status</button>
+<div id="activationList"></div></div>
 <div id="tabMission" class="tab" style="display:none"><div class="missionBox">
 <h3>WAKE YOUR ROBOT - Operator Shift</h3>
-<p>No lazy subscribers. Complete shift to unlock 1.2%. Adult only, counts only after activation.</p>
+<p>No lazy subscribers. Complete shift to unlock 1.2%. Adult only, after admin-approved activation.</p>
 <p>Robot Day 6:00 AM ET to 5:00 AM ET | Processing 5-6 AM ET</p>
 <div class="countdown" id="etCountdown">--:--:--</div><p id="etNow"></p>
-<div class="grid">
-<div>Package<h2 id="shiftPackage">No Active Plan</h2></div>
-<div>Amount<h2 id="shiftAmount">$0</h2></div>
-<div>Units<h2 id="shiftUnits">0</h2></div>
-<div>Rank<h2 id="shiftRank">Activate first</h2></div>
-<div>Shift Time<h2 id="shiftTime">-</h2></div>
+<div class="grid"><div>Package<h2 id="shiftPackage">No Active Plan</h2></div>
+<div>Amount<h2 id="shiftAmount">$0</h2></div><div>Units<h2 id="shiftUnits">0</h2></div>
+<div>Rank<h2 id="shiftRank">Activate first</h2></div><div>Shift Time<h2 id="shiftTime">-</h2></div>
 <div>Robot<h2 id="robotWakeStatus">SLEEPING 🔴</h2></div></div>
 <div class="shiftGrid">
 <div class="shiftCard" id="cardVerify"><h3><span id="lightVerify">🔴</span> VERIFY</h3>
 <div class="shiftMoney" id="moneyVerify">$0.00</div><p id="taskVerify"></p>
-<textarea id="answerVerify" placeholder="Your verification answer / mismatch found"></textarea>
-<label><input id="doneVerify" type="checkbox" style="width:auto"> I completed verification honestly</label>
+<textarea id="answerVerify" placeholder="Verification answer / mismatch found"></textarea>
+<label><input id="doneVerify" type="checkbox" style="width:auto"> Completed honestly</label>
 <button onclick="completeShiftPart('verify')">Complete Verify</button></div>
 <div class="shiftCard" id="cardScout"><h3><span id="lightScout">🔴</span> SCOUT</h3>
 <div class="shiftMoney" id="moneyScout">$0.00</div><p id="taskScout"></p>
-<textarea id="answerScout" placeholder="Business name, location, robot job, problem"></textarea>
-<label><input id="doneScout" type="checkbox" style="width:auto"> Real lead, not copied or fake</label>
+<textarea id="answerScout" placeholder="Business, location, robot job, problem"></textarea>
+<label><input id="doneScout" type="checkbox" style="width:auto"> Real lead, not fake</label>
 <button onclick="completeShiftPart('scout')">Complete Scout</button></div>
 <div class="shiftCard" id="cardBuild"><h3><span id="lightBuild">🔴</span> BUILD</h3>
 <div class="shiftMoney" id="moneyBuild">$0.00</div><p id="taskBuild"></p>
-<textarea id="answerBuild" placeholder="Lesson answer / content / person taught"></textarea>
-<label><input id="doneBuild" type="checkbox" style="width:auto"> I built / learned / taught today</label>
+<textarea id="answerBuild" placeholder="Lesson / content / person taught"></textarea>
+<label><input id="doneBuild" type="checkbox" style="width:auto"> Built / learned / taught</label>
 <button onclick="completeShiftPart('build')">Complete Build</button></div></div>
 <p id="missionMsg"></p>
 <div class="grid"><div>Operator Streak<h2 id="familyStreak">Activate first</h2></div>
@@ -253,31 +261,28 @@ footer{background:#07111f;color:#fff;text-align:center;padding:30px}footer span{
 <button id="claimBtn" onclick="claimDaily()" disabled>Activate Units First</button>
 <h3>Goal Jar</h3><input id="goalName" placeholder="Goal"><input id="goalTarget" type="number" placeholder="Target $">
 <button class="secondary" onclick="saveGoal()">Save Goal</button>
-<p id="goalText">No goal yet</p><div class="progress"><div id="goalBar"></div></div>
-</div></div>
-
+<p id="goalText">No goal yet</p><div class="progress"><div id="goalBar"></div></div></div></div>
 <div id="tabP2p" class="tab" style="display:none">
 <input id="p2pReceiver" placeholder="Receiver email or referral code">
 <input id="p2pAmount" type="number" value="50" oninput="updateP2pPreview()">
 <table><tr><th>Item</th><th>Rate</th><th>Amount</th></tr>
 <tr><td>Send</td><td>-</td><td id="pAmount"></td></tr><tr><td>Fee</td><td>2%</td><td id="pFee"></td></tr>
-<tr><td>Receiver</td><td>98%</td><td id="pReceive"></td></tr></table>
-<button onclick="sendP2p()">Send P2P</button><p id="p2pMsg"></p></div>
-
+<tr><td>Receiver</td><td>98%</td><td id="pReceive"></td></tr>
+<tr><td>Status</td><td colspan="2"><b>PENDING ADMIN APPROVAL 🟡</b></td></tr></table>
+<button onclick="sendP2p()">Submit P2P For Admin Approval</button><p id="p2pMsg"></p></div>
 <div id="tabWithdraw" class="tab" style="display:none">
 <input id="withdrawAmount" type="number" value="50" oninput="updateWithdrawPreview()">
 <table><tr><th>Item</th><th>Rate</th><th>Amount</th></tr>
 <tr><td>Withdraw</td><td>-</td><td id="wAmount"></td></tr><tr><td>Fee</td><td>20%</td><td id="wFee"></td></tr>
-<tr><td>Receive</td><td>80%</td><td id="wReceive"></td></tr></table>
+<tr><td>Receive</td><td>80%</td><td id="wReceive"></td></tr>
+<tr><td>Status</td><td colspan="2"><b>PENDING ADMIN APPROVAL 🟡</b></td></tr></table>
 <input id="withdrawMethod" readonly><input id="withdrawNetworkShow" readonly><input id="withdrawAccount" readonly>
-<button onclick="requestWithdraw()">Request Withdrawal</button><p id="withdrawMsg"></p></div>
-
+<button onclick="requestWithdraw()">Submit Withdrawal For Admin Approval</button><p id="withdrawMsg"></p></div>
 <div id="tabProfile" class="tab" style="display:none">
 <input id="profileName" placeholder="Full name"><input id="profilePhone" placeholder="Phone"><input id="profileCity" placeholder="City">
 <select id="profileCountry"><option value="">Select country</option></select>
 <input id="profileAntiPhishing" placeholder="Anti-phishing code">
 <button onclick="saveProfile()">Save Profile</button><p id="profileMsg"></p></div>
-
 <div id="tabWallet" class="tab" style="display:none">
 <select id="myRole"><option value="subscriber">Subscriber</option><option value="worker">Worker</option>
 <option value="both">Subscriber + Worker</option><option value="factory">Factory</option></select>
@@ -286,34 +291,29 @@ footer{background:#07111f;color:#fff;text-align:center;padding:30px}footer span{
 <option>ERC20 - Ethereum</option><option>Solana</option></select>
 <input id="withdrawAddressSaved" placeholder="One wallet address">
 <button onclick="saveMyWallet()">Save One Wallet</button><p id="walletSaveMsg"></p></div>
-
 <div id="tabKyc" class="tab" style="display:none"><p id="kycStatus"></p>
 <input id="legalName" placeholder="Legal name"><input id="dob" type="date">
 <select id="country"><option value="">Select country</option></select><input id="address" placeholder="Address">
 <select id="idType"><option>National ID</option><option>Passport</option><option>Driving Licence</option><option>Company Registration</option></select>
 <label>ID Front</label><input id="idFront" type="file"><label>ID Back</label><input id="idBack" type="file">
 <label>Selfie</label><input id="selfie" type="file"><label>Proof address</label><input id="proofAddress" type="file">
-<button onclick="submitKyc()">Submit KYC</button><p id="kycMsg"></p></div>
-
+<button onclick="submitKyc()">Submit KYC For Admin Approval</button><p id="kycMsg"></p></div>
 <div id="tabContract" class="tab" style="display:none"><div id="contractList"></div>
-<label><input id="agreeContract" type="checkbox" style="width:auto"> I agree variable earnings, fees, KYC yearly, operator shift</label>
+<label><input id="agreeContract" type="checkbox" style="width:auto"> I agree variable earnings, fees, KYC yearly, operator shift, admin approval</label>
 <button onclick="signContract()">Sign Contract</button>
 <button class="secondary" onclick="window.print()">Print / PDF</button><p id="contractMsg"></p></div>
-
 <div id="tabDaily" class="tab" style="display:none"><h3>Daily Revenue</h3>
 <button class="secondary" onclick="loadDaily()">Load</button>
 <div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Venue</th><th>Gross</th><th>Per Unit</th><th>My Units</th><th>My Estimate</th></tr></thead>
 <tbody id="dailyTable"></tbody></table></div></div>
-
 <div id="tabReferral" class="tab" style="display:none"><h3 id="myReferralCode"></h3>
 <input id="myReferralLink" readonly><button class="secondary" onclick="copyReferral()">Copy Link</button>
 <img id="referralQr" class="qr">
-<table><tr><th>Friend Deposit</th><th>Your 10%</th></tr>
+<table><tr><th>Friend Deposit</th><th>Your 10% After Admin Approval</th></tr>
 <tr><td>$100</td><td>$10</td></tr><tr><td>$1,000</td><td>$100</td></tr>
 <tr><td>$10,000</td><td>$1,000</td></tr><tr><td>$100,000</td><td>$10,000</td></tr></table>
 <div id="referralList"></div></div>
-
-<div id="tabHistory" class="tab" style="display:none"><h3>Transactions Ledger</h3>
+<div id="tabHistory" class="tab" style="display:none"><h3>Transactions Ledger - Admin Approval Status</h3>
 <div class="grid"><div class="stat">Total In<h2 id="txTotalIn">$0.00</h2></div>
 <div class="stat">Total Out<h2 id="txTotalOut">$0.00</h2></div>
 <div class="stat">Fees<h2 id="txTotalFees">$0.00</h2></div>
@@ -330,10 +330,8 @@ footer{background:#07111f;color:#fff;text-align:center;padding:30px}footer span{
 <div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Type</th><th>Description</th>
 <th>Credit</th><th>Debit</th><th>Fee</th><th>Status</th><th>Reference</th></tr></thead>
 <tbody id="transactionTable"></tbody></table></div></div>
-
 <div id="tabNotifications" class="tab" style="display:none">
 <button class="secondary" onclick="loadNotifications()">Refresh</button><div id="notificationList"></div></div>
-
 <div id="tabSupport" class="tab" style="display:none">
 <div id="supportList" style="max-height:300px;overflow:auto;background:#eef3f9;padding:12px;border-radius:12px"></div>
 <textarea id="supportText" placeholder="Message support"></textarea>
@@ -342,26 +340,26 @@ footer{background:#07111f;color:#fff;text-align:center;padding:30px}footer span{
 </div>
 <button class="secondary" onclick="nextFeature()">Next Feature →</button><p id="featureProgress" class="small"></p>
 </div></div></section>
-
-<section class="card" id="book"><h2>Book Pilot</h2><div class="grid">
+<section class="card" id="book"><h2>Book CEDARS EMPIRE Robot Pilot</h2><div class="grid">
 <div><input id="business" placeholder="Business/factory"><input id="bookPhone" placeholder="Phone"><input id="loc" placeholder="Location"></div>
 <div><select id="bizType"><option>Hotel</option><option>Mall</option><option>Hospital</option>
 <option>Factory</option><option>Industry</option><option>Warehouse</option></select>
 <select id="robotType"><option>Delivery Robot</option><option>Guide Robot</option>
 <option>Cleaning Robot</option><option>Advertising Robot</option>
 <option>Data Sourcing Robot</option><option>Verification Robot</option>
-<option>Data Verification Robot</option></select>
+<option>Data Verification Robot</option><option>Security Patrol Robot</option>
+<option>Warehouse Robot</option><option>Hospital Assistant Robot</option>
+<option>Hotel Concierge Robot</option><option>Factory Inspection Robot</option>
+<option>Agriculture Robot</option></select>
 <textarea id="message" placeholder="Job for robot"></textarea></div></div>
-<button onclick="bookPilot()">Submit Pilot</button><p id="bookMsg"></p></section>
-
+<button onclick="bookPilot()">Submit Pilot For Admin Approval</button><p id="bookMsg"></p></section>
 <section class="card"><h2>Security, Fees, Terms</h2>
-<p>Adult 18+. Operator shift required to unlock daily. Withdraw 20%, P2P 2%, referral 10%.
+<p>Adult 18+. All transactions pending admin approval. Operator shift required. Withdraw 20%, P2P 2%, referral 10%.
 1.2% illustrative, earnings variable. KYC yearly, 1095 days, ET cycle.</p></section>
 </main>
 <footer><b>CEDARS <span>EMPIRE</span></b><p>Real robots. Real revenue. Daily discipline.</p></footer>
 <div id="footerNotice"><button onclick="prevNotice()">‹</button>
 <div id="noticeText">CEDARS EMPIRE</div><button onclick="nextNotice()">›</button></div>
-
 <script>
 const SUPABASE_URL="https://ipyvewpjtpgfuqfwizlr.supabase.co";
 const SUPABASE_KEY="sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj";
@@ -370,9 +368,10 @@ const DEPOSIT_WALLETS={TRON:"TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN",
 BNB:"0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B",
 USDC:"0x6DB27eE3ccB9c80990c45C7d80e98D08a8995e49",
 SOL:"4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8"};
+const PENDING="pending_admin_approval";
 let currentUser=null,myDepositBal=0,myEarningsBal=0,myUnitsTotal=0,myDaysLeft=0,
-enabledPackage=null,earnYesterdayAmt=0,totalEarnedAmt=0,allTransactions=[],
-accountState="guest",kycApproved=false,currentFeature="tabOverview",
+earnYesterdayAmt=0,totalEarnedAmt=0,allTransactions=[],accountState="guest",
+kycApproved=false,currentFeature="tabOverview",
 justLoggedOut=localStorage.getItem("ce_logged_out")==="1";
 function el(id){return document.getElementById(id)}
 function money(n){return "$"+Number(n||0).toFixed(2)}
@@ -380,22 +379,24 @@ function setText(id,v){if(el(id))el(id).textContent=v}
 function setQr(id,t){el(id).src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data="+encodeURIComponent(t)}
 function requireLogin(m){if(currentUser)return true;alert(m||"Login first");
 document.getElementById("login").scrollIntoView({behavior:"smooth"});return false}
+function statusIcon(s){s=(s||"").toLowerCase();
+return s.includes("approved")||s.includes("confirmed")||s.includes("credited")?"🟢":
+s.includes("rejected")?"🔴":"🟡"}
 const COUNTRIES=("Afghanistan,Albania,Algeria,Andorra,Angola,Antigua and Barbuda,Argentina,Armenia,Australia,Austria,Azerbaijan,Bahamas,Bahrain,Bangladesh,Barbados,Belarus,Belgium,Belize,Benin,Bhutan,Bolivia,Bosnia and Herzegovina,Botswana,Brazil,Brunei,Bulgaria,Burkina Faso,Burundi,Cabo Verde,Cambodia,Cameroon,Canada,Central African Republic,Chad,Chile,China,Colombia,Comoros,Congo,Costa Rica,Croatia,Cuba,Cyprus,Czechia,Democratic Republic of the Congo,Denmark,Djibouti,Dominica,Dominican Republic,Ecuador,Egypt,El Salvador,Equatorial Guinea,Eritrea,Estonia,Eswatini,Ethiopia,Fiji,Finland,France,Gabon,Gambia,Georgia,Germany,Ghana,Greece,Grenada,Guatemala,Guinea,Guinea-Bissau,Guyana,Haiti,Honduras,Hungary,Iceland,India,Indonesia,Iran,Iraq,Ireland,Israel,Italy,Jamaica,Japan,Jordan,Kazakhstan,Kenya,Kiribati,Kuwait,Kyrgyzstan,Laos,Latvia,Lebanon,Lesotho,Liberia,Libya,Liechtenstein,Lithuania,Luxembourg,Madagascar,Malawi,Malaysia,Maldives,Mali,Malta,Marshall Islands,Mauritania,Mauritius,Mexico,Micronesia,Moldova,Monaco,Mongolia,Montenegro,Morocco,Mozambique,Myanmar,Namibia,Nauru,Nepal,Netherlands,New Zealand,Nicaragua,Niger,Nigeria,North Korea,North Macedonia,Norway,Oman,Pakistan,Palau,Palestine,Panama,Papua New Guinea,Paraguay,Peru,Philippines,Poland,Portugal,Qatar,Romania,Russia,Rwanda,Saint Kitts and Nevis,Saint Lucia,Saint Vincent and the Grenadines,Samoa,San Marino,Sao Tome and Principe,Saudi Arabia,Senegal,Serbia,Seychelles,Sierra Leone,Singapore,Slovakia,Slovenia,Solomon Islands,Somalia,South Africa,South Korea,South Sudan,Spain,Sri Lanka,Sudan,Suriname,Sweden,Switzerland,Syria,Taiwan,Tajikistan,Tanzania,Thailand,Timor-Leste,Togo,Tonga,Trinidad and Tobago,Tunisia,Turkey,Turkmenistan,Tuvalu,Uganda,Ukraine,United Arab Emirates,United Kingdom,United States,Uruguay,Uzbekistan,Vanuatu,Vatican City,Venezuela,Vietnam,Yemen,Zambia,Zimbabwe").split(",");
 function fillCountries(id){COUNTRIES.forEach(c=>{let o=document.createElement("option");o.value=c;o.textContent=c;el(id).appendChild(o)})}
 fillCountries("regCountry");fillCountries("profileCountry");fillCountries("country");
 const SHIFT_TIERS=[
-{units:1000,amount:100000,name:"Factory",rank:"Factory Commander",time:"40 min",verify:"40 data checks + final factory sign-off",scout:"Factory/industry partnership plan + weekly board update",build:"Lead operator team + factory strategy"},
-{units:750,amount:75000,name:"Industrial Pro",rank:"Executive Operator",time:"35 min",verify:"35 checks + exception investigation",scout:"Strategic partner proposal",build:"Mentor leaders + review team quality"},
-{units:500,amount:50000,name:"Industry",rank:"Industry Director",time:"30 min",verify:"30 checks + industry data audit",scout:"Industry lead + revenue estimate",build:"Industry presentation / proposal"},
-{units:250,amount:25000,name:"Corporate",rank:"Regional Manager",time:"25 min",verify:"25 checks + approve/reject flagged data",scout:"Lead pipeline + pilot meeting request",build:"Host online robot demo / training"},
-{units:100,amount:10000,name:"Business",rank:"Operations Manager",time:"20 min",verify:"20 checks + data quality report",scout:"3 leads + venue problem analysis",build:"Train small team + content plan"},
-{units:50,amount:5000,name:"Partner",rank:"Team Leader",time:"15 min",verify:"15 checks + review operator answer",scout:"2 leads + follow-up old lead",build:"Mentor 1 Community operator"},
-{units:25,amount:2500,name:"Growth",rank:"Shift Leader",time:"12 min",verify:"12 checks + spot 1 mismatch",scout:"2 leads or 1 quality lead with contact",build:"Teach 1 person, submit question"},
-{units:10,amount:1000,name:"Starter Pro",rank:"Senior Operator",time:"10 min",verify:"8 data checks",scout:"1 business + robot job proposal",build:"Create post / poster / status"},
-{units:5,amount:500,name:"Builder",rank:"Operator",time:"7 min",verify:"5 data checks",scout:"1 business + photo description",build:"Lesson + share referral content"},
-{units:1,amount:100,name:"Community",rank:"Rookie Operator",time:"5 min",verify:"3 data checks: spot mismatch / count / category",scout:"1 business idea needing robot",build:"Robot lesson + quiz answer"}];
-function getShift(){let amount=myUnitsTotal*100;
-let tier=SHIFT_TIERS.find(x=>myUnitsTotal>=x.units)||null;
+{units:1000,name:"Factory",rank:"Factory Commander",time:"40 min",verify:"40 data checks + final factory sign-off",scout:"Factory/industry partnership plan + weekly board update",build:"Lead operator team + factory strategy"},
+{units:750,name:"Industrial Pro",rank:"Executive Operator",time:"35 min",verify:"35 checks + exception investigation",scout:"Strategic partner proposal",build:"Mentor leaders + review team quality"},
+{units:500,name:"Industry",rank:"Industry Director",time:"30 min",verify:"30 checks + industry data audit",scout:"Industry lead + revenue estimate",build:"Industry presentation / proposal"},
+{units:250,name:"Corporate",rank:"Regional Manager",time:"25 min",verify:"25 checks + approve/reject flagged data",scout:"Lead pipeline + pilot meeting request",build:"Host online robot demo / training"},
+{units:100,name:"Business",rank:"Operations Manager",time:"20 min",verify:"20 checks + data quality report",scout:"3 leads + venue problem analysis",build:"Train small team + content plan"},
+{units:50,name:"Partner",rank:"Team Leader",time:"15 min",verify:"15 checks + review operator answer",scout:"2 leads + follow-up old lead",build:"Mentor 1 Community operator"},
+{units:25,name:"Growth",rank:"Shift Leader",time:"12 min",verify:"12 checks + spot 1 mismatch",scout:"2 leads or 1 quality lead with contact",build:"Teach 1 person, submit question"},
+{units:10,name:"Starter Pro",rank:"Senior Operator",time:"10 min",verify:"8 data checks",scout:"1 business + robot job proposal",build:"Create post / poster / status"},
+{units:5,name:"Builder",rank:"Operator",time:"7 min",verify:"5 data checks",scout:"1 business + photo description",build:"Lesson + share referral content"},
+{units:1,name:"Community",rank:"Rookie Operator",time:"5 min",verify:"3 data checks: spot mismatch / count / category",scout:"1 business idea needing robot",build:"Robot lesson + quiz answer"}];
+function getShift(){let amount=myUnitsTotal*100,tier=SHIFT_TIERS.find(x=>myUnitsTotal>=x.units);
 if(!tier)return{amount:0,units:0,name:"No Active Plan",rank:"Activate first",time:"-",verify:"Activate units first",scout:"Activate units first",build:"Activate units first",each:0,total:0};
 return{...tier,amount,units:myUnitsTotal,each:amount*.004,total:amount*.012}}
 function planName(u){if(!u)return"No Active Plan";let t=SHIFT_TIERS.find(x=>u>=x.units);
@@ -406,9 +407,10 @@ setText("currentPlan",planName(myUnitsTotal));setText("planDays",myDaysLeft+" / 
 setText("overviewPlan",planName(myUnitsTotal));setText("overviewAmount",money(myUnitsTotal*100));
 let code=localStorage.getItem("ce_anti_phishing")||"";
 setText("topAntiPhishing",currentUser?(code||"Set in Profile"):"Login to view");
-setText("antiPhishingShow",currentUser&&code?"Anti-phishing: "+code:"");updateMissionUI()}
+setText("antiPhishingShow",currentUser&&code?"Anti-phishing: "+code:"");
+updateActivatePreview();updateMissionUI()}
 function lockMenus(){let guest=["tabOverview"],
-reg=["tabOverview","tabDeposit","tabActivate","tabProfile","tabWallet","tabKyc","tabReferral","tabSupport"];
+reg=["tabOverview","tabDeposit","tabActivate","tabProfile","tabWallet","tabKyc","tabReferral","tabSupport","tabHistory"];
 document.querySelectorAll(".dashBtn").forEach(b=>{let locked=
 (accountState==="guest"&&!guest.includes(b.dataset.tab))||
 (accountState==="registered"&&!reg.includes(b.dataset.tab));
@@ -417,8 +419,7 @@ function goLoginFromLogout(){document.getElementById("login").scrollIntoView({be
 setTimeout(()=>el("loginEmail").focus(),600)}
 function goRegisterFromLogout(){document.getElementById("register").scrollIntoView({behavior:"smooth"})}
 function showLogoutState(){el("logoutBanner").style.display="flex";
-setText("dashboardTitle","Dashboard - LOGGED OUT");
-setText("accountStatusTitle","🔒 LOGGED OUT");
+setText("dashboardTitle","Dashboard - LOGGED OUT");setText("accountStatusTitle","🔒 LOGGED OUT");
 setText("accountStatusText","Private dashboard locked. Login to unlock.");
 el("loginDot").className="bigLight light-offline"}
 function hideLogoutState(){justLoggedOut=false;localStorage.removeItem("ce_logged_out");
@@ -427,8 +428,8 @@ function updateAccountState(){let funded=(myDepositBal+myEarningsBal)>0,active=m
 accountState=!currentUser?"guest":active?"active":funded?"funded":"registered";
 document.body.className="state-"+accountState;el("accountStatusBar").className="status-"+accountState;
 let t={guest:["GUEST VIEW","Register or login to unlock dashboard"],
-registered:["REGISTERED USER","Logged in: "+(currentUser?currentUser.email:"")+" - Fund to activate"],
-funded:["FUNDED ACCOUNT","Activate units to start operator shift"],
+registered:["REGISTERED USER","Logged in: "+(currentUser?currentUser.email:"")+" - Deposit or activate, admin approves"],
+funded:["FUNDED ACCOUNT","Choose package and pay source, admin approves"],
 active:["ACTIVE PLAN RUNNING","Logged in: "+(currentUser?currentUser.email:"")+" - "+planName(myUnitsTotal)+" "+money(myUnitsTotal*100)]};
 setText("accountStatusTitle",t[accountState][0]);setText("accountStatusText",t[accountState][1]);
 el("loginDot").className="bigLight "+(accountState==="guest"?"light-offline":
@@ -443,72 +444,68 @@ updateBalanceBar()}
 function etParts(){let p=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).formatToParts(new Date());
 let o={};p.forEach(x=>o[x.type]=x.value);return o}
 function etDateKey(){let o=etParts();return o.year+"-"+o.month+"-"+o.day}
-function shiftKey(part){return"ce_shift_"+part+"_"+(currentUser?currentUser.id:"guest")+"_"+etDateKey()}
+function shiftKey(p){return"ce_shift_"+p+"_"+(currentUser?currentUser.id:"guest")+"_"+etDateKey()}
 function claimKey(){return"ce_claim_"+(currentUser?currentUser.id:"guest")+"_"+etDateKey()}
 function shiftDoneCount(){return["verify","scout","build"].filter(p=>localStorage.getItem(shiftKey(p))).length}
-function loadMission(){updateMissionUI()}
 function updateMissionUI(){if(!el("shiftPackage"))return;let s=getShift(),active=myUnitsTotal>0;
-setText("shiftPackage",s.name);setText("shiftAmount",money(s.amount));
-setText("shiftUnits",s.units);setText("shiftRank",s.rank);setText("shiftTime",s.time);
+setText("shiftPackage",s.name);setText("shiftAmount",money(s.amount));setText("shiftUnits",s.units);
+setText("shiftRank",s.rank);setText("shiftTime",s.time);
 setText("taskVerify",s.verify);setText("taskScout",s.scout);setText("taskBuild",s.build);
 setText("moneyVerify",money(s.each));setText("moneyScout",money(s.each));setText("moneyBuild",money(s.each));
-["verify","scout","build"].forEach(p=>{let done=!!localStorage.getItem(shiftKey(p));
-let cap=p[0].toUpperCase()+p.slice(1);
-el("card"+cap).classList.toggle("done",done);
-setText("light"+cap,done?"🟢":"🔴");
+["verify","scout","build"].forEach(p=>{let done=!!localStorage.getItem(shiftKey(p)),cap=p[0].toUpperCase()+p.slice(1);
+el("card"+cap).classList.toggle("done",done);setText("light"+cap,done?"🟢":"🔴");
 el("answer"+cap).disabled=!active||done;el("done"+cap).disabled=!active||done});
 let count=shiftDoneCount(),unlocked=s.each*count;
 setText("robotWakeStatus",!active?"SLEEPING 🔴":count===3?"AWAKE 🟢":count>0?"HALF AWAKE 🟡":"SLEEPING 🔴");
 setText("familyStreak",active?(+localStorage.getItem("ce_streak")||0)+" days":"Activate account first");
 setText("lockedPay",money(unlocked)+" / "+money(s.total));
 let claimed=localStorage.getItem(claimKey());
-setText("claimStatus",!active?"No Active Units":claimed?"Claimed":count===3?"Full 1.2% Unlocked":count>0?"Partial Unlocked":"Locked");
+setText("claimStatus",!active?"No Active Units":claimed?"Pending Admin Approval 🟡":count===3?"Full 1.2% Unlocked":count>0?"Partial Unlocked":"Locked");
 el("claimBtn").disabled=!(active&&count>0&&!claimed&&currentUser);
-el("claimBtn").textContent=!active?"Activate Units To Wake Robot":claimed?"Claimed Today":
-count===3?"Claim Full "+money(s.total):count>0?"Claim Partial "+money(unlocked):"Complete Shift First";
+el("claimBtn").textContent=!active?"Activate Units First":claimed?"Claim Pending Admin Approval":
+count>0?"Submit Claim "+money(unlocked)+" For Admin Approval":"Complete Shift First";
 let goal=JSON.parse(localStorage.getItem("ce_goal")||"null");
-if(goal){let pct=goal.target?Math.min(100,totalEarnedAmt/goal.target*100):0;
-setText("goalText",goal.name+": "+money(totalEarnedAmt)+" / "+money(goal.target));
-el("goalBar").style.width=pct+"%"}}
+if(goal){setText("goalText",goal.name+": "+money(totalEarnedAmt)+" / "+money(goal.target));
+el("goalBar").style.width=(goal.target?Math.min(100,totalEarnedAmt/goal.target*100):0)+"%"}}
 async function completeShiftPart(part){await refresh();if(!requireLogin())return;await loadBalances();
-if(myUnitsTotal<=0){setText("missionMsg","Shift does not count yet. Activate units first.");showTab("tabActivate");return}
+if(myUnitsTotal<=0){setText("missionMsg","Activate first, admin must approve.");showTab("tabActivate");return}
 let cap=part[0].toUpperCase()+part.slice(1),answer=el("answer"+cap).value.trim();
-if(answer.length<20){setText("missionMsg","❌ Too lazy. Write real detailed answer, minimum 20 characters.");return}
+if(answer.length<20){setText("missionMsg","❌ Too lazy. Minimum 20 characters real answer.");return}
 if(!el("done"+cap).checked){setText("missionMsg","❌ Tick honest completion");return}
 if(!localStorage.getItem(shiftKey(part))){localStorage.setItem(shiftKey(part),answer);
 if(shiftDoneCount()===3)localStorage.setItem("ce_streak",(+localStorage.getItem("ce_streak")||0)+1);
 try{await db.from("family_mission_logs").insert({user_id:currentUser.id,
 mission_title:"Wake Your Robot "+part+" "+getShift().name+" "+money(getShift().amount),answer})}catch(e){}}
 let s=getShift();setText("missionMsg","✅ "+part.toUpperCase()+" complete. Unlocked "+money(s.each)+
-" | Total unlocked "+money(s.each*shiftDoneCount())+" / "+money(s.total));
-updateMissionUI()}
+" | Total "+money(s.each*shiftDoneCount())+" / "+money(s.total));updateMissionUI()}
 async function claimDaily(){await refresh();if(!requireLogin())return;await loadBalances();
 let s=getShift(),count=shiftDoneCount(),amount=s.each*count;
-if(myUnitsTotal<=0){alert("Activate units first");return}
-if(count===0){alert("Complete at least one shift part first");return}
+if(myUnitsTotal<=0||count===0){alert("Complete shift first");return}
+const r=await db.from("daily_claims").insert({user_id:currentUser.id,claim_date:etDateKey(),
+amount,status:PENDING,claimed_at:new Date().toISOString()});
+if(r.error){setText("missionMsg","❌ "+r.error.message);return}
 localStorage.setItem(claimKey(),"1");
-try{await db.from("daily_claims").insert({user_id:currentUser.id,claim_date:etDateKey(),
-amount,status:count===3?"claimed_full":"claimed_partial",claimed_at:new Date().toISOString()})}catch(e){}
-setText("missionMsg","✅ Claimed "+money(amount)+" from "+s.name+" "+money(s.amount));updateMissionUI()}
+setText("missionMsg","🟡 CLAIM SUBMITTED "+money(amount)+"<br>Status: PENDING ADMIN APPROVAL");
+updateMissionUI()}
 function saveGoal(){localStorage.setItem("ce_goal",JSON.stringify({name:el("goalName").value||"Goal",target:+el("goalTarget").value||0}));updateMissionUI()}
-function updateETCountdown(){if(!el("etCountdown"))return;let o=etParts(),
-now=(+o.hour)*3600+(+o.minute)*60+(+o.second),diff=21600-now;if(diff<=0)diff+=86400;
+function updateETCountdown(){let o=etParts(),now=(+o.hour)*3600+(+o.minute)*60+(+o.second),diff=21600-now;
+if(diff<=0)diff+=86400;
 setText("etCountdown",[Math.floor(diff/3600),Math.floor(diff%3600/60),diff%60].map(x=>String(x).padStart(2,"0")).join(":"));
 setText("etNow","ET now "+o.hour+":"+o.minute+":"+o.second)}
-const TITLES={tabOverview:"Dashboard - Overview",tabDeposit:"Dashboard - Deposit",tabActivate:"Dashboard - Activate",tabMission:"Dashboard - Wake Your Robot",tabP2p:"Dashboard - P2P",tabWithdraw:"Dashboard - Withdraw",tabProfile:"Dashboard - Profile",tabWallet:"Dashboard - My Wallet",tabKyc:"Dashboard - KYC",tabContract:"Dashboard - Contract",tabDaily:"Dashboard - Daily Earnings",tabReferral:"Dashboard - Referral",tabHistory:"Dashboard - Transactions",tabNotifications:"Dashboard - Notifications",tabSupport:"Dashboard - Live Support"};
+const TITLES={tabOverview:"Dashboard - Overview",tabDeposit:"Dashboard - Deposit",tabActivate:"Dashboard - Activate Package",tabMission:"Dashboard - Wake Your Robot",tabP2p:"Dashboard - P2P",tabWithdraw:"Dashboard - Withdraw",tabProfile:"Dashboard - Profile",tabWallet:"Dashboard - My Wallet",tabKyc:"Dashboard - KYC",tabContract:"Dashboard - Contract",tabDaily:"Dashboard - Daily Earnings",tabReferral:"Dashboard - Referral",tabHistory:"Dashboard - Transactions",tabNotifications:"Dashboard - Notifications",tabSupport:"Dashboard - Live Support"};
 const FEATURE_ORDER=["tabOverview","tabDeposit","tabActivate","tabMission","tabDaily","tabP2p","tabWithdraw","tabReferral","tabHistory","tabWallet","tabKyc","tabContract","tabProfile","tabNotifications","tabSupport"];
 function nextFeature(){showTab(FEATURE_ORDER[(FEATURE_ORDER.indexOf(currentFeature)+1)%FEATURE_ORDER.length])}
 function showTab(id){let guest=["tabOverview"],
-reg=["tabOverview","tabDeposit","tabActivate","tabProfile","tabWallet","tabKyc","tabReferral","tabSupport"];
+reg=["tabOverview","tabDeposit","tabActivate","tabProfile","tabWallet","tabKyc","tabReferral","tabSupport","tabHistory"];
 if(accountState==="guest"&&!guest.includes(id)){alert("Register or login first.");
 document.getElementById("register").scrollIntoView({behavior:"smooth"});return}
-if(accountState==="registered"&&!reg.includes(id)){alert("Fund and activate to unlock.");id="tabDeposit"}
+if(accountState==="registered"&&!reg.includes(id)){alert("Activate package, admin approval unlocks.");id="tabActivate"}
 currentFeature=id;document.querySelectorAll(".dashPanel .tab").forEach(t=>t.style.display="none");
 el(id).style.display="block";setText("dashboardTitle",TITLES[id]);
 document.querySelectorAll(".dashBtn").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
 setText("featureProgress","Feature "+(FEATURE_ORDER.indexOf(id)+1)+" of "+FEATURE_ORDER.length);
 if(id==="tabOverview")loadBalances();if(id==="tabDeposit")updateDepositPreview();
-if(id==="tabActivate"){loadBalances();updateActivatePreview()}
+if(id==="tabActivate"){loadBalances();loadMyActivations()}
 if(id==="tabMission"){loadBalances();updateETCountdown();updateMissionUI()}
 if(id==="tabP2p")updateP2pPreview();if(id==="tabWithdraw"){updateWithdrawPreview();loadMyWallet()}
 if(id==="tabDaily")loadDaily();if(id==="tabHistory")loadTransactions();
@@ -522,10 +519,19 @@ Cleaning:"https://images.unsplash.com/photo-1589254065878-42c9da997008?w=900&aut
 Advertising:"https://images.unsplash.com/photo-1518314916381-77a37c2a49ae?w=900&auto=format&fit=crop",
 Data:"https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&auto=format&fit=crop",
 Verification:"https://images.unsplash.com/photo-1563986768609-322da13575f3?w=900&auto=format&fit=crop",
-DataVerification:"https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&auto=format&fit=crop"};
+DataVerification:"https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&auto=format&fit=crop",
+Security:"https://images.unsplash.com/photo-1557862921-37829c790f19?w=900&auto=format&fit=crop",
+Warehouse:"https://images.unsplash.com/photo-1553413077-190dd305871c?w=900&auto=format&fit=crop",
+Hospital:"https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900&auto=format&fit=crop",
+Hotel:"https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900&auto=format&fit=crop",
+Factory:"https://images.unsplash.com/photo-1565043666747-69f6646db940?w=900&auto=format&fit=crop",
+Agriculture:"https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=900&auto=format&fit=crop"};
 function robotImage(t,u){if(u)return u;t=(t||"").toLowerCase();
 if(t.includes("data verification"))return ROBOT_IMAGES.DataVerification;
 if(t.includes("data"))return ROBOT_IMAGES.Data;if(t.includes("verif"))return ROBOT_IMAGES.Verification;
+if(t.includes("security"))return ROBOT_IMAGES.Security;if(t.includes("warehouse"))return ROBOT_IMAGES.Warehouse;
+if(t.includes("hospital"))return ROBOT_IMAGES.Hospital;if(t.includes("hotel"))return ROBOT_IMAGES.Hotel;
+if(t.includes("factory"))return ROBOT_IMAGES.Factory;if(t.includes("agriculture"))return ROBOT_IMAGES.Agriculture;
 if(t.includes("guide"))return ROBOT_IMAGES.Guide;if(t.includes("clean"))return ROBOT_IMAGES.Cleaning;
 if(t.includes("advert"))return ROBOT_IMAGES.Advertising;return ROBOT_IMAGES.Delivery}
 function robotStatus(x){let mins=x.last_seen?(Date.now()-new Date(x.last_seen))/60000:9999;
@@ -536,55 +542,66 @@ if(x.online_status==="maintenance")return{key:"maintenance",label:"MAINTENANCE",
 if(x.online_status==="offline")return{key:"offline",label:"OFFLINE",avail:"Unavailable"};
 return{key:"awaiting",label:"AWAITING DEPLOYMENT",avail:"Book pilot to deploy"}}
 const DEFAULT_ROBOTS=[
-{name:"Delivery Robot",type:"Delivery",location:"Hotels, hospitals, factories",status:"awaiting_deployment",data_source:"Contract + telemetry",verification_status:"pending"},
-{name:"Guide Robot",type:"Guide",location:"Malls and exhibitions",status:"awaiting_deployment",data_source:"Contract + visitor log",verification_status:"pending"},
-{name:"Cleaning Robot",type:"Cleaning",location:"Warehouses and airports",status:"awaiting_deployment",data_source:"Operator log",verification_status:"pending"},
-{name:"Advertising Robot",type:"Advertising",location:"Promotion screens",status:"awaiting_deployment",data_source:"Campaign report",verification_status:"pending"},
-{name:"Data Sourcing Robot",type:"Data Sourcing",location:"Surveys, foot traffic, inventory, mapping",status:"awaiting_deployment",data_source:"Dataset, GPS, consent",verification_status:"pending"},
-{name:"Verification Robot",type:"Verification",location:"ID, ticket, stock, attendance",status:"awaiting_deployment",data_source:"Scan + exception log",verification_status:"pending"},
-{name:"Data Verification Robot",type:"Data Verification",location:"Data checking, document verification, record matching",status:"awaiting_deployment",data_source:"Source document + match report",verification_status:"pending"}];
+{name:"Delivery Robot",type:"Delivery",serial:"CE-DEL-001",location:"Hotels, hospitals, factories",status:"awaiting_deployment",data_source:"Contract + telemetry",verification_status:"pending"},
+{name:"Guide Robot",type:"Guide",serial:"CE-GDE-001",location:"Malls and exhibitions",status:"awaiting_deployment",data_source:"Contract + visitor log",verification_status:"pending"},
+{name:"Cleaning Robot",type:"Cleaning",serial:"CE-CLN-001",location:"Warehouses and airports",status:"awaiting_deployment",data_source:"Operator log",verification_status:"pending"},
+{name:"Advertising Robot",type:"Advertising",serial:"CE-ADV-001",location:"Promotion screens",status:"awaiting_deployment",data_source:"Campaign report",verification_status:"pending"},
+{name:"Data Sourcing Robot",type:"Data Sourcing",serial:"CE-DAT-001",location:"Surveys, foot traffic, inventory, mapping",status:"awaiting_deployment",data_source:"Dataset, GPS, consent",verification_status:"pending"},
+{name:"Verification Robot",type:"Verification",serial:"CE-VER-001",location:"ID, ticket, stock, attendance",status:"awaiting_deployment",data_source:"Scan + exception log",verification_status:"pending"},
+{name:"Data Verification Robot",type:"Data Verification",serial:"CE-DVR-001",location:"Data checking, document verification, record matching",status:"awaiting_deployment",data_source:"Source document + match report",verification_status:"pending"},
+{name:"Security Patrol Robot",type:"Security",serial:"CE-SEC-001",location:"Malls, factories, warehouses, estates",status:"awaiting_deployment",data_source:"Patrol log + camera report",verification_status:"pending"},
+{name:"Warehouse Robot",type:"Warehouse",serial:"CE-WAR-001",location:"Stock movement, sorting, inventory",status:"awaiting_deployment",data_source:"Stock scan + movement log",verification_status:"pending"},
+{name:"Hospital Assistant Robot",type:"Hospital",serial:"CE-HOS-001",location:"Medicine delivery, patient guide, supplies",status:"awaiting_deployment",data_source:"Hospital task log",verification_status:"pending"},
+{name:"Hotel Concierge Robot",type:"Hotel",serial:"CE-HOT-001",location:"Reception, room service, guest guide",status:"awaiting_deployment",data_source:"Guest request log",verification_status:"pending"},
+{name:"Factory Inspection Robot",type:"Factory Inspection",serial:"CE-FAC-001",location:"Quality check, machine inspection, safety",status:"awaiting_deployment",data_source:"Inspection report",verification_status:"pending"},
+{name:"Agriculture Robot",type:"Agriculture",serial:"CE-AGR-001",location:"Crop monitoring, farm data, spraying support",status:"awaiting_deployment",data_source:"Field GPS + crop report",verification_status:"pending"}];
 function renderRobots(robots){el("robotGrid").innerHTML=robots.map(x=>{
 let s=robotStatus(x),live=s.key==="online"||s.key==="busy";
 return `<div class="card robotCard robotFloat"><div class="robotImgWrap">
-<img src="${robotImage(x.type,x.image_url)}" alt="${x.name}" onerror="this.src='${ROBOT_IMAGES.Delivery}'">
-<div class="scanLine"></div></div><div class="robotBody"><h2>${x.name}</h2>
+<img src="${robotImage(x.type,x.image_url)}" alt="CEDARS EMPIRE ${x.name}" onerror="this.src='${ROBOT_IMAGES.Delivery}'">
+<div class="robotBrand">CEDARS <span>EMPIRE</span></div><div class="robotPlate">CEDARS EMPIRE</div>
+<div class="scanLine"></div></div><div class="robotBody">
+<div class="robotNameBrand">CEDARS EMPIRE ROBOTICS</div><h2>CEDARS EMPIRE<br>${x.name}</h2>
 <div class="robotStatusBar status-${s.key}"><span class="bigLight light-${s.key}"></span>
 <span>${s.label}<br><span class="availabilityText">${s.avail}</span></span></div>
 <p>${x.location||"Pending"}</p><div class="robotMeta">
-<div>Serial<br><b>${x.serial||"Pending"}</b></div><div>Battery<br><b>${live?(x.battery||0)+"%":"-"}</b></div>
-<div>Jobs Today<br><b>${live?(x.jobs_today||0):0}</b></div><div>Earned Today<br><b>${live?money(x.earned_today):"$0.00"}</b></div>
-<div>Data Source<br><b>${x.data_source||"Pending"}</b></div><div>Verification<br><b>${x.verification_status||"pending"}</b></div>
+<div>Serial<br><b>${x.serial||"Pending"}</b></div>
+<div>Battery<br><b>${live?(x.battery||0)+"%":"-"}</b></div>
+<div>Data Source<br><b>${x.data_source||"Pending"}</b></div>
+<div>Verification<br><b>${x.verification_status||"pending"}</b></div>
 <div>Last Seen<br><b>${x.last_seen?new Date(x.last_seen).toLocaleString():"Not deployed"}</b></div>
 <div>Availability<br><b>${s.avail}</b></div></div>
-<button onclick="bookThisRobot('${x.type||x.name}')">${s.key==="online"?"Book Available Robot":"Book This Robot"}</button>
-</div></div>`}).join("");setText("robotUpdated","Robots updated "+new Date().toLocaleTimeString())}
+<button onclick="bookThisRobot('${x.type||x.name}')">Book CEDARS EMPIRE Robot</button>
+</div></div>`}).join("");setText("robotUpdated","13 CEDARS EMPIRE robots updated "+new Date().toLocaleTimeString())}
 async function loadRobots(){renderRobots(DEFAULT_ROBOTS);try{
 const r=await Promise.race([db.from("robots").select("*").order("created_at",{ascending:false}),
 new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),5000))]);
 if(r.data&&r.data.length){let names=r.data.map(x=>x.name.toLowerCase());
 renderRobots([...r.data,...DEFAULT_ROBOTS.filter(x=>!names.includes(x.name.toLowerCase()))])}
-}catch(e){setText("robotUpdated","Showing available robots")}}
-function bookThisRobot(t){el("robotType").value=t.includes("Robot")?t:t+" Robot";
+}catch(e){setText("robotUpdated","Showing CEDARS EMPIRE fleet")}}
+function bookThisRobot(t){let v=t.includes("Robot")?t:t+" Robot";
+if([...el("robotType").options].some(o=>o.value===v))el("robotType").value=v;
 document.getElementById("book").scrollIntoView({behavior:"smooth"})}
 const DEFAULT_PACKAGES=[
-{name:"Community",amount:100,units:1,is_enabled:true},{name:"Builder",amount:500,units:5,is_enabled:false},
-{name:"Starter Pro",amount:1000,units:10,is_enabled:false},{name:"Growth",amount:2500,units:25,is_enabled:false},
-{name:"Partner",amount:5000,units:50,is_enabled:false},{name:"Business",amount:10000,units:100,is_enabled:false},
-{name:"Corporate",amount:25000,units:250,is_enabled:false},{name:"Industry",amount:50000,units:500,is_enabled:false},
-{name:"Industrial Pro",amount:75000,units:750,is_enabled:false},{name:"Factory",amount:100000,units:1000,is_enabled:false}];
-function renderPackages(data){enabledPackage=data.find(x=>x.is_enabled)||null;
-el("packageTable").innerHTML=data.map((x,i)=>{let each=x.amount*.004,total=x.amount*.012;
-return `<tr class="${x.is_enabled?"enabled":"disabled"}"><td>${i+1}</td><td><b>${x.name}</b></td>
-<td>${money(x.amount)}</td><td>${x.units}</td><td>${money(each)}</td><td>${money(each)}</td><td>${money(each)}</td>
-<td><b>${money(total)}</b></td><td>${money(total*30)}</td><td>${money(total*1095)}</td>
-<td class="${x.is_enabled?"statusOpen":"statusClosed"}">${x.is_enabled?"OPEN":"CLOSED"}</td>
-<td><button ${x.is_enabled?"":"disabled"} onclick="selectPlan(${x.units})">${x.is_enabled?"Select":"Closed"}</button></td></tr>`}).join("")}
+{name:"Community",amount:100,units:1},{name:"Builder",amount:500,units:5},
+{name:"Starter Pro",amount:1000,units:10},{name:"Growth",amount:2500,units:25},
+{name:"Partner",amount:5000,units:50},{name:"Business",amount:10000,units:100},
+{name:"Corporate",amount:25000,units:250},{name:"Industry",amount:50000,units:500},
+{name:"Industrial Pro",amount:75000,units:750},{name:"Factory",amount:100000,units:1000}];
+function renderPackages(data){el("packageTable").innerHTML=data.map((x,i)=>{
+let each=x.amount*.004,total=x.amount*.012;
+return `<tr><td>${i+1}</td><td><b>${x.name}</b></td><td>${money(x.amount)}</td><td>${x.units}</td>
+<td>${money(each)}</td><td>${money(each)}</td><td>${money(each)}</td><td><b>${money(total)}</b></td>
+<td>${money(total*30)}</td><td>${money(total*1095)}</td>
+<td class="statusOpen">CHOOSE</td>
+<td><button onclick="selectPlan(${x.units})">Choose</button></td></tr>`}).join("")}
 async function loadPackages(){renderPackages(DEFAULT_PACKAGES);try{
 const r=await db.from("packages").select("*").order("sort_order");
 if(r.data&&r.data.length)renderPackages(r.data)}catch(e){}}
-function selectPlan(u){if(!enabledPackage||enabledPackage.units!==u){alert("Plan closed");return}
-el("depositUnits").value=u;el("activateUnits").value=u;updateDepositPreview();updateActivatePreview();
-document.getElementById("dashboard").scrollIntoView({behavior:"smooth"});showTab("tabDeposit")}
+function selectPlan(u){el("depositUnits").value=u;el("activateUnits").value=u;
+el("depositPackage").value=String(u);el("activatePackage").value=String(u);
+updateDepositPreview();updateActivatePreview();
+document.getElementById("dashboard").scrollIntoView({behavior:"smooth"});showTab("tabActivate")}
 let notices=[{title:"CEDARS EMPIRE",message:"Wake Your Robot. Verify. Scout. Build."}],noticeIndex=0,noticeTimer=null;
 async function loadFooterNotices(){try{const r=await db.from("site_announcements").select("*").eq("is_active",true).order("sort_order");
 if(r.data&&r.data.length)notices=r.data}catch(e){}noticeIndex=0;showNotice();startNoticeShow()}
@@ -593,7 +610,8 @@ setTimeout(()=>{b.innerHTML="<small>"+(n.title||"ANNOUNCEMENT")+"</small>"+
 (n.link?`<a href="${n.link}" style="color:#fff">${n.message}</a>`:n.message);b.style.opacity=1},250)}
 function nextNotice(){noticeIndex=(noticeIndex+1)%notices.length;showNotice();startNoticeShow()}
 function prevNotice(){noticeIndex=(noticeIndex-1+notices.length)%notices.length;showNotice();startNoticeShow()}
-function startNoticeShow(){clearInterval(noticeTimer);noticeTimer=setInterval(()=>{noticeIndex=(noticeIndex+1)%notices.length;showNotice()},4000)}
+function startNoticeShow(){clearInterval(noticeTimer);
+noticeTimer=setInterval(()=>{noticeIndex=(noticeIndex+1)%notices.length;showNotice()},4000)}
 async function refresh(){try{const r=await db.auth.getUser();currentUser=r.data.user}catch(e){currentUser=null}
 if(currentUser)hideLogoutState();
 setText("userStatus",currentUser?"Logged in: "+currentUser.email:"");updateAccountState();return currentUser}
@@ -611,8 +629,7 @@ if(!el("ageConfirm").checked){setAuthMsg("regMsg","Error","❌ Confirm you are 1
 if(!el("regCountry").value){setAuthMsg("regMsg","Error","❌ Select your country");return}
 if(!el("regEmail").value||el("regPassword").value.length<6){
 setAuthMsg("regMsg","Error","❌ Enter email and password 6+ characters");return}
-setBtnLoading("registerBtn","Registering...",true);
-setAuthMsg("regMsg","Loading","⏳ Creating your account...");
+setBtnLoading("registerBtn","Registering...",true);setAuthMsg("regMsg","Loading","⏳ Creating account...");
 if(el("regAntiPhishing").value)localStorage.setItem("ce_anti_phishing",el("regAntiPhishing").value);
 const r=await db.auth.signUp({email:el("regEmail").value.trim(),password:el("regPassword").value});
 setBtnLoading("registerBtn","",false);
@@ -622,9 +639,9 @@ await db.from("profiles").upsert({id:r.data.user.id,full_name:el("fullName").val
 email:el("regEmail").value.trim(),phone:el("phone").value,city:el("city").value,
 country:el("regCountry").value,referral_code:code,referred_by:el("referralCode").value||null,
 anti_phishing_code:el("regAntiPhishing").value||null})}
-if(r.data.session){setAuthMsg("regMsg","Success","✅ REGISTRATION SUCCESSFUL<br>Dashboard unlocked. Opening...");
+if(r.data.session){setAuthMsg("regMsg","Success","✅ REGISTRATION SUCCESSFUL<br>Dashboard unlocked.");
 setTimeout(()=>unlockDashboard("✅ Welcome "+r.data.user.email+"<br>Dashboard unlocked"),800)}
-else{setAuthMsg("regMsg","Pending","✅ REGISTRATION SUCCESSFUL<br>📧 Verify email, then login to unlock dashboard.");
+else{setAuthMsg("regMsg","Pending","✅ REGISTRATION SUCCESSFUL<br>📧 Verify email, then login.");
 el("loginEmail").value=el("regEmail").value.trim();
 setTimeout(()=>document.getElementById("login").scrollIntoView({behavior:"smooth"}),1200)}}
 async function loginUser(){
@@ -637,7 +654,7 @@ if(r.error){let msg=r.error.message;
 if(msg.toLowerCase().includes("email not confirmed"))msg="Email not verified. Check inbox/spam.";
 if(msg.toLowerCase().includes("invalid login"))msg="Wrong email or password.";
 setAuthMsg("loginMsg","Error","❌ LOGIN FAILED<br>"+msg);return}
-setAuthMsg("loginMsg","Success","✅ LOGIN SUCCESSFUL<br>Welcome "+r.data.user.email+"<br>Unlocking dashboard...");
+setAuthMsg("loginMsg","Success","✅ LOGIN SUCCESSFUL<br>Welcome "+r.data.user.email);
 setTimeout(()=>unlockDashboard("✅ LOGIN SUCCESSFUL<br>"+r.data.user.email+"<br>Dashboard unlocked"),700)}
 async function logoutUser(){await db.auth.signOut();currentUser=null;
 myDepositBal=0;myEarningsBal=0;myUnitsTotal=0;myDaysLeft=0;earnYesterdayAmt=0;totalEarnedAmt=0;kycApproved=false;
@@ -645,7 +662,7 @@ justLoggedOut=true;localStorage.setItem("ce_logged_out","1");setText("userStatus
 setText("myUnits","0");setText("daysLeft","0");setText("earnToday","$0.00");
 setText("earnYesterday","$0.00");setText("earnTotal","$0.00");el("subList").innerHTML="";
 updateAccountState();showTab("tabOverview");showLogoutState();
-setAuthMsg("loginMsg","Pending","🔒 LOGGED OUT<br>Private dashboard locked. Login to unlock.");
+setAuthMsg("loginMsg","Pending","🔒 LOGGED OUT<br>Private dashboard locked.");
 document.getElementById("dashboard").scrollIntoView({behavior:"smooth"})}
 async function forgotPassword(){if(!el("loginEmail").value){setAuthMsg("loginMsg","Error","Enter email first");return}
 const r=await db.auth.resetPasswordForEmail(el("loginEmail").value.trim());
@@ -655,12 +672,13 @@ async function loadBalances(){await refresh();if(!currentUser){updateAccountStat
 const r=await db.from("profiles").select("*").eq("id",currentUser.id).single();
 if(r.data){myDepositBal=+r.data.deposit_balance||0;myEarningsBal=+r.data.earnings_balance||0;
 if(r.data.anti_phishing_code)localStorage.setItem("ce_anti_phishing",r.data.anti_phishing_code)}
-updateActivatePreview();await loadMine();loadDailyEarn();updateAccountState()}
+await loadMine();loadDailyEarn();updateAccountState()}
 async function loadMine(){const s=await db.from("subscriptions").select("*").eq("user_id",currentUser.id);
-let subs=s.data||[];myUnitsTotal=subs.reduce((a,x)=>a+x.units,0);setText("myUnits",myUnitsTotal);
+let subs=(s.data||[]).filter(x=>!x.status||x.status.toLowerCase().includes("approved")||x.status.toLowerCase().includes("active"));
+myUnitsTotal=subs.reduce((a,x)=>a+x.units,0);setText("myUnits",myUnitsTotal);
 myDaysLeft=subs[0]?Math.max(0,Math.ceil((new Date(subs[0].expiry_date)-new Date())/86400000)):0;
 setText("daysLeft",myDaysLeft);
-el("subList").innerHTML=subs.map(x=>"<p>"+planName(x.units)+" | Amount "+money(x.units*100)+
+el("subList").innerHTML=subs.map(x=>"<p>🟢 "+planName(x.units)+" | Amount "+money(x.units*100)+
 " | Robot "+(x.robot_serial||"pending")+" | "+x.status+"</p>").join("")}
 async function loadDailyEarn(){const c=await db.from("wallet_credits").select("amount,created_at").eq("user_id",currentUser.id);
 let today=new Date().toISOString().slice(0,10),y=new Date();y.setDate(y.getDate()-1);let yd=y.toISOString().slice(0,10);
@@ -668,50 +686,83 @@ let t=0,yy=0,total=0;(c.data||[]).forEach(x=>{let a=+x.amount;total+=a;
 if(x.created_at.slice(0,10)===today)t+=a;if(x.created_at.slice(0,10)===yd)yy+=a});
 earnYesterdayAmt=yy;totalEarnedAmt=total;setText("earnToday",money(t));
 setText("earnYesterday",money(yy));setText("earnTotal",money(total));updateMissionUI()}
+function chooseDepositPackage(){el("depositUnits").value=el("depositPackage").value;updateDepositPreview()}
 function updateDepositPreview(){let u=Math.min(1000,Math.max(1,+el("depositUnits").value||1)),coin=el("coin").value,addr=DEPOSIT_WALLETS[coin];
-let amount=u*100,daily=amount*.012;setText("depositTitle",coin+" Deposit");setText("depositAddress",addr);
-setText("depositAmountText","Units "+u+" | Amount "+money(amount));setQr("depositQr",addr);
-setText("calcUnits",u+" x $100");setText("calcDeposit",money(amount));setText("calcDaily",money(daily));
-setText("calc30",money(daily*30));setText("calc1095",money(daily*1095));checkDepositReady()}
+let amount=u*100,daily=amount*.012;setText("depositTitle",coin+" Deposit - "+planName(u));
+setText("depositAddress",addr);setText("depositAmountText","Units "+u+" | Amount "+money(amount));
+setQr("depositQr",addr);setText("calcUnits",u+" x $100");setText("calcDeposit",money(amount));
+setText("calcDaily",money(daily));setText("calc30",money(daily*30));setText("calc1095",money(daily*1095));
+checkDepositReady()}
 function copyDeposit(){navigator.clipboard.writeText(DEPOSIT_WALLETS[el("coin").value])}
 function checkDepositReady(){let ready=el("depositRef").value.trim().length>=10&&el("depositProof").files.length;
-el("submitDepositBtn").disabled=!ready;el("submitDepositBtn").textContent=ready?"Submit Deposit":"Attach TXID + Proof"}
+el("submitDepositBtn").disabled=!ready;
+el("submitDepositBtn").textContent=ready?"Submit Deposit For Admin Approval":"Attach TXID + Proof"}
 async function submitDeposit(){await refresh();if(!requireLogin())return;
 let file=el("depositProof").files[0],txid=el("depositRef").value.trim();if(!file||!txid)return;
-let u=+el("depositUnits").value;
-if(enabledPackage&&u!==enabledPackage.units){setText("qrMsg","Only open plan "+enabledPackage.name+" "+money(enabledPackage.amount));return}
-let path=currentUser.id+"/"+Date.now()+"-"+file.name;
-const up=await db.storage.from("deposit-proofs").upload(path,file);if(up.error){setText("qrMsg",up.error.message);return}
-const r=await db.from("wallet_transactions").insert({user_id:currentUser.id,type:"deposit",network:el("coin").value,
-units_selected:u,amount:u*100,reference:txid,proof_url:path,status:"pending"});
-setText("qrMsg",r.error?r.error.message:"Deposit submitted")}
-function updateActivatePreview(){let u=+el("activateUnits").value||0,cost=u*100;
-let fd=Math.min(myDepositBal,cost),fe=Math.min(myEarningsBal,Math.max(0,cost-fd));
-setText("aUnits",u);setText("aCost",money(cost));setText("aFromDeposit",money(fd));
-setText("aFromEarnings",money(fe));setText("aNeeded",money(Math.max(0,cost-fd-fe)));
-setText("aDaily",money(cost*.012));setText("a30",money(cost*.012*30));setText("a1095",money(cost*.012*1095))}
+let u=+el("depositUnits").value,path=currentUser.id+"/"+Date.now()+"-"+file.name;
+const up=await db.storage.from("deposit-proofs").upload(path,file);
+if(up.error){setText("qrMsg",up.error.message);return}
+const r=await db.from("wallet_transactions").insert({user_id:currentUser.id,type:"deposit",
+network:el("coin").value,units_selected:u,amount:u*100,reference:txid,proof_url:path,status:PENDING});
+el("qrMsg").innerHTML=r.error?"❌ "+r.error.message:
+"🟡 DEPOSIT SUBMITTED "+money(u*100)+"<br><b>PENDING ADMIN APPROVAL</b>"}
+function chooseActivatePackage(){el("activateUnits").value=el("activatePackage").value;updateActivatePreview()}
+function paySource(){let x=document.querySelector('input[name="paySource"]:checked');return x?x.value:"deposit"}
+function activationSplit(cost){let src=paySource(),fd=0,fe=0;
+if(src==="deposit")fd=Math.min(myDepositBal,cost);
+if(src==="earnings")fe=Math.min(myEarningsBal,cost);
+if(src==="split"){fd=Math.min(myDepositBal,cost);fe=Math.min(myEarningsBal,cost-fd)}
+return{src,fd,fe}}
+function updateActivatePreview(){if(!el("activateUnits"))return;
+let u=Math.max(1,+el("activateUnits").value||1),cost=u*100,s=activationSplit(cost);
+setText("payDepositBal",money(myDepositBal));setText("payEarningsBal",money(myEarningsBal));
+setText("aPackage",planName(u));setText("aUnits",u);setText("aCost",money(cost));
+setText("aFromDeposit",money(s.fd));setText("aFromEarnings",money(s.fe));
+setText("aNeeded",money(Math.max(0,cost-s.fd-s.fe)));
+setText("aDaily",money(cost*.012));setText("a30",money(cost*.012*30));setText("a1095",money(cost*.012*1095));
+el("activateBtn").disabled=(s.fd+s.fe<cost);
+el("activateBtn").textContent=s.fd+s.fe<cost?"Balance Insufficient - Deposit More":
+"Submit "+money(cost)+" For Admin Approval"}
 async function activateUnits(){await refresh();if(!requireLogin())return;await loadBalances();
-let u=+el("activateUnits").value,cost=u*100;
-if(enabledPackage&&u!==enabledPackage.units){setText("activateMsg","Only open plan");return}
-if(myDepositBal+myEarningsBal<cost){setText("activateMsg","Insufficient balance");return}
-let fd=Math.min(myDepositBal,cost);
-const r=await db.from("unit_activations").insert({user_id:currentUser.id,units:u,amount:cost,paid_from_deposit:fd,paid_from_earnings:cost-fd,status:"pending"});
-setText("activateMsg",r.error?r.error.message:"Activation requested for "+money(cost))}
-function updateP2pPreview(){let a=+el("p2pAmount").value||0;setText("pAmount",money(a));setText("pFee",money(a*.02));setText("pReceive",money(a*.98))}
+let u=+el("activateUnits").value,cost=u*100,s=activationSplit(cost);
+if(s.fd+s.fe<cost){el("activateMsg").innerHTML="❌ Insufficient "+s.src+" balance. Need "+money(cost-s.fd-s.fe)+" more.";return}
+if(!confirm("Submit "+planName(u)+" "+money(cost)+"\nDeposit: "+money(s.fd)+
+"\nTotal Earned: "+money(s.fe)+"\nAdmin must approve."))return;
+const r=await db.from("unit_activations").insert({user_id:currentUser.id,units:u,amount:cost,
+paid_from_deposit:s.fd,paid_from_earnings:s.fe,pay_source:s.src,status:PENDING});
+el("activateMsg").innerHTML=r.error?"❌ "+r.error.message:
+"🟡 ACTIVATION SUBMITTED<br>Package: "+planName(u)+"<br>Amount: "+money(cost)+
+"<br>Deposit: "+money(s.fd)+"<br>Total Earned: "+money(s.fe)+
+"<br><b>PENDING ADMIN APPROVAL</b><br>Balance deducted only after approval.";
+loadMyActivations()}
+async function loadMyActivations(){await refresh();if(!currentUser)return;
+const r=await db.from("unit_activations").select("*").eq("user_id",currentUser.id)
+.order("created_at",{ascending:false});
+el("activationList").innerHTML=(r.data||[]).map(x=>
+`<p>${statusIcon(x.status)} <b>${planName(x.units)}</b> ${money(x.amount)}<br>
+Deposit ${money(x.paid_from_deposit)} | Earned ${money(x.paid_from_earnings)} | Source ${x.pay_source||"-"}<br>
+Status: <b>${(x.status||PENDING).replaceAll("_"," ").toUpperCase()}</b><br>
+${new Date(x.created_at).toLocaleString()}</p>`).join("")||"No activation requests yet"}
+function updateP2pPreview(){let a=+el("p2pAmount").value||0;setText("pAmount",money(a));
+setText("pFee",money(a*.02));setText("pReceive",money(a*.98))}
 async function sendP2p(){await refresh();if(!requireLogin())return;let a=+el("p2pAmount").value;
 if(a<50||a>20000||!el("p2pReceiver").value){setText("p2pMsg","$50-$20,000 receiver required");return}
 await loadBalances();if(myDepositBal+myEarningsBal<a){setText("p2pMsg","Insufficient");return}
-const r=await db.from("p2p_transfers").insert({sender_id:currentUser.id,receiver_identifier:el("p2pReceiver").value.trim(),
-amount:a,fee:a*.02,receiver_amount:a*.98,status:"pending"});setText("p2pMsg",r.error?r.error.message:"P2P submitted")}
-function updateWithdrawPreview(){let a=+el("withdrawAmount").value||0;setText("wAmount",money(a));setText("wFee",money(a*.2));setText("wReceive",money(a*.8))}
+const r=await db.from("p2p_transfers").insert({sender_id:currentUser.id,
+receiver_identifier:el("p2pReceiver").value.trim(),amount:a,fee:a*.02,receiver_amount:a*.98,status:PENDING});
+el("p2pMsg").innerHTML=r.error?"❌ "+r.error.message:"🟡 P2P SUBMITTED<br><b>PENDING ADMIN APPROVAL</b>"}
+function updateWithdrawPreview(){let a=+el("withdrawAmount").value||0;setText("wAmount",money(a));
+setText("wFee",money(a*.2));setText("wReceive",money(a*.8))}
 async function requestWithdraw(){await refresh();if(!requireLogin())return;
 let kyc=await loadKycStatus(),today=new Date().toISOString().slice(0,10);
-if(!kyc||kyc.kyc_status!=="approved"||kyc.kyc_expires_at<today){setText("withdrawMsg","KYC required");showTab("tabKyc");return}
+if(!kyc||kyc.kyc_status!=="approved"||kyc.kyc_expires_at<today){
+setText("withdrawMsg","KYC admin approval required");showTab("tabKyc");return}
 await loadMyWallet();let a=+el("withdrawAmount").value;
 if(a<50||a>20000||!el("withdrawAccount").value){setText("withdrawMsg","$50-$20,000 saved wallet required");return}
 const r=await db.from("withdrawals").insert({user_id:currentUser.id,amount:a,fee:a*.2,receive_amount:a*.8,
-method:el("withdrawMethod").value+" - "+el("withdrawNetworkShow").value,account:el("withdrawAccount").value,status:"pending"});
-setText("withdrawMsg",r.error?r.error.message:"Withdrawal requested")}
+method:el("withdrawMethod").value+" - "+el("withdrawNetworkShow").value,
+account:el("withdrawAccount").value,status:PENDING});
+el("withdrawMsg").innerHTML=r.error?"❌ "+r.error.message:"🟡 WITHDRAWAL SUBMITTED<br><b>PENDING ADMIN APPROVAL</b>"}
 async function loadProfile(){await refresh();if(!currentUser)return;
 const r=await db.from("profiles").select("*").eq("id",currentUser.id).single();if(!r.data)return;
 el("profileName").value=r.data.full_name||"";el("profilePhone").value=r.data.phone||"";
@@ -719,7 +770,8 @@ el("profileCity").value=r.data.city||"";el("profileCountry").value=r.data.countr
 el("country").value=r.data.country||"";el("profileAntiPhishing").value=r.data.anti_phishing_code||""}
 async function saveProfile(){if(el("profileAntiPhishing").value)localStorage.setItem("ce_anti_phishing",el("profileAntiPhishing").value);
 const r=await db.from("profiles").update({full_name:el("profileName").value,phone:el("profilePhone").value,
-city:el("profileCity").value,country:el("profileCountry").value,anti_phishing_code:el("profileAntiPhishing").value}).eq("id",currentUser.id);
+city:el("profileCity").value,country:el("profileCountry").value,
+anti_phishing_code:el("profileAntiPhishing").value}).eq("id",currentUser.id);
 setText("profileMsg",r.error?r.error.message:"Profile saved");updateAccountState()}
 async function saveMyWallet(){await refresh();if(!requireLogin())return;
 const old=await db.from("profiles").select("withdraw_address,kyc_status").eq("id",currentUser.id).single();
@@ -732,7 +784,8 @@ setText("walletSaveMsg",r.error?r.error.message:"One wallet saved");loadMyWallet
 async function loadMyWallet(){await refresh();if(!currentUser)return;
 const r=await db.from("profiles").select("*").eq("id",currentUser.id).single();if(!r.data)return;
 el("myRole").value=r.data.role||"subscriber";el("withdrawCoin").value=r.data.withdraw_coin||"USDT";
-el("withdrawNetwork").value=r.data.withdraw_network||"TRC20 - Tron";el("withdrawAddressSaved").value=r.data.withdraw_address||"";
+el("withdrawNetwork").value=r.data.withdraw_network||"TRC20 - Tron";
+el("withdrawAddressSaved").value=r.data.withdraw_address||"";
 el("withdrawMethod").value=r.data.withdraw_coin||"";el("withdrawNetworkShow").value=r.data.withdraw_network||"";
 el("withdrawAccount").value=r.data.withdraw_address||""}
 async function uploadFile(b,id){let f=el(id).files[0];if(!f)return null;
@@ -741,23 +794,28 @@ if(r.error)throw r.error;return p}
 async function submitKyc(){await refresh();if(!requireLogin())return;try{
 let a=await uploadFile("kyc-documents","idFront"),b=await uploadFile("kyc-documents","idBack"),
 c=await uploadFile("kyc-documents","selfie"),d=await uploadFile("kyc-documents","proofAddress");
-const r=await db.from("profiles").update({legal_name:el("legalName").value,date_of_birth:el("dob").value||null,
-country:el("country").value,address:el("address").value,id_type:el("idType").value,id_front_url:a,id_back_url:b,
-selfie_url:c,proof_address_url:d,kyc_status:"pending",kyc_submitted_at:new Date().toISOString()}).eq("id",currentUser.id);
-setText("kycMsg",r.error?r.error.message:"KYC submitted");loadKycStatus()}catch(e){setText("kycMsg",e.message)}}
+const r=await db.from("profiles").update({legal_name:el("legalName").value,
+date_of_birth:el("dob").value||null,country:el("country").value,address:el("address").value,
+id_type:el("idType").value,id_front_url:a,id_back_url:b,selfie_url:c,proof_address_url:d,
+kyc_status:PENDING,kyc_submitted_at:new Date().toISOString()}).eq("id",currentUser.id);
+el("kycMsg").innerHTML=r.error?"❌ "+r.error.message:"🟡 KYC SUBMITTED<br><b>PENDING ADMIN APPROVAL</b>";
+loadKycStatus()}catch(e){setText("kycMsg",e.message)}}
 async function loadKycStatus(){await refresh();if(!currentUser)return null;
-const r=await db.from("profiles").select("kyc_status,kyc_expires_at").eq("id",currentUser.id).single();if(!r.data)return null;
-kycApproved=r.data.kyc_status==="approved";
-setText("kycStatus","KYC "+r.data.kyc_status+(r.data.kyc_expires_at?" expires "+r.data.kyc_expires_at:""));
-updateAccountState();return r.data}
+const r=await db.from("profiles").select("kyc_status,kyc_expires_at").eq("id",currentUser.id).single();
+if(!r.data)return null;kycApproved=r.data.kyc_status==="approved";
+setText("kycStatus",statusIcon(r.data.kyc_status)+" KYC "+(r.data.kyc_status||"not submitted").replaceAll("_"," ")+
+(r.data.kyc_expires_at?" expires "+r.data.kyc_expires_at:""));updateAccountState();return r.data}
 async function loadContract(){await refresh();if(!currentUser)return;
 const r=await db.from("subscriptions").select("*").eq("user_id",currentUser.id);
-el("contractList").innerHTML=(r.data||[]).map(x=>"<p>"+planName(x.units)+" Amount "+money(x.units*100)+
-"<br>Robot "+(x.robot_serial||"pending")+"<br>"+x.start_date+" to "+x.expiry_date+"</p>").join("")||"No contract yet"}
+el("contractList").innerHTML=(r.data||[]).map(x=>"<p>"+statusIcon(x.status)+" "+planName(x.units)+
+" Amount "+money(x.units*100)+"<br>Robot "+(x.robot_serial||"pending")+
+"<br>"+x.start_date+" to "+x.expiry_date+"<br>Status "+x.status+"</p>").join("")||"No contract yet"}
 async function signContract(){if(!el("agreeContract").checked){setText("contractMsg","Tick agreement");return}
-const r=await db.from("subscriptions").update({contract_status:"signed",contract_signed_at:new Date().toISOString()}).eq("user_id",currentUser.id);
+const r=await db.from("subscriptions").update({contract_status:"signed",
+contract_signed_at:new Date().toISOString()}).eq("user_id",currentUser.id);
 setText("contractMsg",r.error?r.error.message:"Signed");loadContract()}
-async function loadDaily(){try{const r=await db.from("daily_revenue").select("*").order("revenue_date",{ascending:false}).limit(30);
+async function loadDaily(){try{const r=await db.from("daily_revenue").select("*")
+.order("revenue_date",{ascending:false}).limit(30);
 el("dailyTable").innerHTML=(r.data||[]).map(x=>`<tr><td>${x.revenue_date}</td><td>${x.venue}</td>
 <td>${money(x.gross)}</td><td>${money(x.per_unit)}</td><td>${myUnitsTotal}</td>
 <td>${money((+x.per_unit||0)*myUnitsTotal)}</td></tr>`).join("")||"<tr><td colspan='6'>No revenue yet</td></tr>"}catch(e){}}
@@ -765,44 +823,66 @@ async function loadReferral(){await refresh();if(!currentUser)return;
 let code="CE"+currentUser.id.slice(0,8).toUpperCase();setText("myReferralCode",code);
 let link=location.origin+location.pathname+"?ref="+code;el("myReferralLink").value=link;setQr("referralQr",link);
 const r=await db.from("profiles").select("full_name,created_at").eq("referred_by",code);
-el("referralList").innerHTML=(r.data||[]).map(x=>"<p>"+(x.full_name||"User")+" "+x.created_at.slice(0,10)+"</p>").join("")||"No referrals"}
+el("referralList").innerHTML=(r.data||[]).map(x=>"<p>🟡 "+(x.full_name||"User")+" "+
+x.created_at.slice(0,10)+" referral credit pending admin approval</p>").join("")||"No referrals"}
 function copyReferral(){navigator.clipboard.writeText(el("myReferralLink").value)}
 function txRow(date,type,desc,credit,debit,fee,status,ref){
-return{date:date||new Date().toISOString(),type,desc,credit:+credit||0,debit:+debit||0,fee:+fee||0,status:status||"-",ref:ref||"-"}}
+return{date:date||new Date().toISOString(),type,desc,credit:+credit||0,debit:+debit||0,
+fee:+fee||0,status:status||PENDING,ref:ref||"-"}}
+function isApproved(s){s=(s||"").toLowerCase();
+return s.includes("approved")||s.includes("confirmed")||s.includes("credited")}
 async function loadTransactions(){await refresh();
 if(!currentUser){el("transactionTable").innerHTML="<tr><td colspan='8'>Login first</td></tr>";return}
 let rows=[];const profile=await db.from("profiles").select("*").eq("id",currentUser.id).single();
-if(profile.data){rows.push(txRow(profile.data.created_at,"registration","Registered "+(profile.data.country||""),0,0,0,"completed",profile.data.referral_code));
-if(profile.data.kyc_submitted_at)rows.push(txRow(profile.data.kyc_submitted_at,"kyc","KYC submitted",0,0,0,profile.data.kyc_status,"KYC"));
-if(profile.data.wallet_changed_at)rows.push(txRow(profile.data.wallet_changed_at,"kyc","Wallet saved",0,0,0,"saved",profile.data.withdraw_address))}
+if(profile.data){rows.push(txRow(profile.data.created_at,"registration",
+"Registered "+(profile.data.country||""),0,0,0,"approved",profile.data.referral_code));
+if(profile.data.kyc_submitted_at)rows.push(txRow(profile.data.kyc_submitted_at,"kyc",
+"KYC submitted",0,0,0,profile.data.kyc_status,"KYC"));
+if(profile.data.wallet_changed_at)rows.push(txRow(profile.data.wallet_changed_at,"kyc",
+"Wallet saved",0,0,0,"approved",profile.data.withdraw_address))}
 const q=async(t,c)=>{try{const r=await db.from(t).select("*").eq(c,currentUser.id);return r.data||[]}catch(e){return[]}};
-(await q("wallet_transactions","user_id")).forEach(x=>rows.push(txRow(x.created_at,"deposit","Deposit "+x.network+" "+x.units_selected+" units",x.status==="confirmed"?x.amount:0,0,0,x.status,x.reference)));
-(await q("unit_activations","user_id")).forEach(x=>rows.push(txRow(x.created_at,"activation","Activate "+x.units+" units",0,x.status==="approved"?x.amount:0,0,x.status,"ACT-"+x.id)));
-(await q("subscriptions","user_id")).forEach(x=>rows.push(txRow(x.created_at||x.start_date,"activation","Plan "+planName(x.units)+" "+money(x.units*100),0,0,0,x.status,x.robot_serial||x.id)));
-(await q("wallet_credits","user_id")).forEach(x=>rows.push(txRow(x.created_at,"daily","Daily earnings",x.amount,0,0,"credited","DAY-"+x.id)));
-(await q("daily_claims","user_id")).forEach(x=>rows.push(txRow(x.claimed_at||x.created_at,"claim","Shift claimed",x.amount,0,0,x.status,x.claim_date)));
-(await q("family_mission_logs","user_id")).forEach(x=>rows.push(txRow(x.created_at,"claim","Shift "+x.mission_title,0,0,0,"completed",x.answer)));
-(await q("p2p_transfers","sender_id")).forEach(x=>rows.push(txRow(x.created_at,"p2p","P2P sent "+x.receiver_identifier,0,x.amount,x.fee,x.status,"P2P-"+x.id)));
-if(profile.data){try{const rec=await db.from("p2p_transfers").select("*").or("receiver_identifier.eq."+currentUser.email+",receiver_identifier.eq."+(profile.data.referral_code||"none"));
-(rec.data||[]).forEach(x=>rows.push(txRow(x.created_at,"p2p","P2P received",x.status==="approved"?x.receiver_amount:0,0,x.fee,x.status,"P2P-"+x.id)))}catch(e){}
+(await q("wallet_transactions","user_id")).forEach(x=>rows.push(txRow(x.created_at,"deposit",
+"Deposit "+x.network+" "+x.units_selected+" units",isApproved(x.status)?x.amount:0,0,0,x.status,x.reference)));
+(await q("unit_activations","user_id")).forEach(x=>rows.push(txRow(x.created_at,"activation",
+"Activate "+planName(x.units)+" source "+(x.pay_source||"-"),0,isApproved(x.status)?x.amount:0,0,x.status,"ACT-"+x.id)));
+(await q("subscriptions","user_id")).forEach(x=>rows.push(txRow(x.created_at||x.start_date,"activation",
+"Plan "+planName(x.units)+" "+money(x.units*100),0,0,0,x.status,x.robot_serial||x.id)));
+(await q("wallet_credits","user_id")).forEach(x=>rows.push(txRow(x.created_at,"daily",
+"Daily earnings",x.amount,0,0,"approved","DAY-"+x.id)));
+(await q("daily_claims","user_id")).forEach(x=>rows.push(txRow(x.claimed_at||x.created_at,"claim",
+"Shift claim",isApproved(x.status)?x.amount:0,0,0,x.status,x.claim_date)));
+(await q("family_mission_logs","user_id")).forEach(x=>rows.push(txRow(x.created_at,"claim",
+"Shift "+x.mission_title,0,0,0,"approved",x.answer)));
+(await q("p2p_transfers","sender_id")).forEach(x=>rows.push(txRow(x.created_at,"p2p",
+"P2P sent "+x.receiver_identifier,0,isApproved(x.status)?x.amount:0,x.fee,x.status,"P2P-"+x.id)));
+if(profile.data){try{const rec=await db.from("p2p_transfers").select("*")
+.or("receiver_identifier.eq."+currentUser.email+",receiver_identifier.eq."+(profile.data.referral_code||"none"));
+(rec.data||[]).forEach(x=>rows.push(txRow(x.created_at,"p2p","P2P received",
+isApproved(x.status)?x.receiver_amount:0,0,x.fee,x.status,"P2P-"+x.id)))}catch(e){}
 const refs=await db.from("profiles").select("full_name,created_at").eq("referred_by",profile.data.referral_code);
-(refs.data||[]).forEach(x=>rows.push(txRow(x.created_at,"referral","Referral "+(x.full_name||"User"),0,0,0,"joined",profile.data.referral_code)))}
-(await q("withdrawals","user_id")).forEach(x=>rows.push(txRow(x.created_at,"withdraw","Withdraw "+x.method,0,x.amount,x.fee,x.status,x.account)));
+(refs.data||[]).forEach(x=>rows.push(txRow(x.created_at,"referral",
+"Referral "+(x.full_name||"User"),0,0,0,PENDING,profile.data.referral_code)))}
+(await q("withdrawals","user_id")).forEach(x=>rows.push(txRow(x.created_at,"withdraw",
+"Withdraw "+x.method,0,isApproved(x.status)?x.amount:0,x.fee,x.status,x.account)));
 rows.sort((a,b)=>new Date(b.date)-new Date(a.date));allTransactions=rows;renderTransactions()}
 function renderTransactions(){let f=el("historyFilter").value,s=(el("txSearch").value||"").toLowerCase();
 let rows=allTransactions.filter(x=>(f==="all"||x.type===f)&&JSON.stringify(x).toLowerCase().includes(s));
-setText("txTotalIn",money(rows.reduce((a,x)=>a+x.credit,0)));setText("txTotalOut",money(rows.reduce((a,x)=>a+x.debit,0)));
+setText("txTotalIn",money(rows.reduce((a,x)=>a+x.credit,0)));
+setText("txTotalOut",money(rows.reduce((a,x)=>a+x.debit,0)));
 setText("txTotalFees",money(rows.reduce((a,x)=>a+x.fee,0)));setText("txCount",rows.length);
 el("transactionTable").innerHTML=rows.map(x=>`<tr><td>${new Date(x.date).toLocaleString()}</td>
 <td><b>${x.type.toUpperCase()}</b></td><td>${x.desc}</td><td>${x.credit?money(x.credit):"-"}</td>
-<td>${x.debit?money(x.debit):"-"}</td><td>${x.fee?money(x.fee):"-"}</td><td>${x.status}</td>
+<td>${x.debit?money(x.debit):"-"}</td><td>${x.fee?money(x.fee):"-"}</td>
+<td>${statusIcon(x.status)} ${(x.status||PENDING).replaceAll("_"," ").toUpperCase()}</td>
 <td class="small">${x.ref}</td></tr>`).join("")||"<tr><td colspan='8'>No transactions</td></tr>"}
 function exportTransactionsCSV(){let csv="Date,Type,Description,Credit,Debit,Fee,Status,Reference\n"+
-allTransactions.map(x=>[x.date,x.type,'"'+x.desc.replaceAll('"','')+'"',x.credit,x.debit,x.fee,x.status,'"'+String(x.ref).replaceAll('"','')+'"'].join(",")).join("\n");
+allTransactions.map(x=>[x.date,x.type,'"'+x.desc.replaceAll('"','')+'"',x.credit,x.debit,x.fee,x.status,
+'"'+String(x.ref).replaceAll('"','')+'"'].join(",")).join("\n");
 let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
 a.download="cedars-empire-transactions.csv";a.click()}
 async function loadNotifications(){await refresh();if(!currentUser)return;
-const r=await db.from("notifications").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false});
+const r=await db.from("notifications").select("*").eq("user_id",currentUser.id)
+.order("created_at",{ascending:false});
 el("notificationList").innerHTML=(r.data||[]).map(x=>"<p><b>"+x.title+"</b><br>"+x.message+"</p>").join("")||"No notifications"}
 async function sendSupport(){await refresh();if(!requireLogin())return;
 const r=await db.from("support_messages").insert({user_id:currentUser.id,sender:"user",message:el("supportText").value});
@@ -812,10 +892,12 @@ const r=await db.from("support_messages").select("*").eq("user_id",currentUser.i
 el("supportList").innerHTML=(r.data||[]).map(x=>"<p><b>"+x.sender+":</b> "+x.message+"</p>").join("")||"No messages"}
 async function bookPilot(){await refresh();const r=await db.from("pilot_requests").insert({
 user_id:currentUser?currentUser.id:null,business_name:el("business").value,phone:el("bookPhone").value,
-business_type:el("bizType").value,robot_type:el("robotType").value,location:el("loc").value,message:el("message").value});
-setText("bookMsg",r.error?r.error.message:"Pilot submitted")}
-async function loadTicker(){try{const r=await db.from("daily_revenue").select("*").order("revenue_date",{ascending:false}).limit(5);
-if(r.data&&r.data.length)setText("usersTicker",r.data.map(x=>"Robot "+x.venue+" earned $"+x.gross).join(" • "))}catch(e){}}
+business_type:el("bizType").value,robot_type:el("robotType").value,location:el("loc").value,
+message:el("message").value,status:PENDING});
+el("bookMsg").innerHTML=r.error?"❌ "+r.error.message:"🟡 PILOT SUBMITTED<br><b>PENDING ADMIN APPROVAL</b>"}
+async function loadTicker(){try{const r=await db.from("daily_revenue").select("*")
+.order("revenue_date",{ascending:false}).limit(5);
+if(r.data&&r.data.length)setText("usersTicker",r.data.map(x=>"CEDARS EMPIRE Robot "+x.venue+" earned $"+x.gross).join(" • "))}catch(e){}}
 let ref=new URLSearchParams(location.search).get("ref");if(ref)el("referralCode").value=ref;
 let bar=el("footerNotice");bar.addEventListener("mouseenter",()=>clearInterval(noticeTimer));
 bar.addEventListener("mouseleave",startNoticeShow);
