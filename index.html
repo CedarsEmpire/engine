@@ -9,12 +9,10 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f6f9;color:#14213d;line-height:1.55}
-header{position:sticky;top:0;background:#07111f;color:#fff;padding:14px 4%;z-index:10}
-.logo{font-size:25px;font-weight:bold;letter-spacing:1px;text-align:center}
-.logo span{color:#f5c542}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
-nav a{color:#fff;text-decoration:none;font-size:14px;padding:8px 11px;border:1px solid rgba(255,255,255,.25);border-radius:20px}
-nav a:hover{background:#f5c542;color:#07111f}
+header{position:sticky;top:0;background:#07111f;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;z-index:10}
+.logo{font-size:25px;font-weight:bold;letter-spacing:1px}.logo span{color:#f5c542}
+nav a{color:#fff;text-decoration:none;margin-left:18px;font-size:15px}
+nav a:hover{color:#f5c542}
 .hero{background:linear-gradient(135deg,#07111f,#123a63);color:#fff;padding:70px 5%;text-align:center}
 .hero h1{font-size:clamp(34px,6vw,60px);margin:0 0 16px;line-height:1.1}
 .hero p{max-width:820px;margin:auto;font-size:18px}
@@ -22,6 +20,7 @@ nav a:hover{background:#f5c542;color:#07111f}
 .btn.dark{background:#fff;color:#07111f}
 .wrap{max-width:1180px;margin:auto;padding:30px 18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.menuGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:20px}
 .card{background:#fff;padding:26px;border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.08);margin-bottom:20px}
 .card h2{margin-top:0}.price{font-size:32px;font-weight:bold;color:#123a63}
 input,select,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #ccd3dd;border-radius:9px;font-size:16px}
@@ -31,6 +30,12 @@ button.secondary{background:#e8edf3}button:disabled{background:#ccc;cursor:not-a
 canvas{background:#fff;padding:10px;border:1px solid #ddd;border-radius:10px;max-width:100%}
 .small{font-size:14px;word-break:break-all}
 footer{background:#07111f;color:#fff;text-align:center;padding:34px 18px}footer span{color:#f5c542}
+@media(max-width:700px){
+header{justify-content:center;text-align:center}
+nav a{margin:0 8px;font-size:14px}
+.hero{padding:50px 20px}
+.card{padding:20px}
+}
 </style>
 </head>
 <body>
@@ -40,15 +45,7 @@ footer{background:#07111f;color:#fff;text-align:center;padding:34px 18px}footer 
 <nav>
 <a href="#home">Home</a>
 <a href="#robots">Robots</a>
-<a href="#dashboard" onclick="showTab('tabOverview')">Dashboard</a>
-<a href="#dashboard" onclick="showTab('tabDeposit')">Deposit</a>
-<a href="#dashboard" onclick="showTab('tabActivate')">Activate / Upgrade</a>
-<a href="#dashboard" onclick="showTab('tabWallets')">My Wallets</a>
-<a href="#dashboard" onclick="showTab('tabWithdraw')">Withdraw</a>
-<a href="#dashboard" onclick="showTab('tabReferral')">Referral 10%</a>
-<a href="#dashboard" onclick="showTab('tabKyc')">KYC</a>
-<a href="#dashboard" onclick="showTab('tabDaily')">Daily Earnings</a>
-<a href="#dashboard" onclick="showTab('tabSupport')">Live Support</a>
+<a href="#dashboard">Dashboard</a>
 <a href="#book">Book Pilot</a>
 <a href="#auth">Register</a>
 <a href="#auth">Login</a>
@@ -59,7 +56,7 @@ footer{background:#07111f;color:#fff;text-align:center;padding:34px 18px}footer 
 <h1>CEDARS EMPIRE<br>Robots That Work Daily</h1>
 <p>Delivery, guide, cleaning and advertising robots for hotels, malls, restaurants, hospitals, factories and industries. Units $100 to $100,000.</p>
 <a class="btn" href="#auth">Register</a>
-<a class="btn dark" href="#dashboard" onclick="showTab('tabOverview')">Dashboard</a>
+<a class="btn dark" href="#dashboard">Dashboard</a>
 <p id="userStatus">Not logged in</p>
 </section>
 
@@ -108,7 +105,19 @@ footer{background:#07111f;color:#fff;text-align:center;padding:34px 18px}footer 
 </section>
 
 <section class="card" id="dashboard">
-<h2 id="dashboardTitle">Dashboard - Overview</h2>
+<h2 id="dashboardTitle">Dashboard</h2>
+
+<div class="menuGrid">
+<button class="secondary" onclick="showTab('tabOverview')">Overview</button>
+<button class="secondary" onclick="showTab('tabDeposit')">Deposit</button>
+<button class="secondary" onclick="showTab('tabActivate')">Activate / Upgrade</button>
+<button class="secondary" onclick="showTab('tabWallet')">My Wallet</button>
+<button class="secondary" onclick="showTab('tabWithdraw')">Withdraw</button>
+<button class="secondary" onclick="showTab('tabReferral')">Referral 10%</button>
+<button class="secondary" onclick="showTab('tabKyc')">KYC</button>
+<button class="secondary" onclick="showTab('tabDaily')">Daily Earnings</button>
+<button class="secondary" onclick="showTab('tabSupport')">Live Support</button>
+</div>
 
 <div id="tabOverview" class="tab">
 <div class="grid">
@@ -160,23 +169,53 @@ footer{background:#07111f;color:#fff;text-align:center;padding:34px 18px}footer 
 <p id="activateMsg"></p>
 </div>
 
-<div id="tabWallets" class="tab" style="display:none">
-<p>Save payout wallets once. Subscriber, worker, factory.</p>
+<div id="tabWallet" class="tab" style="display:none">
+<h3>One Withdrawal Wallet Only</h3>
+<p>Save only one wallet. Withdrawal paid only in USDT or USDC to this saved address. Change requires admin/KYC check.</p>
 <select id="myRole">
 <option value="subscriber">Subscriber</option>
 <option value="worker">Worker</option>
 <option value="both">Subscriber + Worker</option>
 <option value="factory">Factory / Industry</option>
 </select>
-<input id="wMobile" placeholder="Mobile money number">
-<input id="wBank" placeholder="Bank + account">
-<input id="wTron" placeholder="Your TRON wallet">
-<input id="wBnb" placeholder="Your BNB wallet">
-<input id="wUsdc" placeholder="Your USDC wallet">
-<input id="wSol" placeholder="Your SOL wallet">
-<button onclick="saveMyWallets()">Save My Wallets</button>
-<button class="secondary" onclick="loadMyWallets()">Load Saved</button>
+<label>Withdrawal coin</label>
+<select id="withdrawCoin">
+<option value="USDT">USDT</option>
+<option value="USDC">USDC</option>
+</select>
+<label>Network</label>
+<select id="withdrawNetwork">
+<option>TRC20 - Tron</option>
+<option>BEP20 - BNB Chain</option>
+<option>ERC20 - Ethereum</option>
+<option>Solana</option>
+</select>
+<input id="withdrawAddressSaved" placeholder="Your one USDT / USDC wallet address">
+<button onclick="saveMyWallet()">Save My One Wallet</button>
+<button class="secondary" onclick="loadMyWallet()">Load Saved Wallet</button>
 <p id="walletSaveMsg"></p>
+</div>
+
+<div id="tabWithdraw" class="tab" style="display:none">
+<p>Withdraw only USDT / USDC. Approved KYC required. Weekly to saved wallet.</p>
+<input id="withdrawAmount" type="number" placeholder="Amount $">
+<label>Coin</label>
+<input id="withdrawMethod" readonly placeholder="Saved coin loads here">
+<label>Network</label>
+<input id="withdrawNetworkShow" readonly placeholder="Saved network loads here">
+<label>Saved wallet address</label>
+<input id="withdrawAccount" readonly placeholder="Save wallet first">
+<button onclick="requestWithdraw()">Request Withdrawal</button>
+<p id="withdrawMsg"></p>
+</div>
+
+<div id="tabReferral" class="tab" style="display:none">
+<p>Friend buys $100, you earn $10 after confirmation.</p>
+<h3 id="myReferralCode">Login to get code</h3>
+<input id="myReferralLink" readonly>
+<button class="secondary" onclick="copyReferral()">Copy Referral Link</button>
+<canvas id="referralQr"></canvas>
+<p id="referralMsg"></p>
 </div>
 
 <div id="tabKyc" class="tab" style="display:none">
@@ -198,27 +237,6 @@ footer{background:#07111f;color:#fff;text-align:center;padding:34px 18px}footer 
 <button onclick="submitKyc()">Submit KYC</button>
 <button class="secondary" onclick="resetPassword()">Password Reset Email</button>
 <p id="kycMsg"></p>
-</div>
-
-<div id="tabWithdraw" class="tab" style="display:none">
-<p>Approved KYC required. Weekly to saved wallet.</p>
-<input id="withdrawAmount" type="number" placeholder="Amount $">
-<select id="withdrawMethod" onchange="fillWithdrawAccount()">
-<option>Mobile Money</option><option>Bank</option>
-<option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option>
-</select>
-<input id="withdrawAccount" readonly placeholder="Saved address loads here">
-<button onclick="requestWithdraw()">Request Withdrawal</button>
-<p id="withdrawMsg"></p>
-</div>
-
-<div id="tabReferral" class="tab" style="display:none">
-<p>Friend buys $100, you earn $10 after confirmation.</p>
-<h3 id="myReferralCode">Login to get code</h3>
-<input id="myReferralLink" readonly>
-<button class="secondary" onclick="copyReferral()">Copy Referral Link</button>
-<canvas id="referralQr"></canvas>
-<p id="referralMsg"></p>
 </div>
 
 <div id="tabDaily" class="tab" style="display:none">
@@ -281,28 +299,22 @@ SOL:"4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8"
 };
 let currentUser=null,myDepositBal=0,myEarningsBal=0;
 function el(id){return document.getElementById(id);}
-
-const TITLES={
-tabOverview:"Dashboard - Overview",tabDeposit:"Dashboard - Deposit",
-tabActivate:"Dashboard - Activate / Upgrade",tabWallets:"Dashboard - My Wallets",
-tabKyc:"Dashboard - KYC / Security",tabWithdraw:"Dashboard - Withdraw",
-tabReferral:"Dashboard - Referral 10%",tabDaily:"Dashboard - Daily Earnings",
-tabSupport:"Dashboard - Live Support"
-};
+const TITLES={tabOverview:"Dashboard - Overview",tabDeposit:"Dashboard - Deposit",
+tabActivate:"Dashboard - Activate / Upgrade",tabWallet:"Dashboard - My Wallet",
+tabWithdraw:"Dashboard - Withdraw USDT/USDC",tabReferral:"Dashboard - Referral 10%",
+tabKyc:"Dashboard - KYC",tabDaily:"Dashboard - Daily Earnings",tabSupport:"Dashboard - Live Support"};
 
 function showTab(id){
 document.querySelectorAll(".tab").forEach(t=>t.style.display="none");
-el(id).style.display="block";
-el("dashboardTitle").textContent=TITLES[id]||"Dashboard";
+el(id).style.display="block";el("dashboardTitle").textContent=TITLES[id];
 if(id==="tabDeposit")updateDepositPreview();
 if(id==="tabOverview"||id==="tabActivate")loadBalances();
 if(id==="tabDaily")loadDaily();
-if(id==="tabWallets"||id==="tabWithdraw")loadMyWallets();
+if(id==="tabWallet"||id==="tabWithdraw")loadMyWallet();
 if(id==="tabKyc")loadKycStatus();
 if(id==="tabSupport")loadSupport();
 if(id==="tabReferral")loadReferral();
 }
-
 async function refresh(){
 const r=await db.auth.getUser();currentUser=r.data.user;
 el("userStatus").textContent=currentUser?"Logged in: "+currentUser.email:"Not logged in";
@@ -323,10 +335,9 @@ el("authMsg").textContent="Registered. Login now.";refresh();
 async function loginUser(){
 const r=await db.auth.signInWithPassword({email:el("email").value,password:el("password").value});
 el("authMsg").textContent=r.error?r.error.message:"Login successful";
-await refresh();makeMyQr();loadReferral();loadMyWallets();loadBalances();loadKycStatus();
+await refresh();makeMyQr();loadReferral();loadMyWallet();loadBalances();loadKycStatus();
 }
 async function logoutUser(){await db.auth.signOut();refresh();}
-
 async function loadMine(){
 await refresh();if(!currentUser)return;
 const s=await db.from("subscriptions").select("*").eq("user_id",currentUser.id);
@@ -350,12 +361,11 @@ updateActivatePreview();loadMine();
 function updateDepositPreview(){
 let units=Math.min(1000,Math.max(1,Number(el("depositUnits").value||1)));
 let coin=el("coin").value,addr=DEPOSIT_WALLETS[coin];
-el("depositTitle").textContent=coin+" Deposit";
-el("depositAddress").textContent=addr;
+el("depositTitle").textContent=coin+" Deposit";el("depositAddress").textContent=addr;
 el("depositAmountText").textContent="Units: "+units+" | Pay: $"+(units*100);
 QRCode.toCanvas(el("depositQr"),addr,{width:220});checkDepositReady();
 }
-function copyDepositAddress(){navigator.clipboard.writeText(DEPOSIT_WALLETS[el("coin").value]);el("qrMsg").textContent="Address copied";}
+function copyDepositAddress(){navigator.clipboard.writeText(DEPOSIT_WALLETS[el("coin").value]);el("qrMsg").textContent="Copied";}
 function checkDepositReady(){
 let ready=el("depositRef").value.trim().length>=10&&el("depositProof").files.length>0;
 el("submitDepositBtn").disabled=!ready;
@@ -371,16 +381,15 @@ const up=await db.storage.from("deposit-proofs").upload(path,file);
 if(up.error){el("qrMsg").textContent=up.error.message;return;}
 const r=await db.from("wallet_transactions").insert({user_id:currentUser.id,type:"deposit",
 network:el("coin").value,units_selected:units,amount:units*100,reference:txid,proof_url:path,status:"pending"});
-el("qrMsg").textContent=r.error?r.error.message:"Deposit submitted. Admin confirms to balance.";
+el("qrMsg").textContent=r.error?r.error.message:"Deposit submitted";
 }
 function updateActivatePreview(){
 let cost=Number(el("activateUnits").value||0)*100,total=myDepositBal+myEarningsBal;
-el("activatePreview").textContent="Cost $"+cost+" | Available $"+total.toFixed(2)+(total>=cost?" | Ready":" | Need $"+(cost-total).toFixed(2));
+el("activatePreview").textContent="Cost $"+cost+" | Available $"+total.toFixed(2);
 }
 async function activateUnits(){
 await refresh();if(!currentUser){el("activateMsg").textContent="Login first";return;}
-await loadBalances();
-let units=Number(el("activateUnits").value||0);
+await loadBalances();let units=Number(el("activateUnits").value||0);
 if(!units||units<1||units>1000){el("activateMsg").textContent="1 to 1000 units";return;}
 let cost=units*100;if(myDepositBal+myEarningsBal<cost){el("activateMsg").textContent="Insufficient balance";return;}
 let fromDeposit=Math.min(myDepositBal,cost);
@@ -397,25 +406,28 @@ await refresh();if(!currentUser)return;
 el("walletId").textContent="Wallet ID: "+currentUser.id;
 QRCode.toCanvas(el("myQr"),JSON.stringify({type:"cedars_empire_wallet",user_id:currentUser.id,email:currentUser.email}),{width:220});
 }
-async function saveMyWallets(){
+async function saveMyWallet(){
 await refresh();if(!currentUser){el("walletSaveMsg").textContent="Login first";return;}
-const r=await db.from("profiles").update({role:el("myRole").value,withdraw_mobile:el("wMobile").value,
-withdraw_bank:el("wBank").value,withdraw_tron:el("wTron").value,withdraw_bnb:el("wBnb").value,
-withdraw_usdc:el("wUsdc").value,withdraw_sol:el("wSol").value}).eq("id",currentUser.id);
-el("walletSaveMsg").textContent=r.error?r.error.message:"Wallets saved";fillWithdrawAccount();
+if(!el("withdrawAddressSaved").value.trim()){el("walletSaveMsg").textContent="Enter wallet address";return;}
+const r=await db.from("profiles").update({
+role:el("myRole").value,
+withdraw_coin:el("withdrawCoin").value,
+withdraw_network:el("withdrawNetwork").value,
+withdraw_address:el("withdrawAddressSaved").value.trim()
+}).eq("id",currentUser.id);
+el("walletSaveMsg").textContent=r.error?r.error.message:"One wallet saved: "+el("withdrawCoin").value;
+loadMyWallet();
 }
-async function loadMyWallets(){
+async function loadMyWallet(){
 await refresh();if(!currentUser)return;
 const r=await db.from("profiles").select("*").eq("id",currentUser.id).single();if(!r.data)return;
-el("myRole").value=r.data.role||"subscriber";el("wMobile").value=r.data.withdraw_mobile||"";
-el("wBank").value=r.data.withdraw_bank||"";el("wTron").value=r.data.withdraw_tron||"";
-el("wBnb").value=r.data.withdraw_bnb||"";el("wUsdc").value=r.data.withdraw_usdc||"";
-el("wSol").value=r.data.withdraw_sol||"";fillWithdrawAccount();
-}
-function fillWithdrawAccount(){
-let map={"Mobile Money":el("wMobile").value,"Bank":el("wBank").value,"TRON":el("wTron").value,
-"BNB":el("wBnb").value,"USDC":el("wUsdc").value,"SOL":el("wSol").value};
-el("withdrawAccount").value=map[el("withdrawMethod").value]||"";
+el("myRole").value=r.data.role||"subscriber";
+el("withdrawCoin").value=r.data.withdraw_coin||"USDT";
+el("withdrawNetwork").value=r.data.withdraw_network||"TRC20 - Tron";
+el("withdrawAddressSaved").value=r.data.withdraw_address||"";
+el("withdrawMethod").value=r.data.withdraw_coin||"";
+el("withdrawNetworkShow").value=r.data.withdraw_network||"";
+el("withdrawAccount").value=r.data.withdraw_address||"";
 }
 async function uploadKycFile(id,name){
 let file=el(id).files[0];if(!file)return null;
@@ -452,13 +464,16 @@ await refresh();if(!currentUser){el("withdrawMsg").textContent="Login first";ret
 let kyc=await loadKycStatus(),today=new Date().toISOString().slice(0,10);
 if(!kyc||kyc.kyc_status!=="approved"||!kyc.kyc_expires_at||kyc.kyc_expires_at<today){
 el("withdrawMsg").textContent="Approved KYC required";showTab("tabKyc");return;}
-fillWithdrawAccount();
+await loadMyWallet();
 if(!el("withdrawAmount").value||!el("withdrawAccount").value){
-el("withdrawMsg").textContent="Amount and saved wallet required";return;}
+el("withdrawMsg").textContent="Amount and saved USDT/USDC wallet required";return;}
+if(el("withdrawMethod").value!=="USDT"&&el("withdrawMethod").value!=="USDC"){
+el("withdrawMsg").textContent="Withdraw only USDT or USDC";return;}
 const r=await db.from("withdrawals").insert({user_id:currentUser.id,
-amount:Number(el("withdrawAmount").value),method:el("withdrawMethod").value,
+amount:Number(el("withdrawAmount").value),
+method:el("withdrawMethod").value+" - "+el("withdrawNetworkShow").value,
 account:el("withdrawAccount").value,status:"pending"});
-el("withdrawMsg").textContent=r.error?r.error.message:"Withdrawal requested";
+el("withdrawMsg").textContent=r.error?r.error.message:"Withdrawal requested in "+el("withdrawMethod").value;
 }
 async function loadReferral(){
 await refresh();if(!currentUser)return;
@@ -489,7 +504,7 @@ el("bookMsg").textContent=r.error?r.error.message:"Pilot submitted";
 let refParam=new URLSearchParams(window.location.search).get("ref");
 if(refParam)el("referralCode").value=refParam;
 updateDepositPreview();
-refresh().then(function(){makeMyQr();loadReferral();loadMyWallets();loadBalances();loadKycStatus();});
+refresh().then(function(){makeMyQr();loadReferral();loadMyWallet();loadBalances();loadKycStatus();});
 </script>
 </body>
 </html>
