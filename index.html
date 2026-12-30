@@ -1,47 +1,75 @@
-<!DOCTYPE html><html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CEDARS EMPIRE</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CEDARS EMPIRE - Robotics</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f4f6f9;color:#14213d;line-height:1.55}
-header{position:sticky;top:0;background:#07111f;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;z-index:10}
-.logo{font-size:25px;font-weight:bold}.logo span{color:#f5c542}
-nav a{color:#fff;text-decoration:none;margin-left:16px}nav a:hover{color:#f5c542}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6f9;color:#14213d;line-height:1.55}
+header{position:sticky;top:0;background:#07111f;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;z-index:10}
+.logo{font-size:25px;font-weight:bold;letter-spacing:1px}.logo span{color:#f5c542}
+nav a{color:#fff;text-decoration:none;margin-left:16px;font-size:15px}
+nav a:hover{color:#f5c542}
 .hero{background:linear-gradient(135deg,#07111f,#123a63);color:#fff;padding:64px 5%;text-align:center}
-.hero h1{font-size:clamp(34px,6vw,58px);margin:0 0 14px}.hero p{max-width:820px;margin:auto;font-size:18px}
+.hero h1{font-size:clamp(34px,6vw,58px);margin:0 0 14px;line-height:1.1}
+.hero p{max-width:820px;margin:auto;font-size:18px}
 .btn{display:inline-block;background:#f5c542;color:#07111f;padding:13px 24px;border-radius:30px;font-weight:bold;text-decoration:none;margin:18px 5px 0}
-.btn.dark{background:#fff}.tickerBar{background:#f5c542;overflow:hidden;white-space:nowrap;padding:11px 0;font-weight:bold}
+.btn.dark{background:#fff;color:#07111f}
+.tickerBar{background:#f5c542;color:#07111f;overflow:hidden;white-space:nowrap;padding:11px 0;font-weight:bold}
 .tickerTrack{display:inline-block;padding-left:100%;animation:tick 28s linear infinite}
 @keyframes tick{to{transform:translateX(-100%)}}
 .wrap{max-width:1180px;margin:auto;padding:28px 18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .card{background:#fff;padding:24px;border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.08);margin-bottom:20px}
-.price{font-size:32px;font-weight:bold;color:#123a63}
+.card h2{margin-top:0}.price{font-size:32px;font-weight:bold;color:#123a63}
 input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd3dd;border-radius:9px;font-size:16px}
-button{width:100%;padding:12px;margin:7px 0;border:0;border-radius:9px;background:#f5c542;font-weight:bold;cursor:pointer}
-button.secondary{background:#e8edf3}button:disabled{background:#ccc}
+button{width:100%;padding:12px;margin:7px 0;border:0;border-radius:9px;background:#f5c542;font-weight:bold;cursor:pointer;font-size:16px}
+button.secondary{background:#e8edf3}button:disabled{background:#ccc;cursor:not-allowed}
 .stat{background:#eef3f9;padding:16px;border-radius:12px;text-align:center}.stat h2{margin:6px 0 0}
 .small{font-size:14px;word-break:break-all}
 .qr{width:220px;height:220px;background:#fff;padding:10px;border:1px solid #ddd;border-radius:12px}
+.balanceBar{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;background:#07111f;color:#fff;border-radius:16px;padding:18px;margin-bottom:18px}
+.balanceBar small{color:#f5c542;text-transform:uppercase;font-size:12px;letter-spacing:1px}
+.balanceBar h2{margin:4px 0 0;font-size:30px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff}
+th,td{border:1px solid #e2e8f0;padding:10px;text-align:left}
+th{background:#07111f;color:#fff}
 .dashLayout{display:grid;grid-template-columns:235px 1fr;gap:18px;align-items:start}
 .dashMenu{background:#07111f;border-radius:16px;padding:16px;position:sticky;top:88px}
-.dashMenu h4{color:#f5c542;margin:15px 0 7px;font-size:12px;letter-spacing:1px}
+.dashMenu h4{color:#f5c542;margin:15px 0 7px;font-size:12px;letter-spacing:1px;text-transform:uppercase}
 .dashMenu button{background:transparent;color:#fff;text-align:left;margin:3px 0}
+.dashMenu button:hover{background:rgba(255,255,255,.12)}
 .dashMenu button.active{background:#f5c542;color:#07111f}
-.dashPanel{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:20px;min-height:420px}
+.dashPanel{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:20px;min-height:420px;overflow-x:auto}
 footer{background:#07111f;color:#fff;text-align:center;padding:30px}footer span{color:#f5c542}
-@media(max-width:800px){header{justify-content:center;text-align:center}nav a{margin:0 7px;font-size:14px}
+@media(max-width:800px){
+header{justify-content:center;text-align:center}nav a{margin:0 7px;font-size:14px}
 .dashLayout{grid-template-columns:1fr}.dashMenu{position:static}.dashMenu h4{display:none}
-.menuButtons{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.dashMenu button{text-align:center;font-size:13px;padding:10px 4px}}
-</style></head><body>
-<header><div class="logo">CEDARS <span>EMPIRE</span></div>
-<nav><a href="#home">Home</a><a href="#robots">Robots</a><a href="#dashboard">Dashboard</a>
-<a href="#book">Book Pilot</a><a href="#register">Register</a><a href="#login">Login</a></nav></header>
+.menuButtons{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.dashMenu button{text-align:center;font-size:13px;padding:10px 4px}
+.hero{padding:50px 20px}.card{padding:20px}
+}
+</style>
+</head>
+<body>
 
-<section class="hero" id="home"><h1>CEDARS EMPIRE<br>Robots That Work Daily</h1>
+<header>
+<div class="logo">CEDARS <span>EMPIRE</span></div>
+<nav>
+<a href="#home">Home</a><a href="#robots">Robots</a><a href="#dashboard">Dashboard</a>
+<a href="#book">Book Pilot</a><a href="#register">Register</a><a href="#login">Login</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>CEDARS EMPIRE<br>Robots That Work Daily</h1>
 <p>Robots for hotels, malls, hospitals, factories and industries. Units $100 to $100,000, daily revenue shared, referral 10%.</p>
-<a class="btn" href="#register">Register</a><a class="btn dark" href="#dashboard">Dashboard</a>
-<p id="userStatus">Not logged in</p></section>
+<a class="btn" href="#register">Register</a>
+<a class="btn dark" href="#dashboard">Dashboard</a>
+<p id="userStatus">Not logged in</p>
+</section>
 <div class="tickerBar"><div id="usersTicker" class="tickerTrack">Loading live activity...</div></div>
 
 <main class="wrap">
@@ -51,19 +79,24 @@ footer{background:#07111f;color:#fff;text-align:center;padding:30px}footer span{
 <div class="card"><h2>Cleaning Robot</h2><p>Warehouses and airports.</p></div>
 <div class="card"><h2>Advertising Robot</h2><p>Promotion and brand screens.</p></div>
 </section>
+
 <section class="grid">
 <div class="card"><h2>Community</h2><div class="price">$100</div><p>1 unit</p></div>
+<div class="card"><h2>Builder</h2><div class="price">$500</div><p>5 units</p></div>
 <div class="card"><h2>Partner</h2><div class="price">$5,000</div><p>50 units</p></div>
 <div class="card"><h2>Industry</h2><div class="price">$50,000</div><p>500 units</p></div>
 <div class="card"><h2>Factory</h2><div class="price">$100,000</div><p>1000 units</p></div>
 </section>
 
 <section class="card" id="register"><h2>Register</h2>
-<input id="fullName" placeholder="Full name"><input id="phone" placeholder="Phone">
-<input id="city" placeholder="City"><input id="regEmail" placeholder="Email">
+<input id="fullName" placeholder="Full name">
+<input id="phone" placeholder="Phone">
+<input id="city" placeholder="City">
+<input id="regEmail" placeholder="Email">
 <input id="regPassword" type="password" placeholder="Create password">
 <input id="referralCode" placeholder="Referral code optional">
-<button onclick="registerUser()">Register</button><p id="regMsg"></p></section>
+<button onclick="registerUser()">Register</button>
+<p>Already have account? <a href="#login">Login</a></p><p id="regMsg"></p></section>
 
 <section class="card" id="login"><h2>Login</h2>
 <input id="loginEmail" placeholder="Email">
@@ -71,9 +104,19 @@ footer{background:#07111f;color:#fff;text-align:center;padding:30px}footer span{
 <button onclick="loginUser()">Login</button>
 <button class="secondary" onclick="logoutUser()">Logout</button>
 <button class="secondary" onclick="forgotPassword()">Forgot Password</button>
-<p id="loginMsg"></p></section>
+<p>New user? <a href="#register">Register</a></p><p id="loginMsg"></p></section>
 
-<section class="card" id="dashboard"><h2 id="dashboardTitle">Dashboard - Overview</h2>
+<section class="card" id="dashboard">
+<h2 id="dashboardTitle">Dashboard - Overview</h2>
+
+<div class="balanceBar">
+<div><small>Balance</small><h2 id="topBalance">$0.00</h2></div>
+<div><small>Deposit Balance</small><br><b id="topDeposit">$0.00</b></div>
+<div><small>Earnings Balance</small><br><b id="topEarnings">$0.00</b></div>
+<div><small>Current Running Plan</small><br><b id="currentPlan">No Active Plan</b></div>
+<div><small>Days Remaining</small><br><b id="planDays">0 / 1095</b></div>
+</div>
+
 <div class="dashLayout">
 <aside class="dashMenu"><div class="menuButtons">
 <h4>Money</h4>
@@ -98,52 +141,96 @@ footer{background:#07111f;color:#fff;text-align:center;padding:30px}footer span{
 
 <div class="dashPanel">
 <div id="tabOverview" class="tab"><div class="grid">
+<div class="stat">Balance<h2 id="overviewBalance">$0.00</h2></div>
+<div class="stat">Current Plan<h2 id="overviewPlan">No Active Plan</h2></div>
 <div class="stat">Active Units<h2 id="myUnits">0</h2></div>
-<div class="stat">Deposit Balance<h2 id="depositBal">$0</h2></div>
-<div class="stat">Earnings Balance<h2 id="earningsBal">$0</h2></div>
-<div class="stat">Total Available<h2 id="totalBal">$0</h2></div>
-<div class="stat">Earn Today<h2 id="earnToday">$0</h2></div>
-<div class="stat">Earn Yesterday<h2 id="earnYesterday">$0</h2></div>
-<div class="stat">Total Earned<h2 id="earnTotal">$0</h2></div>
-<div class="stat">Per Unit Today<h2 id="earnPerUnit">$0</h2></div>
+<div class="stat">Deposit Balance<h2 id="depositBal">$0.00</h2></div>
+<div class="stat">Earnings Balance<h2 id="earningsBal">$0.00</h2></div>
+<div class="stat">Total Available<h2 id="totalBal">$0.00</h2></div>
+<div class="stat">Earn Today<h2 id="earnToday">$0.00</h2></div>
+<div class="stat">Earn Yesterday<h2 id="earnYesterday">$0.00</h2></div>
+<div class="stat">Total Earned<h2 id="earnTotal">$0.00</h2></div>
+<div class="stat">Per Unit Today<h2 id="earnPerUnit">$0.00</h2></div>
 <div class="stat">Expiry<h2 id="expiry">-</h2></div>
-<div class="stat">Days Left<h2 id="daysLeft">-</h2></div>
+<div class="stat">Days Left<h2 id="daysLeft">0</h2></div>
 </div><button class="secondary" onclick="loadBalances()">Refresh</button><div id="subList"></div></div>
 
 <div id="tabDeposit" class="tab" style="display:none">
 <p>Select units/network, pay, attach TXID + proof. Admin confirms to balance, then activate.</p>
+<label>Units</label>
 <input id="depositUnits" type="number" min="1" max="1000" value="1" oninput="updateDepositPreview()">
-<select id="coin" onchange="updateDepositPreview()"><option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option></select>
-<div class="stat"><h3 id="depositTitle"></h3><img id="depositQr" class="qr">
+<label>Network</label>
+<select id="coin" onchange="updateDepositPreview()">
+<option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option></select>
+<div class="stat"><h3 id="depositTitle"></h3><img id="depositQr" class="qr" alt="Deposit QR">
 <p id="depositAddress" class="small"></p><p id="depositAmountText"></p>
 <button class="secondary" onclick="copyDeposit()">Copy Address</button></div>
+
+<h3>Deposit Calculator - Illustrative 1.2% Daily</h3>
+<table>
+<tr><th>Item</th><th>Calculation</th><th>Amount</th></tr>
+<tr><td>Deposit</td><td id="calcUnits">1 unit x $100</td><td id="calcDeposit">$100.00</td></tr>
+<tr><td>Daily Estimate</td><td>Deposit x 1.2%</td><td id="calcDaily">$1.20</td></tr>
+<tr><td>30 Days Estimate</td><td>Daily x 30</td><td id="calc30">$36.00</td></tr>
+<tr><td>1095 Days Estimate</td><td>Daily x 1095</td><td id="calc1095">$1,314.00</td></tr>
+<tr><td>Contract</td><td colspan="2">1095 days</td></tr>
+</table>
+<p class="small">Estimate only. Actual earnings variable from robot revenue, may be higher, lower, or $0 idle days.</p>
+
 <input id="depositRef" placeholder="Transaction ID *" oninput="checkDepositReady()">
 <input id="depositProof" type="file" accept="image/*,.pdf" onchange="checkDepositReady()">
 <button id="submitDepositBtn" onclick="submitDeposit()" disabled>Attach TXID + Proof</button>
-<p id="qrMsg"></p><h3>My QR</h3><img id="myQr" class="qr"><p id="walletId" class="small"></p></div>
+<p id="qrMsg"></p><h3>My QR</h3><img id="myQr" class="qr" alt="My QR"><p id="walletId" class="small"></p></div>
 
 <div id="tabActivate" class="tab" style="display:none">
 <p>Deposit + earnings balance to activate/upgrade.</p>
 <input id="activateUnits" type="number" min="1" max="1000" value="1" oninput="updateActivatePreview()">
-<p id="activatePreview"></p><button onclick="activateUnits()">Activate From Balance</button><p id="activateMsg"></p></div>
+<table>
+<tr><th>Item</th><th>Amount</th></tr>
+<tr><td>Units</td><td id="aUnits">1</td></tr>
+<tr><td>Cost</td><td id="aCost">$100.00</td></tr>
+<tr><td>From Deposit Balance</td><td id="aFromDeposit">$0.00</td></tr>
+<tr><td>From Earnings Balance</td><td id="aFromEarnings">$0.00</td></tr>
+<tr><td>Still Needed</td><td id="aNeeded">$100.00</td></tr>
+<tr><td>Daily Estimate 1.2%</td><td id="aDaily">$1.20</td></tr>
+<tr><td>30 Days Estimate</td><td id="a30">$36.00</td></tr>
+<tr><td>1095 Days Estimate</td><td id="a1095">$1,314.00</td></tr>
+</table>
+<button onclick="activateUnits()">Activate From Balance</button><p id="activateMsg"></p></div>
 
 <div id="tabP2p" class="tab" style="display:none">
 <p>P2P $50-$20,000, fee 2%.</p>
 <input id="p2pReceiver" placeholder="Receiver email or referral code">
-<input id="p2pAmount" type="number" min="50" max="20000" oninput="updateP2pPreview()" placeholder="Amount $">
-<p id="p2pPreview"></p><button onclick="sendP2p()">Send P2P</button><p id="p2pMsg"></p></div>
+<input id="p2pAmount" type="number" min="50" max="20000" value="50" oninput="updateP2pPreview()" placeholder="Amount $">
+<table>
+<tr><th>Item</th><th>Rate</th><th>Amount</th></tr>
+<tr><td>Send Amount</td><td>-</td><td id="pAmount">$50.00</td></tr>
+<tr><td>Fee</td><td>2%</td><td id="pFee">$1.00</td></tr>
+<tr><td>Receiver Gets</td><td>98%</td><td id="pReceive">$49.00</td></tr>
+<tr><td>Limits</td><td colspan="2">Minimum $50 - Maximum $20,000</td></tr>
+</table>
+<button onclick="sendP2p()">Send P2P</button><p id="p2pMsg"></p></div>
 
 <div id="tabWithdraw" class="tab" style="display:none">
 <p>USDT/USDC only, $50-$20,000, fee 20%, KYC approved.</p>
-<input id="withdrawAmount" type="number" min="50" max="20000" oninput="updateWithdrawPreview()" placeholder="Amount $">
-<p id="withdrawPreview"></p>
-<input id="withdrawMethod" readonly><input id="withdrawNetworkShow" readonly>
+<input id="withdrawAmount" type="number" min="50" max="20000" value="50" oninput="updateWithdrawPreview()" placeholder="Amount $">
+<table>
+<tr><th>Item</th><th>Rate</th><th>Amount</th></tr>
+<tr><td>Withdraw Amount</td><td>-</td><td id="wAmount">$50.00</td></tr>
+<tr><td>Fee</td><td>20%</td><td id="wFee">$10.00</td></tr>
+<tr><td>You Receive</td><td>80%</td><td id="wReceive">$40.00</td></tr>
+<tr><td>Limits</td><td colspan="2">Minimum $50 - Maximum $20,000</td></tr>
+</table>
+<input id="withdrawMethod" readonly placeholder="Saved coin">
+<input id="withdrawNetworkShow" readonly placeholder="Saved network">
 <input id="withdrawAccount" readonly placeholder="Saved wallet">
 <button onclick="requestWithdraw()">Request Withdrawal</button><p id="withdrawMsg"></p></div>
 
 <div id="tabProfile" class="tab" style="display:none">
-<input id="profileName" placeholder="Full name"><input id="profilePhone" placeholder="Phone">
-<input id="profileCity" placeholder="City"><button onclick="saveProfile()">Save Profile</button><p id="profileMsg"></p></div>
+<input id="profileName" placeholder="Full name">
+<input id="profilePhone" placeholder="Phone">
+<input id="profileCity" placeholder="City">
+<button onclick="saveProfile()">Save Profile</button><p id="profileMsg"></p></div>
 
 <div id="tabWallet" class="tab" style="display:none">
 <p>One withdrawal wallet only. Change needs KYC + 48h cooling.</p>
@@ -159,8 +246,8 @@ footer{background:#07111f;color:#fff;text-align:center;padding:30px}footer span{
 <p id="kycStatus"></p><p>Full KYC before withdraw, renew yearly.</p>
 <input id="legalName" placeholder="Legal name"><input id="dob" type="date">
 <input id="country" placeholder="Country"><input id="address" placeholder="Address">
-<select id="idType"><option>National ID</option><option>Passport</option><option>Driving Licence</option>
-<option>Company Registration</option></select>
+<select id="idType"><option>National ID</option><option>Passport</option>
+<option>Driving Licence</option><option>Company Registration</option></select>
 <label>ID Front</label><input id="idFront" type="file">
 <label>ID Back</label><input id="idBack" type="file">
 <label>Selfie</label><input id="selfie" type="file">
@@ -169,7 +256,8 @@ footer{background:#07111f;color:#fff;text-align:center;padding:30px}footer span{
 
 <div id="tabContract" class="tab" style="display:none">
 <div id="contractList"></div>
-<label><input id="agreeContract" type="checkbox" style="width:auto"> I agree variable earnings, fees, KYC yearly, USDT/USDC withdraw.</label>
+<label><input id="agreeContract" type="checkbox" style="width:auto">
+I agree variable earnings, fees, KYC yearly, USDT/USDC withdraw.</label>
 <button onclick="signContract()">Sign Contract</button>
 <button class="secondary" onclick="window.print()">Print / PDF</button><p id="contractMsg"></p></div>
 
@@ -178,29 +266,36 @@ footer{background:#07111f;color:#fff;text-align:center;padding:30px}footer span{
 
 <div id="tabReferral" class="tab" style="display:none">
 <p>10% after confirmed payment.</p><h3 id="myReferralCode"></h3>
-<input id="myReferralLink" readonly><button class="secondary" onclick="copyReferral()">Copy Link</button>
-<img id="referralQr" class="qr"><h3>My Referrals</h3><div id="referralList"></div></div>
+<input id="myReferralLink" readonly>
+<button class="secondary" onclick="copyReferral()">Copy Link</button>
+<img id="referralQr" class="qr" alt="Referral QR">
+<table><tr><th>Friend Deposit</th><th>Your 10% Bonus</th></tr>
+<tr><td>$100</td><td>$10</td></tr><tr><td>$1,000</td><td>$100</td></tr>
+<tr><td>$10,000</td><td>$1,000</td></tr><tr><td>$100,000</td><td>$10,000</td></tr></table>
+<h3>My Referrals</h3><div id="referralList"></div></div>
 
 <div id="tabHistory" class="tab" style="display:none">
-<select id="historyFilter" onchange="loadHistory()"><option value="all">All</option>
-<option value="deposit">Deposits</option><option value="activation">Activations</option>
-<option value="p2p">P2P</option><option value="withdraw">Withdrawals</option><option value="daily">Daily</option></select>
+<select id="historyFilter" onchange="loadHistory()">
+<option value="all">All</option><option value="deposit">Deposits</option>
+<option value="activation">Activations</option><option value="p2p">P2P</option>
+<option value="withdraw">Withdrawals</option><option value="daily">Daily</option></select>
 <div id="historyList"></div></div>
 
 <div id="tabNotifications" class="tab" style="display:none">
-<button class="secondary" onclick="loadNotifications()">Refresh</button><div id="notificationList"></div></div>
+<button class="secondary" onclick="loadNotifications()">Refresh</button>
+<div id="notificationList"></div></div>
 
 <div id="tabSupport" class="tab" style="display:none">
 <div id="supportList" style="max-height:300px;overflow:auto;background:#eef3f9;padding:12px;border-radius:12px"></div>
 <textarea id="supportText" placeholder="Message support"></textarea>
-<button onclick="sendSupport()">Send</button><button class="secondary" onclick="loadSupport()">Refresh</button>
-<p id="supportMsg"></p></div>
+<button onclick="sendSupport()">Send</button>
+<button class="secondary" onclick="loadSupport()">Refresh</button><p id="supportMsg"></p></div>
 
 </div></div></section>
 
 <section class="card" id="book"><h2>Book Pilot</h2><div class="grid">
-<div><input id="business" placeholder="Business/factory"><input id="bookPhone" placeholder="Phone">
-<input id="loc" placeholder="Location"></div>
+<div><input id="business" placeholder="Business/factory">
+<input id="bookPhone" placeholder="Phone"><input id="loc" placeholder="Location"></div>
 <div><select id="bizType"><option>Hotel</option><option>Mall</option><option>Hospital</option>
 <option>Factory</option><option>Industry</option><option>Warehouse</option></select>
 <select id="robotType"><option>Delivery Robot</option><option>Guide Robot</option>
@@ -210,25 +305,50 @@ footer{background:#07111f;color:#fff;text-align:center;padding:30px}footer span{
 
 <section class="card"><h2>Fees, Terms, Risk</h2>
 <p>Withdraw $50-$20,000 fee 20%. P2P $50-$20,000 fee 2%. Referral 10% after confirmation.
-Earnings variable, not guaranteed. KYC yearly. Contract 1095 days.</p></section>
+Deposit calculator 1.2% daily is illustrative estimate only. Earnings variable, not guaranteed.
+KYC yearly. Contract 1095 days.</p></section>
 </main>
 <footer><b>CEDARS <span>EMPIRE</span></b><p>Real robots. Real revenue.</p></footer>
 
 <script>
 const db=supabase.createClient("https://ipyvewpjtpgfuqfwizlr.supabase.co","sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj");
 const DEPOSIT_WALLETS={TRON:"TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN",BNB:"0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B",USDC:"0x6DB27eE3ccB9c80990c45C7d80e98D08a8995e49",SOL:"4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8"};
-let currentUser=null,myDepositBal=0,myEarningsBal=0;
+let currentUser=null,myDepositBal=0,myEarningsBal=0,myUnitsTotal=0,myDaysLeft=0;
 function el(id){return document.getElementById(id)}
+function money(n){return "$"+Number(n||0).toFixed(2)}
 function setQr(id,text){el(id).src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data="+encodeURIComponent(text)}
+function planName(units){
+if(!units)return "No Active Plan";
+if(units>=1000)return "Factory - 1000 Units";
+if(units>=500)return "Industry - "+units+" Units";
+if(units>=50)return "Partner - "+units+" Units";
+if(units>=5)return "Builder - "+units+" Units";
+return "Community - "+units+" Unit"+(units>1?"s":"");
+}
+function updateBalanceBar(){
+let total=myDepositBal+myEarningsBal;
+el("topBalance").textContent=money(total);
+el("topDeposit").textContent=money(myDepositBal);
+el("topEarnings").textContent=money(myEarningsBal);
+el("currentPlan").textContent=planName(myUnitsTotal);
+el("planDays").textContent=myDaysLeft+" / 1095";
+el("overviewBalance").textContent=money(total);
+el("overviewPlan").textContent=planName(myUnitsTotal);
+el("depositBal").textContent=money(myDepositBal);
+el("earningsBal").textContent=money(myEarningsBal);
+el("totalBal").textContent=money(total);
+}
 const TITLES={tabOverview:"Dashboard - Overview",tabDeposit:"Dashboard - Deposit",tabActivate:"Dashboard - Activate",tabP2p:"Dashboard - P2P",tabWithdraw:"Dashboard - Withdraw",tabProfile:"Dashboard - Profile",tabWallet:"Dashboard - My Wallet",tabKyc:"Dashboard - KYC",tabContract:"Dashboard - Contract",tabDaily:"Dashboard - Daily Earnings",tabReferral:"Dashboard - Referral",tabHistory:"Dashboard - History",tabNotifications:"Dashboard - Notifications",tabSupport:"Dashboard - Live Support"};
 function showTab(id){document.querySelectorAll(".tab").forEach(t=>t.style.display="none");el(id).style.display="block";
 el("dashboardTitle").textContent=TITLES[id];
 document.querySelectorAll(".dashBtn").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
+updateBalanceBar();
 if(id==="tabDeposit")updateDepositPreview();if(id==="tabOverview"||id==="tabActivate")loadBalances();
-if(id==="tabDaily")loadDaily();if(id==="tabWallet"||id==="tabWithdraw")loadMyWallet();
+if(id==="tabP2p")updateP2pPreview();if(id==="tabWithdraw"){updateWithdrawPreview();loadMyWallet()}
+if(id==="tabDaily")loadDaily();if(id==="tabWallet")loadMyWallet();
 if(id==="tabKyc")loadKycStatus();if(id==="tabSupport")loadSupport();if(id==="tabReferral")loadReferral();
 if(id==="tabHistory")loadHistory();if(id==="tabContract")loadContract();
-if(id==="tabNotifications")loadNotifications();if(id==="tabProfile")loadProfile();}
+if(id==="tabNotifications")loadNotifications();if(id==="tabProfile")loadProfile()}
 async function refresh(){const r=await db.auth.getUser();currentUser=r.data.user;
 el("userStatus").textContent=currentUser?"Logged in: "+currentUser.email:"Not logged in";return currentUser}
 async function registerUser(){const r=await db.auth.signUp({email:el("regEmail").value,password:el("regPassword").value});
@@ -239,30 +359,36 @@ phone:el("phone").value,city:el("city").value,referral_code:code,referred_by:el(
 el("regMsg").textContent="Registered. Check email, then login."}
 async function loginUser(){const r=await db.auth.signInWithPassword({email:el("loginEmail").value,password:el("loginPassword").value});
 el("loginMsg").textContent=r.error?r.error.message:"Login successful";await refresh();initUser()}
-async function logoutUser(){await db.auth.signOut();refresh()}
+async function logoutUser(){await db.auth.signOut();myDepositBal=0;myEarningsBal=0;myUnitsTotal=0;myDaysLeft=0;updateBalanceBar();refresh()}
 async function forgotPassword(){if(!el("loginEmail").value){el("loginMsg").textContent="Enter email first";return}
 const r=await db.auth.resetPasswordForEmail(el("loginEmail").value);
 el("loginMsg").textContent=r.error?r.error.message:"Reset email sent"}
 async function initUser(){makeMyQr();loadReferral();loadMyWallet();loadBalances();loadKycStatus();loadProfile()}
-async function loadBalances(){await refresh();if(!currentUser)return;
+async function loadBalances(){updateBalanceBar();await refresh();if(!currentUser){updateBalanceBar();return}
 const r=await db.from("profiles").select("deposit_balance,earnings_balance").eq("id",currentUser.id).single();
 if(r.data){myDepositBal=+r.data.deposit_balance||0;myEarningsBal=+r.data.earnings_balance||0}
-el("depositBal").textContent="$"+myDepositBal.toFixed(2);el("earningsBal").textContent="$"+myEarningsBal.toFixed(2);
-el("totalBal").textContent="$"+(myDepositBal+myEarningsBal).toFixed(2);updateActivatePreview();loadMine();loadDailyEarn()}
+updateBalanceBar();updateActivatePreview();loadMine();loadDailyEarn()}
 async function loadMine(){const s=await db.from("subscriptions").select("*").eq("user_id",currentUser.id);
-let subs=s.data||[];el("myUnits").textContent=subs.reduce((a,x)=>a+x.units,0);
+let subs=s.data||[];myUnitsTotal=subs.reduce((a,x)=>a+x.units,0);el("myUnits").textContent=myUnitsTotal;
 if(subs[0]){el("expiry").textContent=subs[0].expiry_date;
-el("daysLeft").textContent=Math.max(0,Math.ceil((new Date(subs[0].expiry_date)-new Date())/86400000))}
-el("subList").innerHTML=subs.map(x=>"<p>"+x.units+" units | Robot "+(x.robot_serial||"pending")+" | "+x.status+"</p>").join("")}
+myDaysLeft=Math.max(0,Math.ceil((new Date(subs[0].expiry_date)-new Date())/86400000));
+el("daysLeft").textContent=myDaysLeft}else{myDaysLeft=0;el("daysLeft").textContent=0}
+updateBalanceBar();
+el("subList").innerHTML=subs.map(x=>"<p>"+planName(x.units)+" | Robot "+(x.robot_serial||"pending")+" | "+x.status+"</p>").join("")}
 async function loadDailyEarn(){const c=await db.from("wallet_credits").select("amount,created_at").eq("user_id",currentUser.id);
 let today=new Date().toISOString().slice(0,10),y=new Date();y.setDate(y.getDate()-1);let yd=y.toISOString().slice(0,10);
-let t=0,yy=0,total=0;(c.data||[]).forEach(x=>{let a=+x.amount;total+=a;if(x.created_at.slice(0,10)===today)t+=a;if(x.created_at.slice(0,10)===yd)yy+=a});
-el("earnToday").textContent="$"+t.toFixed(2);el("earnYesterday").textContent="$"+yy.toFixed(2);el("earnTotal").textContent="$"+total.toFixed(2);
+let t=0,yy=0,total=0;(c.data||[]).forEach(x=>{let a=+x.amount;total+=a;
+if(x.created_at.slice(0,10)===today)t+=a;if(x.created_at.slice(0,10)===yd)yy+=a});
+el("earnToday").textContent=money(t);el("earnYesterday").textContent=money(yy);el("earnTotal").textContent=money(total);
 const r=await db.from("daily_revenue").select("per_unit").order("revenue_date",{ascending:false}).limit(1);
-el("earnPerUnit").textContent=r.data&&r.data[0]?"$"+(+r.data[0].per_unit).toFixed(4):"$0"}
+el("earnPerUnit").textContent=r.data&&r.data[0]?money(r.data[0].per_unit):"$0.00"}
 function updateDepositPreview(){let u=Math.min(1000,Math.max(1,+el("depositUnits").value||1)),coin=el("coin").value,addr=DEPOSIT_WALLETS[coin];
+let amount=u*100,daily=amount*0.012;
 el("depositTitle").textContent=coin+" Deposit";el("depositAddress").textContent=addr;
-el("depositAmountText").textContent="Units "+u+" | Pay $"+u*100;setQr("depositQr",addr);checkDepositReady()}
+el("depositAmountText").textContent="Units "+u+" | Pay "+money(amount);setQr("depositQr",addr);
+el("calcUnits").textContent=u+" unit(s) x $100";el("calcDeposit").textContent=money(amount);
+el("calcDaily").textContent=money(daily);el("calc30").textContent=money(daily*30);el("calc1095").textContent=money(daily*1095);
+checkDepositReady()}
 function copyDeposit(){navigator.clipboard.writeText(DEPOSIT_WALLETS[el("coin").value]);el("qrMsg").textContent="Copied"}
 function checkDepositReady(){let ready=el("depositRef").value.trim().length>=10&&el("depositProof").files.length;
 el("submitDepositBtn").disabled=!ready;el("submitDepositBtn").textContent=ready?"Submit Deposit":"Attach TXID + Proof"}
@@ -273,15 +399,20 @@ const up=await db.storage.from("deposit-proofs").upload(path,file);if(up.error){
 const r=await db.from("wallet_transactions").insert({user_id:currentUser.id,type:"deposit",network:el("coin").value,
 units_selected:u,amount:u*100,reference:txid,proof_url:path,status:"pending"});
 el("qrMsg").textContent=r.error?r.error.message:"Deposit submitted"}
-function updateActivatePreview(){let cost=(+el("activateUnits").value||0)*100;
-el("activatePreview").textContent="Cost $"+cost+" | Available $"+(myDepositBal+myEarningsBal).toFixed(2)}
+function updateActivatePreview(){let u=+el("activateUnits").value||0,cost=u*100;
+let fd=Math.min(myDepositBal,cost),fe=Math.min(myEarningsBal,Math.max(0,cost-fd));
+el("aUnits").textContent=u;el("aCost").textContent=money(cost);
+el("aFromDeposit").textContent=money(fd);el("aFromEarnings").textContent=money(fe);
+el("aNeeded").textContent=money(Math.max(0,cost-fd-fe));
+el("aDaily").textContent=money(cost*0.012);el("a30").textContent=money(cost*0.012*30);el("a1095").textContent=money(cost*0.012*1095)}
 async function activateUnits(){await refresh();if(!currentUser)return;await loadBalances();
 let u=+el("activateUnits").value,cost=u*100;
 if(u<1||u>1000||myDepositBal+myEarningsBal<cost){el("activateMsg").textContent="Invalid units or insufficient balance";return}
 let fd=Math.min(myDepositBal,cost);
 const r=await db.from("unit_activations").insert({user_id:currentUser.id,units:u,amount:cost,paid_from_deposit:fd,paid_from_earnings:cost-fd,status:"pending"});
 el("activateMsg").textContent=r.error?r.error.message:"Activation requested"}
-function updateP2pPreview(){let a=+el("p2pAmount").value||0;el("p2pPreview").textContent="Fee 2% $"+(a*.02).toFixed(2)+" | Receiver $"+(a*.98).toFixed(2)}
+function updateP2pPreview(){let a=+el("p2pAmount").value||0;
+el("pAmount").textContent=money(a);el("pFee").textContent=money(a*.02);el("pReceive").textContent=money(a*.98)}
 async function sendP2p(){await refresh();if(!currentUser)return;let a=+el("p2pAmount").value;
 if(a<50||a>20000||!el("p2pReceiver").value){el("p2pMsg").textContent="$50-$20,000 and receiver required";return}
 await loadBalances();if(myDepositBal+myEarningsBal<a){el("p2pMsg").textContent="Insufficient balance";return}
@@ -289,7 +420,7 @@ const r=await db.from("p2p_transfers").insert({sender_id:currentUser.id,receiver
 amount:a,fee:a*.02,receiver_amount:a*.98,status:"pending"});
 el("p2pMsg").textContent=r.error?r.error.message:"P2P submitted"}
 function updateWithdrawPreview(){let a=+el("withdrawAmount").value||0;
-el("withdrawPreview").textContent="Fee 20% $"+(a*.2).toFixed(2)+" | Receive $"+(a*.8).toFixed(2)}
+el("wAmount").textContent=money(a);el("wFee").textContent=money(a*.2);el("wReceive").textContent=money(a*.8)}
 async function requestWithdraw(){await refresh();if(!currentUser)return;
 let kyc=await loadKycStatus(),today=new Date().toISOString().slice(0,10);
 if(!kyc||kyc.kyc_status!=="approved"||kyc.kyc_expires_at<today){el("withdrawMsg").textContent="Approved KYC required";showTab("tabKyc");return}
@@ -311,7 +442,7 @@ if(old.data&&old.data.withdraw_address&&old.data.withdraw_address!==el("withdraw
 const r=await db.from("profiles").update({role:el("myRole").value,withdraw_coin:el("withdrawCoin").value,
 withdraw_network:el("withdrawNetwork").value,withdraw_address:el("withdrawAddressSaved").value.trim(),
 wallet_changed_at:new Date().toISOString()}).eq("id",currentUser.id);
-el("walletSaveMsg").textContent=r.error?r.error.message:"One wallet saved. 48h cooling for withdraw after change.";loadMyWallet()}
+el("walletSaveMsg").textContent=r.error?r.error.message:"One wallet saved";loadMyWallet()}
 async function loadMyWallet(){await refresh();if(!currentUser)return;
 const r=await db.from("profiles").select("*").eq("id",currentUser.id).single();if(!r.data)return;
 el("myRole").value=r.data.role||"subscriber";el("withdrawCoin").value=r.data.withdraw_coin||"USDT";
@@ -334,7 +465,7 @@ const r=await db.from("profiles").select("kyc_status,kyc_expires_at").eq("id",cu
 el("kycStatus").textContent="KYC "+r.data.kyc_status+(r.data.kyc_expires_at?" expires "+r.data.kyc_expires_at:"");return r.data}
 async function loadContract(){await refresh();if(!currentUser)return;
 const r=await db.from("subscriptions").select("*").eq("user_id",currentUser.id);
-el("contractList").innerHTML=(r.data||[]).map(x=>"<p>Units "+x.units+" $"+x.amount+"<br>Robot "+(x.robot_serial||"pending")+
+el("contractList").innerHTML=(r.data||[]).map(x=>"<p>"+planName(x.units)+" $"+x.amount+"<br>Robot "+(x.robot_serial||"pending")+
 "<br>"+x.start_date+" to "+x.expiry_date+"<br>Status "+x.status+" / "+(x.contract_status||"pending")+"</p>").join("")||"No contract yet"}
 async function signContract(){if(!el("agreeContract").checked){el("contractMsg").textContent="Tick agreement";return}
 const r=await db.from("subscriptions").update({contract_status:"signed",contract_signed_at:new Date().toISOString()}).eq("user_id",currentUser.id);
@@ -375,6 +506,9 @@ async function loadTicker(){let items=[];const r=await db.from("daily_revenue").
 if(!items.length)items=["CEDARS EMPIRE","Units $100-$100,000","Referral 10%","Book factory pilot","Daily revenue shared"];
 el("usersTicker").textContent=items.join(" • ")}
 let ref=new URLSearchParams(location.search).get("ref");if(ref)el("referralCode").value=ref;
-updateDepositPreview();loadTicker();setInterval(loadTicker,60000);
-refresh().then(()=>{if(currentUser)initUser()});
-</script></body></html>
+updateBalanceBar();updateDepositPreview();updateActivatePreview();updateP2pPreview();updateWithdrawPreview();
+loadTicker();setInterval(loadTicker,60000);
+refresh().then(()=>{if(currentUser)initUser();else updateBalanceBar()});
+</script>
+</body>
+</html>
