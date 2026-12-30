@@ -6,15 +6,16 @@
 <title>CEDARS EMPIRE - Robotics</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
-<script src="https://unpkg.com/html5-qrcode"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f6f9;color:#14213d;line-height:1.55}
-header{position:sticky;top:0;background:#07111f;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;z-index:10}
-.logo{font-size:25px;font-weight:bold;letter-spacing:1px}.logo span{color:#f5c542}
-nav a{color:#fff;text-decoration:none;margin-left:16px;font-size:15px}
-nav a:hover{color:#f5c542}
-.hero{background:linear-gradient(135deg,#07111f,#123a63);color:#fff;padding:76px 5%;text-align:center}
+header{position:sticky;top:0;background:#07111f;color:#fff;padding:14px 4%;z-index:10}
+.logo{font-size:25px;font-weight:bold;letter-spacing:1px;text-align:center}
+.logo span{color:#f5c542}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+nav a{color:#fff;text-decoration:none;font-size:14px;padding:8px 11px;border:1px solid rgba(255,255,255,.25);border-radius:20px}
+nav a:hover{background:#f5c542;color:#07111f}
+.hero{background:linear-gradient(135deg,#07111f,#123a63);color:#fff;padding:70px 5%;text-align:center}
 .hero h1{font-size:clamp(34px,6vw,60px);margin:0 0 16px;line-height:1.1}
 .hero p{max-width:820px;margin:auto;font-size:18px}
 .btn{display:inline-block;background:#f5c542;color:#07111f;padding:14px 26px;border-radius:30px;font-weight:bold;text-decoration:none;margin:20px 6px 0}
@@ -30,7 +31,6 @@ button.secondary{background:#e8edf3}button:disabled{background:#ccc;cursor:not-a
 canvas{background:#fff;padding:10px;border:1px solid #ddd;border-radius:10px;max-width:100%}
 .small{font-size:14px;word-break:break-all}
 footer{background:#07111f;color:#fff;text-align:center;padding:34px 18px}footer span{color:#f5c542}
-@media(max-width:700px){header{justify-content:center;text-align:center}nav a{margin:0 7px;font-size:14px}.hero{padding:52px 20px}}
 </style>
 </head>
 <body>
@@ -40,7 +40,15 @@ footer{background:#07111f;color:#fff;text-align:center;padding:34px 18px}footer 
 <nav>
 <a href="#home">Home</a>
 <a href="#robots">Robots</a>
-<a href="#dashboard">Dashboard</a>
+<a href="#dashboard" onclick="showTab('tabOverview')">Dashboard</a>
+<a href="#dashboard" onclick="showTab('tabDeposit')">Deposit</a>
+<a href="#dashboard" onclick="showTab('tabActivate')">Activate / Upgrade</a>
+<a href="#dashboard" onclick="showTab('tabWallets')">My Wallets</a>
+<a href="#dashboard" onclick="showTab('tabWithdraw')">Withdraw</a>
+<a href="#dashboard" onclick="showTab('tabReferral')">Referral 10%</a>
+<a href="#dashboard" onclick="showTab('tabKyc')">KYC</a>
+<a href="#dashboard" onclick="showTab('tabDaily')">Daily Earnings</a>
+<a href="#dashboard" onclick="showTab('tabSupport')">Live Support</a>
 <a href="#book">Book Pilot</a>
 <a href="#auth">Register</a>
 <a href="#auth">Login</a>
@@ -49,26 +57,26 @@ footer{background:#07111f;color:#fff;text-align:center;padding:34px 18px}footer 
 
 <section class="hero" id="home">
 <h1>CEDARS EMPIRE<br>Robots That Work Daily</h1>
-<p>Delivery, guide, cleaning and advertising robots for hotels, malls, restaurants, hospitals, factories and industries. Units from $100 to $100,000. Real robot revenue shared daily.</p>
+<p>Delivery, guide, cleaning and advertising robots for hotels, malls, restaurants, hospitals, factories and industries. Units $100 to $100,000.</p>
 <a class="btn" href="#auth">Register</a>
-<a class="btn dark" href="#dashboard">Open Dashboard</a>
+<a class="btn dark" href="#dashboard" onclick="showTab('tabOverview')">Dashboard</a>
 <p id="userStatus">Not logged in</p>
 </section>
 
 <main class="wrap">
 
 <section class="grid">
-<div class="card"><h2>$100 - $100,000</h2><p>1 to 1000 units. All classes, factories and industries.</p></div>
+<div class="card"><h2>$100 - $100,000</h2><p>1 to 1000 units.</p></div>
 <div class="card"><h2>1095 Days</h2><p>3-year contract.</p></div>
-<div class="card"><h2>Daily Credit</h2><p>Variable from real revenue. Idle day = $0.</p></div>
+<div class="card"><h2>Daily Credit</h2><p>Variable from real revenue.</p></div>
 <div class="card"><h2>Referral 10%</h2><p>After confirmed payment.</p></div>
 </section>
 
 <section class="grid" id="robots">
 <div class="card"><h2>Delivery Robot</h2><p>Hotels, offices, hospitals, factories.</p></div>
-<div class="card"><h2>Guide Robot</h2><p>Malls, exhibitions, visitor centres.</p></div>
-<div class="card"><h2>Cleaning Robot</h2><p>Malls, warehouses, airports, offices.</p></div>
-<div class="card"><h2>Advertising Robot</h2><p>Moving screen ads and brand promotion.</p></div>
+<div class="card"><h2>Guide Robot</h2><p>Malls, exhibitions, visitors.</p></div>
+<div class="card"><h2>Cleaning Robot</h2><p>Malls, warehouses, airports.</p></div>
+<div class="card"><h2>Advertising Robot</h2><p>Moving screen ads, promotion.</p></div>
 </section>
 
 <section class="grid">
@@ -76,7 +84,7 @@ footer{background:#07111f;color:#fff;text-align:center;padding:34px 18px}footer 
 <div class="card"><h2>Builder</h2><div class="price">$500</div><p>5 units</p></div>
 <div class="card"><h2>Partner</h2><div class="price">$5,000</div><p>50 units</p></div>
 <div class="card"><h2>Industry</h2><div class="price">$50,000</div><p>500 units</p></div>
-<div class="card"><h2>Factory</h2><div class="price">$100,000</div><p>1000 units, priority pilot, promotion partner</p></div>
+<div class="card"><h2>Factory</h2><div class="price">$100,000</div><p>1000 units</p></div>
 </section>
 
 <section class="card" id="auth">
@@ -100,19 +108,7 @@ footer{background:#07111f;color:#fff;text-align:center;padding:34px 18px}footer 
 </section>
 
 <section class="card" id="dashboard">
-<h2>My Dashboard</h2>
-<p>Deposit, balance, activate units, KYC, withdraw, referral and support in one place.</p>
-<div class="grid">
-<button class="secondary" onclick="showTab('tabOverview')">Overview</button>
-<button class="secondary" onclick="showTab('tabDeposit')">Deposit</button>
-<button class="secondary" onclick="showTab('tabActivate')">Activate / Upgrade</button>
-<button class="secondary" onclick="showTab('tabWallets')">My Wallets</button>
-<button class="secondary" onclick="showTab('tabKyc')">KYC / Security</button>
-<button class="secondary" onclick="showTab('tabWithdraw')">Withdraw</button>
-<button class="secondary" onclick="showTab('tabReferral')">Referral 10%</button>
-<button class="secondary" onclick="showTab('tabDaily')">Daily Earnings</button>
-<button class="secondary" onclick="showTab('tabSupport')">Live Support</button>
-</div>
+<h2 id="dashboardTitle">Dashboard - Overview</h2>
 
 <div id="tabOverview" class="tab">
 <div class="grid">
@@ -123,23 +119,20 @@ footer{background:#07111f;color:#fff;text-align:center;padding:34px 18px}footer 
 <div class="stat">Expiry<h2 id="expiry">-</h2></div>
 <div class="stat">Days Left<h2 id="daysLeft">-</h2></div>
 </div>
-<button class="secondary" onclick="loadBalances()">Refresh Dashboard</button>
+<button class="secondary" onclick="loadBalances()">Refresh</button>
 <div id="subList"></div>
 <h3>Daily Credits</h3>
 <div id="creditList"></div>
 </div>
 
 <div id="tabDeposit" class="tab" style="display:none">
-<h3>Deposit</h3>
-<p>Select units and network. Pay to address shown. Attach transaction ID and proof. After admin confirms, amount shows in Deposit Balance. Then activate units.</p>
-<label>Units you plan to activate</label>
+<p>Select units and network. Pay, attach TXID + proof. Admin confirms to Deposit Balance, then activate.</p>
+<label>Units planned</label>
 <input id="depositUnits" type="number" min="1" max="1000" value="1" oninput="updateDepositPreview()">
 <label>Select network</label>
 <select id="coin" onchange="updateDepositPreview()">
-<option value="TRON">TRON</option>
-<option value="BNB">BNB</option>
-<option value="USDC">USDC</option>
-<option value="SOL">SOL</option>
+<option value="TRON">TRON</option><option value="BNB">BNB</option>
+<option value="USDC">USDC</option><option value="SOL">SOL</option>
 </select>
 <div class="stat">
 <h3 id="depositTitle">TRON Deposit</h3>
@@ -148,11 +141,11 @@ footer{background:#07111f;color:#fff;text-align:center;padding:34px 18px}footer 
 <p id="depositAmountText"></p>
 <button class="secondary" onclick="copyDepositAddress()">Copy Address</button>
 </div>
-<label>Transaction ID / Hash *</label>
+<label>Transaction ID *</label>
 <input id="depositRef" placeholder="Paste transaction ID" oninput="checkDepositReady()">
-<label>Transaction proof screenshot *</label>
+<label>Proof screenshot *</label>
 <input id="depositProof" type="file" accept="image/*,.pdf" onchange="checkDepositReady()">
-<button id="submitDepositBtn" onclick="submitDeposit()" disabled>Attach TXID + Proof to Submit</button>
+<button id="submitDepositBtn" onclick="submitDeposit()" disabled>Attach TXID + Proof</button>
 <p id="qrMsg"></p>
 <h3>My Wallet QR</h3>
 <canvas id="myQr"></canvas>
@@ -160,9 +153,7 @@ footer{background:#07111f;color:#fff;text-align:center;padding:34px 18px}footer 
 </div>
 
 <div id="tabActivate" class="tab" style="display:none">
-<h3>Activate / Upgrade Units From Balance</h3>
-<p>Use Deposit Balance + Earnings Balance together to complete activation or upgrade.</p>
-<label>Units to activate / upgrade by</label>
+<p>Use Deposit + Earnings balance to activate or upgrade.</p>
 <input id="activateUnits" type="number" min="1" max="1000" value="1" oninput="updateActivatePreview()">
 <p id="activatePreview"></p>
 <button onclick="activateUnits()">Activate Units From Balance</button>
@@ -170,8 +161,7 @@ footer{background:#07111f;color:#fff;text-align:center;padding:34px 18px}footer 
 </div>
 
 <div id="tabWallets" class="tab" style="display:none">
-<h3>My Withdrawal Wallets</h3>
-<p>Subscribers and workers save payout addresses once.</p>
+<p>Save payout wallets once. Subscriber, worker, factory.</p>
 <select id="myRole">
 <option value="subscriber">Subscriber</option>
 <option value="worker">Worker</option>
@@ -179,27 +169,25 @@ footer{background:#07111f;color:#fff;text-align:center;padding:34px 18px}footer 
 <option value="factory">Factory / Industry</option>
 </select>
 <input id="wMobile" placeholder="Mobile money number">
-<input id="wBank" placeholder="Bank name + account number">
+<input id="wBank" placeholder="Bank + account">
 <input id="wTron" placeholder="Your TRON wallet">
 <input id="wBnb" placeholder="Your BNB wallet">
 <input id="wUsdc" placeholder="Your USDC wallet">
 <input id="wSol" placeholder="Your SOL wallet">
 <button onclick="saveMyWallets()">Save My Wallets</button>
-<button class="secondary" onclick="loadMyWallets()">Load Saved Wallets</button>
+<button class="secondary" onclick="loadMyWallets()">Load Saved</button>
 <p id="walletSaveMsg"></p>
 </div>
 
 <div id="tabKyc" class="tab" style="display:none">
-<h3>Full KYC - Required Before Withdrawal</h3>
 <p id="kycStatus">KYC status: not loaded</p>
-<p>KYC renews every year. Withdrawal blocked if pending, rejected or expired.</p>
-<input id="legalName" placeholder="Legal full name as on ID">
+<p>Full KYC required before withdrawal. Renew every year.</p>
+<input id="legalName" placeholder="Legal full name">
 <input id="dob" type="date">
 <input id="country" placeholder="Country">
-<input id="address" placeholder="Residential / company address">
+<input id="address" placeholder="Address">
 <select id="idType">
-<option>National ID</option>
-<option>Passport</option>
+<option>National ID</option><option>Passport</option>
 <option>Driving Licence</option>
 <option>Company Registration - Factory/Industry</option>
 </select>
@@ -208,25 +196,23 @@ footer{background:#07111f;color:#fff;text-align:center;padding:34px 18px}footer 
 <label>Selfie holding ID</label><input id="selfie" type="file" accept="image/*">
 <label>Proof of address</label><input id="proofAddress" type="file" accept="image/*,.pdf">
 <button onclick="submitKyc()">Submit KYC</button>
-<button class="secondary" onclick="resetPassword()">Send Password Reset Email</button>
+<button class="secondary" onclick="resetPassword()">Password Reset Email</button>
 <p id="kycMsg"></p>
 </div>
 
 <div id="tabWithdraw" class="tab" style="display:none">
-<h3>Withdraw</h3>
-<p>Approved KYC required. Paid weekly to saved wallet.</p>
+<p>Approved KYC required. Weekly to saved wallet.</p>
 <input id="withdrawAmount" type="number" placeholder="Amount $">
 <select id="withdrawMethod" onchange="fillWithdrawAccount()">
 <option>Mobile Money</option><option>Bank</option>
 <option>TRON</option><option>BNB</option><option>USDC</option><option>SOL</option>
 </select>
-<input id="withdrawAccount" placeholder="Saved address loads here" readonly>
+<input id="withdrawAccount" readonly placeholder="Saved address loads here">
 <button onclick="requestWithdraw()">Request Withdrawal</button>
 <p id="withdrawMsg"></p>
 </div>
 
 <div id="tabReferral" class="tab" style="display:none">
-<h3>Referral Bonus 10%</h3>
 <p>Friend buys $100, you earn $10 after confirmation.</p>
 <h3 id="myReferralCode">Login to get code</h3>
 <input id="myReferralLink" readonly>
@@ -236,16 +222,14 @@ footer{background:#07111f;color:#fff;text-align:center;padding:34px 18px}footer 
 </div>
 
 <div id="tabDaily" class="tab" style="display:none">
-<h3>Daily Earnings</h3>
 <button class="secondary" onclick="loadDaily()">Load Daily Revenue</button>
 <div id="dailyList"></div>
 </div>
 
 <div id="tabSupport" class="tab" style="display:none">
-<h3>Live Customer Support</h3>
-<p>Never send password, OTP or seed phrase.</p>
+<p>Never send password, OTP, seed phrase.</p>
 <div id="supportList" style="max-height:320px;overflow:auto;background:#eef3f9;padding:14px;border-radius:12px"></div>
-<textarea id="supportText" placeholder="Message to CEDARS EMPIRE support"></textarea>
+<textarea id="supportText" placeholder="Message to support"></textarea>
 <button onclick="sendSupport()">Send Message</button>
 <button class="secondary" onclick="loadSupport()">Refresh Chat</button>
 <p id="supportMsg"></p>
@@ -283,31 +267,37 @@ footer{background:#07111f;color:#fff;text-align:center;padding:34px 18px}footer 
 <footer>
 <b>CEDARS <span>EMPIRE</span></b>
 <p>Real robots. Real venues. Daily revenue shared by units.</p>
-<p class="small">Earnings variable, not guaranteed. KYC required before withdrawal.</p>
 </footer>
 
 <script>
 const SUPABASE_URL="https://ipyvewpjtpgfuqfwizlr.supabase.co";
 const SUPABASE_KEY="sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj";
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
 const DEPOSIT_WALLETS={
 TRON:"TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN",
 BNB:"0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B",
 USDC:"0x6DB27eE3ccB9c80990c45C7d80e98D08a8995e49",
 SOL:"4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8"
 };
-
 let currentUser=null,myDepositBal=0,myEarningsBal=0;
 function el(id){return document.getElementById(id);}
+
+const TITLES={
+tabOverview:"Dashboard - Overview",tabDeposit:"Dashboard - Deposit",
+tabActivate:"Dashboard - Activate / Upgrade",tabWallets:"Dashboard - My Wallets",
+tabKyc:"Dashboard - KYC / Security",tabWithdraw:"Dashboard - Withdraw",
+tabReferral:"Dashboard - Referral 10%",tabDaily:"Dashboard - Daily Earnings",
+tabSupport:"Dashboard - Live Support"
+};
 
 function showTab(id){
 document.querySelectorAll(".tab").forEach(t=>t.style.display="none");
 el(id).style.display="block";
+el("dashboardTitle").textContent=TITLES[id]||"Dashboard";
 if(id==="tabDeposit")updateDepositPreview();
-if(id==="tabOverview")loadBalances();
+if(id==="tabOverview"||id==="tabActivate")loadBalances();
 if(id==="tabDaily")loadDaily();
-if(id==="tabWallets")loadMyWallets();
+if(id==="tabWallets"||id==="tabWithdraw")loadMyWallets();
 if(id==="tabKyc")loadKycStatus();
 if(id==="tabSupport")loadSupport();
 if(id==="tabReferral")loadReferral();
@@ -318,22 +308,18 @@ const r=await db.auth.getUser();currentUser=r.data.user;
 el("userStatus").textContent=currentUser?"Logged in: "+currentUser.email:"Not logged in";
 return currentUser;
 }
-
 async function registerUser(){
 const r=await db.auth.signUp({email:el("email").value,password:el("password").value});
 if(r.error){el("authMsg").textContent=r.error.message;return;}
 if(r.data.user){
 let code="CE"+r.data.user.id.slice(0,8).toUpperCase();
-await db.from("profiles").insert({
-id:r.data.user.id,full_name:el("fullName").value,email:el("email").value,
-phone:el("phone").value,city:el("city").value,referral_code:code,
-referred_by:el("referralCode").value||null,role:"subscriber",
-kyc_status:"not_submitted",deposit_balance:0,earnings_balance:0
-});
+await db.from("profiles").insert({id:r.data.user.id,full_name:el("fullName").value,
+email:el("email").value,phone:el("phone").value,city:el("city").value,
+referral_code:code,referred_by:el("referralCode").value||null,
+role:"subscriber",kyc_status:"not_submitted",deposit_balance:0,earnings_balance:0});
 }
 el("authMsg").textContent="Registered. Login now.";refresh();
 }
-
 async function loginUser(){
 const r=await db.auth.signInWithPassword({email:el("email").value,password:el("password").value});
 el("authMsg").textContent=r.error?r.error.message:"Login successful";
@@ -347,14 +333,11 @@ const s=await db.from("subscriptions").select("*").eq("user_id",currentUser.id);
 const c=await db.from("wallet_credits").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false});
 let subs=s.data||[],credits=c.data||[];
 el("myUnits").textContent=subs.reduce((a,x)=>a+x.units,0);
-if(subs[0]){
-el("expiry").textContent=subs[0].expiry_date;
-el("daysLeft").textContent=Math.max(0,Math.ceil((new Date(subs[0].expiry_date)-new Date())/86400000));
+if(subs[0]){el("expiry").textContent=subs[0].expiry_date;
+el("daysLeft").textContent=Math.max(0,Math.ceil((new Date(subs[0].expiry_date)-new Date())/86400000));}
+el("subList").innerHTML=subs.map(x=>"<p>"+x.units+" units - $"+x.amount+" - "+x.status+"</p>").join("");
+el("creditList").innerHTML=credits.map(x=>"<p>Daily credit $"+Number(x.amount).toFixed(2)+"</p>").join("")||"No daily credits yet";
 }
-el("subList").innerHTML=subs.map(x=>"<p>"+x.units+" units - $"+x.amount+" - "+x.status+" - expires "+x.expiry_date+"</p>").join("");
-el("creditList").innerHTML=credits.map(x=>"<p>Daily credit: $"+Number(x.amount).toFixed(2)+" for "+x.units+" units</p>").join("")||"No daily credits yet";
-}
-
 async function loadBalances(){
 await refresh();if(!currentUser)return;
 const r=await db.from("profiles").select("deposit_balance,earnings_balance").eq("id",currentUser.id).single();
@@ -364,213 +347,147 @@ el("earningsBal").textContent="$"+myEarningsBal.toFixed(2);
 el("totalBal").textContent="$"+(myDepositBal+myEarningsBal).toFixed(2);
 updateActivatePreview();loadMine();
 }
-
 function updateDepositPreview(){
 let units=Math.min(1000,Math.max(1,Number(el("depositUnits").value||1)));
 let coin=el("coin").value,addr=DEPOSIT_WALLETS[coin];
 el("depositTitle").textContent=coin+" Deposit";
 el("depositAddress").textContent=addr;
-el("depositAmountText").textContent="Units selected: "+units+" | Amount to pay: $"+(units*100);
-QRCode.toCanvas(el("depositQr"),addr,{width:220});
-checkDepositReady();
+el("depositAmountText").textContent="Units: "+units+" | Pay: $"+(units*100);
+QRCode.toCanvas(el("depositQr"),addr,{width:220});checkDepositReady();
 }
-function copyDepositAddress(){
-navigator.clipboard.writeText(DEPOSIT_WALLETS[el("coin").value]);
-el("qrMsg").textContent="Deposit address copied";
-}
+function copyDepositAddress(){navigator.clipboard.writeText(DEPOSIT_WALLETS[el("coin").value]);el("qrMsg").textContent="Address copied";}
 function checkDepositReady(){
 let ready=el("depositRef").value.trim().length>=10&&el("depositProof").files.length>0;
 el("submitDepositBtn").disabled=!ready;
-el("submitDepositBtn").textContent=ready?"Submit Deposit for Admin Confirmation":"Attach TXID + Proof to Submit";
+el("submitDepositBtn").textContent=ready?"Submit Deposit":"Attach TXID + Proof";
 }
-
 async function submitDeposit(){
-await refresh();
-if(!currentUser){el("qrMsg").textContent="Login first";return;}
+await refresh();if(!currentUser){el("qrMsg").textContent="Login first";return;}
 let txid=el("depositRef").value.trim(),file=el("depositProof").files[0];
 if(!txid||!file){el("qrMsg").textContent="TXID and proof required";return;}
 let units=Math.min(1000,Math.max(1,Number(el("depositUnits").value||1)));
 let path=currentUser.id+"/"+Date.now()+"-"+file.name;
 const up=await db.storage.from("deposit-proofs").upload(path,file);
 if(up.error){el("qrMsg").textContent=up.error.message;return;}
-const r=await db.from("wallet_transactions").insert({
-user_id:currentUser.id,type:"deposit",network:el("coin").value,
-units_selected:units,amount:units*100,reference:txid,proof_url:path,status:"pending"
-});
-el("qrMsg").textContent=r.error?r.error.message:"Deposit submitted. After admin confirms, balance updates. Then activate units.";
+const r=await db.from("wallet_transactions").insert({user_id:currentUser.id,type:"deposit",
+network:el("coin").value,units_selected:units,amount:units*100,reference:txid,proof_url:path,status:"pending"});
+el("qrMsg").textContent=r.error?r.error.message:"Deposit submitted. Admin confirms to balance.";
 }
-
 function updateActivatePreview(){
-let units=Number(el("activateUnits").value||0),cost=units*100,total=myDepositBal+myEarningsBal;
-el("activatePreview").textContent="Cost: $"+cost+" | Available: $"+total.toFixed(2)+
-(total>=cost?" | Ready":" | Need $"+(cost-total).toFixed(2)+" more");
+let cost=Number(el("activateUnits").value||0)*100,total=myDepositBal+myEarningsBal;
+el("activatePreview").textContent="Cost $"+cost+" | Available $"+total.toFixed(2)+(total>=cost?" | Ready":" | Need $"+(cost-total).toFixed(2));
 }
-
 async function activateUnits(){
-await refresh();
-if(!currentUser){el("activateMsg").textContent="Login first";return;}
+await refresh();if(!currentUser){el("activateMsg").textContent="Login first";return;}
 await loadBalances();
 let units=Number(el("activateUnits").value||0);
-if(!units||units<1||units>1000){el("activateMsg").textContent="Enter 1 to 1000 units";return;}
-let cost=units*100,total=myDepositBal+myEarningsBal;
-if(total<cost){el("activateMsg").textContent="Insufficient balance. Need $"+(cost-total).toFixed(2)+" more";return;}
-let fromDeposit=Math.min(myDepositBal,cost),fromEarnings=cost-fromDeposit;
-const r=await db.from("unit_activations").insert({
-user_id:currentUser.id,units:units,amount:cost,
-paid_from_deposit:fromDeposit,paid_from_earnings:fromEarnings,status:"pending"
-});
-el("activateMsg").textContent=r.error?r.error.message:
-"Activation requested: "+units+" units. Admin deducts balance and activates.";
+if(!units||units<1||units>1000){el("activateMsg").textContent="1 to 1000 units";return;}
+let cost=units*100;if(myDepositBal+myEarningsBal<cost){el("activateMsg").textContent="Insufficient balance";return;}
+let fromDeposit=Math.min(myDepositBal,cost);
+const r=await db.from("unit_activations").insert({user_id:currentUser.id,units:units,amount:cost,
+paid_from_deposit:fromDeposit,paid_from_earnings:cost-fromDeposit,status:"pending"});
+el("activateMsg").textContent=r.error?r.error.message:"Activation requested";
 }
-
 async function loadDaily(){
 const r=await db.from("daily_revenue").select("*").order("revenue_date",{ascending:false}).limit(30);
-el("dailyList").innerHTML=r.error?r.error.message:
-(r.data||[]).map(x=>"<p>"+x.revenue_date+" | "+x.venue+" | Gross $"+x.gross+" | Net $"+x.net_to_subscribers+" | Per unit $"+x.per_unit+"</p>").join("")||"No daily revenue yet";
+el("dailyList").innerHTML=r.error?r.error.message:(r.data||[]).map(x=>"<p>"+x.revenue_date+" | "+x.venue+" | Gross $"+x.gross+" | Per unit $"+x.per_unit+"</p>").join("")||"No daily revenue yet";
 }
-
 async function makeMyQr(){
 await refresh();if(!currentUser)return;
-let payload=JSON.stringify({type:"cedars_empire_wallet",user_id:currentUser.id,email:currentUser.email});
 el("walletId").textContent="Wallet ID: "+currentUser.id;
-QRCode.toCanvas(el("myQr"),payload,{width:220});
+QRCode.toCanvas(el("myQr"),JSON.stringify({type:"cedars_empire_wallet",user_id:currentUser.id,email:currentUser.email}),{width:220});
 }
-
 async function saveMyWallets(){
-await refresh();
-if(!currentUser){el("walletSaveMsg").textContent="Login first";return;}
-const r=await db.from("profiles").update({
-role:el("myRole").value,withdraw_mobile:el("wMobile").value,withdraw_bank:el("wBank").value,
-withdraw_tron:el("wTron").value,withdraw_bnb:el("wBnb").value,
-withdraw_usdc:el("wUsdc").value,withdraw_sol:el("wSol").value
-}).eq("id",currentUser.id);
-el("walletSaveMsg").textContent=r.error?r.error.message:"Wallets saved";
-fillWithdrawAccount();
+await refresh();if(!currentUser){el("walletSaveMsg").textContent="Login first";return;}
+const r=await db.from("profiles").update({role:el("myRole").value,withdraw_mobile:el("wMobile").value,
+withdraw_bank:el("wBank").value,withdraw_tron:el("wTron").value,withdraw_bnb:el("wBnb").value,
+withdraw_usdc:el("wUsdc").value,withdraw_sol:el("wSol").value}).eq("id",currentUser.id);
+el("walletSaveMsg").textContent=r.error?r.error.message:"Wallets saved";fillWithdrawAccount();
 }
-
 async function loadMyWallets(){
 await refresh();if(!currentUser)return;
-const r=await db.from("profiles").select("*").eq("id",currentUser.id).single();
-if(!r.data)return;
-el("myRole").value=r.data.role||"subscriber";
-el("wMobile").value=r.data.withdraw_mobile||"";
-el("wBank").value=r.data.withdraw_bank||"";
-el("wTron").value=r.data.withdraw_tron||"";
-el("wBnb").value=r.data.withdraw_bnb||"";
-el("wUsdc").value=r.data.withdraw_usdc||"";
-el("wSol").value=r.data.withdraw_sol||"";
-fillWithdrawAccount();
+const r=await db.from("profiles").select("*").eq("id",currentUser.id).single();if(!r.data)return;
+el("myRole").value=r.data.role||"subscriber";el("wMobile").value=r.data.withdraw_mobile||"";
+el("wBank").value=r.data.withdraw_bank||"";el("wTron").value=r.data.withdraw_tron||"";
+el("wBnb").value=r.data.withdraw_bnb||"";el("wUsdc").value=r.data.withdraw_usdc||"";
+el("wSol").value=r.data.withdraw_sol||"";fillWithdrawAccount();
 }
-
 function fillWithdrawAccount(){
-let map={"Mobile Money":el("wMobile").value,"Bank":el("wBank").value,
-"TRON":el("wTron").value,"BNB":el("wBnb").value,"USDC":el("wUsdc").value,"SOL":el("wSol").value};
+let map={"Mobile Money":el("wMobile").value,"Bank":el("wBank").value,"TRON":el("wTron").value,
+"BNB":el("wBnb").value,"USDC":el("wUsdc").value,"SOL":el("wSol").value};
 el("withdrawAccount").value=map[el("withdrawMethod").value]||"";
 }
-
 async function uploadKycFile(id,name){
 let file=el(id).files[0];if(!file)return null;
 let path=currentUser.id+"/"+name+"-"+Date.now()+"-"+file.name;
 const r=await db.storage.from("kyc-documents").upload(path,file);
 if(r.error)throw r.error;return path;
 }
-
 async function submitKyc(){
-await refresh();
-if(!currentUser){el("kycMsg").textContent="Login first";return;}
+await refresh();if(!currentUser){el("kycMsg").textContent="Login first";return;}
 try{
-let front=await uploadKycFile("idFront","id-front");
-let back=await uploadKycFile("idBack","id-back");
-let selfie=await uploadKycFile("selfie","selfie");
-let proof=await uploadKycFile("proofAddress","proof-address");
-const r=await db.from("profiles").update({
-legal_name:el("legalName").value,date_of_birth:el("dob").value||null,
-country:el("country").value,address:el("address").value,id_type:el("idType").value,
-id_front_url:front,id_back_url:back,selfie_url:selfie,proof_address_url:proof,
-kyc_status:"pending",kyc_submitted_at:new Date().toISOString()
-}).eq("id",currentUser.id);
-el("kycMsg").textContent=r.error?r.error.message:"KYC submitted for admin review";
-loadKycStatus();
+let front=await uploadKycFile("idFront","id-front"),back=await uploadKycFile("idBack","id-back");
+let selfie=await uploadKycFile("selfie","selfie"),proof=await uploadKycFile("proofAddress","proof");
+const r=await db.from("profiles").update({legal_name:el("legalName").value,
+date_of_birth:el("dob").value||null,country:el("country").value,address:el("address").value,
+id_type:el("idType").value,id_front_url:front,id_back_url:back,selfie_url:selfie,
+proof_address_url:proof,kyc_status:"pending",kyc_submitted_at:new Date().toISOString()}).eq("id",currentUser.id);
+el("kycMsg").textContent=r.error?r.error.message:"KYC submitted";loadKycStatus();
 }catch(e){el("kycMsg").textContent=e.message;}
 }
-
 async function loadKycStatus(){
 await refresh();if(!currentUser)return null;
 const r=await db.from("profiles").select("kyc_status,kyc_expires_at").eq("id",currentUser.id).single();
 if(!r.data)return null;
-el("kycStatus").textContent="KYC status: "+r.data.kyc_status+
-(r.data.kyc_expires_at?" | Expires: "+r.data.kyc_expires_at:"");
+el("kycStatus").textContent="KYC: "+r.data.kyc_status+(r.data.kyc_expires_at?" | Expires "+r.data.kyc_expires_at:"");
 return r.data;
 }
-
 async function resetPassword(){
 await refresh();if(!currentUser)return;
 const r=await db.auth.resetPasswordForEmail(currentUser.email);
-el("kycMsg").textContent=r.error?r.error.message:"Password reset email sent";
+el("kycMsg").textContent=r.error?r.error.message:"Reset email sent";
 }
-
 async function requestWithdraw(){
-await refresh();
-if(!currentUser){el("withdrawMsg").textContent="Login first";return;}
-let kyc=await loadKycStatus();
-let today=new Date().toISOString().slice(0,10);
+await refresh();if(!currentUser){el("withdrawMsg").textContent="Login first";return;}
+let kyc=await loadKycStatus(),today=new Date().toISOString().slice(0,10);
 if(!kyc||kyc.kyc_status!=="approved"||!kyc.kyc_expires_at||kyc.kyc_expires_at<today){
-el("withdrawMsg").textContent="Withdrawal blocked. Approved KYC required, renew yearly.";
-showTab("tabKyc");return;
-}
+el("withdrawMsg").textContent="Approved KYC required";showTab("tabKyc");return;}
 fillWithdrawAccount();
 if(!el("withdrawAmount").value||!el("withdrawAccount").value){
-el("withdrawMsg").textContent="Enter amount and save wallet first";return;
-}
-const r=await db.from("withdrawals").insert({
-user_id:currentUser.id,amount:Number(el("withdrawAmount").value),
-method:el("withdrawMethod").value,account:el("withdrawAccount").value,status:"pending"
-});
+el("withdrawMsg").textContent="Amount and saved wallet required";return;}
+const r=await db.from("withdrawals").insert({user_id:currentUser.id,
+amount:Number(el("withdrawAmount").value),method:el("withdrawMethod").value,
+account:el("withdrawAccount").value,status:"pending"});
 el("withdrawMsg").textContent=r.error?r.error.message:"Withdrawal requested";
 }
-
 async function loadReferral(){
 await refresh();if(!currentUser)return;
 let code="CE"+currentUser.id.slice(0,8).toUpperCase();
 el("myReferralCode").textContent=code;
 let link=window.location.origin+window.location.pathname+"?ref="+code;
-el("myReferralLink").value=link;
-QRCode.toCanvas(el("referralQr"),link,{width:220});
+el("myReferralLink").value=link;QRCode.toCanvas(el("referralQr"),link,{width:220});
 }
-function copyReferral(){
-navigator.clipboard.writeText(el("myReferralLink").value);
-el("referralMsg").textContent="Referral link copied";
-}
-
+function copyReferral(){navigator.clipboard.writeText(el("myReferralLink").value);el("referralMsg").textContent="Copied";}
 async function sendSupport(){
-await refresh();
-if(!currentUser){el("supportMsg").textContent="Login first";return;}
+await refresh();if(!currentUser){el("supportMsg").textContent="Login first";return;}
 if(!el("supportText").value)return;
-const r=await db.from("support_messages").insert({
-user_id:currentUser.id,sender:"user",message:el("supportText").value,status:"open"
-});
-el("supportMsg").textContent=r.error?r.error.message:"Message sent";
-el("supportText").value="";loadSupport();
+const r=await db.from("support_messages").insert({user_id:currentUser.id,sender:"user",message:el("supportText").value,status:"open"});
+el("supportMsg").textContent=r.error?r.error.message:"Sent";el("supportText").value="";loadSupport();
 }
 async function loadSupport(){
 await refresh();if(!currentUser)return;
 const r=await db.from("support_messages").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:true}).limit(100);
-el("supportList").innerHTML=(r.data||[]).map(x=>"<p><b>"+x.sender+":</b> "+x.message+"</p>").join("")||"No messages yet";
+el("supportList").innerHTML=(r.data||[]).map(x=>"<p><b>"+x.sender+":</b> "+x.message+"</p>").join("")||"No messages";
 }
-
 async function bookPilot(){
 await refresh();
-const r=await db.from("pilot_requests").insert({
-user_id:currentUser?currentUser.id:null,business_name:el("business").value,
-phone:el("bookPhone").value,business_type:el("bizType").value,
-robot_type:el("robotType").value,location:el("loc").value,message:el("message").value
-});
-el("bookMsg").textContent=r.error?r.error.message:"Pilot request submitted";
+const r=await db.from("pilot_requests").insert({user_id:currentUser?currentUser.id:null,
+business_name:el("business").value,phone:el("bookPhone").value,business_type:el("bizType").value,
+robot_type:el("robotType").value,location:el("loc").value,message:el("message").value});
+el("bookMsg").textContent=r.error?r.error.message:"Pilot submitted";
 }
-
 let refParam=new URLSearchParams(window.location.search).get("ref");
 if(refParam)el("referralCode").value=refParam;
-
 updateDepositPreview();
 refresh().then(function(){makeMyQr();loadReferral();loadMyWallets();loadBalances();loadKycStatus();});
 </script>
