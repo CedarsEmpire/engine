@@ -1,541 +1,134 @@
-<!DOCTYPE html><html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cedars Empire</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cedars Empire | SDG Tiger Robots</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;font-size:16px;color:#fff;background:radial-gradient(circle at top,#1d5c38,#07130c 65%)}
-header{position:fixed;top:0;left:0;right:0;z-index:99;text-align:center;padding:5px 8px;background:linear-gradient(180deg,#14532d,#0b2416);border-bottom:2px solid #d4af37;box-shadow:0 6px 18px rgba(0,0,0,.55)}
-.logo{font-size:17px;font-weight:bold;display:inline-block}.logo span{color:#d4af37}
-#headerUser{font-size:12px;display:inline-block;margin-left:10px}
-nav{display:flex;flex-wrap:nowrap;gap:6px;justify-content:flex-start;margin-top:4px;overflow-x:auto;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-nav button{width:auto;white-space:nowrap;padding:6px 10px;margin:1px;font-size:14px}
-main{max-width:1100px;margin:auto;padding:92px 14px 64px}
-footer{position:fixed;bottom:0;left:0;right:0;z-index:99;text-align:center;padding:6px 8px;font-size:13px;background:linear-gradient(0deg,#14532d,#0b2416);border-top:2px solid #d4af37}
-.page{display:none}.page.active{display:block}
-.card{text-align:center;margin:16px 0;padding:18px;border-radius:20px;background:linear-gradient(145deg,#17452c,#0a2114);border:1px solid #d4af37;box-shadow:0 18px 35px rgba(0,0,0,.55)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-.step{padding:16px;border-radius:16px;background:linear-gradient(145deg,#123a24,#07130c);border:1px solid #2e5c40;box-shadow:0 12px 22px rgba(0,0,0,.5);text-align:center}
-.big{font-size:28px;font-weight:bold;color:#d4af37}.muted{color:#cfe3d5}
-button{font-family:Arial,sans-serif;font-size:16px;cursor:pointer;color:#fff;background:linear-gradient(180deg,#256b42,#123a24);border:1px solid #d4af37;border-radius:13px;padding:13px 16px;margin:5px;box-shadow:0 6px 0 #05140b}
-button:active{transform:translateY(4px);box-shadow:0 2px 0 #05140b}
-button.join{background:linear-gradient(180deg,#ffe27a,#d4af37);color:#07130c;font-weight:bold}
-input,select{width:100%;max-width:520px;display:block;margin:10px auto;padding:14px;font-family:Arial,sans-serif;font-size:16px;border-radius:13px;border:1px solid #d4af37}
-.tableWrap{overflow-x:auto}table{width:100%;min-width:720px;border-collapse:collapse;background:#07130c}
-th,td{border:1px solid #2e5c40;padding:11px;text-align:left}th{background:#d4af37;color:#07130c}
-.qr{width:220px;height:220px;background:#fff;border-radius:14px;padding:8px}
-#toast{position:fixed;left:12px;right:12px;bottom:56px;z-index:999;display:none;background:#d4af37;color:#07130c;font-weight:bold;text-align:center;padding:15px;border-radius:14px}
-@media(max-width:600px){main{padding:104px 10px 64px}button{width:100%}nav button{width:auto}}
-</style></head><body>
+body{font-family:Arial,sans-serif;margin:0;background:#0f172a;color:#fff}
+header,footer{background:#020617;padding:18px;text-align:center}
+nav a{color:#facc15;margin:0 10px;text-decoration:none;font-weight:bold}
+main{max-width:1100px;margin:auto;padding:20px}
+.card{background:#1e293b;border-radius:14px;padding:18px;margin:16px 0}
+table{width:100%;border-collapse:collapse;background:#fff;color:#111}
+th,td{padding:10px;border:1px solid #ddd;text-align:left}
+button{background:#facc15;border:0;padding:10px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
+button:disabled{background:#64748b;color:#fff;cursor:not-allowed}
+.switch{cursor:pointer;font-size:20px}
+.badge{background:#14532d;padding:4px 8px;border-radius:20px}
+</style>
+</head>
+<body>
 
 <header>
-<div class="logo">🌲 CEDARS <span>EMPIRE</span> 🐯</div>
-<div class="muted" id="headerUser">Guest · SEED · 0 pts</div>
-<nav id="mainMenu">
-<button onclick="showPage('home')">🏠 Home</button>
-<button class="guestOnly" onclick="showPage('register')">🐯 Register</button>
-<button class="guestOnly join" onclick="showPage('login')">🔐 Login</button>
-<button class="memberOnly" style="display:none" onclick="showPage('casino')">🎰 Membership</button>
-<button class="memberOnly" style="display:none" onclick="showPage('redeem')">🎟 Redeem</button>
-<button class="memberOnly" style="display:none" onclick="showPage('referral')">👥 Referral</button>
-<button class="memberOnly" style="display:none" onclick="showPage('withdraw')">🏧 Withdraw Points</button>
-<button class="memberOnly" style="display:none" onclick="showPage('history')">🧾 History</button>
-<button class="memberOnly" style="display:none" onclick="showPage('profile')">👤 Profile</button>
-<button class="memberOnly" style="display:none" onclick="showPage('support')">🆘 Support</button>
-<button id="adminBtn" style="display:none" onclick="showPage('admin')">👑 Admin</button>
-<button class="memberOnly" style="display:none" onclick="logout()">🚪 Logout</button>
+<h1>🐯 CEDARS EMPIRE</h1>
+<p>SDG Tiger Robots | Learn in 5 Minutes | Robot Service Delivery</p>
+<nav>
+<a href="#home">Home</a><a href="#tigers">SDG Tigers</a>
+<a href="#casino">Live Casino Learning</a><a href="#robots">Robot Services</a>
+<a href="#daily">Daily Challenge</a>
 </nav>
 </header>
 
-<main>
-<section class="page active" id="page-home">
-<div class="step" style="max-width:900px;margin:16px auto;padding:10px">
-<img src="hero.webp" alt="Cedars Empire Tiger Teacher" style="width:100%;display:block;border-radius:16px">
-<h3>🐔 Consuming vs Investing</h3>
-<p class="muted">Don't just collect eggs. Build the farm. 🐯</p>
-</div>
-<div class="card"><div style="font-size:52px">🌲🐯🎰</div>
-<h1>Learn. Play. Roar!</h1>
-<p><strong>Tiger Membership = SDG = Casino Lesson</strong></p>
-<p class="muted">Membership fee buys lesson access only. All contracts are 1095 days. Points are for badges and rewards.</p>
-<div id="guestHome">
-<button class="join" onclick="showPage('register')">🐯 Create Free Account</button>
-<button onclick="showPage('login')">🔐 Login</button></div>
-<div id="memberHome" style="display:none">
-<h2>Dashboard</h2>
-<div class="grid">
-<div class="step">🐯 Membership<div class="big" id="dTier">SEED</div><span class="muted" id="dSdg">SDG 1 unlocked</span></div>
-<div class="step">⭐ Points Balance<div class="big" id="dPoints">0</div><span class="muted">Learning Points</span></div>
-<div class="step">📚 Lessons<div class="big" id="dLessons">0</div><span class="muted">Completed</span></div>
-<div class="step">👥 Referral Team<div class="big" id="dTeam">0</div><span class="muted">Members</span></div>
-<div class="step">⏳ Contract Ends<div class="big" id="dCountdown">FREE</div><span class="muted" id="dExpiry">Free access</span></div>
-<div class="step">🎟 Referral Code<div class="big" id="dCode">-</div><span class="muted">Share to learn together</span></div>
-</div>
-<div class="step" style="max-width:320px;margin:14px auto">
-<h3>🐯 My Membership Card</h3>
-<img id="memberQR" class="qr" alt="Membership QR">
-<p class="muted" id="memberCardText">SEED · SDG 1</p>
-</div>
-<button class="join" onclick="showPage('casino')">🎰 Membership Levels</button>
-<button onclick="showPage('referral')">👥 Referral</button>
-<button onclick="showPage('withdraw')">🏧 Withdraw Points</button>
-<button onclick="showPage('redeem')">🎟 Redeem Points Code</button>
-</div></div>
+<main id="home">
+<section class="card">
+<h2>How Cedars Empire Makes Money</h2>
+<p>Businesses pay Cedars Empire for robot services: customer assistance, food delivery, cleaning, security patrols, advertising, inspections and data collection in malls, restaurants, hotels, offices and warehouses.</p>
+<p>Members learn the 17 SDGs, train for robot jobs, and apply for equal employer opportunities as operators, technicians, sales agents and supervisors.</p>
 </section>
 
-<section class="page" id="page-register"><div class="card">
-<div style="font-size:48px">🐯🌲</div><h2>Register Free</h2>
-<p class="muted">One email + one telephone = one account.</p>
-<input id="regName" placeholder="Full name">
-<input id="regEmail" type="email" placeholder="Email">
-<input id="regPhone" placeholder="Telephone e.g. 07XXXXXXXX">
-<input id="regPass" type="password" placeholder="Password">
-<p><strong id="captchaQ"></strong></p>
-<input id="captchaA" type="number" placeholder="Captcha answer">
-<button class="join" onclick="register()">🐯 Register Free</button>
-<button onclick="showPage('login')">Already have account? Login</button>
-<p id="regMsg"></p></div></section>
+<section class="card" id="daily">
+<h2>🎯 Daily Challenge</h2>
+<p>Users must not relax and wait. Complete today's 5 minute SDG lesson and casino learning game, or miss today's learning points.</p>
+<p><strong>Learning Points:</strong> <span id="points">0</span> | <strong>Streak:</strong> <span id="streak">0</span> days</p>
+<p id="dailyStatus">Today's challenge not completed.</p>
+<button onclick="completeDaily()">Complete Today's SDG Lesson</button>
+</section>
 
-<section class="page" id="page-login"><div class="card">
-<div style="font-size:48px">🔐🐯</div><h2>Login</h2>
-<input id="loginEmail" type="email" placeholder="Email">
-<input id="loginPass" type="password" placeholder="Password">
-<button class="join" onclick="login()">🔐 Login</button>
-<button onclick="forgot()">Forgot Password</button>
-<button onclick="showPage('register')">New? Register</button>
-<p id="loginMsg"></p></div></section>
+<section class="card" id="tigers">
+<h2>🐯 SDG Tiger Robots 1 to 17</h2>
+<p>Admin: click ✅ / ⛔ to Enable or Disable each Tiger. Unlock one at a time.</p>
+<table>
+<thead><tr><th>SDG</th><th>Tiger Robot</th><th>Casino Lesson</th><th>Robot Service</th><th>Status</th><th>Switch</th></tr></thead>
+<tbody id="tigerTable"></tbody>
+</table>
+</section>
 
-<section class="page" id="page-casino">
-<div class="card"><div style="font-size:48px">🐯🎰🌍</div>
-<h2>Tiger Membership = SDG = Casino Lesson</h2>
-<div class="step" style="margin:12px 0">
-<strong>🔓 How unlocking works</strong><br>
-<span class="muted">SEED is free. Unlock one Tiger at a time, in order.
-Admin can Enable or Disable any Tiger. Contract is 1095 days.</span><br>
-<strong id="unlockProgress">You are on SDG 1 of 17</strong></div>
-<div class="tableWrap"><table>
-<thead><tr><th>🐯 Membership</th><th>= 🌍 SDG</th><th>= 🎰 Casino Lesson</th>
-<th>💳 Fee / 1095 Days</th><th>⭐ Points</th><th>Status / Action</th></tr></thead>
-<tbody id="tigerGrid"></tbody></table></div></div>
+<section class="card" id="casino">
+<h2>🎰 LIVE CASINO Learning</h2>
+<p>Golden Vault Slots, Harvest Roulette, Heartbeat Cards, Millionaire Quiz and the other SDG games teach one SDG in 5 minutes. Play to remember, answer the quiz, earn learning points only.</p>
+<button onclick="playGame()">Play SDG 1 Golden Vault Slots</button>
+<p id="gameResult"></p>
+</section>
 
-<div class="card"><h2 id="playTitle">🎰 SDG Lesson</h2>
-<div class="big" id="slotOut">🎯 🌍 🐯</div>
-<p class="muted" id="lessonText">Click PLAY on your unlocked level.</p>
-<button class="join" onclick="pullLever()">🎰 Pull Lever</button>
-<button onclick="startQuiz()">🧠 Quiz</button>
-<button onclick="speak(document.getElementById('lessonText').textContent)">🔊 Listen</button>
-<p id="playResult"></p><div id="quizBox"></div>
-<h3>📚 5 Minute Timer</h3><div class="big" id="timerDisplay">00:00 / 05:00</div>
-<button class="join" onclick="startTimer()">▶ Start</button>
-<button onclick="pauseTimer()">⏸ Pause</button>
-<button onclick="completeLesson()">✅ Complete Lesson</button>
-</div></section>
-
-<section class="page" id="page-redeem"><div class="card">
-<div style="font-size:48px">🎟⭐</div><h2>Redeem Points Code</h2>
-<input id="redeemCode" placeholder="Enter code" style="text-transform:uppercase">
-<button class="join" onclick="redeem()">🎟 Redeem Points</button>
-<p id="redeemMsg"></p>
-<div class="tableWrap"><table>
-<thead><tr><th>Code</th><th>Points</th><th>Date</th></tr></thead>
-<tbody id="redeemGrid"></tbody></table></div>
-</div></section>
-
-<section class="page" id="page-referral"><div class="card">
-<div style="font-size:48px">👥🌲</div><h2>Referral</h2>
-<p class="muted">Invite friends to learn. When they register with your link, they join your team.</p>
-<div class="grid">
-<div class="step">👥 Team Members<div class="big" id="teamCount">0</div></div>
-<div class="step">🎟 Your Referral Code<div class="big" id="refCode">-</div></div>
-<div class="step">⭐ Referral Points<div class="big" id="refPoints">0</div><span class="muted">10 pts per member</span></div>
-</div>
-<input id="refLink" readonly>
-<div class="step" style="max-width:320px;margin:14px auto">
-<h3>📱 My Referral QR Code</h3>
-<img id="refQR" class="qr" alt="Referral QR">
-<p class="muted">Friends scan to register on your team</p>
-</div>
-<button class="join" onclick="copyText(document.getElementById('refLink').value)">📋 Copy Referral Link</button>
-<button onclick="copyText(document.getElementById('refCode').textContent)">🎟 Copy Code</button>
-<button onclick="shareWA()">💬 Share on WhatsApp</button>
-<h3>👥 My Referral Team</h3><div id="teamList"></div>
-</div></section>
-
-<section class="page" id="page-withdraw"><div class="card">
-<div style="font-size:48px">🏧⭐</div><h2>Withdraw Points for Rewards</h2>
-<p class="muted">Points are for badges and learning rewards only. They have no cash value.</p>
-<div class="grid">
-<div class="step">⭐ Points Balance<div class="big" id="wPoints">0</div></div>
-<div class="step">🎁 Minimum<div class="big">100</div><span class="muted">points</span></div>
-</div>
-<input id="wAmount" type="number" placeholder="Points to withdraw for reward">
-<select id="wReward">
-<option>🏅 Tiger Badge</option><option>📚 Free Lesson Pack</option>
-<option>🎟 Points Code for a Friend</option><option>👕 Cedars Reward Item</option>
-</select>
-<input id="wNote" placeholder="Note for Admin (optional)">
-<button class="join" onclick="withdrawPoints()">🏧 Request Withdrawal</button>
-<p id="wMsg"></p>
-</div></section>
-
-<section class="page" id="page-history"><div class="card">
-<h2>🧾 History</h2>
-<button class="join" onclick="loadHistory()">🔄 Refresh</button>
-<div id="historyList"></div></div></section>
-
-<section class="page" id="page-profile"><div class="card">
-<h2>👤 Profile</h2><p class="muted" id="profileInfo"></p>
-<input id="profName" placeholder="Full name">
-<input id="profPhone" placeholder="Telephone">
-<button class="join" onclick="saveProfile()">💾 Save Profile</button>
-<input id="newPass" type="password" placeholder="New password">
-<button onclick="changePass()">🔑 Change Password</button>
-<button onclick="enablePush()">🔔 Enable Push Alerts</button>
-<p id="profMsg"></p></div></section>
-
-<section class="page" id="page-support"><div class="card">
-<div style="font-size:48px">🆘</div><h2>Support</h2>
-<select id="supCat"><option>Login</option><option>Membership</option>
-<option>Referral</option><option>Withdraw Points</option>
-<option>Lesson</option><option>Points</option><option>Other</option></select>
-<input id="supSubject" placeholder="Subject">
-<input id="supMsg" placeholder="Message">
-<button class="join" onclick="sendSupport()">📩 Send to Admin</button>
-<p id="supOut"></p></div></section>
-
-<section class="page" id="page-admin"><div class="card">
-<div style="font-size:48px">👑🐯</div><h2>Admin Panel</h2>
-<button onclick="enablePush()">🔔 Push Alerts</button>
-<button class="join" onclick="loadAdmin()">🔄 Refresh Admin</button>
-<h3>🐯 Tiger Levels Enable / Disable</h3><div id="adminLevels"></div>
-<h3>💳 Pending Membership Requests</h3><div id="adminMembers"></div>
-<h3>🎟 Create Redemption Points Code</h3>
-<input id="newCode" placeholder="Code e.g. CEDAR100">
-<input id="newCodePts" type="number" placeholder="Points reward">
-<input id="newCodeUses" type="number" placeholder="How many users">
-<button class="join" onclick="createCode()">🎟 Create Code</button>
-<p id="codeMsg"></p>
-<h3>👥 All Users</h3><div id="adminUsers"></div>
-<h3>🆘 Support / Withdraw Requests</h3><div id="adminSupport"></div>
-</div></section>
+<section class="card" id="robots">
+<h2>🤖 Robot Service Delivery</h2>
+<ul>
+<li>Shopping malls: customer assistance and advertising</li>
+<li>Restaurants and hotels: food delivery and reception</li>
+<li>Offices and warehouses: inspections and data collection</li>
+<li>Business centers: cleaning and security patrols</li>
+</ul>
+<button onclick="alert('Demo request received. Cedars Empire will contact your business.')">Request Robot Demo for My Business</button>
+</section>
 </main>
 
-<footer>🌲 <strong>CEDARS EMPIRE</strong> 🐯 · Tiger = SDG = Lesson · 1095 days</footer>
-<div id="toast"></div>
+<footer>
+<p>© Cedars Empire | SDG Tiger Robots | Transparency, Innovation, and Growth</p>
+<p>Learning points have no cash value and cannot be withdrawn.</p>
+</footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const $=id=>document.getElementById(id);
-const sb=supabase.createClient(
-"https://ipyvewpjtpgfuqfwizlr.supabase.co",
-"sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj");
-const CONTRACT_DAYS=1095;
-const TIERS=[["SEED",1,"No Poverty",0,"Golden Vault Slots"],
-["SPROUT",2,"Zero Hunger",5,"Harvest Roulette"],
-["ROOT",3,"Good Health",8,"Heartbeat Cards"],
-["CUB",4,"Quality Education",10,"Millionaire Quiz"],
-["PAW",5,"Gender Equality",12,"Crown Table"],
-["STRIPE",6,"Clean Water",15,"Blue Diamond Slots"],
-["HUNTER",7,"Clean Energy",18,"Solar Roulette"],
-["GUARDIAN",8,"Decent Work",20,"Boss Dice"],
-["WARRIOR",9,"Innovation",25,"Robot Slots"],
-["KING",10,"Reduced Inequalities",30,"Golden Ladder"],
-["EMPEROR",11,"Sustainable Cities",35,"City Builder Roulette"],
-["LEGEND",12,"Responsible Consumption",40,"Treasure or Trash"],
-["TITAN",13,"Climate Action",45,"Fire & Ice Wheel"],
-["SOVEREIGN",14,"Life Below Water",50,"Ocean Pearl Slots"],
-["MONARCH",15,"Life On Land",60,"Safari Dice"],
-["DYNASTY",16,"Peace and Justice",75,"Scales of Justice"],
-["CEDARS EMPIRE",17,"Partnerships",100,"Global Jackpot"]];
-let user=null,profile=null,sdg=1,timer=null,sec=0,capAns=0,levelEnabled={};
-
-function showPage(n){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-$("page-"+n).classList.add("active");
-window.scrollTo({top:0,behavior:"smooth"});
-if(n==="history")loadHistory();
-if(n==="admin")loadAdmin();
-if(n==="redeem")loadRedeems();
+const tigers=[
+[1,"No Poverty","Golden Vault Slots","Customer assistance",true],
+[2,"Zero Hunger","Harvest Roulette","Food delivery",false],
+[3,"Good Health","Heartbeat Cards","Health information",false],
+[4,"Quality Education","Millionaire Quiz","Teaching assistant",false],
+[5,"Gender Equality","Crown Table","Reception and information",false],
+[6,"Clean Water","Blue Diamond Slots","Water inspection",false],
+[7,"Clean Energy","Solar Roulette","Energy inspection",false],
+[8,"Decent Work","Boss Dice","Warehouse assistance",false],
+[9,"Innovation","Robot Slots","Business inspections",false],
+[10,"Reduced Inequalities","Golden Ladder","Accessible customer help",false],
+[11,"Sustainable Cities","City Builder Roulette","Cleaning and patrol",false],
+[12,"Responsible Consumption","Treasure or Trash","Waste promotion",false],
+[13,"Climate Action","Fire & Ice Wheel","Environmental data",false],
+[14,"Life Below Water","Ocean Pearl Slots","Water quality promotion",false],
+[15,"Life On Land","Safari Dice","Park and farm patrol",false],
+[16,"Peace and Justice","Scales of Justice","Security patrol",false],
+[17,"Partnerships","Global Jackpot","Advertising and promotions",false]
+];
+function render(){
+ document.getElementById("tigerTable").innerHTML=tigers.map((t,i)=>
+ `<tr><td>SDG ${t[0]}</td><td>🐯 ${t[1]}</td><td>${t[2]}</td><td>${t[3]}</td>
+ <td>${t[4]?"✅ Enabled":"⛔ Disabled"}</td>
+ <td class="switch" onclick="toggleTiger(${i})">${t[4]?"✅":"⛔"}</td></tr>`).join("");
 }
-function setMenu(){
-document.querySelectorAll(".guestOnly").forEach(e=>e.style.display=user?"none":"block");
-document.querySelectorAll(".memberOnly").forEach(e=>e.style.display=user?"block":"none");
-$("adminBtn").style.display=profile?.is_admin?"block":"none";
+function toggleTiger(i){tigers[i][4]=!tigers[i][4];render();}
+function playGame(){
+ const symbols=["🐯","⭐","🌍","💧","☀️"];
+ const r=[0,0,0].map(()=>symbols[Math.floor(Math.random()*symbols.length)]);
+ document.getElementById("gameResult").textContent=
+ r.join(" | ")+"  SDG 1 Lesson: No Poverty means everyone deserves food, shelter, education and a chance to work.";
 }
-function toast(m){$("toast").textContent=m;$("toast").style.display="block";
-setTimeout(()=>$("toast").style.display="none",3500)}
-async function copyText(t){await navigator.clipboard.writeText(t);toast("Copied")}
-function speak(t){speechSynthesis.speak(new SpeechSynthesisUtterance(t))}
-function needLogin(){if(!user){showPage("login");toast("Login first");return true}return false}
-function newCaptcha(){const a=Math.floor(Math.random()*9)+1,b=Math.floor(Math.random()*9)+1;
-capAns=a+b;$("captchaQ").textContent="🛡 Captcha: "+a+" + "+b+" = ?"}
-function unlocked(){return Number(profile?.unlocked_sdg||1)}
-function points(){return Number(profile?.points||0)}
-
-async function loadLevels(){
-const{data}=await sb.from("tiger_levels").select("*");
-(data||[]).forEach(x=>levelEnabled[x.sdg]=x.enabled);
-renderTable();renderAdminLevels();
+function completeDaily(){
+ const today=new Date().toDateString();
+ if(localStorage.getItem("cedarsDaily")===today){
+   document.getElementById("dailyStatus").textContent="Already completed today. Come back tomorrow.";
+   return;
+ }
+ localStorage.setItem("cedarsDaily",today);
+ let p=Number(localStorage.getItem("cedarsPoints")||0)+10;
+ let s=Number(localStorage.getItem("cedarsStreak")||0)+1;
+ localStorage.setItem("cedarsPoints",p);
+ localStorage.setItem("cedarsStreak",s);
+ document.getElementById("points").textContent=p;
+ document.getElementById("streak").textContent=s;
+ document.getElementById("dailyStatus").textContent="✅ Completed today. +10 learning points.";
 }
-function renderAdminLevels(){
-const box=$("adminLevels");if(!box||!profile?.is_admin)return;
-box.innerHTML=TIERS.map(t=>{
-const on=levelEnabled[t[1]]!==false;
-return `<div class="step" style="margin:8px;text-align:left">
-🐯 <strong>${t[0]}</strong> · SDG ${t[1]} · ${t[2]} · 🎰 ${t[4]} · ${on?"✅ Enabled":"⛔ Disabled"}
-<button class="${on?"":"join"}" onclick="toggleLevel(${t[1]},${!on})">
-${on?"⛔ Disable":"✅ Enable"}</button></div>`}).join("");
-}
-async function toggleLevel(sdg,on){
-const{error}=await sb.from("tiger_levels").update({enabled:on}).eq("sdg",sdg);
-toast(error?"❌ "+error.message:(on?"✅ Enabled SDG ":"⛔ Disabled SDG ")+sdg);
-loadLevels();
-}
-
-async function register(){
-if(Number($("captchaA").value)!==capAns){newCaptcha();return $("regMsg").textContent="❌ Captcha wrong"}
-let phone=$("regPhone").value.trim().replace(/[^\d+]/g,"");
-if(phone.startsWith("0"))phone="+256"+phone.slice(1);
-const email=$("regEmail").value.trim().toLowerCase();
-const{data:exists}=await sb.rpc("check_email_phone",{p_email:email,p_phone:phone});
-if(exists)return $("regMsg").textContent="❌ Email or telephone already registered. Login.";
-const{error}=await sb.auth.signUp({email,password:$("regPass").value,options:{data:{
-full_name:$("regName").value.trim(),phone,
-referred_by:new URLSearchParams(location.search).get("ref")||""}}});
-$("regMsg").textContent=error?"❌ "+error.message:"✅ Confirm your email, then Login.";
-newCaptcha();
-}
-async function login(){
-const{data,error}=await sb.auth.signInWithPassword({
-email:$("loginEmail").value.trim(),password:$("loginPass").value});
-if(error)return $("loginMsg").textContent="❌ "+error.message;
-user=data.user;await loadProfile();showPage("home");
-}
-async function forgot(){
-const{error}=await sb.auth.resetPasswordForEmail($("loginEmail").value.trim());
-$("loginMsg").textContent=error?"❌ "+error.message:"✅ Password reset email sent.";
-}
-async function logout(){
-await sb.auth.signOut();user=null;profile=null;setMenu();
-$("guestHome").style.display="block";$("memberHome").style.display="none";
-$("headerUser").textContent="Guest · SEED · 0 pts";
-renderTable();showPage("home");toast("Logged out");
-}
-
-function updateCountdown(){
-if(!profile?.membership_expiry){$("dCountdown").textContent="FREE";
-$("dExpiry").textContent="Free access";return}
-const left=new Date(profile.membership_expiry)-Date.now();
-$("dExpiry").textContent="Contract expires "+new Date(profile.membership_expiry).toLocaleDateString();
-if(left<=0)return $("dCountdown").textContent="EXPIRED";
-const d=Math.floor(left/864e5),h=Math.floor(left/36e5)%24,
-m=Math.floor(left/6e4)%60,s=Math.floor(left/1e3)%60;
-$("dCountdown").textContent=d+"d "+h+"h "+m+"m "+s+"s";
-}
-setInterval(updateCountdown,1000);
-
-async function loadProfile(){
-const{data}=await sb.from("profiles").select("*").eq("id",user.id).single();
-profile=data;if(!profile)return;setMenu();
-$("guestHome").style.display="none";$("memberHome").style.display="block";
-const level=TIERS[Math.min(unlocked(),17)-1];
-$("headerUser").textContent=(profile.full_name||"Member")+" · "+level[0]+" · "+points()+" pts";
-$("dTier").textContent=level[0];
-$("dSdg").textContent="SDG 1-"+unlocked()+" unlocked";
-$("dPoints").textContent=points();$("wPoints").textContent=points();
-$("dLessons").textContent=profile.lessons||0;
-$("dCode").textContent=profile.referral_code||"-";
-$("refCode").textContent=profile.referral_code||"-";
-$("profileInfo").textContent=profile.email+" · "+(profile.phone||"");
-$("profName").value=profile.full_name||"";$("profPhone").value=profile.phone||"";
-$("refLink").value=location.origin+location.pathname+"?ref="+profile.referral_code;
-const qr="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data="+
-encodeURIComponent($("refLink").value);
-$("refQR").src=qr;$("memberQR").src=qr;
-$("memberCardText").textContent=level[0]+" · SDG "+unlocked()+
-" · "+points()+" pts · Code "+(profile.referral_code||"-");
-const{data:team}=await sb.from("profiles")
-.select("full_name,email,created_at").eq("referred_by",profile.referral_code);
-$("dTeam").textContent=team?.length||0;
-$("teamCount").textContent=team?.length||0;
-$("refPoints").textContent=(team?.length||0)*10;
-$("teamList").innerHTML=(team||[]).map(x=>
-`<div class="step" style="margin:8px;text-align:left">👥 ${x.full_name||x.email}<br>
-<small class="muted">Joined ${new Date(x.created_at).toLocaleDateString()}</small></div>`).join("")
-||"<p class='muted'>No referral members yet. Share your link.</p>";
-renderTable();updateCountdown();renderAdminLevels();
-const up=$("unlockProgress");
-if(up)up.textContent="You are on SDG "+unlocked()+" of 17 · "+level[0]+
-" · Next: "+(unlocked()<17?TIERS[unlocked()][0]+" SDG "+(unlocked()+1):"All unlocked 👑");
-}
-async function saveProfile(){
-const{error}=await sb.from("profiles")
-.update({full_name:$("profName").value,phone:$("profPhone").value}).eq("id",user.id);
-$("profMsg").textContent=error?"❌ "+error.message:"✅ Profile saved";loadProfile();
-}
-async function changePass(){
-const{error}=await sb.auth.updateUser({password:$("newPass").value});
-$("profMsg").textContent=error?"❌ "+error.message:"✅ Password changed";
-}
-async function enablePush(){
-if(!("Notification" in window))return toast("Push not supported");
-const p=await Notification.requestPermission();
-toast(p==="granted"?"🔔 Push alerts ON":"Push blocked");
-if(p==="granted")new Notification("🐯 Cedars Empire",{body:"Push alerts are on"});
-}
-function shareWA(){window.open("https://wa.me/?text="+
-encodeURIComponent("Learn SDGs with me on Cedars Empire 🐯 "+$("refLink").value))}
-
-async function withdrawPoints(){
-if(needLogin())return;
-const amt=Number($("wAmount").value);
-if(!amt||amt<100)return $("wMsg").textContent="❌ Minimum 100 points";
-if(amt>points())return $("wMsg").textContent="❌ Not enough points. Balance: "+points();
-const{error}=await sb.from("support").insert({user_id:user.id,
-category:"Withdraw Points",
-subject:"Withdraw "+amt+" points for "+$("wReward").value,
-message:($("wNote").value||"")+" | Balance before: "+points()});
-$("wMsg").textContent=error?"❌ "+error.message:
-"✅ Withdrawal request sent to Admin. Admin confirms your reward.";
-}
-
-function renderTable(){
-$("tigerGrid").innerHTML=TIERS.map(t=>{
-const on=levelEnabled[t[1]]!==false;
-const isNext=t[1]===unlocked()+1;
-let action;
-if(t[1]<=unlocked())action=`<button class="join" onclick="playSDG(${t[1]})">▶ PLAY</button>`;
-else if(!on)action=`⛔ Disabled by Admin`;
-else if(isNext)action=`🔒 <button onclick="payMembership(${t[1]})">💳 Unlock £${t[3]}</button>`;
-else action=`🔒 Unlock SDG ${t[1]-1} first`;
-return `<tr style="opacity:${on?1:.45}">
-<td><strong>🐯 ${t[0]}</strong></td><td>🌍 SDG ${t[1]}</td>
-<td>🎰 ${t[4]}<br><small class="muted">${t[2]}</small></td>
-<td>${t[3]===0?"FREE":"£"+t[3]+" / 1095 days"}</td>
-<td>⭐ ${t[1]*10}</td><td>${on?"✅ Enabled":"⛔ Disabled"}<br>${action}</td></tr>`}).join("");
-}
-async function payMembership(sdgLevel){
-if(needLogin())return;
-const t=TIERS[sdgLevel-1];
-if(levelEnabled[sdgLevel]===false)return toast("⛔ This Tiger is disabled by Admin");
-if(sdgLevel!==unlocked()+1)return toast("🔒 Unlock one at a time. Your next is SDG "+(unlocked()+1));
-if(!confirm("Request "+t[0]+" membership for £"+t[3]+"?\nContract: 1095 days.\nAdmin will contact you for payment, then unlock SDG "+t[1]+"."))return;
-const{error}=await sb.from("memberships").insert({
-user_id:user.id,tier:t[0],sdg:t[1],amount:t[3],status:"pending"});
-toast(error?"❌ "+error.message:"✅ Request sent to Admin.");
-}
-function playSDG(n){sdg=n;
-const t=TIERS[n-1];
-$("playTitle").textContent="🎰 SDG "+n+": "+t[2]+" · "+t[4];
-$("lessonText").textContent="🐯 "+t[0]+" Tiger · SDG "+n+" is about "+t[2]+
-". Casino game: "+t[4]+". Learn for 5 minutes, answer the quiz, then complete the lesson.";
-$("quizBox").innerHTML="";$("playResult").textContent="";
-}
-function pullLever(){const i=["🐯","🌍","🎯","🌲","⭐","💎"];
-$("slotOut").textContent=[0,1,2].map(()=>i[Math.floor(Math.random()*i.length)]).join(" ")}
-function startQuiz(){
-$("quizBox").innerHTML=`<p><strong>🧠 What is SDG ${sdg} about?</strong></p>
-<button onclick="quizAnswer(false)">Money games</button>
-<button class="join" onclick="quizAnswer(true)">${TIERS[sdg-1][2]}</button>
-<button onclick="quizAnswer(false)">Nothing</button>`;
-}
-async function quizAnswer(ok){
-if(needLogin())return;
-if(!ok)return $("playResult").textContent="❌ Try again";
-const{error}=await sb.rpc("add_points",{p_points:sdg*10,p_reason:"Quiz SDG "+sdg});
-$("playResult").textContent=error?"❌ "+error.message:"✅ Correct! +"+(sdg*10)+" points";
-loadProfile();
-}
-function startTimer(){clearInterval(timer);timer=setInterval(()=>{sec++;
-$("timerDisplay").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+
-String(sec%60).padStart(2,"0")+" / 05:00";
-if(sec>=300){clearInterval(timer);toast("✅ 5 minutes complete")}},1000)}
-function pauseTimer(){clearInterval(timer)}
-async function completeLesson(){
-if(needLogin())return;
-const{error}=await sb.rpc("complete_lesson",{p_sdg:sdg});
-toast(error?"❌ "+error.message:"✅ Lesson complete, points added");
-loadProfile();
-}
-
-async function redeem(){
-if(needLogin())return;
-const{data,error}=await sb.rpc("redeem_points_code",
-{p_code:$("redeemCode").value.trim().toUpperCase()});
-$("redeemMsg").textContent=error?"❌ "+error.message:"✅ +"+data+" Learning Points";
-loadProfile();loadRedeems();
-}
-async function loadRedeems(){
-if(!user)return;
-const{data}=await sb.from("redemptions").select("*")
-.eq("user_id",user.id).order("created_at",{ascending:false});
-$("redeemGrid").innerHTML=(data||[]).map(x=>`<tr><td>🎟 ${x.code}</td>
-<td>⭐ ${x.points||0}</td><td>${new Date(x.created_at).toLocaleDateString()}</td></tr>`).join("")
-||"<tr><td colspan='3'>No redemptions yet</td></tr>";
-}
-async function loadHistory(){
-if(!user)return $("historyList").innerHTML="<p class='muted'>Login first</p>";
-const[a,b]=await Promise.all([
-sb.from("points_history").select("*").eq("user_id",user.id),
-sb.from("memberships").select("*").eq("user_id",user.id)]);
-const rows=[...(a.data||[]).map(x=>[x.created_at,"⭐ +"+x.points+" · "+x.reason]),
-...(b.data||[]).map(x=>[x.created_at,"💳 "+x.tier+" SDG "+x.sdg+" £"+x.amount+" · 1095 days · "+x.status])]
-.sort((x,y)=>new Date(y[0])-new Date(x[0]));
-$("historyList").innerHTML=rows.map(r=>
-`<div class="step" style="margin:8px;text-align:left"><strong>${r[1]}</strong><br>
-<small class="muted">${new Date(r[0]).toLocaleString()}</small></div>`).join("")
-||"<p class='muted'>No history yet.</p>";
-}
-async function sendSupport(){
-if(needLogin())return;
-const{error}=await sb.from("support").insert({user_id:user.id,
-category:$("supCat").value,subject:$("supSubject").value,message:$("supMsg").value});
-$("supOut").textContent=error?"❌ "+error.message:"✅ Sent to Admin";
-}
-
-async function createCode(){
-const{error}=await sb.from("redemption_codes").insert({
-code:$("newCode").value.trim().toUpperCase(),
-points:Number($("newCodePts").value),
-max_uses:Number($("newCodeUses").value||1)});
-$("codeMsg").textContent=error?"❌ "+error.message:"✅ Points code created";
-}
-async function adminMember(id,fn){
-const{error}=await sb.rpc(fn,{p_id:id});
-toast(error?"❌ "+error.message:"✅ Done");
-loadAdmin();loadProfile();
-}
-async function loadAdmin(){
-if(!profile?.is_admin)return;
-renderAdminLevels();
-const[mem,u,s]=await Promise.all([
-sb.from("memberships").select("*").eq("status","pending").order("created_at",{ascending:false}),
-sb.from("profiles").select("*").order("created_at",{ascending:false}),
-sb.from("support").select("*").order("created_at",{ascending:false})]);
-$("adminMembers").innerHTML=(mem.data||[]).map(x=>`
-<div class="step" style="margin:8px">
-💳 <strong>${x.tier} SDG ${x.sdg} · £${x.amount} · 1095 days</strong><br>
-<small class="muted">${new Date(x.created_at).toLocaleString()}</small><br>
-<button class="join" onclick="adminMember('${x.id}','admin_activate_membership')">✅ Payment Received, Unlock 1095 Days</button>
-<button onclick="adminMember('${x.id}','admin_reject_membership')">❌ Reject</button>
-</div>`).join("")||"<p class='muted'>No pending memberships</p>";
-$("adminUsers").innerHTML=(u.data||[]).map(x=>
-`<div class="step" style="margin:8px;text-align:left">
-${x.full_name||"Member"} · 🐯 ${TIERS[Math.min(x.unlocked_sdg||1,17)-1][0]} · ⭐ ${x.points||0}<br>
-<small class="muted">${x.email} · ${x.phone||""} · Ref: ${x.referral_code||""}</small></div>`).join("");
-$("adminSupport").innerHTML=(s.data||[]).map(x=>
-`<div class="step" style="margin:8px;text-align:left">
-🆘 ${x.category}: ${x.subject}<br><small class="muted">${x.message}</small></div>`).join("")
-||"<p class='muted'>No support messages</p>";
-const pending=(mem.data?.length||0)+(s.data?.length||0);
-if(pending&&"Notification" in window&&Notification.permission==="granted")
-new Notification("👑 Cedars Admin",{body:pending+" pending items"});
-}
-
-window.onload=async()=>{
-newCaptcha();setMenu();loadLevels();
-const{data}=await sb.auth.getUser();
-if(data.user){user=data.user;loadProfile()}
-};
+document.getElementById("points").textContent=localStorage.getItem("cedarsPoints")||0;
+document.getElementById("streak").textContent=localStorage.getItem("cedarsStreak")||0;
+render();
 </script>
-</body></html>
+</body>
+</html>
