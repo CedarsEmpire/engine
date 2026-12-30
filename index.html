@@ -23,6 +23,7 @@ button.join{background:linear-gradient(180deg,#ffe27a,#d4af37);color:#07130c;fon
 input,select{width:100%;max-width:520px;display:block;margin:10px auto;padding:14px;font-family:Arial,sans-serif;font-size:16px;border-radius:13px;border:1px solid #d4af37}
 .tableWrap{overflow-x:auto}table{width:100%;min-width:720px;border-collapse:collapse;background:#07130c}
 th,td{border:1px solid #2e5c40;padding:11px;text-align:left}th{background:#d4af37;color:#07130c}
+.qr{width:220px;height:220px;background:#fff;border-radius:14px;padding:8px}
 #toast{position:fixed;left:12px;right:12px;bottom:56px;z-index:999;display:none;background:#d4af37;color:#07130c;font-weight:bold;text-align:center;padding:15px;border-radius:14px}
 @media(max-width:600px){main{padding:104px 10px 64px}button{width:100%}nav button{width:auto}}
 </style></head><body>
@@ -70,6 +71,11 @@ th,td{border:1px solid #2e5c40;padding:11px;text-align:left}th{background:#d4af3
 <div class="step">⏳ Contract Ends<div class="big" id="dCountdown">FREE</div><span class="muted" id="dExpiry">Free access</span></div>
 <div class="step">🎟 Referral Code<div class="big" id="dCode">-</div><span class="muted">Share to learn together</span></div>
 </div>
+<div class="step" style="max-width:320px;margin:14px auto">
+<h3>🐯 My Membership Card</h3>
+<img id="memberQR" class="qr" alt="Membership QR">
+<p class="muted" id="memberCardText">SEED · SDG 1</p>
+</div>
 <button class="join" onclick="showPage('casino')">🎰 Membership Levels</button>
 <button onclick="showPage('referral')">👥 Referral</button>
 <button onclick="showPage('withdraw')">🏧 Withdraw Points</button>
@@ -108,7 +114,7 @@ th,td{border:1px solid #2e5c40;padding:11px;text-align:left}th{background:#d4af3
 Admin can Enable or Disable any Tiger. Contract is 1095 days.</span><br>
 <strong id="unlockProgress">You are on SDG 1 of 17</strong></div>
 <div class="tableWrap"><table>
-<thead><tr><th>🐯 Membership</th><th>= 🌍 SDG</th><th>= 🎰 Lessons</th>
+<thead><tr><th>🐯 Membership</th><th>= 🌍 SDG</th><th>= 🎰 Casino Lesson</th>
 <th>💳 Fee / 1095 Days</th><th>⭐ Points</th><th>Status / Action</th></tr></thead>
 <tbody id="tigerGrid"></tbody></table></div></div>
 
@@ -144,6 +150,11 @@ Admin can Enable or Disable any Tiger. Contract is 1095 days.</span><br>
 <div class="step">⭐ Referral Points<div class="big" id="refPoints">0</div><span class="muted">10 pts per member</span></div>
 </div>
 <input id="refLink" readonly>
+<div class="step" style="max-width:320px;margin:14px auto">
+<h3>📱 My Referral QR Code</h3>
+<img id="refQR" class="qr" alt="Referral QR">
+<p class="muted">Friends scan to register on your team</p>
+</div>
 <button class="join" onclick="copyText(document.getElementById('refLink').value)">📋 Copy Referral Link</button>
 <button onclick="copyText(document.getElementById('refCode').textContent)">🎟 Copy Code</button>
 <button onclick="shareWA()">💬 Share on WhatsApp</button>
@@ -219,15 +230,23 @@ const sb=supabase.createClient(
 "https://ipyvewpjtpgfuqfwizlr.supabase.co",
 "sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj");
 const CONTRACT_DAYS=1095;
-const TIERS=[["SEED",1,"No Poverty",0],["SPROUT",2,"Zero Hunger",5],
-["ROOT",3,"Good Health",8],["CUB",4,"Quality Education",10],
-["PAW",5,"Gender Equality",12],["STRIPE",6,"Clean Water",15],
-["HUNTER",7,"Clean Energy",18],["GUARDIAN",8,"Decent Work",20],
-["WARRIOR",9,"Innovation",25],["KING",10,"Reduced Inequalities",30],
-["EMPEROR",11,"Sustainable Cities",35],["LEGEND",12,"Responsible Consumption",40],
-["TITAN",13,"Climate Action",45],["SOVEREIGN",14,"Life Below Water",50],
-["MONARCH",15,"Life On Land",60],["DYNASTY",16,"Peace and Justice",75],
-["CEDARS EMPIRE",17,"Partnerships",100]];
+const TIERS=[["SEED",1,"No Poverty",0,"Golden Vault Slots"],
+["SPROUT",2,"Zero Hunger",5,"Harvest Roulette"],
+["ROOT",3,"Good Health",8,"Heartbeat Cards"],
+["CUB",4,"Quality Education",10,"Millionaire Quiz"],
+["PAW",5,"Gender Equality",12,"Crown Table"],
+["STRIPE",6,"Clean Water",15,"Blue Diamond Slots"],
+["HUNTER",7,"Clean Energy",18,"Solar Roulette"],
+["GUARDIAN",8,"Decent Work",20,"Boss Dice"],
+["WARRIOR",9,"Innovation",25,"Robot Slots"],
+["KING",10,"Reduced Inequalities",30,"Golden Ladder"],
+["EMPEROR",11,"Sustainable Cities",35,"City Builder Roulette"],
+["LEGEND",12,"Responsible Consumption",40,"Treasure or Trash"],
+["TITAN",13,"Climate Action",45,"Fire & Ice Wheel"],
+["SOVEREIGN",14,"Life Below Water",50,"Ocean Pearl Slots"],
+["MONARCH",15,"Life On Land",60,"Safari Dice"],
+["DYNASTY",16,"Peace and Justice",75,"Scales of Justice"],
+["CEDARS EMPIRE",17,"Partnerships",100,"Global Jackpot"]];
 let user=null,profile=null,sdg=1,timer=null,sec=0,capAns=0,levelEnabled={};
 
 function showPage(n){
@@ -263,7 +282,7 @@ const box=$("adminLevels");if(!box||!profile?.is_admin)return;
 box.innerHTML=TIERS.map(t=>{
 const on=levelEnabled[t[1]]!==false;
 return `<div class="step" style="margin:8px;text-align:left">
-🐯 <strong>${t[0]}</strong> · SDG ${t[1]} · ${t[2]} · ${on?"✅ Enabled":"⛔ Disabled"}
+🐯 <strong>${t[0]}</strong> · SDG ${t[1]} · ${t[2]} · 🎰 ${t[4]} · ${on?"✅ Enabled":"⛔ Disabled"}
 <button class="${on?"":"join"}" onclick="toggleLevel(${t[1]},${!on})">
 ${on?"⛔ Disable":"✅ Enable"}</button></div>`}).join("");
 }
@@ -330,6 +349,11 @@ $("refCode").textContent=profile.referral_code||"-";
 $("profileInfo").textContent=profile.email+" · "+(profile.phone||"");
 $("profName").value=profile.full_name||"";$("profPhone").value=profile.phone||"";
 $("refLink").value=location.origin+location.pathname+"?ref="+profile.referral_code;
+const qr="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data="+
+encodeURIComponent($("refLink").value);
+$("refQR").src=qr;$("memberQR").src=qr;
+$("memberCardText").textContent=level[0]+" · SDG "+unlocked()+
+" · "+points()+" pts · Code "+(profile.referral_code||"-");
 const{data:team}=await sb.from("profiles")
 .select("full_name,email,created_at").eq("referred_by",profile.referral_code);
 $("dTeam").textContent=team?.length||0;
@@ -380,13 +404,14 @@ $("tigerGrid").innerHTML=TIERS.map(t=>{
 const on=levelEnabled[t[1]]!==false;
 const isNext=t[1]===unlocked()+1;
 let action;
-if(t[1]<=unlocked())action=`<button class="join" onclick="playSDG(${t[1]},'${t[2]}')">▶ PLAY</button>`;
+if(t[1]<=unlocked())action=`<button class="join" onclick="playSDG(${t[1]})">▶ PLAY</button>`;
 else if(!on)action=`⛔ Disabled by Admin`;
 else if(isNext)action=`🔒 <button onclick="payMembership(${t[1]})">💳 Unlock £${t[3]}</button>`;
 else action=`🔒 Unlock SDG ${t[1]-1} first`;
 return `<tr style="opacity:${on?1:.45}">
 <td><strong>🐯 ${t[0]}</strong></td><td>🌍 SDG ${t[1]}</td>
-<td>🎰 ${t[2]}</td><td>${t[3]===0?"FREE":"£"+t[3]+" / 1095 days"}</td>
+<td>🎰 ${t[4]}<br><small class="muted">${t[2]}</small></td>
+<td>${t[3]===0?"FREE":"£"+t[3]+" / 1095 days"}</td>
 <td>⭐ ${t[1]*10}</td><td>${on?"✅ Enabled":"⛔ Disabled"}<br>${action}</td></tr>`}).join("");
 }
 async function payMembership(sdgLevel){
@@ -399,9 +424,11 @@ const{error}=await sb.from("memberships").insert({
 user_id:user.id,tier:t[0],sdg:t[1],amount:t[3],status:"pending"});
 toast(error?"❌ "+error.message:"✅ Request sent to Admin.");
 }
-function playSDG(n,name){sdg=n;
-$("playTitle").textContent="🎰 SDG "+n+": "+name;
-$("lessonText").textContent="SDG "+n+" is about "+name+". Learn for 5 minutes, answer the quiz, then complete the lesson.";
+function playSDG(n){sdg=n;
+const t=TIERS[n-1];
+$("playTitle").textContent="🎰 SDG "+n+": "+t[2]+" · "+t[4];
+$("lessonText").textContent="🐯 "+t[0]+" Tiger · SDG "+n+" is about "+t[2]+
+". Casino game: "+t[4]+". Learn for 5 minutes, answer the quiz, then complete the lesson.";
 $("quizBox").innerHTML="";$("playResult").textContent="";
 }
 function pullLever(){const i=["🐯","🌍","🎯","🌲","⭐","💎"];
