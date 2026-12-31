@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CEDARS EMPIRE Admin Synced</title>
+<title>CEDARS EMPIRE Admin</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
@@ -18,7 +18,7 @@ header h1{font-size:18px;margin:0;flex:1}header h1 span{color:#ffd34d}
 main{flex:1;min-width:0;padding:16px}.page{max-width:1150px;margin:auto}
 .card{background:#fff;border:1px solid #dbe5f1;border-radius:14px;padding:16px;margin:12px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}
-.stat small{color:#6b7f96}.stat b{display:block;font-size:23px;color:#0b5cad;margin-top:4px;word-break:break-word}
+.stat small{color:#6b7f96}.stat b{display:block;font-size:22px;color:#0b5cad;margin-top:4px;word-break:break-word}
 .btn{background:#ffd34d;border:0;padding:9px 13px;border-radius:9px;font-weight:800;cursor:pointer;margin:3px}
 .blue{background:#0b5cad!important;color:#fff}.green{background:#168a4a!important;color:#fff}
 .red{background:#d92d20!important;color:#fff}.grey{background:#e8eef6!important}
@@ -31,7 +31,7 @@ td{padding:9px;border-bottom:1px solid #e3ebf5;vertical-align:top}
 .warn{background:#fff4d6;color:#8a5a00}.bad{background:#ffe4e0;color:#a11}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#16a34a;animation:p 1s infinite}
 @keyframes p{50%{opacity:.25}}
-#feed{height:150px;overflow:auto;background:#0b1d33;color:#dff2ff;border-radius:10px;padding:11px;font-size:13px}
+#feed{height:120px;overflow:auto;background:#0b1d33;color:#dff2ff;border-radius:10px;padding:11px;font-size:13px}
 .robot img,img.proof{width:100%;max-width:220px;height:130px;object-fit:cover;border-radius:10px}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar input{flex:1;min-width:170px}
 .bar{height:14px;background:#0b5cad;border-radius:8px}
@@ -42,37 +42,64 @@ td{padding:9px;border-bottom:1px solid #e3ebf5;vertical-align:top}
 </style></head><body>
 <header><button id="menuBtn" onclick="toggleMenu()">☰ Menu</button>
 <h1>🌲 CEDARS <span>EMPIRE</span> Admin</h1>
-<span id="live" class="pill warn">● CONNECTING</span></header>
-<div id="layout"><aside id="side"></aside>
+<span id="live" class="pill warn">● LOGIN REQUIRED</span></header>
+<div id="layout"><aside id="side" style="display:none"></aside>
 <main id="main"><div class="card">Loading...</div></main></div>
 <div class="modal" id="modal"><div class="modalBox">
 <button class="btn red" onclick="document.getElementById('modal').style.display='none'">Close</button>
 <div id="modalBody"></div></div></div>
 
 <script>
+const CONFIG={
+ supabaseUrl:"https://ipyvewpjtpgfuqfwizlr.supabase.co",
+ supabaseRest:"https://ipyvewpjtpgfuqfwizlr.supabase.co/rest/v1/",
+ supabaseKey:"sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj",
+ adminEmail:"cryptome2030@gmail.com",
+ wallets:{
+  TRON:{coin:"USDT",network:"TRC20",address:"TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN"},
+  BNB:{coin:"BNB/USDT",network:"BEP20",address:"0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B"},
+  USDC:{coin:"USDC",network:"ERC20/BEP20",address:"0x6DB27eE3ccB9c80990c45C7d80e98D08a8995e49"},
+  SOL:{coin:"SOL",network:"Solana",address:"4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8"}
+ },
+ fees:{
+  withdraw:{percent:25,min:100,max:20000,approval:"Manual 48h"},
+  p2p:{percent:3,min:100,max:20000,approval:"Instant"}
+ },
+ referral:{gen1:10,gen2:5,gen3:2},
+ dailyRate:1.2,
+ refreshMs:2500
+};
 window.onerror=m=>{$("main").innerHTML="<div class='card'><h2>Error</h2><p>"+m+"</p></div>"};
-const db=supabase.createClient("https://ipyvewpjtpgfuqfwizlr.supabase.co",
-"sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj");
-const PENDING="pending_admin_approval";
-let profiles=[],C={},aiOn=true,aiBusy=false,currentPage="dashboard",countryFilter="All";
+const db=supabase.createClient(CONFIG.supabaseUrl,CONFIG.supabaseKey);
+const ADMIN=CONFIG.adminEmail,PENDING="pending_admin_approval";
+let profiles=[],C={user:null},aiOn=true,aiBusy=false,currentPage="login",
+countryFilter="All",authTab="login";
 const $=id=>document.getElementById(id);
 const money=n=>"$"+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const date=v=>v?new Date(v).toLocaleString():"-";
+function feeCalc(amount,type){
+ let f=CONFIG.fees[type],amt=+amount||0;
+ let fee=Math.max(f.min,Math.min(f.max,amt*f.percent/100));
+ if(amt<f.min||amt>f.max)fee=amt*f.percent/100;
+ return{fee,receive:amt-fee,percent:f.percent};
+}
 
 const MENU=[
 ["COMMAND",[["dashboard","🏠 Dashboard"],["ai","🤖 AI Workers"],["robots","🦾 Live Robots"]]],
 ["MONEY",[["balances","🏦 Balances"],["deposits","⬇️ Deposits"],["activations","⚙️ Activations"],
 ["claims","💰 Daily Claims"],["p2p","🔄 P2P"],["withdraws","💸 Withdrawals"],["ledger","🧾 Ledger"]]],
-["USERS",[["users","👥 All Users"],["countries","🌍 Countries"],["kyc","🪪 KYC"],["referrals","🤝 Referrals"]]],
+["USERS",[["users","👥 All Users"],["countries","🌍 Countries"],["kyc","🪪 KYC"],["referrals","🤝 Referrals 3 Gen"]]],
 ["AI OPERATIONS",[["sourcing","🔎 Data Sourcing Live"],["verifyhistory","✅ Verification History"],
 ["shifts","🧠 Shift Tasks"],["packages","📦 Packages"],["tickets","🎧 Tickets"],
 ["pilots","🏢 Pilot Bookings"],["revenue","📊 Revenue"]]],
-["SYSTEM",[["audit","🛡️ Audit Log"],["tools","🔧 Admin Tools"],["login","🔐 Admin Login"]]]];
+["SYSTEM",[["wallets","👛 Wallets & Fees"],["audit","🛡️ Audit Log"],["tools","🔧 Admin Tools"],["login","🔐 Admin"]]]];
 const TITLES={};MENU.forEach(g=>g[1].forEach(i=>TITLES[i[0]]=i[1]));
 
 function pc(a){let n=(a||[]).filter(x=>x.status===PENDING).length;return n||""}
 function renderMenu(){
+ if(!C.user){$("side").style.display="none";return}
+ $("side").style.display="";
  $("side").innerHTML=MENU.map(g=>"<h4>"+g[0]+"</h4>"+g[1].map(i=>{
   let b=i[0]==="users"?profiles.length||"":i[0]==="deposits"?pc(C.deps):
    i[0]==="activations"?pc(C.acts):i[0]==="claims"?pc(C.claims):
@@ -81,14 +108,14 @@ function renderMenu(){
   return `<button class="${currentPage===i[0]?"on":""}" onclick="showPage('${i[0]}')">
   <span>${i[1]}</span>${b?`<span class="badge">${b}</span>`:""}</button>`}).join("")).join("");
 }
-function toggleMenu(){$("side").classList.toggle("open")}
-function showPage(id){currentPage=id;renderMenu();renderPage();$("side").classList.remove("open");window.scrollTo(0,0)}
-function feed(m){let f=$("feed");if(f)f.innerHTML="<div>"+new Date().toLocaleTimeString()+" "+esc(m)+"</div>"+f.innerHTML}
+function toggleMenu(){if(C.user)$("side").classList.toggle("open")}
+function showPage(id){if(!C.user)id="login";currentPage=id;renderMenu();renderPage();
+ $("side").classList.remove("open");window.scrollTo(0,0)}
 function uname(id){let p=profiles.find(x=>x.id===id);
  return p?`<b>${esc(p.full_name||"-")}</b><br>${esc(p.email)}<br>${esc(p.country||"")}`:esc(id||"-")}
 function tbl(h,rows){return `<div class="scroll"><table><thead><tr>${h.map(x=>"<th>"+x+"</th>").join("")}</tr></thead>
- <tbody>${rows||`<tr><td colspan="${h.length}">No records yet</td></tr>`}</tbody></table></div>`}
-function toolbar(){return `<div class="toolbar"><input placeholder="🔍 Search..."
+ <tbody>${rows||`<tr><td colspan="${h.length}">No records</td></tr>`}</tbody></table></div>`}
+function toolbar(){return `<div class="toolbar"><input placeholder="🔍 Search"
  oninput="let q=this.value.toLowerCase();document.querySelectorAll('tbody tr').forEach(tr=>tr.style.display=tr.textContent.toLowerCase().includes(q)?'':'none')">
  <button class="btn blue" onclick="loadAll()">🔄 Refresh</button>
  <button class="btn grey" onclick="exportCSV()">Export CSV</button></div>`}
@@ -111,14 +138,13 @@ async function signed(bucket,path){
  return `<a href="${r.data.signedUrl}" target="_blank">Open</a><br>
  <img class="proof" src="${r.data.signedUrl}" onerror="this.style.display='none'">`;
 }
-
 async function get(t,o="created_at"){
  let r=await db.from(t).select("*").order(o,{ascending:false}).limit(500);
  if(r.error){console.warn(t,r.error.message);return[]}
  return r.data||[];
 }
 async function loadAll(){
- let user=(await db.auth.getUser()).data.user;
+ if(!C.user)return;
  profiles=await get("profiles");
  let v=await Promise.all([
   get("wallet_transactions"),get("unit_activations"),get("daily_claims"),
@@ -128,11 +154,12 @@ async function loadAll(){
   get("packages","sort_order"),get("daily_revenue","revenue_date"),
   get("pilot_requests"),get("support_messages"),get("admin_audit_log"),
   get("wallet_credits"),get("site_announcements","sort_order"),
-  get("site_settings","key")]);
+  get("site_settings","key"),get("admin_users")]);
+ let user=C.user;
  C={user,deps:v[0],acts:v[1],claims:v[2],shifts:v[3],p2p:v[4],wds:v[5],
  subs:v[6],robots:v[7],robotWorkers:v[8],leads:v[9],verifications:v[10],
  packs:v[11],rev:v[12],pilots:v[13],sup:v[14],audit:v[15],credits:v[16],
- notices:v[17],settings:v[18]};
+ notices:v[17],settings:v[18],admins:v[19]};
  if(C.packs)C.packs.sort((a,b)=>(a.sort_order||a.units)-(b.sort_order||b.units));
  renderMenu();await renderPage();
 }
@@ -144,15 +171,19 @@ function totals(){
   pending:[...(C.deps||[]),...(C.acts||[]),...(C.claims||[]),...(C.p2p||[]),...(C.wds||[])]
    .filter(x=>x.status===PENDING).length,
   pendDep:(C.deps||[]).filter(x=>x.status===PENDING).reduce((a,x)=>a+(+x.amount||0),0),
-  pendWd:(C.wds||[]).filter(x=>x.status===PENDING).reduce((a,x)=>a+(+x.amount||0),0)
+  pendWd:(C.wds||[]).filter(x=>x.status===PENDING).reduce((a,x)=>a+(+x.amount||0),0),
+  pilotRevenue:(C.rev||[]).reduce((a,x)=>a+(+x.gross||0),0),
+  pilotCount:(C.pilots||[]).length,
+  pilotApproved:(C.pilots||[]).filter(x=>/approved|active/i.test(x.status||"")).length
  };
 }
 function balanceCards(){
  let t=totals(),treasury=t.dep+t.earn;
  let op=treasury*.4,sp=treasury*.3,re=treasury*.2,bu=treasury*.1;
  let target=590000000000000,prog=Math.min(100,treasury/target*100);
- return `<div class="card"><h3>🏦 BALANCES TOP - ROBOTS <span class="pill">✓ REAL SUPABASE • LIVE</span></h3>
- <p>Updated: ${new Date().toLocaleTimeString()} • Auto-refresh 15s + Realtime</p>
+ let vt=(C.verifications||[]).length;
+ let vs=(C.verifications||[]).reduce((a,x)=>a+(x.ai_score||0),0);
+ return `<div class="card"><h3>🏦 BALANCES TOP - ROBOTS <span class="pill">● LIVE</span></h3>
  <div class="grid">
   <div class="card stat"><small>🤖 ROBOT 1 TREASURY</small><b>${money(treasury)}</b><span class="pill">✓ VERIFIED SAFE</span></div>
   <div class="card stat"><small>🤖 ROBOT 2 OPERATIONAL 40%</small><b>${money(op)}</b><span class="pill">✓ VERIFIED SAFE</span></div>
@@ -160,12 +191,18 @@ function balanceCards(){
   <div class="card stat"><small>🤖 ROBOT 4 RESERVED 20%</small><b>${money(re)}</b><span class="pill">✓ VERIFIED SAFE</span></div>
   <div class="card stat"><small>🤖 ROBOT 5 EARNINGS LIVE</small><b>${money(t.earn)}</b><span class="pill">● LIVE</span></div>
   <div class="card stat"><small>🤖 ROBOT 6 BUFFER 10%</small><b>${money(bu)}</b><span class="pill">✓ VERIFIED SAFE</span></div>
- </div><p>Reconciliation: ${money(op)} + ${money(sp)} + ${money(re)} + ${money(bu)} = <b>${money(op+sp+re+bu)}</b> ✓</p></div>
- <div class="card"><h3>👑 TARGET GOAL</h3><div class="grid">
-  <div class="card stat"><small>TARGET</small><b>£590,000,000,000,000</b>Vision goal</div>
-  <div class="card stat"><small>REAL NOW</small><b>${money(treasury)}</b></div>
+  <div class="card stat"><small>🏢 PILOT BALANCE</small><b>${money(t.pilotRevenue)}</b>
+  <span class="pill">${t.pilotApproved}/${t.pilotCount} PILOTS</span></div>
+  <div class="card stat"><small>✅ AI VERIFIED TASKS</small><b>${vt}</b>Score ${vs}</div>
+ </div></div>
+ <div class="card"><h3>👑 TARGET TREASURY GOAL</h3><div class="grid">
+  <div class="card stat"><small>TARGET</small><b>£590,000,000,000,000</b></div>
+  <div class="card stat"><small>REAL TREASURY</small><b>${money(treasury)}</b></div>
   <div class="card stat"><small>PROGRESS</small><b>${prog.toFixed(8)}%</b></div>
-  <div class="card stat"><small>UNITS / USERS / PENDING</small><b>${t.units} / ${profiles.length} / ${t.pending}</b></div>
+  <div class="card stat"><small>UNITS</small><b>${t.units}</b></div>
+  <div class="card stat"><small>USERS</small><b>${profiles.length}</b></div>
+  <div class="card stat"><small>PENDING</small><b>${t.pending}</b></div>
+  <div class="card stat"><small>UPDATED</small><b>${new Date().toLocaleTimeString()}</b></div>
  </div><div style="height:16px;background:#e8eef6;border-radius:20px;overflow:hidden">
  <div style="height:100%;width:${Math.max(prog,.5)}%;background:#16a34a"></div></div></div>
  <div class="grid">
@@ -177,30 +214,61 @@ function balanceCards(){
 }
 function aiHTML(){
  let w=(C.robotWorkers||[]).filter(x=>/Worker/i.test(x.name));
- if(!w.length)w=[{name:"Scout Worker",type:"AI Data Sourcing",status:"live",current_job:"Run robot_workers SQL",jobs_done:0},
- {name:"Verify Worker",type:"AI Task Verification",status:"live",current_job:"Run robot_workers SQL",jobs_done:0}];
- return `<div class="card"><h3><span class="dot"></span> Automated AI Workers ${aiOn?"RUNNING":"PAUSED"}</h3>
+ return `<div class="card"><h3><span class="dot"></span> AI Workers ${aiOn?"RUNNING":"PAUSED"}</h3>
  <div class="grid">${w.map(x=>`<div class="card"><b>🤖 ${esc(x.name)}</b><br>${esc(x.type||"")}<br>
- ${pill(x.status)}<p>${esc(x.current_job||"Working")}<br>Jobs: ${x.jobs_done||0}<br>Heartbeat: ${date(x.last_seen)}</p></div>`).join("")}</div>
+ ${pill(x.status)}<p>${esc(x.current_job||"")}<br>Jobs ${x.jobs_done||0}<br>${date(x.last_seen)}</p></div>`).join("")||"No records"}</div>
  <button class="btn green" onclick="autoAI()">Run AI Now</button>
- <button class="btn grey" onclick="aiOn=!aiOn;renderPage()">${aiOn?"Pause":"Start"} Auto AI</button></div>`;
+ <button class="btn grey" onclick="aiOn=!aiOn;renderPage()">${aiOn?"Pause":"Start"}</button></div>`;
 }
 function chartsHTML(){
  let by={};profiles.forEach(p=>{let c=p.country||"Unknown";by[c]=(by[c]||0)+1});
- return `<div class="card"><h3>📊 Users by Country</h3>${
+ return `<div class="card"><h3>📊 Countries</h3>${
  Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([c,n])=>
- `<p>${esc(c)} - ${n} users</p><div class="bar" style="width:${Math.min(100,n/Math.max(1,profiles.length)*100)}%"></div>`).join("")
- ||"<p>No users yet</p>"}</div>`;
+ `<p>${esc(c)} - ${n}</p><div class="bar" style="width:${Math.min(100,n/Math.max(1,profiles.length)*100)}%"></div>`).join("")}</div>`;
+}
+function walletCards(){
+ return `<div class="grid">${Object.entries(CONFIG.wallets).map(([k,w])=>
+ `<div class="card"><b>${k} ${esc(w.coin)}</b><br>${esc(w.network)}<br>
+ <small style="word-break:break-all">${esc(w.address)}</small><br>
+ <button class="btn grey" onclick="navigator.clipboard.writeText('${w.address}');alert('Copied')">Copy</button></div>`).join("")}</div>`;
+}
+function feeTable(type){
+ let rows=[100,500,1000,5000,10000,20000].map(a=>{
+  let f=feeCalc(a,type);
+  return `<tr><td>${money(a)}</td><td>${f.percent}%</td><td>${money(f.fee)}</td><td><b>${money(f.receive)}</b></td></tr>`}).join("");
+ return tbl(["Amount","Fee %","Fee","Receive"],rows);
+}
+function refGen(p){
+ let g1=profiles.filter(x=>x.referred_by===p.referral_code);
+ let g2=profiles.filter(x=>g1.some(y=>x.referred_by===y.referral_code));
+ let g3=profiles.filter(x=>g2.some(y=>x.referred_by===y.referral_code));
+ return{g1,g2,g3};
 }
 
 async function renderPage(){
- let id=currentPage,t=totals(),h=`<div class="page"><h2>${TITLES[id]}</h2>`;
+ if(!C.user){
+  $("main").innerHTML=`<div class="page"><div class="card">
+  <h2>🌲 CEDARS EMPIRE Command Center</h2>
+  <button class="btn ${authTab==="login"?"blue":"grey"}" onclick="authTab='login';renderPage()">Login</button>
+  <button class="btn ${authTab==="register"?"blue":"grey"}" onclick="authTab='register';renderPage()">Register</button>
+  ${authTab==="register"?`
+   <input id="regName" placeholder="Full name">
+   <input id="email" placeholder="Admin email">
+   <input id="pass" type="password" placeholder="Password">
+   <button class="btn green" onclick="registerAdmin()">Register</button>`
+  :`
+   <input id="email" placeholder="Admin email">
+   <input id="pass" type="password" placeholder="Password">
+   <button class="btn blue" onclick="login()">Login to Dashboard</button>`}
+  </div></div>`;return;
+ }
+ let id=currentPage,t=totals(),h=`<div class="page"><h2>${TITLES[id]||""}</h2>`;
  if(id==="dashboard"){
-  h+=`<div class="card"><b>${C.user?"Logged in: "+esc(C.user.email):"Not logged in"}</b>
+  h+=`<div class="card"><b>${esc(C.user.email)}</b>
   <button class="btn blue" onclick="loadAll()">🔄 Sync</button>
-  <button class="btn" onclick="showPage('login')">Login</button></div>
+  <button class="btn grey" onclick="logout()">Logout</button></div>
   ${balanceCards()}${aiHTML()}${chartsHTML()}
-  <div class="card"><h3>⚡ Live Activity</h3><div id="feed"><div>Treasury ${money(t.dep+t.earn)} updated ${new Date().toLocaleTimeString()}</div></div></div>`;
+  <div class="card"><h3>⚡ Live</h3><div id="feed"><div>${money(t.dep+t.earn)} ${new Date().toLocaleTimeString()}</div></div></div>`;
  }
  if(id==="ai"){
   h+=aiHTML()+`<div class="card">${tbl(["Date","Robot","User","Mission","Score","Verdict"],
@@ -210,18 +278,16 @@ async function renderPage(){
  if(id==="robots"){
   let list=(C.robotWorkers&&C.robotWorkers.length)?C.robotWorkers:(C.robots||[]);
   h+=`<div class="card"><button class="btn blue" onclick="addRobot()">+ Add Robot</button></div>`;
-  h+=list.length?`<div class="grid">${list.map(x=>`<div class="card robot">
+  h+=`<div class="grid">${list.map(x=>`<div class="card robot">
    ${x.image_url?`<img src="${x.image_url}">`:""}
    <h3>CEDARS EMPIRE<br>${esc(x.name)}</h3>${pill(x.status)}
-   <p>${esc(x.type||"")}<br>Serial ${esc(x.serial||"pending")}<br>${esc(x.location||"")}<br>
-   Job: <b>${esc(x.current_job||"Waiting")}</b><br>Jobs ${x.jobs_done||0} Battery ${x.battery||0}%<br>
-   Heartbeat ${date(x.last_seen)}</p>
+   <p>${esc(x.type||"")}<br>${esc(x.serial||"")}<br>${esc(x.location||"")}<br>
+   <b>${esc(x.current_job||"")}</b><br>Jobs ${x.jobs_done||0} Battery ${x.battery||0}%<br>${date(x.last_seen)}</p>
    <button class="btn green" onclick="robotStatus('${x.id}','live')">Wake</button>
    <button class="btn" onclick="robotStatus('${x.id}','busy')">Busy</button>
    <button class="btn grey" onclick="robotStatus('${x.id}','maintenance')">Maintenance</button>
    <button class="btn grey" onclick="robotStatus('${x.id}','awaiting_deployment')">Sleep</button>
-   <button class="btn grey" onclick="editRobot('${x.id}')">Edit</button></div>`).join("")}</div>`
-  :`<div class="card">No robots in Supabase. Run robot_workers SQL.</div>`;
+   <button class="btn grey" onclick="editRobot('${x.id}')">Edit</button></div>`).join("")}</div>`;
  }
  if(id==="balances"){
   h+=balanceCards()+`<div class="card">${toolbar()}
@@ -238,34 +304,45 @@ async function renderPage(){
   let tx={};(C.deps||[]).forEach(x=>tx[x.reference]=(tx[x.reference]||0)+1);
   let rows="";
   for(let x of (C.deps||[]))rows+=`<tr><td>${date(x.created_at)}</td><td>${uname(x.user_id)}</td>
-   <td>${esc(x.network)} ${x.units_selected} units<br>TXID ${esc(x.reference)}
-   ${tx[x.reference]>1?'<span class="pill bad">DUPLICATE TXID</span>':''}<br>${await signed("deposit-proofs",x.proof_url)}</td>
+   <td>${esc(x.network)} ${x.units_selected} units<br>${esc(x.reference)}
+   ${tx[x.reference]>1?'<span class="pill bad">DUPLICATE</span>':''}<br>${await signed("deposit-proofs",x.proof_url)}</td>
    <td><b>${money(x.amount)}</b></td><td>${pill(x.status)}</td>
    <td>${x.status===PENDING?act("wallet_transactions",x.id,"admin_approve_deposit"):""}</td></tr>`;
-  h+=mt(rows);
+  h+=`<div class="card"><h3>Deposit Wallets</h3>${walletCards()}</div>`+mt(rows);
  }
  if(id==="activations")h+=mt((C.acts||[]).map(x=>`<tr><td>${date(x.created_at)}</td><td>${uname(x.user_id)}</td>
-  <td>${x.units} units<br>Dep ${money(x.paid_from_deposit)} Earn ${money(x.paid_from_earnings)}</td>
+  <td>${x.units} units<br>Daily ${money(x.amount*CONFIG.dailyRate/100)}</td>
   <td><b>${money(x.amount)}</b></td><td>${pill(x.status)}</td>
   <td>${x.status===PENDING?act("unit_activations",x.id,"admin_approve_activation"):""}</td></tr>`).join(""));
  if(id==="claims")h+=mt((C.claims||[]).map(x=>`<tr><td>${date(x.created_at||x.claimed_at)}</td><td>${uname(x.user_id)}</td>
   <td>${esc(x.claim_date)}</td><td><b>${money(x.amount)}</b></td><td>${pill(x.status)}</td>
   <td>${x.status===PENDING?act("daily_claims",x.id,"admin_approve_claim"):""}</td></tr>`).join(""));
- if(id==="p2p")h+=mt((C.p2p||[]).map(x=>`<tr><td>${date(x.created_at)}</td><td>${uname(x.sender_id)}</td>
-  <td>To ${esc(x.receiver_identifier)}<br>Fee ${money(x.fee)}</td>
-  <td><b>${money(x.amount)}</b></td><td>${pill(x.status)}</td>
-  <td>${x.status===PENDING?act("p2p_transfers",x.id,"admin_approve_p2p"):""}</td></tr>`).join(""));
- if(id==="withdraws")h+=mt((C.wds||[]).map(x=>`<tr><td>${date(x.created_at)}</td><td>${uname(x.user_id)}</td>
-  <td>${esc(x.method)}<br>${esc(x.account)}<br>Receive ${money(x.receive_amount)}</td>
-  <td><b>${money(x.amount)}</b></td><td>${pill(x.status)}</td>
-  <td>${x.status===PENDING?act("withdrawals",x.id,"admin_approve_withdraw"):""}</td></tr>`).join(""));
+ if(id==="p2p"){
+  h+=`<div class="card"><h3>P2P 3% Min $100 Max $20,000 Instant</h3>${feeTable("p2p")}</div>`;
+  h+=`<div class="card">${toolbar()}${tbl(["Date","Sender","Receiver","Amount","Fee 3%","Receive","Status","Action"],
+  (C.p2p||[]).map(x=>{let f=feeCalc(x.amount,"p2p");
+  return `<tr><td>${date(x.created_at)}</td><td>${uname(x.sender_id)}</td>
+  <td>${esc(x.receiver_identifier)}</td><td><b>${money(x.amount)}</b></td>
+  <td>${money(x.fee??f.fee)}</td><td><b>${money(f.receive)}</b></td><td>${pill(x.status)}</td>
+  <td>${x.status===PENDING?act("p2p_transfers",x.id,"admin_approve_p2p"):""}</td></tr>`}).join(""))}</div>`;
+ }
+ if(id==="withdraws"){
+  h+=`<div class="card"><h3>Withdraw 25% Min $100 Max $20,000 Manual 48h</h3>${feeTable("withdraw")}</div>`;
+  h+=`<div class="card">${toolbar()}${tbl(["Date","User","Wallet","Amount","Fee 25%","Receive","Status","Action"],
+  (C.wds||[]).map(x=>{let f=feeCalc(x.amount,"withdraw");
+  return `<tr><td>${date(x.created_at)}</td><td>${uname(x.user_id)}</td>
+  <td>${esc(x.method)}<br><small>${esc(x.account)}</small></td>
+  <td><b>${money(x.amount)}</b></td><td>${money(f.fee)}</td>
+  <td><b>${money(x.receive_amount??f.receive)}</b></td><td>${pill(x.status)}</td>
+  <td>${x.status===PENDING?act("withdrawals",x.id,"admin_approve_withdraw"):""}</td></tr>`}).join(""))}</div>`;
+ }
  if(id==="ledger"){
   let rows=[];
   (C.deps||[]).forEach(x=>rows.push([x.created_at,x.user_id,"Deposit",x.amount,x.status]));
   (C.acts||[]).forEach(x=>rows.push([x.created_at,x.user_id,"Activation",-x.amount,x.status]));
   (C.claims||[]).forEach(x=>rows.push([x.created_at,x.user_id,"Claim",x.amount,x.status]));
   (C.wds||[]).forEach(x=>rows.push([x.created_at,x.user_id,"Withdraw",-x.amount,x.status]));
-  (C.credits||[]).forEach(x=>rows.push([x.created_at,x.user_id,"Credit",x.amount,"approved"]));
+  (C.p2p||[]).forEach(x=>rows.push([x.created_at,x.sender_id,"P2P Send",-x.amount,x.status]));
   rows.sort((a,b)=>new Date(b[0])-new Date(a[0]));
   h+=`<div class="card">${toolbar()}${tbl(["Date","User","Type","Amount","Status"],
   rows.map(x=>`<tr><td>${date(x[0])}</td><td>${uname(x[1])}</td><td><b>${x[2]}</b></td>
@@ -273,16 +350,16 @@ async function renderPage(){
  }
  if(id==="users"){
   let shown=countryFilter==="All"?profiles:profiles.filter(p=>p.country===countryFilter);
-  h+=`<div class="card">Country: <b>${esc(countryFilter)}</b>
-  <button class="btn grey" onclick="countryFilter='All';renderPage()">Show All</button>${toolbar()}
+  h+=`<div class="card"><b>${esc(countryFilter)}</b>
+  <button class="btn grey" onclick="countryFilter='All';renderPage()">All</button>${toolbar()}
   ${tbl(["User","Country","Balances","KYC","Referral","Registered","Action"],
   shown.map(p=>`<tr><td><b>${esc(p.full_name||"-")}</b><br>${esc(p.email)}</td>
-  <td>${esc(p.country||"Unknown")}<br>${esc(p.phone||"")}</td>
-  <td>Dep ${money(p.deposit_balance)}<br>Earn ${money(p.earnings_balance)}</td>
+  <td>${esc(p.country||"")}<br>${esc(p.phone||"")}</td>
+  <td>${money(p.deposit_balance)}<br>${money(p.earnings_balance)}</td>
   <td>${pill(p.kyc_status||"none")}</td><td>${esc(p.referral_code||"-")}</td><td>${date(p.created_at)}</td>
   <td><button class="btn blue" onclick="user360('${p.id}')">360</button>
   <button class="btn grey" onclick="editUser('${p.id}')">Edit</button>
-  <button class="btn grey" onclick="resetPass('${esc(p.email)}')">Reset Pass</button>
+  <button class="btn grey" onclick="resetPass('${esc(p.email)}')">Reset</button>
   <button class="btn grey" onclick="blockUser('${p.id}',${!p.is_blocked})">${p.is_blocked?"Unblock":"Block"}</button></td></tr>`).join(""))}</div>`;
  }
  if(id==="countries"){
@@ -292,27 +369,31 @@ async function renderPage(){
   h+=chartsHTML()+`<div class="card">${tbl(["Country","Users","Deposit","Earnings","Total","KYC","Action"],
   Object.entries(by).sort((a,b)=>b[1].n-a[1].n).map(([c,x])=>`<tr><td><b>${esc(c)}</b></td>
   <td>${x.n}</td><td>${money(x.d)}</td><td>${money(x.e)}</td><td><b>${money(x.d+x.e)}</b></td><td>${x.k}</td>
-  <td><button class="btn blue" onclick="countryFilter='${esc(c)}';showPage('users')">View Users</button></td></tr>`).join(""))}</div>`;
+  <td><button class="btn blue" onclick="countryFilter='${esc(c)}';showPage('users')">Users</button></td></tr>`).join(""))}</div>`;
  }
  if(id==="kyc"){
   let rows="";
   for(let p of profiles)rows+=`<tr><td>${uname(p.id)}</td>
-   <td>${esc(p.legal_name||"")}<br>${esc(p.id_type||"")}<br>${esc(p.address||"")}</td>
-   <td>Front<br>${await signed("kyc-documents",p.id_front_url)}<br>Back<br>${await signed("kyc-documents",p.id_back_url)}
-   <br>Selfie<br>${await signed("kyc-documents",p.selfie_url)}</td>
-   <td>${pill(p.kyc_status||"none")}<br>${esc(p.kyc_expires_at||"")}</td>
+   <td>${esc(p.legal_name||"")}<br>${esc(p.id_type||"")}</td>
+   <td>${await signed("kyc-documents",p.id_front_url)}<br>
+   ${await signed("kyc-documents",p.id_back_url)}<br>
+   ${await signed("kyc-documents",p.selfie_url)}</td>
+   <td>${pill(p.kyc_status||"none")}</td>
    <td>${p.kyc_status===PENDING?`<button class="btn green" onclick="kyc('${p.id}',true)">Approve</button>
    <button class="btn red" onclick="kyc('${p.id}',false)">Reject</button>`:""}</td></tr>`;
-  h+=`<div class="card">${toolbar()}${tbl(["User","Legal","Documents Preview","Status","Action"],rows)}</div>`;
+  h+=`<div class="card">${toolbar()}${tbl(["User","Legal","Documents","Status","Action"],rows)}</div>`;
  }
  if(id==="referrals"){
-  h+=`<div class="card">${tbl(["User","Code","Referrals","Referred"],
-  profiles.map(p=>{let k=profiles.filter(x=>x.referred_by===p.referral_code);
-  return `<tr><td>${uname(p.id)}</td><td>${esc(p.referral_code||"-")}</td><td>${k.length}</td>
-  <td>${k.map(x=>esc(x.email)).join("<br>")}</td></tr>`}).join(""))}</div>`;
+  h+=`<div class="card"><h3>Gen1 ${CONFIG.referral.gen1}% Gen2 ${CONFIG.referral.gen2}% Gen3 ${CONFIG.referral.gen3}%</h3>
+  ${tbl(["User","Code","Gen1","Gen2","Gen3","Team"],
+  profiles.map(p=>{let g=refGen(p);
+  return `<tr><td>${uname(p.id)}</td><td>${esc(p.referral_code||"-")}</td>
+  <td>${g.g1.length}<br><small>${g.g1.map(x=>esc(x.email)).join("<br>")}</small></td>
+  <td>${g.g2.length}</td><td>${g.g3.length}</td>
+  <td><b>${g.g1.length+g.g2.length+g.g3.length}</b></td></tr>`}).join(""))}</div>`;
  }
  if(id==="sourcing"){
-  h+=`<div class="card"><h3>🔎 Data Sourcing Live</h3>${toolbar()}
+  h+=`<div class="card">${toolbar()}
   ${tbl(["Date","Source","User","Business","Country","Robot Job","Problem","AI","Status","CRM"],
   (C.leads||[]).map(x=>`<tr><td>${date(x.created_at)}</td><td>${esc(x.source)}</td>
   <td>${uname(x.user_id)}</td><td><b>${esc(x.business_name||"-")}</b></td>
@@ -335,8 +416,8 @@ async function renderPage(){
   <td>${x.ai_score??s.score}%</td><td>${pill(x.ai_verdict||s.verdict)}</td></tr>`}).join(""))}</div>`;
  }
  if(id==="packages"){
-  h+=`<div class="card"><button class="btn blue" onclick="addPkg()">+ Add Package</button>
-  ${tbl(["#","Package","Amount","Units","Daily","30d","1095d","Status","Control"],
+  h+=`<div class="card"><button class="btn blue" onclick="addPkg()">+ Add</button>
+  ${tbl(["#","Package","Amount","Units","Daily 1.2%","30d","1095d","Status","Control"],
   (C.packs||[]).map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.name)}</b></td>
   <td>${money(x.amount)}</td><td>${x.units}</td><td>${money(x.amount*.012)}</td>
   <td>${money(x.amount*.36)}</td><td>${money(x.amount*13.14)}</td>
@@ -346,17 +427,18 @@ async function renderPage(){
   <button class="btn grey" onclick="editPkg('${x.id}')">Edit</button></td></tr>`).join(""))}</div>`;
  }
  if(id==="tickets"){
-  h+=`<div class="card">${toolbar()}${tbl(["Date","User","Sender","Message","Dept","Priority","Status","Action"],
+  h+=`<div class="card">${toolbar()}${tbl(["Date","User","Sender","Message","Priority","Status","Action"],
   (C.sup||[]).map(x=>`<tr><td>${date(x.created_at)}</td><td>${uname(x.user_id)}</td>
-  <td>${esc(x.sender)}</td><td>${esc(x.message)}</td><td>${esc(x.department||"support")}</td>
-  <td>${esc(x.priority||"normal")}</td><td>${pill(x.status||"open")}</td>
+  <td>${esc(x.sender)}</td><td>${esc(x.message)}</td><td>${esc(x.priority||"normal")}</td>
+  <td>${pill(x.status||"open")}</td>
   <td><button class="btn blue" onclick="reply('${x.user_id}')">Reply</button>
-  <button class="btn grey" onclick="ticketUpdate('${x.id}','pending','normal')">Pending</button>
   <button class="btn red" onclick="ticketUpdate('${x.id}','open','urgent')">Urgent</button>
   <button class="btn green" onclick="ticketUpdate('${x.id}','resolved','normal')">Resolve</button></td></tr>`).join(""))}</div>`;
  }
  if(id==="pilots"){
-  h+=`<div class="card">${tbl(["Date","Business","Phone","Robot","Location","Message","Status","Action"],
+  h+=`<div class="card stat"><small>PILOT BALANCE</small><b>${money(t.pilotRevenue)}</b>
+  ${t.pilotApproved}/${t.pilotCount} approved</div>
+  <div class="card">${tbl(["Date","Business","Phone","Robot","Location","Message","Status","Action"],
   (C.pilots||[]).map(x=>`<tr><td>${date(x.created_at)}</td><td><b>${esc(x.business_name)}</b></td>
   <td>${esc(x.phone)}</td><td>${esc(x.robot_type)}</td><td>${esc(x.location)}</td>
   <td>${esc(x.message)}</td><td>${pill(x.status)}</td>
@@ -368,7 +450,13 @@ async function renderPage(){
   <td>${money(x.gross)}</td><td>${money(x.per_unit)}</td></tr>`).join(""))}
   <input id="rVenue" placeholder="Venue"><input id="rGross" type="number" placeholder="Gross">
   <input id="rPer" type="number" step="0.01" placeholder="Per unit">
-  <button class="btn blue" onclick="addRevenue()">Add Revenue</button></div>`;
+  <button class="btn blue" onclick="addRevenue()">Add</button></div>`;
+ }
+ if(id==="wallets"){
+  h+=`<div class="card"><h3>Wallets</h3>${walletCards()}
+  <p>Supabase: ${CONFIG.supabaseRest}</p></div>
+  <div class="card"><h3>Withdraw 25%</h3>${feeTable("withdraw")}</div>
+  <div class="card"><h3>P2P 3%</h3>${feeTable("p2p")}</div>`;
  }
  if(id==="audit"){
   h+=`<div class="card">${toolbar()}${tbl(["Date","Admin","Action","Table","Details"],
@@ -378,13 +466,13 @@ async function renderPage(){
  }
  if(id==="tools"){
   h+=`<div class="card"><h3>Broadcast</h3>
-  <input id="bCountry" placeholder="Country, empty=all"><input id="bTitle" placeholder="Title">
-  <textarea id="bMsg" placeholder="Message"></textarea>
-  <button class="btn blue" onclick="broadcast()">Send Broadcast</button></div>
-  <div class="card"><h3>Fee Settings %</h3>
+  <input id="bCountry" placeholder="Country">
+  <input id="bTitle" placeholder="Title"><textarea id="bMsg" placeholder="Message"></textarea>
+  <button class="btn blue" onclick="broadcast()">Send</button></div>
+  <div class="card"><h3>Fees %</h3>
   ${(C.settings||[]).map(s=>`<label>${esc(s.key)}</label>
-  <input id="fee-${esc(s.key)}" value="${esc(s.value)}">`).join("")||"Run site_settings SQL"}
-  <button class="btn blue" onclick="saveFees()">Save Fees</button></div>
+  <input id="fee-${esc(s.key)}" value="${esc(s.value)}">`).join("")}
+  <button class="btn blue" onclick="saveFees()">Save</button></div>
   <div class="card"><h3>Announcements</h3>
   <input id="aTitle" placeholder="Title"><input id="aMsg" placeholder="Message">
   <button class="btn blue" onclick="addNotice()">Publish</button>
@@ -394,11 +482,12 @@ async function renderPage(){
   ${n.is_active?"Disable":"Enable"}</button></td></tr>`).join(""))}</div>`;
  }
  if(id==="login"){
-  h+=`<div class="card"><p><b>${C.user?"Logged in: "+esc(C.user.email):"Not logged in"}</b></p>
-  <input id="email" placeholder="cryptome2030@gmail.com">
-  <input id="pass" type="password" placeholder="Password">
-  <button class="btn blue" onclick="login()">Login</button>
-  <button class="btn grey" onclick="logout()">Logout</button></div>`;
+  h+=`<div class="card"><b>${esc(C.user.email)}</b><br>
+  <button class="btn grey" onclick="logout()">Logout</button></div>
+  <div class="card"><h3>Admin Users</h3>
+  ${tbl(["Email","Name","Role","Status","Last Login"],
+  (C.admins||[]).map(a=>`<tr><td>${esc(a.email)}</td><td>${esc(a.full_name||"")}</td>
+  <td>${esc(a.role)}</td><td>${pill(a.status)}</td><td>${date(a.last_login)}</td></tr>`).join(""))}</div>`;
  }
  h+="</div>";$("main").innerHTML=h;
 }
@@ -426,7 +515,7 @@ async function runAI(){
   if(/scout/i.test(x.mission_title)&&!(C.leads||[]).some(l=>l.problem===x.answer)){
    let p=profiles.find(u=>u.id===x.user_id);
    await db.from("data_sourcing_leads").insert({source:"Scout Shift",user_id:x.user_id,
-    business_name:x.answer.slice(0,60),country:p?p.country:"",location:"Scout answer",
+    business_name:x.answer.slice(0,60),country:p?p.country:"",location:"Scout",
     robot_job:"To qualify",problem:x.answer,ai_score:s.score,
     status:s.score>=70?"qualified":"review"});
   }
@@ -440,26 +529,66 @@ async function runAI(){
  for(let r of (C.robotWorkers||[]).filter(x=>x.status==="live")){
   await db.from("robot_workers").update({last_seen:new Date().toISOString(),
    battery:Math.max(20,(r.battery||100)-1),jobs_done:(r.jobs_done||0)+1,
-   current_job:(r.type||"Robot")+" - working live"}).eq("id",r.id);
+   current_job:(r.type||"Robot")+" - working"}).eq("id",r.id);
  }
- await loadAll();feed("AI + balances updated "+new Date().toLocaleTimeString());
+ await loadAll();
 }
 async function autoAI(){
  if(!aiOn||aiBusy||!C.user)return;
  aiBusy=true;try{await runAI()}catch(e){console.warn(e)}aiBusy=false;
 }
 setInterval(autoAI,30000);
-setInterval(()=>{if(C.user)loadAll()},15000); // balances up to date
+setInterval(async()=>{
+ if(!C.user)return;
+ let p=await db.from("profiles").select("id,deposit_balance,earnings_balance");
+ if(p.data)p.data.forEach(row=>{
+  let old=profiles.find(x=>x.id===row.id);
+  if(old){old.deposit_balance=row.deposit_balance;old.earnings_balance=row.earnings_balance}
+ });
+ let v=await db.from("task_verifications").select("*")
+  .order("created_at",{ascending:false}).limit(500);
+ if(v.data)C.verifications=v.data;
+ let r=await db.from("daily_revenue").select("*");
+ if(r.data)C.rev=r.data;
+ if(["dashboard","balances","ai","verifyhistory","pilots"].includes(currentPage))renderPage();
+},CONFIG.refreshMs);
 setTimeout(autoAI,5000);
 
+async function boot(){
+ let r=await db.auth.getUser(),user=r.data.user;
+ if(!user){C={user:null};currentPage="login";
+  $("live").textContent="● LOGIN REQUIRED";$("live").className="pill warn";
+  renderMenu();renderPage();return}
+ let a=await db.from("admin_users").select("*").eq("id",user.id).maybeSingle();
+ let approved=a.data&&a.data.status==="approved";
+ if(!approved&&user.email===ADMIN&&a.error)approved=true;
+ if(!approved){
+  await db.auth.signOut();C={user:null};currentPage="login";
+  renderMenu();renderPage();alert("Not approved admin");return;
+ }
+ await db.from("admin_users").update({last_login:new Date().toISOString()}).eq("id",user.id);
+ C.user=user;currentPage="dashboard";
+ $("live").textContent="● LIVE";$("live").className="pill";
+ await loadAll();startRealtime();autoAI();
+}
+async function registerAdmin(){
+ let email=$("email").value.trim().toLowerCase();
+ if(email!==ADMIN)return alert("Only super admin");
+ let r=await db.auth.signUp({email,password:$("pass").value});
+ if(r.error)return alert(r.error.message);
+ if(r.data.user)await db.from("admin_users").upsert({
+  id:r.data.user.id,email,full_name:$("regName").value,
+  role:"super_admin",status:"approved"});
+ alert("Registered. Login.");authTab="login";renderPage();
+}
 async function login(){
  let r=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("pass").value});
  if(r.error)return alert(r.error.message);
- currentPage="dashboard";await loadAll();startRealtime();autoAI();
+ await boot();
 }
 async function logout(){await db.auth.signOut();location.reload()}
 async function approve(t,id,rpc){
- if(!confirm("Approve once? Balance updates in Supabase."))return;
+ if(!confirm("Approve?"))return;
  let r=rpc?await db.rpc(rpc,{p_id:id})
  :await db.from(t).update({status:"approved"}).eq("id",id).eq("status",PENDING);
  if(r.error)return alert(r.error.message);loadAll();
@@ -469,8 +598,8 @@ async function rejectRow(t,id){
 }
 async function adjust(id,f){
  let p=profiles.find(x=>x.id===id);
- let a=prompt("Current "+f+": "+money(p[f])+"\nAmount to add, use -50 to deduct");if(!a)return;
- if(!confirm("New balance will be "+money((+p[f]||0)+(+a))))return;
+ let a=prompt(money(p[f])+" add amount");if(!a)return;
+ if(!confirm("New "+money((+p[f]||0)+(+a))))return;
  let reason=prompt("Reason");if(!reason)return;
  let r=await db.rpc("admin_adjust_balance",{p_user:id,p_field:f,p_amount:+a,p_reason:reason});
  if(r.error)alert(r.error.message);loadAll();
@@ -481,14 +610,14 @@ async function togglePkg(id,on){
  if(r.error)alert(r.error.message);loadAll();
 }
 async function addPkg(){
- let name=prompt("Package name");let amount=+prompt("Amount");let units=+prompt("Units");
+ let name=prompt("Name"),amount=+prompt("Amount"),units=+prompt("Units");
  if(!name||!amount||!units)return;
  let r=await db.from("packages").insert({name,amount,units,is_active:false,sort_order:99});
  if(r.error)alert(r.error.message);loadAll();
 }
 async function editPkg(id){
  let x=C.packs.find(p=>p.id===id);
- let amount=+prompt("Amount",x.amount);let units=+prompt("Units",x.units);
+ let amount=+prompt("Amount",x.amount),units=+prompt("Units",x.units);
  let r=await db.from("packages").update({amount,units}).eq("id",id);
  if(r.error)alert(r.error.message);loadAll();
 }
@@ -497,16 +626,17 @@ async function robotStatus(id,s){
  await db.from(table).update({status:s,online_status:s,last_seen:new Date().toISOString()}).eq("id",id);loadAll();
 }
 async function addRobot(){
- let name=prompt("Robot name");if(!name)return;
- let type=prompt("Type","Delivery"),serial=prompt("Serial"),location=prompt("Location");
- let r=await db.from("robot_workers").insert({name,type,serial,location,status:"awaiting_deployment"});
+ let name=prompt("Name");if(!name)return;
+ let r=await db.from("robot_workers").insert({name,type:prompt("Type","Delivery"),
+ serial:prompt("Serial"),location:prompt("Location"),status:"awaiting_deployment"});
  if(r.error)alert(r.error.message);loadAll();
 }
 async function editRobot(id){
  let x=(C.robotWorkers||[]).find(r=>r.id===id)||{};
- let location=prompt("Location",x.location||"");let job=prompt("Current job",x.current_job||"");
- let battery=+prompt("Battery",x.battery||100);
- let r=await db.from("robot_workers").update({location,current_job:job,battery}).eq("id",id);
+ let r=await db.from("robot_workers").update({
+ location:prompt("Location",x.location||""),
+ current_job:prompt("Job",x.current_job||""),
+ battery:+prompt("Battery",x.battery||100)}).eq("id",id);
  if(r.error)alert(r.error.message);loadAll();
 }
 async function leadStatus(id,s){
@@ -515,14 +645,14 @@ async function leadStatus(id,s){
 }
 async function editUser(id){
  let p=profiles.find(x=>x.id===id);
- let name=prompt("Full name",p.full_name||"");if(name===null)return;
- let phone=prompt("Phone",p.phone||"");let country=prompt("Country",p.country||"");
- let r=await db.from("profiles").update({full_name:name,phone,country}).eq("id",id);
+ let name=prompt("Name",p.full_name||"");if(name===null)return;
+ let r=await db.from("profiles").update({full_name:name,
+ phone:prompt("Phone",p.phone||""),country:prompt("Country",p.country||"")}).eq("id",id);
  if(r.error)alert(r.error.message);loadAll();
 }
 async function resetPass(email){
  let r=await db.auth.resetPasswordForEmail(email);
- alert(r.error?r.error.message:"Reset email sent");
+ alert(r.error?r.error.message:"Sent");
 }
 async function blockUser(id,v){
  let r=await db.from("profiles").update({is_blocked:v}).eq("id",id);
@@ -531,9 +661,7 @@ async function blockUser(id,v){
 async function kyc(id,ok){
  if(ok)await db.from("profiles").update({kyc_status:"approved",
   kyc_expires_at:new Date(Date.now()+365*864e5).toISOString().slice(0,10)}).eq("id",id);
- else{let reason=prompt("Reject reason");
-  await db.from("profiles").update({kyc_status:"rejected"}).eq("id",id);
-  await db.from("notifications").insert({user_id:id,title:"KYC Rejected",message:reason||"Resubmit"})}
+ else await db.from("profiles").update({kyc_status:"rejected"}).eq("id",id);
  loadAll();
 }
 async function reply(uid){
@@ -548,7 +676,7 @@ async function ticketUpdate(id,status,priority){
 async function broadcast(){
  let c=$("bCountry").value.trim();
  let targets=c?profiles.filter(p=>p.country===c):profiles;
- if(!confirm("Send to "+targets.length+" users?"))return;
+ if(!confirm("Send to "+targets.length+"?"))return;
  for(let p of targets)await db.from("notifications").insert(
   {user_id:p.id,title:$("bTitle").value,message:$("bMsg").value});
  alert("Sent");
@@ -556,7 +684,7 @@ async function broadcast(){
 async function saveFees(){
  for(let s of (C.settings||[]))
   await db.from("site_settings").update({value:$("fee-"+s.key).value}).eq("key",s.key);
- alert("Fees saved in Supabase. Index must read site_settings.");
+ alert("Saved");
 }
 async function addNotice(){
  await db.from("site_announcements").insert(
@@ -572,43 +700,31 @@ async function addRevenue(){
 }
 function user360(id){
  let p=profiles.find(x=>x.id===id);if(!p)return;
- let f=(a,k="user_id")=>a.filter(x=>x[k]===id);
- $("modalBody").innerHTML=`<h2>${esc(p.full_name||p.email)} - 360</h2>
+ let f=a=>a.filter(x=>x.user_id===id),g=refGen(p);
+ $("modalBody").innerHTML=`<h2>${esc(p.full_name||p.email)}</h2>
  <p>${esc(p.email)} | ${esc(p.country||"")} | ${esc(p.phone||"")}<br>
- Deposit <b>${money(p.deposit_balance)}</b> Earnings <b>${money(p.earnings_balance)}</b>
- Total <b>${money((+p.deposit_balance||0)+(+p.earnings_balance||0))}</b><br>
- KYC ${esc(p.kyc_status||"none")} Ref ${esc(p.referral_code||"-")}</p>
- <h3>Deposits</h3>${f(C.deps).map(x=>`<p>${money(x.amount)} ${esc(x.status)} ${esc(x.reference)}</p>`).join("")||"None"}
- <h3>Activations</h3>${f(C.acts).map(x=>`<p>${x.units} units ${money(x.amount)} ${esc(x.status)}</p>`).join("")||"None"}
- <h3>Shifts</h3>${f(C.shifts).map(x=>`<p>${esc(x.mission_title)} AI ${x.ai_score??"-"}%<br>${esc(x.answer)}</p>`).join("")||"None"}
- <h3>Claims / Withdrawals</h3>
- ${f(C.claims).map(x=>`<p>Claim ${money(x.amount)} ${esc(x.status)}</p>`).join("")}
- ${f(C.wds).map(x=>`<p>Withdraw ${money(x.amount)} ${esc(x.status)}</p>`).join("")}
- <h3>Tickets</h3>${f(C.sup).map(x=>`<p><b>${esc(x.sender)}:</b> ${esc(x.message)}</p>`).join("")||"None"}
- <h3>Referrals</h3>${profiles.filter(x=>x.referred_by===p.referral_code).map(x=>`<p>${esc(x.email)}</p>`).join("")||"None"}`;
+ ${money(p.deposit_balance)} | ${money(p.earnings_balance)} |
+ ${money((+p.deposit_balance||0)+(+p.earnings_balance||0))}<br>
+ Gen1 ${g.g1.length} Gen2 ${g.g2.length} Gen3 ${g.g3.length}</p>
+ <h3>Deposits</h3>${f(C.deps).map(x=>`<p>${money(x.amount)} ${esc(x.status)}</p>`).join("")}
+ <h3>Activations</h3>${f(C.acts).map(x=>`<p>${x.units} ${money(x.amount)} ${esc(x.status)}</p>`).join("")}
+ <h3>Shifts</h3>${f(C.shifts).map(x=>`<p>${esc(x.mission_title)} ${x.ai_score??"-"}%<br>${esc(x.answer)}</p>`).join("")}
+ <h3>Tickets</h3>${f(C.sup).map(x=>`<p><b>${esc(x.sender)}:</b> ${esc(x.message)}</p>`).join("")}`;
  $("modal").style.display="block";
 }
-
 let rt=false;
 function startRealtime(){
  if(rt)return;rt=true;
  ["profiles","packages","wallet_transactions","unit_activations","daily_claims",
  "family_mission_logs","p2p_transfers","withdrawals","pilot_requests",
  "support_messages","robots","robot_workers","data_sourcing_leads",
- "task_verifications","subscriptions"].forEach(t=>{
+ "task_verifications","subscriptions","daily_revenue"].forEach(t=>{
   db.channel("cedars-admin-"+t)
   .on("postgres_changes",{event:"*",schema:"public",table:t},async p=>{
-   await loadAll();feed("LIVE "+t+" "+p.eventType+" balances refreshed");
+   await loadAll();
    if(t==="family_mission_logs"&&p.eventType==="INSERT")autoAI();
-  }).subscribe(st=>{
-   if(st==="SUBSCRIBED"){$("live").textContent="● LIVE";$("live").className="pill"}
-  });
+  }).subscribe();
  });
 }
-renderMenu();
-loadAll().then(async()=>{
- let r=await db.auth.getUser();
- if(r.data.user)startRealtime();
- else{$("live").textContent="● LOGIN REQUIRED";currentPage="login";renderMenu();renderPage()}
-});
+boot();
 </script></body></html>
