@@ -1,268 +1,437 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CEDARS EMPIRE Admin Command Center</title>
+<title>CEDARS EMPIRE Admin 360</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#06182e;color:#fff}
-#side{position:fixed;left:0;top:0;bottom:0;width:260px;overflow:auto;background:#0a2a4a;padding:14px}
-#main{margin-left:260px;padding:16px}@media(max-width:800px){#side{position:static;width:auto}#main{margin:0}}
-.card{background:rgba(20,90,140,.55);border:1px solid #2b7bbb;border-radius:16px;padding:16px;margin:12px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
-button{background:#ffd34d;border:0;padding:9px 12px;border-radius:9px;font-weight:bold;cursor:pointer;margin:3px}
-button.sec{background:#174a73;color:#fff;width:100%;text-align:left}
-button.green{background:#16a34a;color:#fff}button.red{background:#dc2626;color:#fff}
-input,select,textarea{width:100%;padding:10px;margin:5px 0;border-radius:9px;border:1px solid #2b7bbb}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;border-bottom:1px solid #2b7bbb;text-align:left;vertical-align:top}
-.wrap{overflow-x:auto}.tab{display:none}.tab.on{display:block}
-h1,h2{color:#ffd34d}.badge{background:#16a34a;padding:3px 8px;border-radius:20px;font-size:12px}
-#log{height:170px;overflow:auto;background:#03101f;padding:10px;border-radius:10px}
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f3f6fb;color:#12233a;font-size:15px}
+header{background:#0b2a4a;color:#fff;padding:14px;position:sticky;top:0;z-index:20}
+header h1{font-size:20px;margin:0}header span{color:#ffd34d}
+.wrap{max-width:1180px;margin:auto;padding:14px}.card{background:#fff;border:1px solid #dbe5f1;border-radius:12px;padding:14px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.stat b{font-size:22px;color:#0b5cad;display:block}
+button{background:#ffd34d;border:0;padding:9px 12px;border-radius:8px;font-weight:700;cursor:pointer;margin:3px}
+.blue{background:#0b5cad;color:#fff}.green{background:#168a4a;color:#fff}.red{background:#d92d20;color:#fff}.grey{background:#e8eef6}
+input,select,textarea{width:100%;padding:10px;margin:5px 0;border:1px solid #cbd8e8;border-radius:8px;font-size:15px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0;white-space:nowrap}nav button{background:#fff;border:1px solid #cbd8e8}
+nav button.on{background:#0b2a4a;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;border-bottom:1px solid #e3ebf5;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}.tab{display:none}.tab.on{display:block}
+.pill{display:inline-block;padding:2px 8px;border-radius:20px;background:#e8f6ee;color:#116b38;font-weight:700;font-size:12px}
+.warn{background:#fff4d6;color:#8a5a00}.bad{background:#ffe4e0;color:#a11}
+#log,#diag{height:140px;overflow:auto;background:#0b1d33;color:#dff2ff;padding:10px;border-radius:8px;font-size:13px}
+.bar{height:14px;background:#0b5cad;border-radius:8px}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;overflow:auto}
+.modalBox{background:#fff;max-width:900px;margin:30px auto;padding:18px;border-radius:14px}
+img.proof{max-width:220px;border-radius:10px;border:1px solid #ddd}
 </style></head><body>
+<header><h1>🌲 CEDARS <span>EMPIRE</span> Admin 360</h1>
+<span id="live" class="pill warn">● CONNECTING</span> <span id="clock"></span></header>
 
-<aside id="side">
-<h2>🌲 CEDARS EMPIRE</h2><p id="clock"></p><p id="live">● CONNECTING</p>
-<input id="navSearch" placeholder="🔍 Search admin operation...">
-<div id="nav"></div>
-</aside>
+<div class="wrap">
+<section class="card"><b>Admin Login</b> <span id="adminStatus">Checking...</span>
+<div class="grid"><input id="email" placeholder="Admin email"><input id="pass" type="password" placeholder="Password"></div>
+<button class="blue" onclick="login()">Login</button><button class="grey" onclick="logout()">Logout</button>
+<button class="green" onclick="loadAll()">🔄 Sync</button><div id="diag"></div></section>
 
-<main id="main">
-<div class="card"><h1>YOUR FINANCIAL FUTURE, OUR TOP PRIORITY</h1>
-<p>SECURE · RELIABLE · TRUSTED · Admin synced live to index.html</p>
-<input id="email" placeholder="Admin email"><input id="pass" type="password" placeholder="Admin password">
-<button onclick="login()">Login Admin</button><button onclick="logout()">Logout</button>
-<button class="green" onclick="loadAll()">🔄 Sync Accounts</button><p id="adminStatus">Not logged in</p></div>
+<section class="grid">
+<div class="card stat">Users<b id="kUsers">-</b></div>
+<div class="card stat">Deposit Balances<b id="kDep">-</b></div>
+<div class="card stat">Earnings Balances<b id="kEarn">-</b></div>
+<div class="card stat">Active Units<b id="kUnits">-</b></div>
+<div class="card stat">Pending<b id="kPend">-</b></div>
+<div class="card stat">Open Tickets<b id="kTickets">-</b></div>
+</section>
 
-<div class="grid">
-<div class="card">USERS<h2 id="kUsers">0</h2></div>
-<div class="card">REAL DEPOSIT BALANCES<h2 id="kDep">$0</h2></div>
-<div class="card">REAL EARNINGS BALANCES<h2 id="kEarn">$0</h2></div>
-<div class="card">ACTIVE UNITS<h2 id="kUnits">0</h2></div>
-<div class="card">PENDING TX<h2 id="kPend">0</h2></div>
-<div class="card">AI ENGINE<h2 id="kAI">RUNNING</h2><small id="aiCount">0 verified</small></div>
+<section class="card"><h3>🤖 Live AI Workers</h3>
+<button class="green" onclick="runAI(true)">Run + Save AI Scores</button>
+<div class="grid" id="aiGrid"></div><div id="log"></div></section>
+
+<section class="card"><h3>📊 Quick Charts</h3><div id="charts"></div></section>
+
+<nav id="nav"></nav><div id="panels"></div>
 </div>
 
-<div class="card"><h2>🤖 LIVE AI ROBOT ENGINE</h2>
-<p>Data Sourcing + Task Verification in Realtime from family_mission_logs. Score: length, business, location, robot problem. 70+ PASS, 40+ REVIEW, under 40 REJECT. AI never moves money.</p>
-<button class="green" onclick="runEngine()">Run Verification Now</button>
-<div id="log"></div></div>
-
-<div id="panels"></div>
-</main>
+<div class="modal" id="modal"><div class="modalBox">
+<button class="red" onclick="closeModal()">Close</button><div id="modalBody"></div></div></div>
 
 <script>
-const db=supabase.createClient(
-"https://ipyvewpjtpgfuqfwizlr.supabase.co",
+const db=supabase.createClient("https://ipyvewpjtpgfuqfwizlr.supabase.co",
 "sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj");
 const PENDING="pending_admin_approval";
-let profiles=[],aiVerified=0;
+let profiles=[],C={},countryFilter="All";
 const $=id=>document.getElementById(id);
 const money=n=>"$"+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function log(m){$("log").innerHTML="<div>"+new Date().toLocaleTimeString()+" "+esc(m)+"</div>"+$("log").innerHTML}
 setInterval(()=>$("clock").textContent=new Date().toLocaleString(),1000);
+function log(m){$("log").innerHTML="<div>"+new Date().toLocaleTimeString()+" "+esc(m)+"</div>"+$("log").innerHTML}
+function diag(m){$("diag").innerHTML="<div>"+esc(m)+"</div>"+$("diag").innerHTML}
 
-const MENU=[
-["👑 COMMAND",[["🌊 Wave Command","users"],["🏦 Balances","users"],["👑 Command Center","users"],["🔄 Sync Accounts","users"],["📡 Activity","shifts"]]],
-["💰 MONEY",[["🏦 Balances Engine","users"],["💳 Transactions","deposits"],["👑 Credit User","users"],["₿ Markets Wallets","users"]]],
-["👥 USERS",[["👥 All Accounts","users"],["🏆 Membership","subs"],["🪪 KYC","kyc"]]],
-["🧠 COMMERCIAL AI",[["🤖 AI Workers","shifts"],["🎯 Opportunities","pilots"],["📄 Contracts","subs"],["⚙️ Tasks Verification","shifts"]]],
-["🎧 SUPPORT",[["🎧 Support Command","support"],["📋 All Ticket Forms","support"]]],
-["🌐 GRID ROBOTS",[["🦾 Hardware Robots","robots"],["💎 Packages","packages"],["📊 Daily Revenue","revenue"]]],
-["🔌 SYSTEM",[["📢 Slide Messages","notices"],["🗄️ Supabase Sync","tools"],["✅ Final Check","tools"]]]];
+const SECTIONS=[["users","👥 Users 360"],["countries","🌍 Countries"],["balances","🏦 Balances"],
+["ledger","🧾 Ledger"],["deposits","Deposits"],["activations","Activations"],["claims","Claims"],
+["shifts","🧠 AI Tasks"],["leads","🎯 Scout Leads CRM"],["tickets","🎧 Tickets"],["kyc","KYC"],
+["p2p","P2P"],["withdraws","Withdrawals"],["subs","Membership"],["referrals","Referrals"],
+["packages","📦 Packages"],["robots","Robots"],["pilots","Pilots"],["revenue","Revenue"],
+["audit","🛡️ Audit Log"],["tools","Admin Tools"]];
 
-const SECTIONS=[
-["users","👥 ALL ACCOUNTS - From Registration"],["deposits","💳 DEPOSITS"],
-["activations","⚙️ ACTIVATIONS"],["claims","💰 DAILY CLAIMS"],["shifts","🧠 SHIFT TASKS AI VERIFICATION"],
-["p2p","🔄 P2P TRANSFERS"],["withdraws","💸 WITHDRAWALS"],["kyc","🪪 KYC COMMAND"],
-["subs","🏆 MEMBERSHIP / SUBSCRIPTIONS 1095 DAYS"],["robots","🦾 HARDWARE ROBOTS"],
-["packages","💎 PACKAGES"],["revenue","📊 DAILY REVENUE"],["pilots","🤝 PILOT / PARTNERSHIP REQUESTS"],
-["support","🎧 SUPPORT COMMAND"],["notices","📢 SLIDE MESSAGES"],["tools","🔌 ADMIN TOOLS"]];
-
-$("nav").innerHTML=MENU.map(g=>"<h3>"+g[0]+"</h3>"+
- g[1].map(i=>`<button class="sec navBtn" data-s="${(g[0]+" "+i[0]).toLowerCase()}" onclick="show('${i[1]}')">${i[0]}</button>`).join("")).join("");
-$("navSearch").oninput=e=>document.querySelectorAll(".navBtn").forEach(b=>
- b.style.display=b.dataset.s.includes(e.target.value.toLowerCase())?"block":"none");
-
+$("nav").innerHTML=SECTIONS.map(s=>`<button onclick="show('${s[0]}',this)">${s[1]}</button>`).join("");
 $("panels").innerHTML=SECTIONS.map(s=>`<section class="card tab" id="tab-${s[0]}">
-<h2>${s[1]}</h2><input placeholder="Search..." oninput="filterRows(this)">
-<div class="wrap"><table><tbody id="body-${s[0]}"></tbody></table></div></section>`).join("");
+<h3>${s[1]}</h3><input placeholder="Search..." oninput="filterRows(this)">
+<button class="grey" onclick="exportCSV('${s[0]}')">Export CSV</button>
+<div class="scroll"><table><tbody id="body-${s[0]}"></tbody></table></div></section>`).join("");
+
 $("body-tools").innerHTML=`<tr><td>
-<h3>Send Notification</h3><input id="nUser" placeholder="User ID"><input id="nTitle" placeholder="Title">
-<textarea id="nMsg" placeholder="Message"></textarea><button onclick="notify()">Send</button>
-<h3>Add Daily Revenue</h3><input id="rVenue" placeholder="Venue">
-<input id="rGross" type="number" placeholder="Gross"><input id="rPer" type="number" step="0.01" placeholder="Per unit">
-<button onclick="addRevenue()">Add Revenue</button>
-<h3>Publish Announcement</h3><input id="aTitle" placeholder="Title"><input id="aMsg" placeholder="Message">
-<button onclick="addNotice()">Publish to index footer</button>
-<p>Final Check: enable Supabase Realtime + admin RLS select/update on all tables below.</p>
+<h4>Broadcast Notification</h4>
+<select id="bTarget"><option value="all">All users</option><option value="country">Country in box below</option></select>
+<input id="bCountry" placeholder="Country e.g. Nigeria">
+<input id="bTitle" placeholder="Title"><textarea id="bMsg" placeholder="Message"></textarea>
+<button class="blue" onclick="broadcast()">Send Broadcast</button>
+<h4>Fee Settings %</h4><div id="feeBox"></div>
+<button class="blue" onclick="saveFees()">Save Fees</button>
+<h4>Announcement</h4><input id="aTitle" placeholder="Title"><input id="aMsg" placeholder="Message">
+<button class="blue" onclick="addNotice()">Publish</button><div id="noticeList"></div>
+<h4>Add Revenue</h4><input id="rVenue" placeholder="Venue"><input id="rGross" type="number" placeholder="Gross">
+<input id="rPer" type="number" step="0.01" placeholder="Per unit">
+<button class="blue" onclick="addRevenue()">Add Revenue</button>
 </td></tr>`;
 
-function show(id){document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));
- $("tab-"+id).classList.add("on");$("tab-"+id).scrollIntoView({behavior:"smooth"})}
-function filterRows(i){let q=i.value.toLowerCase();
- i.closest("section").querySelectorAll("tbody tr").forEach(tr=>
- tr.style.display=tr.textContent.toLowerCase().includes(q)?"":"none")}
+function show(id,b){document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));
+document.querySelectorAll("nav button").forEach(x=>x.classList.remove("on"));
+$("tab-"+id).classList.add("on");if(b)b.classList.add("on")}
+function filterRows(i){let q=i.value.toLowerCase();i.closest("section")
+.querySelectorAll("tbody tr").forEach(tr=>tr.style.display=tr.textContent.toLowerCase().includes(q)?"":"none")}
 function uname(id){let p=profiles.find(x=>x.id===id);
- return p?"<b>"+esc(p.full_name||"-")+"</b><br>"+esc(p.email):esc(id||"-")}
-function act(t,id){return `<button class="green" onclick="approve('${t}','${id}')">Approve</button>
+return p?`<b>${esc(p.full_name||"-")}</b><br>${esc(p.email)}<br>${esc(p.country||"")}`:esc(id||"-")}
+function act(t,id,rpc){return `<button class="green" onclick="approve('${t}','${id}','${rpc}')">Approve</button>
 <button class="red" onclick="rejectRow('${t}','${id}')">Reject</button>`}
+function empty(){return "<tr><td>No records</td></tr>"}
+function closeModal(){$("modal").style.display="none"}
 
-async function login(){let r=await db.auth.signInWithPassword({email:$("email").value,password:$("pass").value});
- if(r.error)alert(r.error.message);else{$("adminStatus").textContent="Admin: "+r.data.user.email;loadAll();realtime()}}
+async function login(){let r=await db.auth.signInWithPassword(
+{email:$("email").value.trim(),password:$("pass").value});
+if(r.error)return alert(r.error.message);
+$("adminStatus").textContent="Logged in: "+r.data.user.email;loadAll();startRealtime()}
 async function logout(){await db.auth.signOut();location.reload()}
-async function get(t,o="created_at"){let r=await db.from(t).select("*").order(o,{ascending:false}).limit(300);
- if(r.error){log(t+": "+r.error.message);return[]}return r.data||[]}
+async function get(t,o="created_at"){let r=await db.from(t).select("*").order(o,{ascending:false}).limit(500);
+if(r.error){diag("❌ "+t+": "+r.error.message);return[]}diag("✅ "+t+": "+r.data.length);return r.data}
+
+async function signed(bucket,path){
+ if(!path)return "-";
+ let r=await db.storage.from(bucket).createSignedUrl(path,3600);
+ if(r.error)return esc(path)+"<br><small>"+esc(r.error.message)+"</small>";
+ return `<a href="${r.data.signedUrl}" target="_blank">Open file</a><br>
+ <img class="proof" src="${r.data.signedUrl}" onerror="this.style.display='none'">`;
+}
 
 async function loadAll(){
+ $("diag").innerHTML="";
+ let user=(await db.auth.getUser()).data.user;
+ $("adminStatus").textContent=user?"Logged in: "+user.email:"Not logged in";
  profiles=await get("profiles");
- let [deps,acts,claims,shifts,p2p,wds,subs,robots,packs,rev,pilots,sup,notices]=await Promise.all([
- get("wallet_transactions"),get("unit_activations"),get("daily_claims"),get("family_mission_logs"),
- get("p2p_transfers"),get("withdrawals"),get("subscriptions"),get("robots"),
- get("packages","sort_order"),get("daily_revenue","revenue_date"),get("pilot_requests"),
- get("support_messages"),get("site_announcements","sort_order")]);
+ let [deps,acts,claims,shifts,p2p,wds,subs,robots,packs,rev,pilots,sup,notices,audit,settings,credits]
+ =await Promise.all([get("wallet_transactions"),get("unit_activations"),get("daily_claims"),
+ get("family_mission_logs"),get("p2p_transfers"),get("withdrawals"),get("subscriptions"),
+ get("robots"),get("packages","sort_order"),get("daily_revenue","revenue_date"),
+ get("pilot_requests"),get("support_messages"),get("site_announcements","sort_order"),
+ get("admin_audit_log"),get("site_settings","key"),get("wallet_credits")]);
+ C={deps,acts,claims,shifts,p2p,wds,subs,robots,packs,rev,pilots,sup,notices,audit,settings,credits};
 
  $("kUsers").textContent=profiles.length;
  $("kDep").textContent=money(profiles.reduce((a,x)=>a+(+x.deposit_balance||0),0));
  $("kEarn").textContent=money(profiles.reduce((a,x)=>a+(+x.earnings_balance||0),0));
  $("kUnits").textContent=subs.filter(x=>/approved|active/i.test(x.status||"")).reduce((a,x)=>a+(+x.units||0),0);
- $("kPend").textContent=[...deps,...acts,...claims,...p2p,...wds].filter(x=>x.status===PENDING).length
-   +profiles.filter(x=>x.kyc_status===PENDING).length;
+ $("kPend").textContent=[...deps,...acts,...claims,...p2p,...wds].filter(x=>x.status===PENDING).length;
+ $("kTickets").textContent=sup.filter(x=>(x.status||"open")!=="resolved").length;
 
- $("body-users").innerHTML=profiles.map(p=>`<tr>
- <td><b>${esc(p.full_name||"-")}</b><br>${esc(p.email)}<br><small>${p.id}</small><br>${new Date(p.created_at).toLocaleString()}</td>
- <td>${esc(p.country||"")} ${esc(p.city||"")}<br>${esc(p.phone||"")}<br>Ref ${esc(p.referral_code||"")}<br>By ${esc(p.referred_by||"-")}<br>Anti-phishing ${esc(p.anti_phishing_code||"-")}</td>
- <td>Deposit <b>${money(p.deposit_balance)}</b><br>Earnings <b>${money(p.earnings_balance)}</b></td>
- <td>KYC ${esc(p.kyc_status||"none")}<br>${esc(p.withdraw_coin||"")} ${esc(p.withdraw_network||"")}<br><small>${esc(p.withdraw_address||"")}</small></td>
- <td><button onclick="adjust('${p.id}','deposit_balance')">Adjust Deposit</button>
+ let shown=countryFilter==="All"?profiles:profiles.filter(p=>p.country===countryFilter);
+ $("body-users").innerHTML=`<tr><td colspan="5">Country filter: <b>${esc(countryFilter)}</b>
+ <button class="grey" onclick="countryFilter='All';loadAll()">Show All</button></td></tr>`+
+ shown.map(p=>`<tr><td><b>${esc(p.full_name||"-")}</b><br>${esc(p.email)}<br><small>${p.id}</small></td>
+ <td>${esc(p.country||"Unknown")}<br>${esc(p.city||"")}<br>${esc(p.phone||"")}</td>
+ <td>Deposit <b>${money(p.deposit_balance)}</b><br>Earnings <b>${money(p.earnings_balance)}</b><br>KYC ${esc(p.kyc_status||"none")}</td>
+ <td>Ref ${esc(p.referral_code||"-")}<br>By ${esc(p.referred_by||"-")}<br>${p.is_blocked?'<span class="pill bad">BLOCKED</span>':''}</td>
+ <td><button class="blue" onclick="user360('${p.id}')">360 View</button>
+ <button onclick="adjust('${p.id}','deposit_balance')">Adjust Deposit</button>
  <button onclick="adjust('${p.id}','earnings_balance')">Adjust Earnings</button>
- <button onclick="quickNotify('${p.id}')">Notify</button></td></tr>`).join("");
+ <button class="grey" onclick="editUser('${p.id}')">Edit</button>
+ <button class="grey" onclick="resetPass('${esc(p.email)}')">Reset Password</button>
+ <button class="grey" onclick="blockUser('${p.id}',${!p.is_blocked})">${p.is_blocked?"Unblock":"Block"}</button></td></tr>`).join("");
 
- const row=(x,t,main)=>`<tr><td>${new Date(x.created_at||x.claimed_at).toLocaleString()}</td>
+ let byC={};profiles.forEach(p=>{let c=p.country||"Unknown";byC[c]=byC[c]||{n:0,d:0,e:0,k:0,p:0};
+ byC[c].n++;byC[c].d+=+p.deposit_balance||0;byC[c].e+=+p.earnings_balance||0;
+ if(p.kyc_status==="approved")byC[c].k++;if(p.kyc_status===PENDING)byC[c].p++});
+ $("body-countries").innerHTML=Object.entries(byC).sort((a,b)=>b[1].n-a[1].n).map(([c,x])=>
+ `<tr><td><b>${esc(c)}</b></td><td>${x.n} users</td><td>Deposit ${money(x.d)}</td>
+ <td>Earnings ${money(x.e)}</td><td>KYC ok ${x.k} / pending ${x.p}</td>
+ <td><button class="blue" onclick="countryFilter='${esc(c)}';show('users');loadAll()">View Users</button></td></tr>`).join("");
+
+ $("charts").innerHTML=Object.entries(byC).slice(0,8).map(([c,x])=>
+ `<p>${esc(c)} ${x.n} users</p><div class="bar" style="width:${Math.min(100,x.n/Math.max(1,profiles.length)*100)}%"></div>`).join("")
+ +`<p>Pending deposits ${deps.filter(x=>x.status===PENDING).length} |
+ Pending activations ${acts.filter(x=>x.status===PENDING).length} |
+ Pending claims ${claims.filter(x=>x.status===PENDING).length}</p>`;
+
+ $("body-balances").innerHTML=profiles.map(p=>`<tr><td>${uname(p.id)}</td>
+ <td>${money(p.deposit_balance)}</td><td>${money(p.earnings_balance)}</td>
+ <td><b>${money((+p.deposit_balance||0)+(+p.earnings_balance||0))}</b></td>
+ <td>${esc(p.withdraw_coin||"")} ${esc(p.withdraw_network||"")}<br><small>${esc(p.withdraw_address||"")}</small></td></tr>`).join("");
+
+ let ledger=[];
+ deps.forEach(x=>ledger.push([x.created_at,x.user_id,"Deposit",x.amount,x.status,x.reference]));
+ acts.forEach(x=>ledger.push([x.created_at,x.user_id,"Activation",-x.amount,x.status,x.units+" units"]));
+ claims.forEach(x=>ledger.push([x.created_at,x.user_id,"Claim",x.amount,x.status,x.claim_date]));
+ wds.forEach(x=>ledger.push([x.created_at,x.user_id,"Withdraw",-x.amount,x.status,x.account]));
+ p2p.forEach(x=>ledger.push([x.created_at,x.sender_id,"P2P",-x.amount,x.status,x.receiver_identifier]));
+ credits.forEach(x=>ledger.push([x.created_at,x.user_id,"Wallet Credit",x.amount,"approved",x.id]));
+ ledger.sort((a,b)=>new Date(b[0])-new Date(a[0]));
+ $("body-ledger").innerHTML=ledger.map(x=>`<tr><td>${new Date(x[0]).toLocaleString()}</td>
+ <td>${uname(x[1])}</td><td><b>${x[2]}</b></td><td>${money(x[3])}</td><td>${esc(x[4]||"")}</td><td>${esc(x[5]||"")}</td></tr>`).join("")||empty();
+
+ const row=(x,t,rpc,main)=>`<tr><td>${new Date(x.created_at||x.claimed_at||Date.now()).toLocaleString()}</td>
  <td>${uname(x.user_id||x.sender_id)}</td><td>${main}</td><td>${esc(x.status||"")}</td>
- <td>${x.status===PENDING?act(t,x.id):""}</td></tr>`;
+ <td>${x.status===PENDING?act(t,x.id,rpc):""}</td></tr>`;
 
- $("body-deposits").innerHTML=deps.map(x=>row(x,"wallet_transactions",
-  `${money(x.amount)} ${esc(x.network)} ${x.units_selected} units<br>TXID ${esc(x.reference)}<br>Proof ${esc(x.proof_url||"")}`)).join("");
- $("body-activations").innerHTML=acts.map(x=>row(x,"unit_activations",
-  `${x.units} units ${money(x.amount)}<br>Deposit ${money(x.paid_from_deposit)} Earnings ${money(x.paid_from_earnings)} ${esc(x.pay_source)}`)).join("");
- $("body-claims").innerHTML=claims.map(x=>row(x,"daily_claims",`Claim ${money(x.amount)}<br>${esc(x.claim_date)}`)).join("");
- $("body-p2p").innerHTML=p2p.map(x=>row(x,"p2p_transfers",
-  `To ${esc(x.receiver_identifier)}<br>${money(x.amount)} fee ${money(x.fee)} receiver ${money(x.receiver_amount)}`)).join("");
- $("body-withdraws").innerHTML=wds.map(x=>row(x,"withdrawals",
-  `${money(x.amount)} fee ${money(x.fee)} receive ${money(x.receive_amount)}<br>${esc(x.method)}<br>${esc(x.account)}`)).join("");
+ let txids={};deps.forEach(x=>txids[x.reference]=(txids[x.reference]||0)+1);
+ $("body-deposits").innerHTML="";
+ for(let x of deps){$("body-deposits").innerHTML+=row(x,"wallet_transactions","admin_approve_deposit",
+  `${money(x.amount)} ${esc(x.network)} ${x.units_selected} units<br>TXID ${esc(x.reference)}
+   ${txids[x.reference]>1?'<span class="pill bad">DUPLICATE TXID</span>':''}<br>${await signed("deposit-proofs",x.proof_url)}`)}
 
- $("body-shifts").innerHTML=shifts.map(x=>{let s=score(x);return `<tr>
+ $("body-activations").innerHTML=acts.map(x=>row(x,"unit_activations","admin_approve_activation",
+ `${x.units} units ${money(x.amount)}<br>Deposit ${money(x.paid_from_deposit)} Earnings ${money(x.paid_from_earnings)}`)).join("")||empty();
+
+ $("body-claims").innerHTML=claims.map(x=>{
+  let bad=shifts.some(s=>s.user_id===x.user_id&&s.ai_verdict==="REJECT");
+  return row(x,"daily_claims","admin_approve_claim",
+  `Claim ${money(x.amount)} ${esc(x.claim_date)} ${bad?'<span class="pill bad">AI REJECT TASK</span>':''}`)}).join("")||empty();
+
+ $("body-shifts").innerHTML=shifts.map(x=>{let s=scoreTask(x,shifts);return `<tr>
  <td>${new Date(x.created_at).toLocaleString()}</td><td>${uname(x.user_id)}</td>
  <td><b>${esc(x.mission_title)}</b><br>${esc(x.answer)}</td>
- <td><span class="badge">AI ${s.score}% ${s.verdict}</span><br>${s.reason}</td></tr>`}).join("");
+ <td><span class="pill ${s.score>=70?"":s.score>=40?"warn":"bad"}">AI ${x.ai_score??s.score}% ${x.ai_verdict||s.verdict}</span><br>${esc(x.ai_reason||s.reason)}</td></tr>`}).join("")||empty();
 
- $("body-kyc").innerHTML=profiles.map(p=>`<tr><td>${uname(p.id)}</td>
- <td>${esc(p.legal_name||"")} ${esc(p.date_of_birth||"")}<br>${esc(p.address||"")}<br>${esc(p.id_type||"")}</td>
- <td>Front ${esc(p.id_front_url||"-")}<br>Back ${esc(p.id_back_url||"-")}<br>Selfie ${esc(p.selfie_url||"-")}<br>Proof ${esc(p.proof_address_url||"-")}</td>
- <td>${esc(p.kyc_status||"none")} ${esc(p.kyc_expires_at||"")}</td>
- <td>${p.kyc_status===PENDING?`<button class="green" onclick="kyc('${p.id}',true)">Approve KYC</button>
- <button class="red" onclick="kyc('${p.id}',false)">Reject</button>`:""}</td></tr>`).join("");
+ $("body-leads").innerHTML=
+  pilots.map(x=>`<tr><td><b>${esc(x.business_name)}</b><br>${esc(x.phone)}</td>
+  <td>${esc(x.robot_type)}<br>${esc(x.location)}</td><td>${esc(x.message)}</td><td>${esc(x.status)}</td></tr>`).join("")
+  +shifts.filter(x=>/scout/i.test(x.mission_title)).map(x=>`<tr><td>${uname(x.user_id)}</td>
+  <td>SCOUT LEAD</td><td>${esc(x.answer)}</td><td>AI ${scoreTask(x,shifts).score}%</td></tr>`).join("")||empty();
 
+ $("body-tickets").innerHTML=sup.map(x=>`<tr>
+ <td>${new Date(x.created_at).toLocaleString()}</td><td>${uname(x.user_id)}</td>
+ <td><b>${esc(x.sender)}:</b> ${esc(x.message)}<br>
+ <span class="pill warn">${esc(x.status||"open")}</span> ${esc(x.department||"support")} ${esc(x.priority||"normal")}</td>
+ <td><button class="blue" onclick="reply('${x.user_id}')">Reply</button>
+ <button class="grey" onclick="ticketStatus('${x.id}','pending')">Pending</button>
+ <button class="green" onclick="ticketStatus('${x.id}','resolved')">Resolve</button>
+ <button class="red" onclick="ticketStatus('${x.id}','urgent')">Urgent</button></td></tr>`).join("")||empty();
+
+ $("body-kyc").innerHTML="";
+ for(let p of profiles){
+  let exp=p.kyc_expires_at&&new Date(p.kyc_expires_at)<new Date(Date.now()+30*864e5);
+  $("body-kyc").innerHTML+=`<tr><td>${uname(p.id)}</td>
+  <td>${esc(p.legal_name||"")} ${esc(p.date_of_birth||"")}<br>${esc(p.address||"")}<br>${esc(p.id_type||"")}</td>
+  <td>Front<br>${await signed("kyc-documents",p.id_front_url)}<br>Back<br>${await signed("kyc-documents",p.id_back_url)}
+  <br>Selfie<br>${await signed("kyc-documents",p.selfie_url)}<br>Proof<br>${await signed("kyc-documents",p.proof_address_url)}</td>
+  <td>${esc(p.kyc_status||"none")} ${esc(p.kyc_expires_at||"")} ${exp?'<span class="pill warn">EXPIRING</span>':''}</td>
+  <td>${p.kyc_status===PENDING?`<button class="green" onclick="kyc('${p.id}',true)">Approve</button>
+  <button class="red" onclick="kyc('${p.id}',false)">Reject + Reason</button>`:""}</td></tr>`}
+
+ $("body-p2p").innerHTML=p2p.map(x=>row(x,"p2p_transfers","admin_approve_p2p",
+ `To ${esc(x.receiver_identifier)}<br>${money(x.amount)} fee ${money(x.fee)} receiver ${money(x.receiver_amount)}`)).join("")||empty();
+ $("body-withdraws").innerHTML=wds.map(x=>row(x,"withdrawals","admin_approve_withdraw",
+ `${money(x.amount)} fee ${money(x.fee)} receive ${money(x.receive_amount)}<br>${esc(x.method)}<br>${esc(x.account)}`)).join("")||empty();
  $("body-subs").innerHTML=subs.map(x=>`<tr><td>${uname(x.user_id)}</td><td>${x.units} units ${money(x.units*100)}</td>
- <td>${esc(x.robot_serial||"pending")}</td><td>${esc(x.start_date||"")} to ${esc(x.expiry_date||"")}</td><td>${esc(x.status||"")} ${esc(x.contract_status||"")}</td></tr>`).join("");
+ <td>${esc(x.robot_serial||"pending")}</td><td>${esc(x.start_date||"")} to ${esc(x.expiry_date||"")}</td><td>${esc(x.status||"")}</td></tr>`).join("")||empty();
+
+ $("body-referrals").innerHTML=profiles.map(p=>{
+  let kids=profiles.filter(x=>x.referred_by===p.referral_code);
+  return `<tr><td>${uname(p.id)}</td><td>Code ${esc(p.referral_code||"-")}</td>
+  <td>${kids.length} referrals</td><td>${kids.map(k=>esc(k.email)).join("<br>")}</td></tr>`}).join("");
+
+ $("body-packages").innerHTML=packs.map(x=>`<tr><td><b>${esc(x.name)}</b></td>
+ <td>${money(x.amount)}</td><td>${x.units} units</td>
+ <td>${x.is_active?'<span class="pill">OPEN</span>':'<span class="pill bad">CLOSED</span>'}</td>
+ <td><button class="green" onclick="togglePkg('${x.id}',true)">Enable</button>
+ <button class="red" onclick="togglePkg('${x.id}',false)">Disable</button>
+ <button class="grey" onclick="editPkg('${x.id}')">Edit</button></td></tr>`).join("")
+ +`<tr><td colspan="5"><button class="blue" onclick="addPkg()">+ Add Package</button></td></tr>`;
+
  $("body-robots").innerHTML=robots.map(x=>`<tr><td><b>${esc(x.name)}</b><br>${esc(x.type)} ${esc(x.serial||"")}</td>
- <td>${esc(x.location||"")}</td><td>${esc(x.status||"")} battery ${x.battery||0}%<br>${esc(x.last_seen||"Not deployed")}</td>
- <td><button onclick="robot('${x.id}','live')">Set Live</button>
- <button onclick="robot('${x.id}','awaiting_deployment')">Awaiting</button></td></tr>`).join("")
- ||"<tr><td>No robots in DB. Index shows default 13.</td></tr>";
+ <td>${esc(x.location||"")}</td><td>${esc(x.status||"")} ${esc(x.online_status||"")} battery ${x.battery||0}%</td>
+ <td><button onclick="robotStatus('${x.id}','live')">Live</button>
+ <button class="grey" onclick="robotStatus('${x.id}','awaiting_deployment')">Awaiting</button>
+ <button class="grey" onclick="editRobot('${x.id}')">Edit</button></td></tr>`).join("")
+ +`<tr><td colspan="4"><button class="blue" onclick="addRobot()">+ Add Robot</button></td></tr>`;
 
- let defaultPacks=[[ "Community",100,1],["Builder",500,5],["Starter Pro",1000,10],["Growth",2500,25],
- ["Partner",5000,50],["Business",10000,100],["Corporate",25000,250],["Industry",50000,500],
- ["Industrial Pro",75000,750],["Factory",100000,1000]];
- $("body-packages").innerHTML=(packs.length?packs.map(x=>[x.name,x.amount,x.units]):defaultPacks)
- .map(x=>`<tr><td><b>${esc(x[0])}</b></td><td>${money(x[1])}</td><td>${x[2]} units</td>
- <td>Daily ${money(x[1]*.012)}</td><td>30d ${money(x[1]*.36)}</td><td>1095d ${money(x[1]*13.14)}</td></tr>`).join("");
+ $("body-pilots").innerHTML=pilots.map(x=>`<tr><td><b>${esc(x.business_name)}</b><br>${esc(x.phone)}</td>
+ <td>${esc(x.robot_type)}</td><td>${esc(x.location)}<br>${esc(x.message)}</td><td>${esc(x.status)}</td>
+ <td>${x.status===PENDING?act("pilot_requests",x.id,""):""}</td></tr>`).join("")||empty();
+ $("body-revenue").innerHTML=rev.map(x=>`<tr><td>${x.revenue_date}</td><td>${esc(x.venue)}</td>
+ <td>${money(x.gross)}</td><td>${money(x.per_unit)}</td></tr>`).join("")||empty();
+ $("body-audit").innerHTML=audit.map(x=>`<tr><td>${new Date(x.created_at).toLocaleString()}</td>
+ <td>${esc(x.admin_email)}</td><td><b>${esc(x.action)}</b></td><td>${esc(x.table_name)} ${esc(x.record_id||"")}</td>
+ <td>${esc(JSON.stringify(x.details||{}))}</td></tr>`).join("")||empty();
 
- $("body-revenue").innerHTML=rev.map(x=>`<tr><td>${x.revenue_date}</td><td>${esc(x.venue)}</td><td>${money(x.gross)}</td><td>${money(x.per_unit)}</td></tr>`).join("");
- $("body-pilots").innerHTML=pilots.map(x=>`<tr><td>${esc(x.business_name)}<br>${esc(x.phone)}</td>
- <td>${esc(x.business_type)}<br>${esc(x.robot_type)}</td><td>${esc(x.location)}<br>${esc(x.message)}</td>
- <td>${esc(x.status)}</td><td>${x.status===PENDING?act("pilot_requests",x.id):""}</td></tr>`).join("");
- $("body-support").innerHTML=sup.map(x=>`<tr><td>${uname(x.user_id)}</td>
- <td><b>${esc(x.sender)}:</b> ${esc(x.message)}</td>
- <td><button onclick="reply('${x.user_id}')">Reply</button></td></tr>`).join("");
- $("body-notices").innerHTML=notices.map(x=>`<tr><td>${esc(x.title)}</td><td>${esc(x.message)}</td><td>${x.is_active?"ACTIVE":"OFF"}</td></tr>`).join("");
- log("Sync complete: "+profiles.length+" users");
+ $("feeBox").innerHTML=settings.map(s=>`<label>${esc(s.key)}
+ <input id="fee-${esc(s.key)}" value="${esc(s.value)}"></label>`).join("");
+ $("noticeList").innerHTML=notices.map(n=>`<p><b>${esc(n.title)}</b> ${esc(n.message)}
+ ${n.is_active?"ACTIVE":"OFF"} <button class="grey" onclick="toggleNotice('${n.id}',${!n.is_active})">
+ ${n.is_active?"Disable":"Enable"}</button></p>`).join("");
+
+ renderAI();log("Sync complete "+profiles.length+" users");
 }
 
-/* Balance-safe: re-read row, must still be pending, update balance, then mark approved */
-async function fresh(t,id){return (await db.from(t).select("*").eq("id",id).single()).data}
-async function prof(id){return (await db.from("profiles").select("*").eq("id",id).single()).data}
-async function approve(t,id){
- if(!confirm("Approve once? Balance will update."))return;
- let x=await fresh(t,id); if(!x||x.status!==PENDING)return alert("Already processed. Balance protected.");
- let p,err;
- if(t==="wallet_transactions"){p=await prof(x.user_id);
-  err=(await db.from("profiles").update({deposit_balance:(+p.deposit_balance||0)+(+x.amount)}).eq("id",p.id)).error;
-  if(!err&&p.referred_by){let r=profiles.find(y=>y.referral_code===p.referred_by);
-   if(r)await db.from("profiles").update({earnings_balance:(+r.earnings_balance||0)+x.amount*.10}).eq("id",r.id)}}
- if(t==="unit_activations"){p=await prof(x.user_id);
-  if(p.deposit_balance<x.paid_from_deposit||p.earnings_balance<x.paid_from_earnings)return alert("Insufficient balance");
-  err=(await db.from("profiles").update({deposit_balance:p.deposit_balance-x.paid_from_deposit,
-   earnings_balance:p.earnings_balance-x.paid_from_earnings}).eq("id",p.id)).error;
-  if(!err){let n=new Date();await db.from("subscriptions").insert({user_id:x.user_id,units:x.units,status:"approved",
-   start_date:n.toISOString().slice(0,10),expiry_date:new Date(n.getTime()+1095*864e5).toISOString().slice(0,10),
-   robot_serial:"CE-"+x.units+"-"+Date.now().toString().slice(-6)})}}
- if(t==="daily_claims"){p=await prof(x.user_id);
-  err=(await db.from("profiles").update({earnings_balance:(+p.earnings_balance||0)+(+x.amount)}).eq("id",p.id)).error;
-  if(!err)await db.from("wallet_credits").insert({user_id:x.user_id,amount:x.amount})}
- if(t==="withdrawals"){p=await prof(x.user_id);
-  let e=Math.min(+p.earnings_balance||0,+x.amount),d=x.amount-e;
-  if(p.deposit_balance<d)return alert("Insufficient total balance");
-  err=(await db.from("profiles").update({earnings_balance:p.earnings_balance-e,deposit_balance:p.deposit_balance-d}).eq("id",p.id)).error}
- if(t==="p2p_transfers"){p=await prof(x.sender_id);
-  let recv=profiles.find(y=>y.email===x.receiver_identifier||y.referral_code===x.receiver_identifier);
-  if(!recv)return alert("Receiver not found");
-  let d=Math.min(+p.deposit_balance||0,+x.amount),e=x.amount-d;
-  if(p.earnings_balance<e)return alert("Sender insufficient");
-  err=(await db.from("profiles").update({deposit_balance:p.deposit_balance-d,earnings_balance:p.earnings_balance-e}).eq("id",p.id)).error;
-  if(!err)await db.from("profiles").update({deposit_balance:(+recv.deposit_balance||0)+(+x.receiver_amount)}).eq("id",recv.id)}
- if(err)return alert(err.message);
- let r=await db.from(t).update({status:"approved"}).eq("id",id).eq("status",PENDING);
+function user360(id){
+ let p=profiles.find(x=>x.id===id);if(!p)return;
+ let f=(arr,k="user_id")=>arr.filter(x=>x[k]===id);
+ $("modalBody").innerHTML=`<h2>${esc(p.full_name||p.email)} - 360</h2>
+ <p>${esc(p.email)} | ${esc(p.country||"")} | ${esc(p.phone||"")}<br>
+ Deposit <b>${money(p.deposit_balance)}</b> Earnings <b>${money(p.earnings_balance)}</b>
+ KYC ${esc(p.kyc_status||"none")} Ref ${esc(p.referral_code||"-")}</p>
+ <h3>Deposits</h3>${f(C.deps).map(x=>`<p>${money(x.amount)} ${esc(x.status)} ${esc(x.reference)}</p>`).join("")||"None"}
+ <h3>Activations / Membership</h3>${f(C.acts).map(x=>`<p>${x.units} units ${money(x.amount)} ${esc(x.status)}</p>`).join("")}
+ ${f(C.subs).map(x=>`<p>Sub ${x.units} units ${esc(x.robot_serial||"")} ${esc(x.expiry_date||"")}</p>`).join("")}
+ <h3>Shifts AI</h3>${f(C.shifts).map(x=>`<p>${esc(x.mission_title)} AI ${x.ai_score??scoreTask(x,C.shifts).score}%<br>${esc(x.answer)}</p>`).join("")||"None"}
+ <h3>Claims / Withdrawals / P2P</h3>
+ ${f(C.claims).map(x=>`<p>Claim ${money(x.amount)} ${esc(x.status)}</p>`).join("")}
+ ${f(C.wds).map(x=>`<p>Withdraw ${money(x.amount)} ${esc(x.status)}</p>`).join("")}
+ ${f(C.p2p,"sender_id").map(x=>`<p>P2P ${money(x.amount)} to ${esc(x.receiver_identifier)} ${esc(x.status)}</p>`).join("")}
+ <h3>Support</h3>${f(C.sup).map(x=>`<p><b>${esc(x.sender)}:</b> ${esc(x.message)}</p>`).join("")||"None"}
+ <h3>Referrals</h3>${profiles.filter(x=>x.referred_by===p.referral_code).map(x=>`<p>${esc(x.email)}</p>`).join("")||"None"}`;
+ $("modal").style.display="block";
+}
+
+async function approve(t,id,rpc){
+ if(!confirm("Approve once? Balance moves by RPC."))return;
+ let r=rpc?await db.rpc(rpc,{p_id:id})
+ :await db.from(t).update({status:"approved"}).eq("id",id).eq("status",PENDING);
  if(r.error)return alert(r.error.message);
- log("APPROVED "+t);loadAll();
+ await db.rpc("admin_log",{p_action:"approve",p_table:t,p_record:id,p_user:null,p_details:{rpc}});
+ loadAll();
 }
-async function rejectRow(t,id){if(confirm("Reject? No balance change."))
- await db.from(t).update({status:"rejected"}).eq("id",id).eq("status",PENDING);loadAll()}
-async function kyc(id,ok){await db.from("profiles").update(ok?
- {kyc_status:"approved",kyc_expires_at:new Date(Date.now()+365*864e5).toISOString().slice(0,10)}:
- {kyc_status:"rejected"}).eq("id",id);loadAll()}
-async function adjust(id,f){let a=prompt("Add to "+f+" , use -50 to deduct");if(!a)return;
- let p=await prof(id);await db.from("profiles").update({[f]:(+p[f]||0)+(+a)}).eq("id",id);loadAll()}
-async function robot(id,s){await db.from("robots").update({status:s,last_seen:new Date().toISOString()}).eq("id",id);loadAll()}
-async function reply(uid){let m=prompt("Reply");if(m)await db.from("support_messages").insert({user_id:uid,sender:"admin",message:m});loadAll()}
-function quickNotify(id){show("tools");$("nUser").value=id}
-async function notify(){await db.from("notifications").insert({user_id:$("nUser").value,title:$("nTitle").value,message:$("nMsg").value});alert("Sent")}
-async function addRevenue(){await db.from("daily_revenue").insert({revenue_date:new Date().toISOString().slice(0,10),
- venue:$("rVenue").value,gross:+$("rGross").value,per_unit:+$("rPer").value});loadAll()}
-async function addNotice(){await db.from("site_announcements").insert({title:$("aTitle").value,message:$("aMsg").value,is_active:true});loadAll()}
+async function rejectRow(t,id){let reason=prompt("Reject reason for user");if(reason===null)return;
+ await db.from(t).update({status:"rejected"}).eq("id",id).eq("status",PENDING);
+ log("Rejected "+t+" "+reason);loadAll()}
+async function adjust(id,f){
+ let a=prompt("Amount to add to "+f+" , use -50 to deduct");if(!a)return;
+ let reason=prompt("Reason required for audit log");if(!reason)return;
+ let r=await db.rpc("admin_adjust_balance",{p_user:id,p_field:f,p_amount:+a,p_reason:reason});
+ if(r.error)alert(r.error.message);loadAll();
+}
+async function editUser(id){let p=profiles.find(x=>x.id===id);
+ let name=prompt("Full name",p.full_name||"");if(name===null)return;
+ let phone=prompt("Phone",p.phone||"");let country=prompt("Country",p.country||"");
+ let r=await db.from("profiles").update({full_name:name,phone,country}).eq("id",id);
+ if(r.error)alert(r.error.message);loadAll()}
+async function resetPass(email){let r=await db.auth.resetPasswordForEmail(email);
+ alert(r.error?r.error.message:"Reset email sent to "+email)}
+async function blockUser(id,v){let r=await db.from("profiles").update({is_blocked:v}).eq("id",id);
+ if(r.error)alert(r.error.message);loadAll()}
+async function kyc(id,ok){
+ if(ok)await db.from("profiles").update({kyc_status:"approved",
+  kyc_expires_at:new Date(Date.now()+365*864e5).toISOString().slice(0,10)}).eq("id",id);
+ else{let reason=prompt("KYC reject reason");await db.from("profiles").update({kyc_status:"rejected"}).eq("id",id);
+  await db.from("notifications").insert({user_id:id,title:"KYC Rejected",message:reason||"Please resubmit"})}
+ loadAll();
+}
+async function togglePkg(id,on){let r=await db.rpc("admin_toggle_package",{p_id:id,p_active:on});
+ if(r.error)r=await db.from("packages").update({is_active:on}).eq("id",id);
+ if(r.error)alert(r.error.message);loadAll()}
+async function addPkg(){let name=prompt("Package name");let amount=+prompt("Amount $");let units=+prompt("Units");
+ if(!name||!amount||!units)return;
+ let r=await db.from("packages").insert({name,amount,units,is_active:false,sort_order:99});
+ if(r.error)alert(r.error.message);loadAll()}
+async function editPkg(id){let x=C.packs.find(p=>p.id===id);
+ let amount=+prompt("Amount",x.amount);let units=+prompt("Units",x.units);
+ let r=await db.from("packages").update({amount,units}).eq("id",id);
+ if(r.error)alert(r.error.message);loadAll()}
+async function addRobot(){let name=prompt("Robot name");let type=prompt("Type","Delivery");
+ let serial=prompt("Serial");let location=prompt("Location");
+ let r=await db.from("robots").insert({name,type,serial,location,status:"awaiting_deployment"});
+ if(r.error)alert(r.error.message);loadAll()}
+async function editRobot(id){let x=C.robots.find(r=>r.id===id);
+ let location=prompt("Location",x.location||"");let battery=+prompt("Battery %",x.battery||0);
+ let r=await db.from("robots").update({location,battery,last_seen:new Date().toISOString()}).eq("id",id);
+ if(r.error)alert(r.error.message);loadAll()}
+async function robotStatus(id,s){await db.from("robots").update(
+ {status:s,last_seen:new Date().toISOString()}).eq("id",id);loadAll()}
+async function reply(uid){let m=prompt("Reply");if(m)
+ await db.from("support_messages").insert({user_id:uid,sender:"admin",message:m,status:"pending"});loadAll()}
+async function ticketStatus(id,s){
+ let upd=s==="urgent"?{priority:"urgent",status:"open"}:{status:s};
+ let r=await db.from("support_messages").update(upd).eq("id",id);
+ if(r.error)alert(r.error.message);loadAll()}
+async function broadcast(){
+ let targets=$("bTarget").value==="all"?profiles:profiles.filter(p=>p.country===$("bCountry").value);
+ if(!confirm("Send to "+targets.length+" users?"))return;
+ for(let p of targets)await db.from("notifications").insert(
+  {user_id:p.id,title:$("bTitle").value,message:$("bMsg").value});
+ alert("Sent to "+targets.length);
+}
+async function saveFees(){
+ for(let s of C.settings)await db.from("site_settings")
+  .update({value:$("fee-"+s.key).value,updated_at:new Date().toISOString()}).eq("key",s.key);
+ alert("Fees saved. Index must read site_settings to apply live.");loadAll();
+}
+async function addNotice(){await db.from("site_announcements").insert(
+ {title:$("aTitle").value,message:$("aMsg").value,is_active:true});loadAll()}
+async function toggleNotice(id,on){await db.from("site_announcements").update({is_active:on}).eq("id",id);loadAll()}
+async function addRevenue(){await db.from("daily_revenue").insert(
+ {revenue_date:new Date().toISOString().slice(0,10),venue:$("rVenue").value,
+  gross:+$("rGross").value,per_unit:+$("rPer").value});loadAll()}
 
-function score(x){let a=(x.answer||"").toLowerCase(),s=0,r=[];
+function exportCSV(section){
+ let rows=[...document.querySelectorAll("#body-"+section+" tr")].map(tr=>
+ [...tr.children].map(td=>'"'+td.textContent.replaceAll('"','').trim()+'"').join(","));
+ let a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([rows.join("\n")],{type:"text/csv"}));
+ a.download="cedars-"+section+".csv";a.click();
+}
+
+/* AI with duplicate detection */
+function scoreTask(x,all=[]){
+ let a=(x.answer||"").toLowerCase().trim(),s=0,r=[];
  if(a.length>=20){s+=25;r.push("length")} if(a.length>=80){s+=20;r.push("detailed")}
- if(/hotel|mall|hospital|factory|warehouse|school|shop|business|restaurant/.test(a)){s+=20;r.push("business")}
- if(/street|road|city|town|location|near/.test(a)){s+=15;r.push("location")}
- if(/problem|need|robot|delivery|clean|security|data|verify|mismatch/.test(a)){s+=20;r.push("robot job")}
- if(/asdf|fake|test test/.test(a)){s-=40;r.push("fake words")}
+ if(/hotel|mall|hospital|factory|warehouse|school|shop|business|restaurant|company/.test(a)){s+=20;r.push("business")}
+ if(/street|road|city|town|location|near|district/.test(a)){s+=15;r.push("location")}
+ if(/problem|need|robot|delivery|clean|security|data|verify|mismatch|count/.test(a)){s+=20;r.push("robot job")}
+ if(all.some(y=>y.id!==x.id&&(y.answer||"").toLowerCase().trim()===a&&a.length>20)){s-=50;r.push("DUPLICATE COPY")}
+ if(/asdf|fake|test test|lorem/.test(a)){s-=40;r.push("fake words")}
  s=Math.max(0,Math.min(100,s));
- return{score:s,verdict:s>=70?"PASS ✅":s>=40?"REVIEW 🟡":"REJECT 🔴",reason:r.join(", ")}}
-async function runEngine(){let rows=await get("family_mission_logs");
- rows.slice(0,20).forEach(x=>{let s=score(x);aiVerified++;log("AI "+s.verdict+" "+s.score+"% "+x.mission_title)});
- $("aiCount").textContent=aiVerified+" verified";loadAll()}
-
-function realtime(){
- ["profiles","wallet_transactions","unit_activations","daily_claims","family_mission_logs",
-  "p2p_transfers","withdrawals","pilot_requests","support_messages","robots","subscriptions"]
- .forEach(t=>db.channel("admin-"+t).on("postgres_changes",{event:"*",schema:"public",table:t},p=>{
-   log("LIVE "+t+" "+p.eventType);
-   if(t==="family_mission_logs"&&p.new){let s=score(p.new);aiVerified++;
-    $("aiCount").textContent=aiVerified+" verified";log("AI LIVE "+s.verdict+" "+s.score+"%")}
-   loadAll();
- }).subscribe(st=>{if(st==="SUBSCRIBED")$("live").textContent="● LIVE REALTIME"}));
+ return{score:s,verdict:s>=70?"PASS":s>=40?"REVIEW":"REJECT",reason:r.join(", ")||"weak"};
 }
-show("users");
-db.auth.getUser().then(r=>{if(r.data.user){$("adminStatus").textContent="Admin: "+r.data.user.email;loadAll();realtime()}});
+function renderAI(){
+ let shifts=C.shifts||[];
+ let pass=shifts.filter(x=>scoreTask(x,shifts).score>=70).length;
+ let rev=shifts.filter(x=>{let s=scoreTask(x,shifts).score;return s>=40&&s<70}).length;
+ let rej=shifts.filter(x=>scoreTask(x,shifts).score<40).length;
+ let workers=[["🔎 Scout","Leads",(C.pilots||[]).length+" pilots"],
+ ["✅ Verify","Tasks",pass+" PASS / "+rev+" REVIEW / "+rej+" REJECT"],
+ ["🎧 Support","Tickets",(C.sup||[]).filter(x=>(x.status||"open")!=="resolved").length+" open"],
+ ["🌍 Country","Global",new Set(profiles.map(p=>p.country||"Unknown")).size+" countries"],
+ ["📦 Packages","Control",(C.packs||[]).filter(x=>x.is_active).length+" OPEN"],
+ ["🏦 Balances","Watch",money(profiles.reduce((a,x)=>a+(+x.deposit_balance||0)+(+x.earnings_balance||0),0))]];
+ $("aiGrid").innerHTML=workers.map(w=>`<div class="card"><b>${w[0]}</b><br>${w[1]}<br>
+ <span class="pill">● LIVE</span><br>${esc(w[2])}</div>`).join("");
+}
+async function runAI(save){
+ await loadAll();
+ for(let x of (C.shifts||[]).slice(0,50)){
+  let s=scoreTask(x,C.shifts);log("AI "+s.verdict+" "+s.score+"% "+x.mission_title);
+  if(save)await db.from("family_mission_logs").update(
+   {ai_score:s.score,ai_verdict:s.verdict,ai_reason:s.reason}).eq("id",x.id);
+ }
+ if(save)loadAll();
+}
+
+let rt=false;
+function startRealtime(){if(rt)return;rt=true;
+ ["profiles","packages","wallet_transactions","unit_activations","daily_claims",
+ "family_mission_logs","p2p_transfers","withdrawals","pilot_requests","support_messages",
+ "robots","subscriptions","admin_audit_log"].forEach(t=>{
+  db.channel("admin360-"+t).on("postgres_changes",{event:"*",schema:"public",table:t},p=>{
+   log("LIVE "+t+" "+p.eventType);loadAll();
+  }).subscribe(st=>{if(st==="SUBSCRIBED"){$("live").textContent="● LIVE REALTIME";$("live").className="pill"}});
+ });
+}
+show("users",document.querySelector("nav button"));
+loadAll();db.auth.getUser().then(r=>{if(r.data.user)startRealtime()});
 </script></body></html>
