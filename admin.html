@@ -39,25 +39,25 @@ td{padding:11px;border-bottom:1px solid #e3ebf5;vertical-align:top}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;overflow:auto}
 .modalBox{background:#fff;max-width:920px;margin:28px auto;padding:20px;border-radius:14px}
 .stage{background:linear-gradient(#071a30,#0b2a4a 65%,#123a5e);border-radius:16px;padding:18px;color:#fff;overflow:hidden}
-.giants{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.giant{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:14px;text-align:center;min-height:360px}
-.bubble{background:#fff;color:#14263d;border-radius:12px;padding:11px;font-size:15px;min-height:72px;text-align:left;word-break:break-word}
-.bubble b{color:#0b5cad}
-.bot{font-size:110px;line-height:1.05;animation:bob 1.6s ease-in-out infinite}
-.bot2{animation-delay:.4s}.bot3{animation-delay:.8s}
+.fleet{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.rcard{position:relative;border-radius:18px;overflow:hidden;min-height:340px;
+background:linear-gradient(160deg,#f4f7fb,#cfdbe8 55%,#8fa6bc);
+border:2px solid #ffd34d;color:#14263d;text-align:center;padding:14px}
+.badgeTop,.badgeBottom{position:relative;z-index:2;display:inline-block;background:#111;color:#fff;
+border:2px solid #ffd34d;border-radius:999px;padding:8px 18px;font-weight:900}
+.badgeTop span,.badgeBottom span{color:#ffd34d}.badgeBottom{margin-top:10px}
+.rbot{font-size:104px;line-height:1.15;animation:bob 1.5s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-12px) rotate(-2deg)}}
-.arm{font-size:36px;display:inline-block;animation:work .7s ease-in-out infinite alternate}
-@keyframes work{from{transform:rotate(-18deg)}to{transform:rotate(22deg)}}
-.belt{height:17px;background:repeating-linear-gradient(90deg,#ffd34d 0 24px,#14263d 24px 48px);border-radius:8px;animation:belt 1s linear infinite;margin:10px 0}
-@keyframes belt{to{background-position:48px 0}}
-.stamp{display:inline-block;border:3px solid #16a34a;color:#16a34a;background:#fff;font-weight:900;padding:4px 12px;border-radius:8px;transform:rotate(-7deg);animation:stamp 1.4s ease-in-out infinite}
-@keyframes stamp{50%{transform:rotate(-7deg) scale(1.18)}}
-.scan{height:9px;background:#22c55e;border-radius:8px;box-shadow:0 0 18px #22c55e;animation:scan 1.2s ease-in-out infinite alternate}
-@keyframes scan{from{width:15%}to{width:100%}}
+.rtask{background:rgba(255,255,255,.92);border-radius:12px;padding:10px;min-height:76px;text-align:left;font-size:14px}
+.rprog{height:12px;background:#dbe5f1;border-radius:99px;overflow:hidden;margin:10px 0}
+.rprog div{height:100%;background:linear-gradient(90deg,#16a34a,#ffd34d);transition:width .6s}
+.rearn{font-size:22px;font-weight:900;color:#0b5cad}
+.stamp{display:inline-block;border:3px solid #16a34a;color:#16a34a;background:#fff;
+font-weight:900;padding:4px 12px;border-radius:8px;transform:rotate(-7deg)}
 .alert{border-left:6px solid #d92d20}.ok{border-left:6px solid #16a34a}
 @media(max-width:820px){#side{position:fixed;left:-270px;top:62px;z-index:25;transition:.25s}
 #side.open{left:0}main{padding:12px}header h1{font-size:17px}
-.grid,.giants{grid-template-columns:1fr}.bot{font-size:92px}table{font-size:14px}}
+.grid,.fleet{grid-template-columns:1fr}.rbot{font-size:92px}table{font-size:14px}}
 </style></head><body>
 <header><button id="menuBtn" onclick="toggleMenu()">☰ Menu</button>
 <h1>🌲 CEDARS <span>EMPIRE</span> Admin</h1>
@@ -86,9 +86,10 @@ const db=supabase.createClient(CONFIG.supabaseUrl,CONFIG.supabaseKey);
 const ADMIN=CONFIG.adminEmail,PENDING="pending_admin_approval";
 let profiles=[],C={user:null},aiOn=true,aiBusy=false,currentPage="login",
 countryFilter="All",authTab="login",tick=0;
-let simLocal={robot1_treasury:590000000058253.10,robot5_earnings:58207.98};
+let simLocal={robot1_treasury:590000000058253.10,robot5_earnings:58207.98,
+pilot_balance:0,daily_pool_balance:0};
 let prefs=JSON.parse(localStorage.getItem("cedarsPrefs")||'{"giants":true,"simulation":true,"balances":true,"alerts":true,"charts":true}');
-let kb=JSON.parse(localStorage.getItem("cedarsKB")||'[{"q":"How does user earn daily?","a":"Wake robot, complete shift, AI PASS 70%+, claim from Daily Pool."},{"q":"Withdraw fee?","a":"25%, min $100, max $20,000, manual 48h."},{"q":"P2P fee?","a":"3%, min $100, max $20,000, instant."}]');
+let kb=JSON.parse(localStorage.getItem("cedarsKB")||'[{"q":"How does user earn daily?","a":"Wake robot, complete shift, AI PASS 70%+, request Daily Pool."},{"q":"Withdraw fee?","a":"25%, min $100, max $20,000, manual 48h."},{"q":"P2P fee?","a":"3%, min $100, max $20,000, instant."}]');
 let feedback=JSON.parse(localStorage.getItem("cedarsFeedback")||'[]');
 let training=JSON.parse(localStorage.getItem("cedarsTraining")||'{}');
 const $=id=>document.getElementById(id);
@@ -98,6 +99,19 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const date=v=>v?new Date(v).toLocaleString():"-";
 function feeCalc(a,type){let f=CONFIG.fees[type],amt=+a||0,fee=amt*f.percent/100;
  return{fee,receive:amt-fee,percent:f.percent,valid:amt>=f.min&&amt<=f.max}}
+
+const FLEET=[
+["Scout Giant","Data Sourcing","🦾🤖",12.50],["Verify Giant","Task Verification","🤖✅",10.75],
+["Treasury Giant","Finance","🤖💰",15.00],["Hotel Giant","Hospitality","🤖🏨",8.40],
+["Hospital Giant","Healthcare","🤖🏥",11.20],["Warehouse Giant","Logistics","🤖📦",9.80],
+["Factory Giant","Manufacturing","🤖🏭",13.60],["Mall Giant","Retail Mall","🤖🛍️",7.90],
+["Restaurant Giant","Food Service","🤖🍽️",6.70],["Delivery Giant","Delivery","🤖🛵",8.90],
+["Cleaning Giant","Cleaning","🤖🧹",5.80],["Security Giant","Security","🤖🛡️",9.40],
+["Farm Giant","Agriculture","🤖🌱",7.30],["Builder Giant","Construction","🤖🏗️",12.10],
+["School Giant","Education","🤖🎓",6.20],["Airport Giant","Aviation","🤖✈️",14.50],
+["Bank Giant","Banking","🤖🏦",13.90],["Pharmacy Giant","Pharmacy","🤖💊",8.10],
+["Shop Giant","Retail Shop","🤖🏪",6.90],["Transport Giant","Transport","🤖🚌",9.10]];
+let robotEarn=FLEET.map(()=>0),robotJobs=FLEET.map(()=>0);
 
 const MENU=[
 ["COMMAND",[["dashboard","🏠 Dashboard"],["ai","🤖 Giant AI Robots"],["robots","🦾 Live Robots"],
@@ -179,7 +193,7 @@ async function loadAll(){
  packs:v[11],rev:v[12],pilots:v[13],sup:v[14],audit:v[15],credits:v[16],
  notices:v[17],settings:v[18],admins:v[19],pool:v[20],bizTasks:v[21],
  invoices:v[22],refBonuses:v[23],simulation:v[24]};
- if(C.simulation&&C.simulation[0])simLocal=C.simulation[0];
+ if(C.simulation&&C.simulation[0])simLocal={...simLocal,...C.simulation[0]};
  if(C.packs)C.packs.sort((a,b)=>(a.sort_order||a.units)-(b.sort_order||b.units));
  renderMenu();await renderPage();
 }
@@ -197,6 +211,21 @@ function totals(){
   pilotApproved:(C.pilots||[]).filter(x=>/approved|active/i.test(x.status||"")).length
  };
 }
+function distributed(){
+ let r1=+simLocal.robot1_treasury||0;
+ let earnLive=+simLocal.robot5_earnings||0;
+ let pilotSim=+simLocal.pilot_balance||0;
+ let poolSim=+simLocal.daily_pool_balance||0;
+ let t=totals();
+ return{
+  r1,r2:r1*.4,r3:r1*.3,r4:r1*.2,r5:earnLive,r6:r1*.1,
+  pilot:t.pilotRevenue+pilotSim,
+  poolBalance:poolSim,
+  perUnit:t.units>0?poolSim/t.units:0,
+  earnings:t.earn+earnLive,
+  deposit:t.dep,pendDep:t.pendDep,pendWd:t.pendWd
+ };
+}
 function proactiveAlerts(){
  let a=[],now=Date.now();
  let old=(arr,label)=>{let n=(arr||[]).filter(x=>x.status===PENDING&&now-new Date(x.created_at)>864e5).length;
@@ -209,8 +238,6 @@ function proactiveAlerts(){
  let tx={};(C.deps||[]).forEach(x=>tx[x.reference]=(tx[x.reference]||0)+1);
  let dup=Object.values(tx).filter(n=>n>1).length;
  if(dup)a.push("Duplicate deposit references: "+dup);
- let pool=(C.pool||[])[0];
- if(!pool||+pool.per_unit===0)a.push("Daily Pool per unit is $0. Add revenue / calculate pool.");
  if(!a.length)a.push("All clear. No proactive issues.");
  return a;
 }
@@ -221,83 +248,87 @@ function alertsHTML(){
 }
 function analyticsHTML(){
  let t=totals(),vers=C.verifications||[],leads=C.leads||[];
- let pass=vers.filter(x=>/pass/i.test(x.verdict||"")).length;
- let qual=leads.filter(x=>x.status==="qualified").length;
- let openTickets=(C.sup||[]).filter(x=>x.status!=="resolved").length;
  return `<div class="grid">
   <div class="card stat"><small>USERS</small><b>${profiles.length}</b></div>
   <div class="card stat"><small>ACTIVE UNITS</small><b>${t.units}</b></div>
-  <div class="card stat"><small>LEADS SOURCED</small><b>${leads.length}</b>${qual} qualified</div>
-  <div class="card stat"><small>TASKS VERIFIED</small><b>${vers.length}</b>${pass} PASS</div>
-  <div class="card stat"><small>OPEN TICKETS</small><b>${openTickets}</b>24/7 queue</div>
-  <div class="card stat"><small>PILOT REVENUE</small><b>${money(t.pilotRevenue)}</b></div>
-  <div class="card stat"><small>REAL TREASURY</small><b>${money(t.dep+t.earn)}</b></div>
+  <div class="card stat"><small>LEADS SOURCED</small><b>${leads.length}</b></div>
+  <div class="card stat"><small>TASKS VERIFIED</small><b>${vers.length}</b></div>
+  <div class="card stat"><small>OPEN TICKETS</small><b>${(C.sup||[]).filter(x=>x.status!=="resolved").length}</b></div>
+  <div class="card stat"><small>PILOT BALANCE</small><b>${money(distributed().pilot)}</b></div>
+  <div class="card stat"><small>DAILY POOL</small><b>${money(distributed().poolBalance)}</b></div>
   <div class="card stat"><small>PENDING ACTIONS</small><b>${t.pending}</b></div>
  </div>`;
 }
 function simulationCards(){
- let r1=+simLocal.robot1_treasury||590000000058253.10;
- let r5=+simLocal.robot5_earnings||58207.98;
+ let d=distributed();
  return `<div class="card"><h3>🏛️ BALANCES TOP · ROBOTS
- <span class="pill warn">VISION SIMULATION · LIVE ACCUMULATING</span></h3>
+ <span class="pill warn">VISION SIMULATION · DISTRIBUTED LIVE</span></h3>
  <div class="grid">
-  <div class="card stat"><small>🤖 ROBOT 1 TREASURY</small><b>${gbp(r1)}</b>Total live</div>
-  <div class="card stat"><small>🤖 ROBOT 2 OPERATIONAL 40%</small><b>${gbp(r1*.4)}</b>Robot 2 costs</div>
-  <div class="card stat"><small>🤖 ROBOT 3 SPENDABLE 30%</small><b>${gbp(r1*.3)}</b>Robot 3 payments</div>
-  <div class="card stat"><small>🤖 ROBOT 4 RESERVED 20%</small><b>${gbp(r1*.2)}</b>Protected</div>
-  <div class="card stat"><small>🤖 ROBOT 5 EARNINGS LIVE</small><b>${gbp(r5)}</b>Live accrual</div>
-  <div class="card stat"><small>🤖 ROBOT 6 BUFFER 10%</small><b>${gbp(r1*.1)}</b></div>
+  <div class="card stat"><small>🤖 ROBOT 1 TREASURY</small><b>${gbp(d.r1)}</b>Total live</div>
+  <div class="card stat"><small>🤖 ROBOT 2 OPERATIONAL 40%</small><b>${gbp(d.r2)}</b>Robot 2 costs</div>
+  <div class="card stat"><small>🤖 ROBOT 3 SPENDABLE 30%</small><b>${gbp(d.r3)}</b>Robot 3 payments</div>
+  <div class="card stat"><small>🤖 ROBOT 4 RESERVED 20%</small><b>${gbp(d.r4)}</b>Protected</div>
+  <div class="card stat"><small>🤖 ROBOT 5 EARNINGS LIVE</small><b>${gbp(d.r5)}</b>Live accrual</div>
+  <div class="card stat"><small>🤖 ROBOT 6 BUFFER 10%</small><b>${gbp(d.r6)}</b></div>
  </div></div>`;
 }
 function giantRobots(){
- let leads=C.leads||[],vers=C.verifications||[],t=totals();
- let lead=leads.length?leads[tick%leads.length]:null;
- let ver=vers.length?vers[tick%vers.length]:null;
- let pool=(C.pool||[])[0];
- return `<div class="stage"><h3><span class="dot"></span> LIVE GIANT ROBOTS AT WORK ${aiOn?"":"PAUSED"}</h3>
- <div class="giants">
-  <div class="giant"><div class="bubble">🔎 <b>AUTOMATED DATA SOURCING</b><br>
-   ${lead?`<b>${esc(lead.business_name||"Business")}</b><br>${esc(lead.country||"")} ${esc(lead.robot_job||"")}<br>
-   AI ${lead.ai_score??"-"}% ${pill(lead.status)}`:"Scanning Scout shifts + pilot forms..."}</div>
-   <div class="bot">🦾🤖</div><div><span class="arm">🔍</span> SCOUT GIANT <span class="arm">🏢</span></div>
-   <div class="belt"></div><b>${leads.length} leads sourced</b></div>
-  <div class="giant"><div class="bubble">✅ <b>AUTOMATED TASK VERIFICATION</b><br>
-   ${ver?`<b>${esc(ver.mission_title||"Task")}</b><br>${esc(String(ver.answer||"").slice(0,90))}<br>
-   Score ${ver.ai_score}%`:"Checking shift answers..."}</div>
-   <div class="bot bot2">🤖</div><div><span class="arm">🧠</span> VERIFY GIANT <span class="arm">✍️</span></div>
-   <div class="scan"></div><br><span class="stamp">${ver?esc(ver.verdict||"PASS"):"SCANNING"}</span>
-   <br><b>${vers.length} tasks verified</b></div>
-  <div class="giant"><div class="bubble">🏦 <b>TREASURY / DAILY POOL</b><br>
-   Simulation ${gbp(simLocal.robot1_treasury)}<br>
-   Pilot ${money(t.pilotRevenue)} Pool/unit ${pool?money(pool.per_unit):"$0.00"}<br>
-   Real Treasury ${money(t.dep+t.earn)}</div>
-   <div class="bot bot3">🤖💰</div><div><span class="arm">⚖️</span> TREASURY GIANT <span class="arm">📊</span></div>
-   <div class="belt"></div><b>${t.units} units · ${profiles.length} users</b></div>
+ let leads=C.leads||[],vers=C.verifications||[],shifts=C.shifts||[];
+ let tasks=[
+  ...leads.map(x=>"Sourcing: "+(x.business_name||"Business")+" "+(x.country||"")),
+  ...vers.map(x=>"Verifying: "+(x.mission_title||"Task")+" "+x.ai_score+"% "+x.verdict),
+  ...shifts.map(x=>"Fetching: "+(x.mission_title||"Shift")+" "+String(x.answer||"").slice(0,50))];
+ if(!tasks.length)tasks=["Fetching Scout task...","Verifying business data...",
+ "Scanning pilot request...","Checking inventory...","Sourcing hotel lead..."];
+ let totalEarn=robotEarn.reduce((a,b)=>a+b,0);
+ return `<div class="stage">
+ <h3><span class="dot"></span> 20 LIVE GIANT ROBOTS WORKING 24/7
+ ${aiOn?"":"PAUSED"} · Earned ${money(totalEarn)} distributed, deposit untouched</h3>
+ <div class="fleet">
+ ${FLEET.map((r,i)=>{
+  let task=tasks[(tick+i)%tasks.length];
+  let prog=20+((tick*17+i*23)%81);
+  let verdict=prog>85?"PASS ✓":prog>55?"VERIFYING":"FETCHING";
+  return `<div class="rcard">
+   <div class="badgeTop">CEDARS <span>EMPIRE</span></div>
+   <div class="rbot" style="animation-delay:${i*0.12}s">${r[2]}</div>
+   <div class="rtask"><b>${r[0]}</b> · ${r[1]}<br>${esc(task)}<br>
+   <span class="stamp">${verdict}</span> Jobs ${robotJobs[i]}</div>
+   <div class="rprog"><div style="width:${prog}%"></div></div>
+   <div class="rearn">+${money(robotEarn[i])}</div>
+   <div class="badgeBottom">CEDARS <span>EMPIRE</span></div>
+  </div>`}).join("")}
  </div>
  <button class="btn green" onclick="autoAI()">Run AI Now</button>
- <button class="btn grey" onclick="aiOn=!aiOn;renderPage()">${aiOn?"Pause":"Start"}</button></div>`;
+ <button class="btn grey" onclick="aiOn=!aiOn;renderPage()">${aiOn?"Pause":"Start"}</button>
+ </div>`;
 }
 function balanceCards(){
- let t=totals(),treasury=t.dep+t.earn;
+ let t=totals(),d=distributed();
+ let realTreasury=d.earnings+d.pilot+d.poolBalance;
  let pool=(C.pool||[])[0];
- return `<div class="card"><h3>🏦 REAL BALANCES · ROBOTS <span class="pill">● LIVE</span></h3>
+ let perUnit=pool&&+pool.per_unit>0?+pool.per_unit:d.perUnit;
+ return `<div class="card"><h3>🏦 REAL + LIVE DISTRIBUTED BALANCES
+ <span class="pill">● LIVE</span></h3>
+ <p>Robot earnings distributed to all balances below except Deposit.</p>
  <div class="grid">
-  <div class="card stat"><small>🤖 ROBOT 1 TREASURY</small><b>${money(treasury)}</b><span class="pill">✓ VERIFIED SAFE</span></div>
-  <div class="card stat"><small>🤖 ROBOT 2 OPERATIONAL 40%</small><b>${money(treasury*.4)}</b></div>
-  <div class="card stat"><small>🤖 ROBOT 3 SPENDABLE 30%</small><b>${money(treasury*.3)}</b></div>
-  <div class="card stat"><small>🤖 ROBOT 4 RESERVED 20%</small><b>${money(treasury*.2)}</b></div>
-  <div class="card stat"><small>🤖 ROBOT 5 EARNINGS LIVE</small><b>${money(t.earn)}</b><span class="pill">● LIVE</span></div>
-  <div class="card stat"><small>🤖 ROBOT 6 BUFFER 10%</small><b>${money(treasury*.1)}</b></div>
-  <div class="card stat"><small>🏢 PILOT BALANCE</small><b>${money(t.pilotRevenue)}</b>
+  <div class="card stat"><small>🤖 ROBOT 1 TREASURY</small><b>${money(realTreasury)}</b></div>
+  <div class="card stat"><small>🤖 ROBOT 2 OPERATIONAL 40%</small><b>${money(realTreasury*.4)}</b></div>
+  <div class="card stat"><small>🤖 ROBOT 3 SPENDABLE 30%</small><b>${money(realTreasury*.3)}</b></div>
+  <div class="card stat"><small>🤖 ROBOT 4 RESERVED 20%</small><b>${money(realTreasury*.2)}</b></div>
+  <div class="card stat"><small>🤖 ROBOT 5 EARNINGS LIVE</small><b>${money(d.r5)}</b><span class="pill">● LIVE</span></div>
+  <div class="card stat"><small>🤖 ROBOT 6 BUFFER 10%</small><b>${money(realTreasury*.1)}</b></div>
+  <div class="card stat"><small>🏢 PILOT BALANCE</small><b>${money(d.pilot)}</b>
   <span class="pill">${t.pilotApproved}/${t.pilotCount} PILOTS</span></div>
   <div class="card stat"><small>✅ AI VERIFIED TASKS</small><b>${(C.verifications||[]).length}</b></div>
-  <div class="card stat"><small>💰 DAILY POOL PER UNIT</small><b>${pool?money(pool.per_unit):"$0.00"}</b></div>
+  <div class="card stat"><small>💰 DAILY POOL PER UNIT</small><b>${money(perUnit)}</b>
+  Pool ${money(d.poolBalance)}</div>
  </div></div>
  <div class="grid">
-  <div class="card stat"><small>DEPOSIT BALANCES</small><b>${money(t.dep)}</b></div>
-  <div class="card stat"><small>EARNINGS BALANCES</small><b>${money(t.earn)}</b></div>
-  <div class="card stat"><small>PENDING DEPOSITS</small><b>${money(t.pendDep)}</b></div>
-  <div class="card stat"><small>PENDING WITHDRAWALS</small><b>${money(t.pendWd)}</b></div>
+  <div class="card stat"><small>DEPOSIT BALANCES · STRICTLY DEPOSIT</small><b>${money(d.deposit)}</b></div>
+  <div class="card stat"><small>EARNINGS BALANCES</small><b>${money(d.earnings)}</b></div>
+  <div class="card stat"><small>PENDING DEPOSITS</small><b>${money(d.pendDep)}</b></div>
+  <div class="card stat"><small>PENDING WITHDRAWALS</small><b>${money(d.pendWd)}</b></div>
  </div>`;
 }
 function chartsHTML(){
@@ -328,27 +359,26 @@ function supportHTML(){
  let agents=["Support Giant AI","Agent A","Agent B","Admin"];
  return `
  <div class="card"><h3>👤 Personalized Support</h3>
- <p>Admin: <b>${esc(C.user.email)}</b> · Time: ${new Date().toLocaleString()} ·
- Open tickets: ${open.length}</p>
+ <p>Admin: <b>${esc(C.user.email)}</b> · Open tickets: ${open.length}</p>
  <select id="supportUser">${profiles.map(p=>`<option value="${p.id}">${esc(p.email)} ${esc(p.country||"")}</option>`).join("")}</select>
- <button class="btn blue" onclick="user360(document.getElementById('supportUser').value)">Open User 360</button>
+ <button class="btn blue" onclick="user360(document.getElementById('supportUser').value)">User 360</button>
  <button class="btn green" onclick="reply(document.getElementById('supportUser').value)">Message User</button></div>
  ${alertsHTML()}
  <div class="card"><h3>🌐 Multi-Channel Support</h3>
  <a class="btn green" href="https://wa.me/" target="_blank">WhatsApp</a>
  <a class="btn blue" href="mailto:${ADMIN}">Email</a>
  <button class="btn grey" onclick="showPage('tickets')">In-App Chat</button>
- <button class="btn grey" onclick="broadcastPrompt()">Broadcast</button></div>
+ <button class="btn grey" onclick="showPage('tools')">Broadcast</button></div>
  <div class="card"><h3>📚 Knowledge Base</h3>
  ${kb.map((x,i)=>`<p><b>${esc(x.q)}</b><br>${esc(x.a)}
  <button class="btn grey" onclick="sendKB(${i})">Send to User</button></p>`).join("")}
  <input id="kbQ" placeholder="Question"><textarea id="kbA" placeholder="Answer"></textarea>
  <button class="btn blue" onclick="addKB()">Add Article</button></div>
- <div class="card"><h3>⭐ Feedback Mechanism</h3>
+ <div class="card"><h3>⭐ Feedback</h3>
  ${feedback.map(f=>`<p>${esc(f)}</p>`).join("")||"<p>No feedback yet</p>"}
- <input id="fbText" placeholder="Admin feedback / user rating note">
- <button class="btn blue" onclick="addFeedback()">Save Feedback</button></div>
- <div class="card"><h3>🎧 Dedicated Support Agents + 24/7 SLA Queue</h3>
+ <input id="fbText" placeholder="Feedback note">
+ <button class="btn blue" onclick="addFeedback()">Save</button></div>
+ <div class="card"><h3>🎧 Dedicated Agents + 24/7 SLA Queue</h3>
  ${tbl(["Age","User","Message","Priority","Agent","Status","Action"],
  open.map(x=>{let hrs=Math.floor((Date.now()-new Date(x.created_at))/36e5);
  return `<tr><td>${hrs}h ${hrs>24?'<span class="pill bad">SLA BREACH</span>':''}</td>
@@ -378,7 +408,7 @@ async function renderPage(){
    <button class="btn blue" onclick="login()">Login to Dashboard</button>`}
   </div></div>`;return;
  }
- let id=currentPage,t=totals(),h=`<div class="page"><h2>${TITLES[id]||""}</h2>`;
+ let id=currentPage,t=totals(),d=distributed(),h=`<div class="page"><h2>${TITLES[id]||""}</h2>`;
  if(id==="dashboard"){
   h+=`<div class="card"><b>${esc(C.user.email)}</b>
   <button class="btn blue" onclick="loadAll()">🔄 Sync</button>
@@ -387,15 +417,13 @@ async function renderPage(){
   ${Object.keys(prefs).map(k=>`<label style="margin-right:14px">
   <input type="checkbox" style="width:auto" ${prefs[k]?"checked":""}
   onchange="togglePref('${k}',this.checked)"> ${k}</label>`).join("")}</div>
-  ${prefs.alerts?alertsHTML():""}
-  ${prefs.giants?giantRobots():""}
-  ${prefs.simulation?simulationCards():""}
-  ${prefs.balances?balanceCards():""}
+  ${prefs.alerts?alertsHTML():""}${prefs.giants?giantRobots():""}
+  ${prefs.simulation?simulationCards():""}${prefs.balances?balanceCards():""}
   ${prefs.charts?chartsHTML():""}
-  <div class="card"><h3>⚡ Live</h3><div id="feed">
-  <div>Simulation ${gbp(simLocal.robot1_treasury)} ${new Date().toLocaleTimeString()}</div>
-  <div>Real ${money(t.dep+t.earn)} Leads ${(C.leads||[]).length} Verified ${(C.verifications||[]).length}</div>
-  </div></div>`;
+  <div class="card"><h3>⚡ Live Distribution</h3><div id="feed">
+  <div>Robot Treasury ${gbp(d.r1)} ${new Date().toLocaleTimeString()}</div>
+  <div>Pilot ${money(d.pilot)} Pool ${money(d.poolBalance)} Earnings ${money(d.earnings)}</div>
+  <div>Deposit strictly ${money(d.deposit)} untouched</div></div></div>`;
  }
  if(id==="support")h+=supportHTML();
  if(id==="analytics")h+=analyticsHTML()+alertsHTML()+chartsHTML();
@@ -410,7 +438,7 @@ async function renderPage(){
   h+=`<div class="grid">${list.map(x=>`<div class="card robot">
    ${x.image_url?`<img src="${x.image_url}">`:""}<h3>CEDARS EMPIRE<br>${esc(x.name)}</h3>${pill(x.status)}
    <p>${esc(x.type||"")}<br>${esc(x.serial||"")}<br>${esc(x.location||"")}<br>
-   <b>${esc(x.current_job||"")}</b><br>Jobs ${x.jobs_done||0} Battery ${x.battery||0}%<br>${date(x.last_seen)}</p>
+   <b>${esc(x.current_job||"")}</b><br>Jobs ${x.jobs_done||0} Battery ${x.battery||0}%</p>
    <button class="btn green" onclick="robotStatus('${x.id}','live')">Wake</button>
    <button class="btn" onclick="robotStatus('${x.id}','busy')">Busy</button>
    <button class="btn grey" onclick="robotStatus('${x.id}','maintenance')">Maintenance</button>
@@ -419,7 +447,7 @@ async function renderPage(){
  }
  if(id==="balances"){
   h+=simulationCards()+balanceCards()+`<div class="card">${toolbar()}
-  ${tbl(["User","Country","Deposit","Earnings","Total","Wallet","Action"],
+  ${tbl(["User","Country","Deposit Strict","Earnings","Total","Wallet","Action"],
   profiles.map(p=>`<tr><td>${uname(p.id)}</td><td>${esc(p.country||"")}</td>
   <td><b>${money(p.deposit_balance)}</b></td><td><b>${money(p.earnings_balance)}</b></td>
   <td><b>${money((+p.deposit_balance||0)+(+p.earnings_balance||0))}</b></td>
@@ -517,8 +545,7 @@ async function renderPage(){
   profiles.map(p=>{let g=refGen(p);
   let bonus=(C.refBonuses||[]).filter(x=>x.user_id===p.id).reduce((a,x)=>a+(+x.amount||0),0);
   return `<tr><td>${uname(p.id)}</td><td>${esc(p.referral_code||"-")}</td>
-  <td>${g.g1.length}<br><small>${g.g1.map(x=>esc(x.email)).join("<br>")}</small></td>
-  <td>${g.g2.length}</td><td>${g.g3.length}</td>
+  <td>${g.g1.length}</td><td>${g.g2.length}</td><td>${g.g3.length}</td>
   <td><b>${g.g1.length+g.g2.length+g.g3.length}</b></td><td>${money(bonus)}</td></tr>`}).join(""))}</div>`;
  }
  if(id==="sourcing"){
@@ -557,22 +584,19 @@ async function renderPage(){
  }
  if(id==="tickets")h+=supportHTML();
  if(id==="pilots"){
-  h+=`<div class="card stat"><small>PILOT BALANCE</small><b>${money(t.pilotRevenue)}</b>
+  h+=`<div class="card stat"><small>PILOT BALANCE DISTRIBUTED</small><b>${money(d.pilot)}</b>
   ${t.pilotApproved}/${t.pilotCount} approved</div>
   <div class="card">${tbl(["Date","Business","Phone","Robot","Location","Message","Status","Action"],
   (C.pilots||[]).map(x=>`<tr><td>${date(x.created_at)}</td><td><b>${esc(x.business_name)}</b></td>
   <td>${esc(x.phone)}</td><td>${esc(x.robot_type)}</td><td>${esc(x.location)}</td>
   <td>${esc(x.message)}</td><td>${pill(x.status)}</td>
   <td>${x.status===PENDING?act("pilot_requests",x.id,""):""}
-  <button class="btn blue" onclick="addInvoice('${esc(x.business_name||"")}')">Invoice</button></td></tr>`).join(""))}</div>
-  <div class="card"><h3>Pilot Invoices</h3>
-  ${tbl(["Business","Amount","Status","Due"],
-  (C.invoices||[]).map(x=>`<tr><td>${esc(x.business_name)}</td><td>${money(x.amount)}</td>
-  <td>${pill(x.status)}</td><td>${esc(x.due_date||"")}</td></tr>`).join(""))}</div>`;
+  <button class="btn blue" onclick="addInvoice('${esc(x.business_name||"")}')">Invoice</button></td></tr>`).join(""))}</div>`;
  }
  if(id==="revenue"){
-  h+=`<div class="card"><h3>Daily Revenue Pool 50% Users / 20% Operations / 15% Reserve / 10% Referral / 5% Platform</h3>
+  h+=`<div class="card"><h3>Daily Pool: user robots request via Supabase RPC request_daily_pool()</h3>
   <button class="btn blue" onclick="calcPool()">Calculate Today Pool</button>
+  <p>Pool Balance distributed: <b>${money(d.poolBalance)}</b> Per Unit: <b>${money(d.perUnit)}</b></p>
   ${tbl(["Date","Gross","User Pool 50%","Units","Per Unit","Referral","Reserve"],
   (C.pool||[]).map(x=>`<tr><td>${x.pool_date}</td><td>${money(x.gross_revenue)}</td>
   <td>${money(x.user_pool)}</td><td>${x.total_units}</td><td><b>${money(x.per_unit)}</b></td>
@@ -583,15 +607,7 @@ async function renderPage(){
   <td>${money(x.gross)}</td><td>${money(x.per_unit)}</td></tr>`).join(""))}
   <input id="rVenue" placeholder="Venue"><input id="rGross" type="number" placeholder="Gross">
   <input id="rPer" type="number" step="0.01" placeholder="Per unit">
-  <button class="btn blue" onclick="addRevenue()">Add Revenue</button></div>
-  <div class="card"><h3>Business Tasks</h3>
-  <input id="btBiz" placeholder="Business"><input id="btType" placeholder="Task type">
-  <input id="btPrice" type="number" placeholder="Price per task">
-  <button class="btn blue" onclick="addBizTask()">Add Task</button>
-  ${tbl(["Business","Type","Price","Done","Status"],
-  (C.bizTasks||[]).map(x=>`<tr><td>${esc(x.business_name)}</td><td>${esc(x.task_type)}</td>
-  <td>${money(x.price_per_task)}</td><td>${x.completed_tasks}/${x.total_tasks}</td>
-  <td>${pill(x.status)}</td></tr>`).join(""))}</div>`;
+  <button class="btn blue" onclick="addRevenue()">Add Revenue</button></div>`;
  }
  if(id==="wallets"){
   h+=`<div class="card"><h3>Wallets</h3>${walletCards()}<p>Supabase: ${CONFIG.supabaseRest}</p></div>
@@ -609,17 +625,9 @@ async function renderPage(){
   <input id="bCountry" placeholder="Country"><input id="bTitle" placeholder="Title">
   <textarea id="bMsg" placeholder="Message"></textarea>
   <button class="btn blue" onclick="broadcast()">Send</button></div>
-  <div class="card"><h3>Fees %</h3>
-  ${(C.settings||[]).map(s=>`<label>${esc(s.key)}</label>
-  <input id="fee-${esc(s.key)}" value="${esc(s.value)}">`).join("")}
-  <button class="btn blue" onclick="saveFees()">Save</button></div>
   <div class="card"><h3>Announcements</h3>
   <input id="aTitle" placeholder="Title"><input id="aMsg" placeholder="Message">
-  <button class="btn blue" onclick="addNotice()">Publish</button>
-  ${tbl(["Title","Message","Status","Action"],(C.notices||[]).map(n=>`<tr>
-  <td>${esc(n.title)}</td><td>${esc(n.message)}</td><td>${pill(n.is_active?"active":"off")}</td>
-  <td><button class="btn grey" onclick="toggleNotice('${n.id}',${!n.is_active})">
-  ${n.is_active?"Disable":"Enable"}</button></td></tr>`).join(""))}</div>`;
+  <button class="btn blue" onclick="addNotice()">Publish</button></div>`;
  }
  if(id==="login"){
   h+=`<div class="card"><b>${esc(C.user.email)}</b><br>
@@ -646,10 +654,8 @@ function addFeedback(){feedback.unshift(new Date().toLocaleString()+" "+$("fbTex
 function toggleTraining(k,v){training[k]=v;localStorage.setItem("cedarsTraining",JSON.stringify(training))}
 async function assignAgent(id,agent){
  let r=await db.from("support_messages").update({agent}).eq("id",id);
- if(r.error)alert("Add agent column in Supabase: "+r.error.message);
+ if(r.error)alert(r.error.message);
 }
-function broadcastPrompt(){showPage("tools")}
-
 function scoreTask(x,all=[]){
  let a=(x.answer||"").toLowerCase().trim(),s=0,r=[];
  if(a.length>=20){s+=25;r.push("length")} if(a.length>=80){s+=20;r.push("detailed")}
@@ -684,11 +690,6 @@ async function runAI(){
     business_name:x.business_name,location:x.location,robot_job:x.robot_type,
     problem:x.message,contact:x.phone,ai_score:90,status:"new"});
  }
- for(let r of (C.robotWorkers||[]).filter(x=>x.status==="live")){
-  await db.from("robot_workers").update({last_seen:new Date().toISOString(),
-   battery:Math.max(20,(r.battery||100)-1),jobs_done:(r.jobs_done||0)+1,
-   current_job:(r.type||"Robot")+" - sourcing / verifying"}).eq("id",r.id);
- }
  await db.rpc("calculate_daily_pool",{});
  await loadAll();
 }
@@ -697,13 +698,22 @@ async function autoAI(){
  aiBusy=true;try{await runAI()}catch(e){console.warn(e)}aiBusy=false;
 }
 setInterval(autoAI,30000);
+
 setInterval(async()=>{
  if(!C.user)return;tick++;
+ // 20 ROBOTS EARN + DISTRIBUTE. DEPOSIT NEVER TOUCHED.
+ let tickEarn=0;
+ if(aiOn)FLEET.forEach((r,i)=>{
+  if((tick+i)%3===0){robotEarn[i]+=r[3];robotJobs[i]++;tickEarn+=r[3]}
+ });
  let sim=await db.rpc("tick_simulation");
- if(sim.data&&sim.data.robot1_treasury)simLocal=sim.data;
- else{
-  simLocal.robot1_treasury=+simLocal.robot1_treasury+1250.75+((C.verifications||[]).length*10);
-  simLocal.robot5_earnings=+simLocal.robot5_earnings+7.35;
+ if(sim.data&&sim.data.robot1_treasury){
+  simLocal={...simLocal,...sim.data};
+ }else{
+  simLocal.robot1_treasury=+simLocal.robot1_treasury+1250.75+tickEarn*10;
+  simLocal.robot5_earnings=+simLocal.robot5_earnings+tickEarn*0.30;
+  simLocal.pilot_balance=+(simLocal.pilot_balance||0)+tickEarn*0.20;
+  simLocal.daily_pool_balance=+(simLocal.daily_pool_balance||0)+tickEarn*0.50;
  }
  let p=await db.from("profiles").select("id,deposit_balance,earnings_balance");
  if(p.data)p.data.forEach(row=>{
@@ -719,7 +729,7 @@ setInterval(async()=>{
  let r=await db.from("daily_revenue").select("*");if(r.data)C.rev=r.data;
  let pool=await db.from("daily_revenue_pool").select("*").order("pool_date",{ascending:false}).limit(30);
  if(pool.data)C.pool=pool.data;
- if(["dashboard","balances","ai","verifyhistory","pilots","sourcing","robots","support","analytics"].includes(currentPage))renderPage();
+ if(["dashboard","balances","ai","verifyhistory","pilots","sourcing","robots","support","analytics","revenue"].includes(currentPage))renderPage();
 },CONFIG.refreshMs);
 setTimeout(autoAI,5000);
 
@@ -844,17 +854,9 @@ async function broadcast(){
   {user_id:p.id,title:$("bTitle").value,message:$("bMsg").value});
  alert("Sent");
 }
-async function saveFees(){
- for(let s of (C.settings||[]))
-  await db.from("site_settings").update({value:$("fee-"+s.key).value}).eq("key",s.key);
- alert("Saved");
-}
 async function addNotice(){
  await db.from("site_announcements").insert(
  {title:$("aTitle").value,message:$("aMsg").value,is_active:true});loadAll();
-}
-async function toggleNotice(id,on){
- await db.from("site_announcements").update({is_active:on}).eq("id",id);loadAll();
 }
 async function addRevenue(){
  await db.from("daily_revenue").insert({
@@ -864,12 +866,6 @@ async function addRevenue(){
 }
 async function calcPool(){
  let r=await db.rpc("calculate_daily_pool",{});
- if(r.error)alert(r.error.message);loadAll();
-}
-async function addBizTask(){
- let r=await db.from("business_tasks").insert({
- business_name:$("btBiz").value,task_type:$("btType").value,
- price_per_task:+$("btPrice").value,status:"open"});
  if(r.error)alert(r.error.message);loadAll();
 }
 async function addInvoice(biz){
@@ -884,11 +880,9 @@ function user360(id){
  let f=a=>a.filter(x=>x.user_id===id),g=refGen(p);
  $("modalBody").innerHTML=`<h2>${esc(p.full_name||p.email)}</h2>
  <p>${esc(p.email)} | ${esc(p.country||"")} | ${esc(p.phone||"")}<br>
- ${money(p.deposit_balance)} | ${money(p.earnings_balance)} |
- ${money((+p.deposit_balance||0)+(+p.earnings_balance||0))}<br>
+ Deposit ${money(p.deposit_balance)} | Earnings ${money(p.earnings_balance)}<br>
  Gen1 ${g.g1.length} Gen2 ${g.g2.length} Gen3 ${g.g3.length}</p>
  <h3>Deposits</h3>${f(C.deps).map(x=>`<p>${money(x.amount)} ${esc(x.status)}</p>`).join("")}
- <h3>Activations</h3>${f(C.acts).map(x=>`<p>${x.units} ${money(x.amount)} ${esc(x.status)}</p>`).join("")}
  <h3>Shifts</h3>${f(C.shifts).map(x=>`<p>${esc(x.mission_title)} ${x.ai_score??"-"}%<br>${esc(x.answer)}</p>`).join("")}
  <h3>Tickets</h3>${f(C.sup).map(x=>`<p><b>${esc(x.sender)}:</b> ${esc(x.message)}</p>`).join("")}`;
  $("modal").style.display="block";
