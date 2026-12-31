@@ -78,7 +78,7 @@ const $=id=>document.getElementById(id);
 const money=n=>"$"+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const date=v=>v?new Date(v).toLocaleString():"-";
-function feeCalc(amount,type){
+function feeCalc(a,type){  let f=CONFIG.fees[type],amt=+a||0;  let fee=amt*f.percent/100;  return{fee:fee,receive:amt-fee,percent:f.percent,  valid:amt>=f.min&&amt<=f.max}; }(amount,type){
  let f=CONFIG.fees[type],amt=+amount||0;
  let fee=Math.max(f.min,Math.min(f.max,amt*f.percent/100));
  if(amt<f.min||amt>f.max)fee=amt*f.percent/100;
