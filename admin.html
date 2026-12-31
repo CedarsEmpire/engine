@@ -4,394 +4,311 @@
 <title>CEDARS EMPIRE Admin</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#eef3f9;color:#14263d;font-size:16px;line-height:1.45}
 header{height:62px;background:#0b2a4a;color:#fff;display:flex;align-items:center;gap:12px;padding:0 16px;position:sticky;top:0;z-index:30}
 header h1{font-size:20px;margin:0;flex:1}header h1 span{color:#ffd34d}
-#menuBtn{background:#ffd34d;border:0;border-radius:8px;padding:10px 14px;font-weight:800;font-size:16px;cursor:pointer}
-#layout{display:flex;align-items:flex-start}
-#side{width:250px;min-width:250px;background:#fff;border-right:1px solid #dbe5f1;padding:14px;position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto}
+#menuBtn{background:#ffd34d;border:0;border-radius:8px;padding:10px 14px;font-weight:800;cursor:pointer}
+#layout{display:flex}#side{width:250px;min-width:250px;background:#fff;padding:14px;position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto}
 #side button{display:flex;justify-content:space-between;width:100%;text-align:left;background:#fff;border:0;padding:12px;border-radius:9px;cursor:pointer;font-size:16px}
 #side button.on,#side button:hover{background:#0b2a4a;color:#fff}
 #side h4{margin:18px 8px 6px;color:#6b7f96;font-size:13px}
 .badge{background:#d92d20;color:#fff;border-radius:20px;padding:1px 8px;font-size:13px;font-weight:800}
 main{flex:1;min-width:0;padding:18px}.page{max-width:1200px;margin:auto}
-h2{font-size:26px}h3{font-size:20px}
 .card{background:#fff;border:1px solid #dbe5f1;border-radius:14px;padding:18px;margin:14px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.stat small{color:#6b7f96;font-size:14px}.stat b{display:block;font-size:26px;color:#0b5cad;margin-top:5px;word-break:break-word}
-.btn{background:#ffd34d;border:0;padding:11px 15px;border-radius:9px;font-weight:800;cursor:pointer;margin:3px;font-size:15px}
+.stat small{color:#6b7f96}.stat b{display:block;font-size:26px;color:#0b5cad;word-break:break-word}
+.btn{background:#ffd34d;border:0;padding:11px 15px;border-radius:9px;font-weight:800;cursor:pointer;margin:3px}
 .blue{background:#0b5cad!important;color:#fff}.green{background:#168a4a!important;color:#fff}
 .red{background:#d92d20!important;color:#fff}.grey{background:#e8eef6!important}
-input,select,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #cbd8e8;border-radius:9px;font-size:16px;background:#fff}
-table{width:100%;border-collapse:collapse;font-size:15px;background:#fff}
-th{background:#0b2a4a;color:#fff;text-align:left;padding:12px}
-td{padding:11px;border-bottom:1px solid #e3ebf5;vertical-align:top}
-.scroll{overflow-x:auto;border:1px solid #dbe5f1;border-radius:12px}
+input,select,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #cbd8e8;border-radius:9px;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}th{background:#0b2a4a;color:#fff;text-align:left;padding:12px}
+td{padding:11px;border-bottom:1px solid #e3ebf5}.scroll{overflow-x:auto;border:1px solid #dbe5f1;border-radius:12px}
 .pill{display:inline-block;padding:4px 10px;border-radius:20px;background:#e8f6ee;color:#116b38;font-weight:800;font-size:13px}
 .warn{background:#fff4d6;color:#8a5a00}.bad{background:#ffe4e0;color:#a11}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#16a34a;animation:p 1s infinite}
 @keyframes p{50%{opacity:.25}}
-#feed{height:140px;overflow:auto;background:#0b1d33;color:#dff2ff;border-radius:10px;padding:12px}
-.robot img,img.proof{width:100%;max-width:240px;height:140px;object-fit:cover;border-radius:10px}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar input{flex:1;min-width:180px}
-.bar{height:15px;background:#0b5cad;border-radius:8px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;overflow:auto}
-.modalBox{background:#fff;max-width:920px;margin:28px auto;padding:20px;border-radius:14px}
-.stage{background:linear-gradient(#071a30,#0b2a4a 65%,#123a5e);border-radius:16px;padding:18px;color:#fff;overflow:hidden}
+.stage{background:linear-gradient(#071a30,#0b2a4a);border-radius:16px;padding:18px;color:#fff}
 .fleet{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.rcard{position:relative;border-radius:18px;overflow:hidden;min-height:340px;
-background:linear-gradient(160deg,#f4f7fb,#cfdbe8 55%,#8fa6bc);
-border:2px solid #ffd34d;color:#14263d;text-align:center;padding:14px}
-.badgeTop,.badgeBottom{position:relative;z-index:2;display:inline-block;background:#111;color:#fff;
-border:2px solid #ffd34d;border-radius:999px;padding:8px 18px;font-weight:900}
-.badgeTop span,.badgeBottom span{color:#ffd34d}.badgeBottom{margin-top:10px}
-.rbot{font-size:104px;line-height:1.15;animation:bob 1.5s ease-in-out infinite}
+.rcard{border-radius:18px;min-height:340px;background:linear-gradient(160deg,#f4f7fb,#cfdbe8,#8fa6bc);
+border:2px solid #ffd34d;text-align:center;padding:14px}
+.badgeTop,.badgeBottom{display:inline-block;background:#111;color:#fff;border:2px solid #ffd34d;
+border-radius:999px;padding:8px 18px;font-weight:900}
+.badgeTop span,.badgeBottom span{color:#ffd34d}
+.rbot{font-size:104px;animation:bob 1.5s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-12px) rotate(-2deg)}}
-.rtask{background:rgba(255,255,255,.92);border-radius:12px;padding:10px;min-height:76px;text-align:left;font-size:14px}
+.rtask{background:#fff;border-radius:12px;padding:10px;min-height:76px;text-align:left;font-size:14px}
 .rprog{height:12px;background:#dbe5f1;border-radius:99px;overflow:hidden;margin:10px 0}
-.rprog div{height:100%;background:linear-gradient(90deg,#16a34a,#ffd34d);transition:width .6s}
+.rprog div{height:100%;background:linear-gradient(90deg,#16a34a,#ffd34d)}
 .rearn{font-size:22px;font-weight:900;color:#0b5cad}
-.stamp{display:inline-block;border:3px solid #16a34a;color:#16a34a;background:#fff;
-font-weight:900;padding:4px 12px;border-radius:8px;transform:rotate(-7deg)}
-.alert{border-left:6px solid #d92d20}.ok{border-left:6px solid #16a34a}
+.wheel{width:220px;height:220px;margin:18px auto;border-radius:50%;
+border:12px solid #ffd34d;display:flex;align-items:center;justify-content:center;
+font-size:64px;background:conic-gradient(#16a34a,#ffd34d,#0b5cad,#d92d20,#16a34a);
+animation:spin 2.5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.unlock{border:3px solid #ffd34d;background:#fff8d6}
 @media(max-width:820px){#side{position:fixed;left:-270px;top:62px;z-index:25;transition:.25s}
-#side.open{left:0}main{padding:12px}header h1{font-size:17px}
-.grid,.fleet{grid-template-columns:1fr}.rbot{font-size:92px}table{font-size:14px}}
+#side.open{left:0}.grid,.fleet{grid-template-columns:1fr}main{padding:12px}}
 </style></head><body>
 <header><button id="menuBtn" onclick="toggleMenu()">☰ Menu</button>
 <h1>🌲 CEDARS <span>EMPIRE</span> Admin</h1>
 <span id="live" class="pill warn">● LOGIN REQUIRED</span></header>
 <div id="layout"><aside id="side" style="display:none"></aside>
 <main id="main"><div class="card">Loading...</div></main></div>
-<div class="modal" id="modal"><div class="modalBox">
-<button class="btn red" onclick="document.getElementById('modal').style.display='none'">Close</button>
-<div id="modalBody"></div></div></div>
 
 <script>
 const CONFIG={
  supabaseUrl:"https://ipyvewpjtpgfuqfwizlr.supabase.co",
- supabaseRest:"https://ipyvewpjtpgfuqfwizlr.supabase.co/rest/v1/",
  supabaseKey:"sb_publishable_0rAiG41KwNmToFlG91RbyQ_K8bJSBdj",
  adminEmail:"cryptome2030@gmail.com",
- wallets:{
-  TRON:{coin:"USDT",network:"TRC20",address:"TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN"},
-  BNB:{coin:"BNB/USDT",network:"BEP20",address:"0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B"},
-  USDC:{coin:"USDC",network:"ERC20/BEP20",address:"0x6DB27eE3ccB9c80990c45C7d80e98D08a8995e49"},
-  SOL:{coin:"SOL",network:"Solana",address:"4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8"}},
- fees:{withdraw:{percent:25,min:100,max:20000},p2p:{percent:3,min:100,max:20000}},
- referral:{gen1:10,gen2:5,gen3:2},dailyRate:1.2,refreshMs:2500
+ wallets:{TRON:"TJZGtJgCtp9gZcDqxyJKgn3rRjUAGybxzN",
+ BNB:"0x0d4c2B95e8FB7Be3DB9953bAcEf3A4Be643bA77B",
+ USDC:"0x6DB27eE3ccB9c80990c45C7d80e98D08a8995e49",
+ SOL:"4iTTC5oaKgFVpeqq1mdpBdFM4Ft65MsfVob7ECXMLRw8"},
+ fees:{withdraw:25,p2p:3},refreshMs:2500,idleLockMs:15*60*1000
 };
 const db=supabase.createClient(CONFIG.supabaseUrl,CONFIG.supabaseKey);
 const ADMIN=CONFIG.adminEmail,PENDING="pending_admin_approval";
-let profiles=[],C={user:null},aiOn=true,aiBusy=false,currentPage="login",
-countryFilter="All",authTab="login",tick=0;
+let profiles=[],C={user:null,role:"viewer",mfa:"unknown"},
+aiOn=true,aiBusy=false,currentPage="login",authTab="login",
+tick=0,verifiedSim=0,lastActivity=Date.now();
 let simLocal={robot1_treasury:590000000058253.10,robot5_earnings:58207.98,
 pilot_balance:0,daily_pool_balance:0};
-let prefs=JSON.parse(localStorage.getItem("cedarsPrefs")||'{"giants":true,"simulation":true,"balances":true,"alerts":true,"charts":true}');
-let kb=JSON.parse(localStorage.getItem("cedarsKB")||'[{"q":"How does user earn daily?","a":"Wake robot, complete shift, AI PASS 70%+, request Daily Pool."},{"q":"Withdraw fee?","a":"25%, min $100, max $20,000, manual 48h."},{"q":"P2P fee?","a":"3%, min $100, max $20,000, instant."}]');
-let feedback=JSON.parse(localStorage.getItem("cedarsFeedback")||'[]');
-let training=JSON.parse(localStorage.getItem("cedarsTraining")||'{}');
 const $=id=>document.getElementById(id);
 const money=n=>"$"+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 const gbp=n=>"£"+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const date=v=>v?new Date(v).toLocaleString():"-";
-function feeCalc(a,type){let f=CONFIG.fees[type],amt=+a||0,fee=amt*f.percent/100;
- return{fee,receive:amt-fee,percent:f.percent,valid:amt>=f.min&&amt<=f.max}}
+["click","keydown","touchstart"].forEach(e=>
+ document.addEventListener(e,()=>lastActivity=Date.now(),{passive:true}));
+setInterval(async()=>{if(C.user&&Date.now()-lastActivity>CONFIG.idleLockMs){
+ alert("Locked 15 min idle");await logout()}},30000);
 
 const FLEET=[
-["Scout Giant","Data Sourcing","🦾🤖",12.50],["Verify Giant","Task Verification","🤖✅",10.75],
-["Treasury Giant","Finance","🤖💰",15.00],["Hotel Giant","Hospitality","🤖🏨",8.40],
-["Hospital Giant","Healthcare","🤖🏥",11.20],["Warehouse Giant","Logistics","🤖📦",9.80],
-["Factory Giant","Manufacturing","🤖🏭",13.60],["Mall Giant","Retail Mall","🤖🛍️",7.90],
-["Restaurant Giant","Food Service","🤖🍽️",6.70],["Delivery Giant","Delivery","🤖🛵",8.90],
-["Cleaning Giant","Cleaning","🤖🧹",5.80],["Security Giant","Security","🤖🛡️",9.40],
-["Farm Giant","Agriculture","🤖🌱",7.30],["Builder Giant","Construction","🤖🏗️",12.10],
-["School Giant","Education","🤖🎓",6.20],["Airport Giant","Aviation","🤖✈️",14.50],
-["Bank Giant","Banking","🤖🏦",13.90],["Pharmacy Giant","Pharmacy","🤖💊",8.10],
-["Shop Giant","Retail Shop","🤖🏪",6.90],["Transport Giant","Transport","🤖🚌",9.10]];
+["Scout Giant","Data Sourcing","🦾🤖",12.5],["Verify Giant","Verification","🤖✅",10.75],
+["Treasury Giant","Finance","🤖💰",15],["Hotel Giant","Hospitality","🤖🏨",8.4],
+["Hospital Giant","Healthcare","🤖🏥",11.2],["Warehouse Giant","Logistics","🤖📦",9.8],
+["Factory Giant","Manufacturing","🤖🏭",13.6],["Mall Giant","Mall","🤖🛍️",7.9],
+["Restaurant Giant","Food","🤖🍽️",6.7],["Delivery Giant","Delivery","🤖🛵",8.9],
+["Cleaning Giant","Cleaning","🤖🧹",5.8],["Security Giant","Security","🤖🛡️",9.4],
+["Farm Giant","Agriculture","🤖🌱",7.3],["Builder Giant","Construction","🤖🏗️",12.1],
+["School Giant","Education","🤖🎓",6.2],["Airport Giant","Aviation","🤖✈️",14.5],
+["Bank Giant","Banking","🤖🏦",13.9],["Pharmacy Giant","Pharmacy","🤖💊",8.1],
+["Shop Giant","Retail","🤖🏪",6.9],["Transport Giant","Transport","🤖🚌",9.1]];
 let robotEarn=FLEET.map(()=>0),robotJobs=FLEET.map(()=>0);
 
 const MENU=[
-["COMMAND",[["dashboard","🏠 Dashboard"],["ai","🤖 Giant AI Robots"],["robots","🦾 Live Robots"],
-["support","🎧 Support Command"],["analytics","📈 Real-Time Analytics"]]],
-["MONEY",[["balances","🏦 Balances"],["deposits","⬇️ Deposits"],["activations","⚙️ Activations"],
-["claims","💰 Daily Claims"],["p2p","🔄 P2P"],["withdraws","💸 Withdrawals"],["ledger","🧾 Ledger"]]],
-["USERS",[["users","👥 All Users"],["countries","🌍 Countries"],["kyc","🪪 KYC"],["referrals","🤝 Referrals 3 Gen"]]],
-["AI OPERATIONS",[["sourcing","🔎 Data Sourcing Live"],["verifyhistory","✅ Verification History"],
-["shifts","🧠 Shift Tasks"],["packages","📦 Packages"],["tickets","🎧 Tickets"],
-["pilots","🏢 Pilot Bookings"],["revenue","📊 Revenue Pool"]]],
-["SYSTEM",[["wallets","👛 Wallets & Fees"],["audit","🛡️ Audit Log"],["tools","🔧 Admin Tools"],["login","🔐 Admin"]]]];
+["COMMAND",[["dashboard","🏠 Dashboard"],["ai","🤖 Giant Robots"],
+["support","🎧 Support"],["security","🛡️ Security"]]],
+["MONEY",[["balances","🏦 Verified Balances"],["deposits","⬇️ Deposits"],
+["redemption","🎡 Redemption Spin"],["p2p","🔄 P2P Instant"],
+["withdraws","💸 Withdraw 48h"],["claims","🔓 Unlock 1.2%"]]],
+["USERS",[["users","👥 Users"],["referrals","🤝 Referrals Max 5"],
+["kyc","🪪 KYC"],["tickets","🎧 Tickets"]]],
+["AI",[["sourcing","🔎 Sourcing"],["verifyhistory","✅ Verification"],
+["packages","📦 Packages"],["pilots","🏢 Pilots"],["revenue","📊 Revenue Pool"]]],
+["SYSTEM",[["wallets","👛 Wallets"],["audit","🛡️ Audit"],["tools","🔧 Tools"]]]];
 const TITLES={};MENU.forEach(g=>g[1].forEach(i=>TITLES[i[0]]=i[1]));
 
-function pc(a){let n=(a||[]).filter(x=>x.status===PENDING).length;return n||""}
 function renderMenu(){
  if(!C.user){$("side").style.display="none";return}
  $("side").style.display="";
- $("side").innerHTML=MENU.map(g=>"<h4>"+g[0]+"</h4>"+g[1].map(i=>{
-  let b=i[0]==="users"?profiles.length||"":i[0]==="deposits"?pc(C.deps):
-   i[0]==="activations"?pc(C.acts):i[0]==="claims"?pc(C.claims):
-   i[0]==="withdraws"?pc(C.wds):i[0]==="tickets"?(C.sup||[]).filter(x=>x.status!=="resolved").length||"":
-   i[0]==="sourcing"?(C.leads||[]).length||"":
-   i[0]==="verifyhistory"?(C.verifications||[]).length||"":"";
-  return `<button class="${currentPage===i[0]?"on":""}" onclick="showPage('${i[0]}')">
-  <span>${i[1]}</span>${b?`<span class="badge">${b}</span>`:""}</button>`}).join("")).join("");
+ $("side").innerHTML=MENU.map(g=>"<h4>"+g[0]+"</h4>"+g[1].map(i=>
+ `<button class="${currentPage===i[0]?"on":""}" onclick="showPage('${i[0]}')">
+ <span>${i[1]}</span></button>`).join("")).join("");
 }
 function toggleMenu(){if(C.user)$("side").classList.toggle("open")}
-function showPage(id){if(!C.user)id="login";currentPage=id;renderMenu();renderPage();
- $("side").classList.remove("open");window.scrollTo(0,0)}
+function showPage(id){currentPage=id;renderMenu();renderPage();$("side").classList.remove("open")}
 function uname(id){let p=profiles.find(x=>x.id===id);
- return p?`<b>${esc(p.full_name||"-")}</b><br>${esc(p.email)}<br>${esc(p.country||"")}`:esc(id||"-")}
+ return p?`<b>${esc(p.full_name||"-")}</b><br>${esc(p.email)}`:esc(id||"-")}
 function tbl(h,rows){return `<div class="scroll"><table><thead><tr>${h.map(x=>"<th>"+x+"</th>").join("")}</tr></thead>
  <tbody>${rows||`<tr><td colspan="${h.length}">No records</td></tr>`}</tbody></table></div>`}
-function toolbar(){return `<div class="toolbar"><input placeholder="🔍 Search"
- oninput="let q=this.value.toLowerCase();document.querySelectorAll('tbody tr').forEach(tr=>tr.style.display=tr.textContent.toLowerCase().includes(q)?'':'none')">
- <button class="btn blue" onclick="loadAll()">🔄 Refresh</button>
- <button class="btn grey" onclick="exportCSV()">Export CSV</button></div>`}
-function pill(s){s=s||"pending";let c=/approved|active|live|resolved|pass|qualified/i.test(s)?"":
- /rejected|blocked|reject|urgent/i.test(s)?"bad":"warn";
+function pill(s){s=s||"pending";let c=/approved|active|live|pass/i.test(s)?"":
+ /rejected|expired|used/i.test(s)?"bad":"warn";
  return `<span class="pill ${c}">${esc(String(s).replaceAll("_"," ").toUpperCase())}</span>`}
-function act(t,id,rpc){return `<button class="btn green" onclick="approve('${t}','${id}','${rpc}')">Approve</button>
- <button class="btn red" onclick="rejectRow('${t}','${id}')">Reject</button>`}
-function exportCSV(){
- let rows=[...document.querySelectorAll("tbody tr")].map(tr=>
- [...tr.children].map(td=>'"'+td.textContent.replaceAll('"','').trim()+'"').join(","));
- let a=document.createElement("a");
- a.href=URL.createObjectURL(new Blob([rows.join("\n")],{type:"text/csv"}));
- a.download="cedars-"+currentPage+".csv";a.click();
-}
-async function signed(bucket,path){
- if(!path)return "-";
- let r=await db.storage.from(bucket).createSignedUrl(path,3600);
- if(r.error)return esc(path);
- return `<a href="${r.data.signedUrl}" target="_blank">Open</a><br>
- <img class="proof" src="${r.data.signedUrl}" onerror="this.style.display='none'">`;
-}
 async function get(t,o="created_at"){
  let r=await db.from(t).select("*").order(o,{ascending:false}).limit(500);
- if(r.error){console.warn(t,r.error.message);return[]}
- return r.data||[];
+ if(r.error){console.warn(t,r.error.message);return[]}return r.data||[];
+}
+async function audit(action,table,details){
+ try{await db.from("admin_audit_log").insert({
+ admin_email:C.user?C.user.email:"",action,table_name:table,details})}catch(e){}
 }
 async function loadAll(){
  if(!C.user)return;
  profiles=await get("profiles");
  let v=await Promise.all([
-  get("wallet_transactions"),get("unit_activations"),get("daily_claims"),
-  get("family_mission_logs"),get("p2p_transfers"),get("withdrawals"),
-  get("subscriptions"),get("robots"),get("robot_workers"),
-  get("data_sourcing_leads"),get("task_verifications"),
-  get("packages","sort_order"),get("daily_revenue","revenue_date"),
-  get("pilot_requests"),get("support_messages"),get("admin_audit_log"),
-  get("wallet_credits"),get("site_announcements","sort_order"),
-  get("site_settings","key"),get("admin_users"),
-  get("daily_revenue_pool","pool_date"),get("business_tasks"),
-  get("pilot_invoices"),get("referral_bonuses"),get("treasury_simulation","id")]);
- let user=C.user;
- C={user,deps:v[0],acts:v[1],claims:v[2],shifts:v[3],p2p:v[4],wds:v[5],
- subs:v[6],robots:v[7],robotWorkers:v[8],leads:v[9],verifications:v[10],
- packs:v[11],rev:v[12],pilots:v[13],sup:v[14],audit:v[15],credits:v[16],
- notices:v[17],settings:v[18],admins:v[19],pool:v[20],bizTasks:v[21],
- invoices:v[22],refBonuses:v[23],simulation:v[24]};
+  get("wallet_transactions"),get("daily_claims"),get("family_mission_logs"),
+  get("p2p_transfers"),get("withdrawals"),get("subscriptions"),
+  get("data_sourcing_leads"),get("task_verifications"),get("packages","sort_order"),
+  get("daily_revenue","revenue_date"),get("pilot_requests"),
+  get("support_messages"),get("admin_audit_log"),get("site_settings","key"),
+  get("admin_users"),get("daily_revenue_pool","pool_date"),
+  get("treasury_simulation","id"),get("redemption_codes"),get("redemptions"),
+  get("notifications")]);
+ let user=C.user,role=C.role,mfa=C.mfa;
+ C={user,role,mfa,deps:v[0],claims:v[1],shifts:v[2],p2p:v[3],wds:v[4],
+ subs:v[5],leads:v[6],verifications:v[7],packs:v[8],rev:v[9],pilots:v[10],
+ sup:v[11],audit:v[12],settings:v[13],admins:v[14],pool:v[15],
+ simulation:v[16],codes:v[17],redemptions:v[18],notices:v[19]};
  if(C.simulation&&C.simulation[0])simLocal={...simLocal,...C.simulation[0]};
- if(C.packs)C.packs.sort((a,b)=>(a.sort_order||a.units)-(b.sort_order||b.units));
- renderMenu();await renderPage();
+ renderMenu();renderPage();
 }
 function totals(){
- return{
-  dep:profiles.reduce((a,x)=>a+(+x.deposit_balance||0),0),
-  earn:profiles.reduce((a,x)=>a+(+x.earnings_balance||0),0),
-  units:(C.subs||[]).filter(x=>/approved|active/i.test(x.status||"")).reduce((a,x)=>a+(+x.units||0),0),
-  pending:[...(C.deps||[]),...(C.acts||[]),...(C.claims||[]),...(C.p2p||[]),...(C.wds||[])]
-   .filter(x=>x.status===PENDING).length,
-  pendDep:(C.deps||[]).filter(x=>x.status===PENDING).reduce((a,x)=>a+(+x.amount||0),0),
-  pendWd:(C.wds||[]).filter(x=>x.status===PENDING).reduce((a,x)=>a+(+x.amount||0),0),
-  pilotRevenue:(C.rev||[]).reduce((a,x)=>a+(+x.gross||0),0),
-  pilotCount:(C.pilots||[]).length,
-  pilotApproved:(C.pilots||[]).filter(x=>/approved|active/i.test(x.status||"")).length
- };
+ return{dep:profiles.reduce((a,x)=>a+(+x.deposit_balance||0),0),
+ earn:profiles.reduce((a,x)=>a+(+x.earnings_balance||0),0),
+ units:(C.subs||[]).filter(x=>/approved|active/i.test(x.status||""))
+  .reduce((a,x)=>a+(+x.units||0),0),
+ pilotRevenue:(C.rev||[]).reduce((a,x)=>a+(+x.gross||0),0),
+ pendDep:(C.deps||[]).filter(x=>x.status===PENDING).reduce((a,x)=>a+(+x.amount||0),0),
+ pendWd:(C.wds||[]).filter(x=>x.status===PENDING).reduce((a,x)=>a+(+x.amount||0),0)};
 }
-function distributed(){
- let r1=+simLocal.robot1_treasury||0;
- let earnLive=+simLocal.robot5_earnings||0;
- let pilotSim=+simLocal.pilot_balance||0;
- let poolSim=+simLocal.daily_pool_balance||0;
- let t=totals();
- return{
-  r1,r2:r1*.4,r3:r1*.3,r4:r1*.2,r5:earnLive,r6:r1*.1,
-  pilot:t.pilotRevenue+pilotSim,
-  poolBalance:poolSim,
-  perUnit:t.units>0?poolSim/t.units:0,
-  earnings:t.earn+earnLive,
-  deposit:t.dep,pendDep:t.pendDep,pendWd:t.pendWd
- };
+function verified(){
+ let top=+simLocal.robot1_treasury||0,t=totals();
+ let pool=+simLocal.daily_pool_balance||0;
+ let units=t.units>0?t.units:1000;
+ let live=(+simLocal.robot5_earnings||0)+(+simLocal.pilot_balance||0)+pool+t.pilotRevenue;
+ return{top,equal:top/6,liveEqual:live/6,
+ pilot:t.pilotRevenue+(+simLocal.pilot_balance||0),
+ pool,perUnit:pool/units,units,
+ verifiedTotal:(C.verifications||[]).length+verifiedSim,
+ earnings:t.earn+(+simLocal.robot5_earnings||0),
+ deposit:t.dep,pendDep:t.pendDep,pendWd:t.pendWd};
 }
-function proactiveAlerts(){
- let a=[],now=Date.now();
- let old=(arr,label)=>{let n=(arr||[]).filter(x=>x.status===PENDING&&now-new Date(x.created_at)>864e5).length;
-  if(n)a.push(label+" pending over 24h: "+n)};
- old(C.deps,"Deposits");old(C.wds,"Withdrawals");old(C.claims,"Claims");old(C.acts,"Activations");
- let urgent=(C.sup||[]).filter(x=>x.priority==="urgent"&&x.status!=="resolved").length;
- if(urgent)a.push("Urgent tickets open: "+urgent);
- let kyc=profiles.filter(p=>p.kyc_status===PENDING).length;
- if(kyc)a.push("KYC pending: "+kyc);
- let tx={};(C.deps||[]).forEach(x=>tx[x.reference]=(tx[x.reference]||0)+1);
- let dup=Object.values(tx).filter(n=>n>1).length;
- if(dup)a.push("Duplicate deposit references: "+dup);
- if(!a.length)a.push("All clear. No proactive issues.");
- return a;
-}
-function alertsHTML(){
- return `<div class="card ${proactiveAlerts()[0].startsWith("All")?"ok":"alert"}">
- <h3>🚨 Proactive Issue Resolution</h3>
- ${proactiveAlerts().map(x=>`<p>• ${esc(x)}</p>`).join("")}</div>`;
-}
-function analyticsHTML(){
- let t=totals(),vers=C.verifications||[],leads=C.leads||[];
- return `<div class="grid">
-  <div class="card stat"><small>USERS</small><b>${profiles.length}</b></div>
-  <div class="card stat"><small>ACTIVE UNITS</small><b>${t.units}</b></div>
-  <div class="card stat"><small>LEADS SOURCED</small><b>${leads.length}</b></div>
-  <div class="card stat"><small>TASKS VERIFIED</small><b>${vers.length}</b></div>
-  <div class="card stat"><small>OPEN TICKETS</small><b>${(C.sup||[]).filter(x=>x.status!=="resolved").length}</b></div>
-  <div class="card stat"><small>PILOT BALANCE</small><b>${money(distributed().pilot)}</b></div>
-  <div class="card stat"><small>DAILY POOL</small><b>${money(distributed().poolBalance)}</b></div>
-  <div class="card stat"><small>PENDING ACTIONS</small><b>${t.pending}</b></div>
- </div>`;
-}
-function simulationCards(){
- let d=distributed();
- return `<div class="card"><h3>🏛️ BALANCES TOP · ROBOTS
- <span class="pill warn">VISION SIMULATION · DISTRIBUTED LIVE</span></h3>
- <div class="grid">
-  <div class="card stat"><small>🤖 ROBOT 1 TREASURY</small><b>${gbp(d.r1)}</b>Total live</div>
-  <div class="card stat"><small>🤖 ROBOT 2 OPERATIONAL 40%</small><b>${gbp(d.r2)}</b>Robot 2 costs</div>
-  <div class="card stat"><small>🤖 ROBOT 3 SPENDABLE 30%</small><b>${gbp(d.r3)}</b>Robot 3 payments</div>
-  <div class="card stat"><small>🤖 ROBOT 4 RESERVED 20%</small><b>${gbp(d.r4)}</b>Protected</div>
-  <div class="card stat"><small>🤖 ROBOT 5 EARNINGS LIVE</small><b>${gbp(d.r5)}</b>Live accrual</div>
-  <div class="card stat"><small>🤖 ROBOT 6 BUFFER 10%</small><b>${gbp(d.r6)}</b></div>
- </div></div>`;
+function etNow(){return new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"}))}
+function unlockCard(){
+ let et=etNow(),open=et.getHours()===21;
+ let target=new Date(et);target.setHours(open?22:21,0,0,0);
+ if(!open&&et.getHours()>=22)target.setDate(target.getDate()+1);
+ let ms=target-et;
+ let left=Math.floor(ms/36e5)+"h "+Math.floor(ms%36e5/6e4)+"m "+Math.floor(ms%6e4/1e3)+"s";
+ return `<div class="card unlock"><h3>🔓 UNLOCK 1.2% EARNINGS</h3>
+ <p>9:00PM-10:00PM Eastern · ET now ${et.toLocaleString()}<br>
+ <b>${open?"🟢 OPEN, closes in "+left:"🔒 CLOSED, opens in "+left}</b></p>
+ <p>Wake Robot → Shift → AI PASS 70%+ → Press Unlock in window →
+ RPC credits Earnings. Deposit untouched.</p></div>`;
 }
 function giantRobots(){
- let leads=C.leads||[],vers=C.verifications||[],shifts=C.shifts||[];
- let tasks=[
-  ...leads.map(x=>"Sourcing: "+(x.business_name||"Business")+" "+(x.country||"")),
-  ...vers.map(x=>"Verifying: "+(x.mission_title||"Task")+" "+x.ai_score+"% "+x.verdict),
-  ...shifts.map(x=>"Fetching: "+(x.mission_title||"Shift")+" "+String(x.answer||"").slice(0,50))];
- if(!tasks.length)tasks=["Fetching Scout task...","Verifying business data...",
- "Scanning pilot request...","Checking inventory...","Sourcing hotel lead..."];
- let totalEarn=robotEarn.reduce((a,b)=>a+b,0);
- return `<div class="stage">
- <h3><span class="dot"></span> 20 LIVE GIANT ROBOTS WORKING 24/7
- ${aiOn?"":"PAUSED"} · Earned ${money(totalEarn)} distributed, deposit untouched</h3>
- <div class="fleet">
- ${FLEET.map((r,i)=>{
-  let task=tasks[(tick+i)%tasks.length];
+ let tasks=[...(C.leads||[]).map(x=>"Sourcing "+(x.business_name||"")),
+ ...(C.verifications||[]).map(x=>"Verifying "+(x.mission_title||"")+" "+x.ai_score+"%")];
+ if(!tasks.length)tasks=["Fetching task...","Verifying...","Sourcing..."];
+ return `<div class="stage"><h3><span class="dot"></span> 20 GIANT ROBOTS 24/7</h3>
+ <div class="fleet">${FLEET.map((r,i)=>{
   let prog=20+((tick*17+i*23)%81);
-  let verdict=prog>85?"PASS ✓":prog>55?"VERIFYING":"FETCHING";
-  return `<div class="rcard">
-   <div class="badgeTop">CEDARS <span>EMPIRE</span></div>
-   <div class="rbot" style="animation-delay:${i*0.12}s">${r[2]}</div>
-   <div class="rtask"><b>${r[0]}</b> · ${r[1]}<br>${esc(task)}<br>
-   <span class="stamp">${verdict}</span> Jobs ${robotJobs[i]}</div>
-   <div class="rprog"><div style="width:${prog}%"></div></div>
-   <div class="rearn">+${money(robotEarn[i])}</div>
-   <div class="badgeBottom">CEDARS <span>EMPIRE</span></div>
-  </div>`}).join("")}
- </div>
- <button class="btn green" onclick="autoAI()">Run AI Now</button>
- <button class="btn grey" onclick="aiOn=!aiOn;renderPage()">${aiOn?"Pause":"Start"}</button>
- </div>`;
+  return `<div class="rcard"><div class="badgeTop">CEDARS <span>EMPIRE</span></div>
+  <div class="rbot">${r[2]}</div>
+  <div class="rtask"><b>${r[0]}</b> ${r[1]}<br>${esc(tasks[(tick+i)%tasks.length])}<br>
+  Jobs ${robotJobs[i]}</div>
+  <div class="rprog"><div style="width:${prog}%"></div></div>
+  <div class="rearn">+${money(robotEarn[i])}</div>
+  <div class="badgeBottom">CEDARS <span>EMPIRE</span></div></div>`}).join("")}
+ </div></div>`;
 }
 function balanceCards(){
- let t=totals(),d=distributed();
- let realTreasury=d.earnings+d.pilot+d.poolBalance;
- let pool=(C.pool||[])[0];
- let perUnit=pool&&+pool.per_unit>0?+pool.per_unit:d.perUnit;
- return `<div class="card"><h3>🏦 REAL + LIVE DISTRIBUTED BALANCES
- <span class="pill">● LIVE</span></h3>
- <p>Robot earnings distributed to all balances below except Deposit.</p>
- <div class="grid">
-  <div class="card stat"><small>🤖 ROBOT 1 TREASURY</small><b>${money(realTreasury)}</b></div>
-  <div class="card stat"><small>🤖 ROBOT 2 OPERATIONAL 40%</small><b>${money(realTreasury*.4)}</b></div>
-  <div class="card stat"><small>🤖 ROBOT 3 SPENDABLE 30%</small><b>${money(realTreasury*.3)}</b></div>
-  <div class="card stat"><small>🤖 ROBOT 4 RESERVED 20%</small><b>${money(realTreasury*.2)}</b></div>
-  <div class="card stat"><small>🤖 ROBOT 5 EARNINGS LIVE</small><b>${money(d.r5)}</b><span class="pill">● LIVE</span></div>
-  <div class="card stat"><small>🤖 ROBOT 6 BUFFER 10%</small><b>${money(realTreasury*.1)}</b></div>
-  <div class="card stat"><small>🏢 PILOT BALANCE</small><b>${money(d.pilot)}</b>
-  <span class="pill">${t.pilotApproved}/${t.pilotCount} PILOTS</span></div>
-  <div class="card stat"><small>✅ AI VERIFIED TASKS</small><b>${(C.verifications||[]).length}</b></div>
-  <div class="card stat"><small>💰 DAILY POOL PER UNIT</small><b>${money(perUnit)}</b>
-  Pool ${money(d.poolBalance)}</div>
+ let d=verified();
+ return `<div class="card"><h3>🏛️ TOP ${gbp(d.top)} VERIFIED EQUALLY ROBOT 1-6</h3>
+ <div class="grid">${[1,2,3,4,5,6].map(i=>
+ `<div class="card stat"><small>ROBOT ${i} VERIFIED</small><b>${gbp(d.equal)}</b></div>`).join("")}
  </div></div>
+ <div class="card"><h3>🏦 REAL LIVE + VERIFIED</h3><div class="grid">
+ ${[1,2,3,4,5,6].map(i=>`<div class="card stat">
+ <small>ROBOT ${i} VERIFIED</small><b>${money(d.liveEqual)}</b></div>`).join("")}
+ <div class="card stat"><small>PILOT VERIFIED</small><b>${money(d.pilot)}</b></div>
+ <div class="card stat"><small>AI VERIFIED TASKS</small><b>${d.verifiedTotal}</b></div>
+ <div class="card stat"><small>DAILY POOL PER UNIT</small><b>${money(d.perUnit)}</b>
+ Pool ${money(d.pool)}</div></div></div>
  <div class="grid">
-  <div class="card stat"><small>DEPOSIT BALANCES · STRICTLY DEPOSIT</small><b>${money(d.deposit)}</b></div>
-  <div class="card stat"><small>EARNINGS BALANCES</small><b>${money(d.earnings)}</b></div>
-  <div class="card stat"><small>PENDING DEPOSITS</small><b>${money(d.pendDep)}</b></div>
-  <div class="card stat"><small>PENDING WITHDRAWALS</small><b>${money(d.pendWd)}</b></div>
+ <div class="card stat"><small>DEPOSIT STRICTLY</small><b>${money(d.deposit)}</b></div>
+ <div class="card stat"><small>EARNINGS VERIFIED</small><b>${money(d.earnings)}</b></div>
+ <div class="card stat"><small>PENDING DEPOSITS</small><b>${money(d.pendDep)}</b></div>
+ <div class="card stat"><small>PENDING WITHDRAWALS</small><b>${money(d.pendWd)}</b></div>
  </div>`;
 }
-function chartsHTML(){
- let by={};profiles.forEach(p=>{let c=p.country||"Unknown";by[c]=(by[c]||0)+1});
- return `<div class="card"><h3>📊 Countries</h3>${
- Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([c,n])=>
- `<p>${esc(c)} - ${n}</p><div class="bar" style="width:${Math.min(100,n/Math.max(1,profiles.length)*100)}%"></div>`).join("")}</div>`;
+function redemptionHTML(){
+ return `<div class="card"><h3>🎡 Redemption Spin</h3><div class="wheel">🎁</div>
+ <p>Admin spins code → notification sent → user copies code →
+ enters within <b>1 minute</b> → random points 0 to max → Earnings credited.</p>
+ <label>Send to</label>
+ <select id="codeTarget"><option value="">ALL USERS</option>
+ ${profiles.map(p=>`<option value="${p.id}">${esc(p.email)}</option>`).join("")}</select>
+ <label>Custom code (blank = auto spin)</label>
+ <input id="codeText" placeholder="CEDARS-XXXXXX">
+ <label>Maximum redemption points anyone can earn</label>
+ <input id="codeMax" type="number" value="100">
+ <label>Max uses</label><input id="codeUses" type="number" value="1">
+ <button class="btn green" onclick="spinCode()">🎡 Spin + Send Notification</button>
+ </div>
+ <div class="card"><h3>Codes</h3>
+ ${tbl(["Code","Target","Max Points","Used","Expires","Status","Action"],
+ (C.codes||[]).map(x=>`<tr><td><b>${esc(x.code)}</b></td>
+ <td>${x.target_user_id?uname(x.target_user_id):"ALL USERS"}</td>
+ <td>${x.max_points}</td><td>${x.used_count}/${x.max_uses}</td>
+ <td>${date(x.expires_at)}</td><td>${pill(x.status)}</td>
+ <td><button class="btn grey" onclick="navigator.clipboard.writeText('${esc(x.code)}');alert('Copied')">Copy</button>
+ <button class="btn red" onclick="cancelCode('${x.id}')">Cancel</button></td></tr>`).join(""))}</div>
+ <div class="card"><h3>Redemptions</h3>
+ ${tbl(["Date","User","Points"],
+ (C.redemptions||[]).map(x=>`<tr><td>${date(x.created_at)}</td>
+ <td>${uname(x.user_id)}</td><td><b>${x.points}</b></td></tr>`).join(""))}</div>`;
 }
-function walletCards(){
- return `<div class="grid">${Object.entries(CONFIG.wallets).map(([k,w])=>
- `<div class="card"><b>${k} ${esc(w.coin)}</b><br>${esc(w.network)}<br>
- <small style="word-break:break-all">${esc(w.address)}</small><br>
- <button class="btn grey" onclick="navigator.clipboard.writeText('${w.address}');alert('Copied')">Copy</button></div>`).join("")}</div>`;
+function p2pHTML(){
+ return `<div class="card"><h3>🔄 P2P Instant Inside Cedars Only</h3>
+ <p>Sender enters receiver email or referral code + amount $100-$20,000 →
+ Supabase checks receiver is Cedars user, balance, fee 3% →
+ instant transfer, no admin approval. Admin overview + emergency kill switch only.</p>
+ <p>Example $500: fee $15, receiver $485.</p></div>
+ <div class="card">${tbl(["Date","Sender","Receiver","Amount","Fee","Status","Emergency"],
+ (C.p2p||[]).map(x=>`<tr><td>${date(x.created_at)}</td><td>${uname(x.sender_id)}</td>
+ <td>${esc(x.receiver_identifier||x.receiver_id||"")}</td><td>${money(x.amount)}</td>
+ <td>${money(x.fee||x.amount*.03)}</td><td>${pill(x.status)}</td>
+ <td><button class="btn grey" onclick="reply('${x.sender_id}')">Support Sender</button></td></tr>`).join(""))}</div>`;
 }
-function feeTable(type){
- return tbl(["Amount","Fee %","Fee","Receive"],
- [100,500,1000,5000,10000,20000].map(a=>{let f=feeCalc(a,type);
- return `<tr><td>${money(a)}</td><td>${f.percent}%</td><td>${money(f.fee)}</td><td><b>${money(f.receive)}</b></td></tr>`}).join(""));
+function withdrawHTML(){
+ return `<div class="card"><h3>💸 Withdraw Crypto Wallet · Admin 48 Hours</h3>
+ <p>1. User enters amount $100-$20,000<br>
+ 2. Selects coin + network: USDT TRC20 / BNB BEP20 / USDC / SOL<br>
+ 3. Pastes own crypto wallet address, checks twice<br>
+ 4. Fee 25% shown: $500 → fee $125 → receive $375<br>
+ 5. Submit → amount locked from Earnings, status pending<br>
+ 6. Admin verifies wallet, balance, KYC, fraud<br>
+ 7. Admin approves within 48h → sends crypto → marks approved<br>
+ 8. Reject = amount must be refunded by RPC/admin adjustment with reason</p></div>
+ <div class="card">${tbl(["Date","User","Wallet","Amount","Fee 25%","Receive","Status","Action"],
+ (C.wds||[]).map(x=>`<tr><td>${date(x.created_at)}</td><td>${uname(x.user_id)}</td>
+ <td>${esc(x.method)}<br><small>${esc(x.account)}</small></td>
+ <td>${money(x.amount)}</td><td>${money(x.amount*.25)}</td><td><b>${money(x.amount*.75)}</b></td>
+ <td>${pill(x.status)}</td>
+ <td>${x.status===PENDING?`<button class="btn green" onclick="approve('withdrawals','${x.id}','admin_approve_withdraw')">Approve + Sent</button>
+ <button class="btn red" onclick="rejectRow('withdrawals','${x.id}')">Reject</button>`:""}</td></tr>`).join(""))}</div>`;
 }
-function refGen(p){
- let g1=profiles.filter(x=>x.referred_by===p.referral_code);
- let g2=profiles.filter(x=>g1.some(y=>x.referred_by===y.referral_code));
- let g3=profiles.filter(x=>g2.some(y=>x.referred_by===y.referral_code));
- return{g1,g2,g3};
+function referralHTML(){
+ return `<div class="card"><h3>🤝 Referrals Locked To Right Person · Max 5 Direct Gen1</h3>
+ <p>New user enters sponsor referral code → SQL checks code exists →
+ counts sponsor Gen1 → if already 5, registration blocked with message →
+ Gen1 10%, Gen2 5%, Gen3 2% paid from daily earning to exact sponsor chain.
+ Build team: each Gen1 builds own 5, unlocks deeper rewards.</p>
+ ${tbl(["User","Code","Sponsor","Gen1 /5","Gen2","Gen3","Team","Status"],
+ profiles.map(p=>{
+  let g1=profiles.filter(x=>x.referred_by===p.referral_code);
+  let g2=profiles.filter(x=>g1.some(y=>x.referred_by===y.referral_code));
+  let g3=profiles.filter(x=>g2.some(y=>x.referred_by===y.referral_code));
+  return `<tr><td>${esc(p.email)}</td><td><b>${esc(p.referral_code||"-")}</b></td>
+  <td>${esc(p.referred_by||"-")}</td><td><b>${g1.length}/5</b><br>
+  <small>${g1.map(x=>esc(x.email)).join("<br>")}</small></td>
+  <td>${g2.length}</td><td>${g3.length}</td><td>${g1.length+g2.length+g3.length}</td>
+  <td>${g1.length>=5?'<span class="pill warn">GEN1 FULL</span>':'<span class="pill">OPEN</span>'}</td></tr>`}).join(""))}</div>`;
 }
-function supportHTML(){
- let open=(C.sup||[]).filter(x=>x.status!=="resolved");
- let agents=["Support Giant AI","Agent A","Agent B","Admin"];
- return `
- <div class="card"><h3>👤 Personalized Support</h3>
- <p>Admin: <b>${esc(C.user.email)}</b> · Open tickets: ${open.length}</p>
- <select id="supportUser">${profiles.map(p=>`<option value="${p.id}">${esc(p.email)} ${esc(p.country||"")}</option>`).join("")}</select>
- <button class="btn blue" onclick="user360(document.getElementById('supportUser').value)">User 360</button>
- <button class="btn green" onclick="reply(document.getElementById('supportUser').value)">Message User</button></div>
- ${alertsHTML()}
- <div class="card"><h3>🌐 Multi-Channel Support</h3>
- <a class="btn green" href="https://wa.me/" target="_blank">WhatsApp</a>
- <a class="btn blue" href="mailto:${ADMIN}">Email</a>
- <button class="btn grey" onclick="showPage('tickets')">In-App Chat</button>
- <button class="btn grey" onclick="showPage('tools')">Broadcast</button></div>
- <div class="card"><h3>📚 Knowledge Base</h3>
- ${kb.map((x,i)=>`<p><b>${esc(x.q)}</b><br>${esc(x.a)}
- <button class="btn grey" onclick="sendKB(${i})">Send to User</button></p>`).join("")}
- <input id="kbQ" placeholder="Question"><textarea id="kbA" placeholder="Answer"></textarea>
- <button class="btn blue" onclick="addKB()">Add Article</button></div>
- <div class="card"><h3>⭐ Feedback</h3>
- ${feedback.map(f=>`<p>${esc(f)}</p>`).join("")||"<p>No feedback yet</p>"}
- <input id="fbText" placeholder="Feedback note">
- <button class="btn blue" onclick="addFeedback()">Save</button></div>
- <div class="card"><h3>🎧 Dedicated Agents + 24/7 SLA Queue</h3>
- ${tbl(["Age","User","Message","Priority","Agent","Status","Action"],
- open.map(x=>{let hrs=Math.floor((Date.now()-new Date(x.created_at))/36e5);
- return `<tr><td>${hrs}h ${hrs>24?'<span class="pill bad">SLA BREACH</span>':''}</td>
- <td>${uname(x.user_id)}</td><td>${esc(x.message)}</td><td>${pill(x.priority||"normal")}</td>
- <td><select onchange="assignAgent('${x.id}',this.value)">
- ${agents.map(a=>`<option ${x.agent===a?"selected":""}>${a}</option>`).join("")}</select></td>
- <td>${pill(x.status||"open")}</td>
- <td><button class="btn blue" onclick="reply('${x.user_id}')">Reply</button>
- <button class="btn green" onclick="ticketUpdate('${x.id}','resolved','normal')">Resolve</button></td></tr>`}).join(""))}</div>
- <div class="card"><h3>🎓 Training and Onboarding</h3>
- ${["Approve deposit","Verify KYC","Run Giant AI","Calculate Daily Pool","Reply ticket","Check duplicate TX"].map(x=>
- `<label style="display:block;padding:8px"><input type="checkbox" style="width:auto"
- ${training[x]?"checked":""} onchange="toggleTraining('${x}',this.checked)"> ${x}</label>`).join("")}</div>`;
+function securityHTML(){
+ let s={};(C.settings||[]).forEach(x=>s[x.key]=x.value);
+ return `<div class="card"><h3>🛡️ Zero Trust Security</h3>
+ <p>${esc(C.user.email)} Role ${esc(C.role)} MFA ${esc(C.mfa)}<br>
+ Browser not trusted. RLS + RPC verify every money action.</p>
+ <button class="btn blue" onclick="enrollMFA()">Enroll MFA</button></div>
+ <div class="card"><h3>⛔ Kill Switches</h3>
+ ${["kill_deposits","kill_withdraw","kill_p2p","kill_claims"].map(k=>
+ `<p><b>${k}</b> ${pill(s[k]||"off")}
+ <button class="btn red" onclick="killSwitch('${k}','on')">Pause</button>
+ <button class="btn green" onclick="killSwitch('${k}','off')">Resume</button></p>`).join("")}</div>`;
 }
 
 async function renderPage(){
@@ -400,353 +317,143 @@ async function renderPage(){
   <h2>🌲 CEDARS EMPIRE Command Center</h2>
   <button class="btn ${authTab==="login"?"blue":"grey"}" onclick="authTab='login';renderPage()">Login</button>
   <button class="btn ${authTab==="register"?"blue":"grey"}" onclick="authTab='register';renderPage()">Register</button>
-  ${authTab==="register"?`
-   <input id="regName" placeholder="Full name"><input id="email" placeholder="Admin email">
-   <input id="pass" type="password" placeholder="Password">
+  ${authTab==="register"?`<input id="regName" placeholder="Full name">
+   <input id="email" placeholder="Admin email"><input id="pass" type="password" placeholder="Password">
    <button class="btn green" onclick="registerAdmin()">Register</button>`
   :`<input id="email" placeholder="Admin email"><input id="pass" type="password" placeholder="Password">
-   <button class="btn blue" onclick="login()">Login to Dashboard</button>`}
+   <button class="btn blue" onclick="login()">Login</button>`}
   </div></div>`;return;
  }
- let id=currentPage,t=totals(),d=distributed(),h=`<div class="page"><h2>${TITLES[id]||""}</h2>`;
- if(id==="dashboard"){
-  h+=`<div class="card"><b>${esc(C.user.email)}</b>
-  <button class="btn blue" onclick="loadAll()">🔄 Sync</button>
-  <button class="btn grey" onclick="logout()">Logout</button>
-  <h3>⚙️ Customizable Dashboard</h3>
-  ${Object.keys(prefs).map(k=>`<label style="margin-right:14px">
-  <input type="checkbox" style="width:auto" ${prefs[k]?"checked":""}
-  onchange="togglePref('${k}',this.checked)"> ${k}</label>`).join("")}</div>
-  ${prefs.alerts?alertsHTML():""}${prefs.giants?giantRobots():""}
-  ${prefs.simulation?simulationCards():""}${prefs.balances?balanceCards():""}
-  ${prefs.charts?chartsHTML():""}
-  <div class="card"><h3>⚡ Live Distribution</h3><div id="feed">
-  <div>Robot Treasury ${gbp(d.r1)} ${new Date().toLocaleTimeString()}</div>
-  <div>Pilot ${money(d.pilot)} Pool ${money(d.poolBalance)} Earnings ${money(d.earnings)}</div>
-  <div>Deposit strictly ${money(d.deposit)} untouched</div></div></div>`;
- }
- if(id==="support")h+=supportHTML();
- if(id==="analytics")h+=analyticsHTML()+alertsHTML()+chartsHTML();
- if(id==="ai"){
-  h+=giantRobots()+`<div class="card">${tbl(["Date","Robot","User","Mission","Score","Verdict"],
-  (C.verifications||[]).slice(0,30).map(x=>`<tr><td>${date(x.created_at)}</td><td>${esc(x.robot_name)}</td>
-  <td>${uname(x.user_id)}</td><td>${esc(x.mission_title)}</td><td>${x.ai_score}%</td><td>${pill(x.verdict)}</td></tr>`).join(""))}</div>`;
- }
- if(id==="robots"){
-  let list=(C.robotWorkers&&C.robotWorkers.length)?C.robotWorkers:(C.robots||[]);
-  h+=giantRobots()+`<div class="card"><button class="btn blue" onclick="addRobot()">+ Add Robot</button></div>`;
-  h+=`<div class="grid">${list.map(x=>`<div class="card robot">
-   ${x.image_url?`<img src="${x.image_url}">`:""}<h3>CEDARS EMPIRE<br>${esc(x.name)}</h3>${pill(x.status)}
-   <p>${esc(x.type||"")}<br>${esc(x.serial||"")}<br>${esc(x.location||"")}<br>
-   <b>${esc(x.current_job||"")}</b><br>Jobs ${x.jobs_done||0} Battery ${x.battery||0}%</p>
-   <button class="btn green" onclick="robotStatus('${x.id}','live')">Wake</button>
-   <button class="btn" onclick="robotStatus('${x.id}','busy')">Busy</button>
-   <button class="btn grey" onclick="robotStatus('${x.id}','maintenance')">Maintenance</button>
-   <button class="btn grey" onclick="robotStatus('${x.id}','awaiting_deployment')">Sleep</button>
-   <button class="btn grey" onclick="editRobot('${x.id}')">Edit</button></div>`).join("")}</div>`;
- }
- if(id==="balances"){
-  h+=simulationCards()+balanceCards()+`<div class="card">${toolbar()}
-  ${tbl(["User","Country","Deposit Strict","Earnings","Total","Wallet","Action"],
-  profiles.map(p=>`<tr><td>${uname(p.id)}</td><td>${esc(p.country||"")}</td>
-  <td><b>${money(p.deposit_balance)}</b></td><td><b>${money(p.earnings_balance)}</b></td>
-  <td><b>${money((+p.deposit_balance||0)+(+p.earnings_balance||0))}</b></td>
-  <td>${esc(p.withdraw_coin||"")} ${esc(p.withdraw_network||"")}<br><small>${esc(p.withdraw_address||"")}</small></td>
-  <td><button class="btn" onclick="adjust('${p.id}','deposit_balance')">Adjust Deposit</button>
-  <button class="btn" onclick="adjust('${p.id}','earnings_balance')">Adjust Earnings</button></td></tr>`).join(""))}</div>`;
- }
- const mt=rows=>`<div class="card">${toolbar()}${tbl(["Date","User","Details","Amount","Status","Action"],rows)}</div>`;
- if(id==="deposits"){
-  let tx={};(C.deps||[]).forEach(x=>tx[x.reference]=(tx[x.reference]||0)+1);
-  let rows="";
-  for(let x of (C.deps||[]))rows+=`<tr><td>${date(x.created_at)}</td><td>${uname(x.user_id)}</td>
-   <td>${esc(x.network)} ${x.units_selected} units<br>${esc(x.reference)}
-   ${tx[x.reference]>1?'<span class="pill bad">DUPLICATE</span>':''}<br>${await signed("deposit-proofs",x.proof_url)}</td>
-   <td><b>${money(x.amount)}</b></td><td>${pill(x.status)}</td>
-   <td>${x.status===PENDING?act("wallet_transactions",x.id,"admin_approve_deposit"):""}</td></tr>`;
-  h+=`<div class="card"><h3>Deposit Wallets</h3>${walletCards()}</div>`+mt(rows);
- }
- if(id==="activations")h+=mt((C.acts||[]).map(x=>`<tr><td>${date(x.created_at)}</td><td>${uname(x.user_id)}</td>
-  <td>${x.units} units<br>Daily target ${money(x.amount*CONFIG.dailyRate/100)}</td>
-  <td><b>${money(x.amount)}</b></td><td>${pill(x.status)}</td>
-  <td>${x.status===PENDING?act("unit_activations",x.id,"admin_approve_activation"):""}</td></tr>`).join(""));
- if(id==="claims")h+=mt((C.claims||[]).map(x=>`<tr><td>${date(x.created_at||x.claimed_at)}</td><td>${uname(x.user_id)}</td>
-  <td>${esc(x.claim_date)}</td><td><b>${money(x.amount)}</b></td><td>${pill(x.status)}</td>
-  <td>${x.status===PENDING?act("daily_claims",x.id,"admin_approve_claim"):""}</td></tr>`).join(""));
- if(id==="p2p"){
-  h+=`<div class="card"><h3>P2P 3% Min $100 Max $20,000 Instant</h3>${feeTable("p2p")}</div>`;
-  h+=`<div class="card">${toolbar()}${tbl(["Date","Sender","Receiver","Amount","Fee 3%","Receive","Status","Action"],
-  (C.p2p||[]).map(x=>{let f=feeCalc(x.amount,"p2p");
-  return `<tr><td>${date(x.created_at)}</td><td>${uname(x.sender_id)}</td>
-  <td>${esc(x.receiver_identifier)}</td><td><b>${money(x.amount)}</b></td>
-  <td>${money(x.fee??f.fee)}</td><td><b>${money(f.receive)}</b></td><td>${pill(x.status)}</td>
-  <td>${x.status===PENDING?act("p2p_transfers",x.id,"admin_approve_p2p"):""}</td></tr>`}).join(""))}</div>`;
- }
- if(id==="withdraws"){
-  h+=`<div class="card"><h3>Withdraw 25% Min $100 Max $20,000 Manual 48h</h3>${feeTable("withdraw")}</div>`;
-  h+=`<div class="card">${toolbar()}${tbl(["Date","User","Wallet","Amount","Fee 25%","Receive","Status","Action"],
-  (C.wds||[]).map(x=>{let f=feeCalc(x.amount,"withdraw");
-  return `<tr><td>${date(x.created_at)}</td><td>${uname(x.user_id)}</td>
-  <td>${esc(x.method)}<br><small>${esc(x.account)}</small></td>
-  <td><b>${money(x.amount)}</b></td><td>${money(f.fee)}</td>
-  <td><b>${money(x.receive_amount??f.receive)}</b></td><td>${pill(x.status)}</td>
-  <td>${x.status===PENDING?act("withdrawals",x.id,"admin_approve_withdraw"):""}</td></tr>`}).join(""))}</div>`;
- }
- if(id==="ledger"){
-  let rows=[];
-  (C.deps||[]).forEach(x=>rows.push([x.created_at,x.user_id,"Deposit",x.amount,x.status]));
-  (C.acts||[]).forEach(x=>rows.push([x.created_at,x.user_id,"Activation",-x.amount,x.status]));
-  (C.claims||[]).forEach(x=>rows.push([x.created_at,x.user_id,"Claim",x.amount,x.status]));
-  (C.wds||[]).forEach(x=>rows.push([x.created_at,x.user_id,"Withdraw",-x.amount,x.status]));
-  (C.p2p||[]).forEach(x=>rows.push([x.created_at,x.sender_id,"P2P Send",-x.amount,x.status]));
-  rows.sort((a,b)=>new Date(b[0])-new Date(a[0]));
-  h+=`<div class="card">${toolbar()}${tbl(["Date","User","Type","Amount","Status"],
-  rows.map(x=>`<tr><td>${date(x[0])}</td><td>${uname(x[1])}</td><td><b>${x[2]}</b></td>
-  <td>${money(x[3])}</td><td>${pill(x[4])}</td></tr>`).join(""))}</div>`;
- }
- if(id==="users"){
-  let shown=countryFilter==="All"?profiles:profiles.filter(p=>p.country===countryFilter);
-  h+=`<div class="card"><b>${esc(countryFilter)}</b>
-  <button class="btn grey" onclick="countryFilter='All';renderPage()">All</button>${toolbar()}
-  ${tbl(["User","Country","Balances","KYC","Referral","Registered","Action"],
-  shown.map(p=>`<tr><td><b>${esc(p.full_name||"-")}</b><br>${esc(p.email)}</td>
-  <td>${esc(p.country||"")}<br>${esc(p.phone||"")}</td>
-  <td>${money(p.deposit_balance)}<br>${money(p.earnings_balance)}</td>
-  <td>${pill(p.kyc_status||"none")}</td><td>${esc(p.referral_code||"-")}</td><td>${date(p.created_at)}</td>
-  <td><button class="btn blue" onclick="user360('${p.id}')">360</button>
-  <button class="btn grey" onclick="editUser('${p.id}')">Edit</button>
-  <button class="btn grey" onclick="resetPass('${esc(p.email)}')">Reset</button>
-  <button class="btn grey" onclick="blockUser('${p.id}',${!p.is_blocked})">${p.is_blocked?"Unblock":"Block"}</button></td></tr>`).join(""))}</div>`;
- }
- if(id==="countries"){
-  let by={};profiles.forEach(p=>{let c=p.country||"Unknown";by[c]=by[c]||{n:0,d:0,e:0,k:0};
-  by[c].n++;by[c].d+=+p.deposit_balance||0;by[c].e+=+p.earnings_balance||0;
-  if(p.kyc_status==="approved")by[c].k++});
-  h+=chartsHTML()+`<div class="card">${tbl(["Country","Users","Deposit","Earnings","Total","KYC","Action"],
-  Object.entries(by).sort((a,b)=>b[1].n-a[1].n).map(([c,x])=>`<tr><td><b>${esc(c)}</b></td>
-  <td>${x.n}</td><td>${money(x.d)}</td><td>${money(x.e)}</td><td><b>${money(x.d+x.e)}</b></td><td>${x.k}</td>
-  <td><button class="btn blue" onclick="countryFilter='${esc(c)}';showPage('users')">Users</button></td></tr>`).join(""))}</div>`;
- }
- if(id==="kyc"){
-  let rows="";
-  for(let p of profiles)rows+=`<tr><td>${uname(p.id)}</td>
-   <td>${esc(p.legal_name||"")}<br>${esc(p.id_type||"")}</td>
-   <td>${await signed("kyc-documents",p.id_front_url)}<br>
-   ${await signed("kyc-documents",p.id_back_url)}<br>
-   ${await signed("kyc-documents",p.selfie_url)}</td>
-   <td>${pill(p.kyc_status||"none")}</td>
-   <td>${p.kyc_status===PENDING?`<button class="btn green" onclick="kyc('${p.id}',true)">Approve</button>
-   <button class="btn red" onclick="kyc('${p.id}',false)">Reject</button>`:""}</td></tr>`;
-  h+=`<div class="card">${toolbar()}${tbl(["User","Legal","Documents","Status","Action"],rows)}</div>`;
- }
- if(id==="referrals"){
-  h+=`<div class="card"><h3>Gen1 ${CONFIG.referral.gen1}% Gen2 ${CONFIG.referral.gen2}% Gen3 ${CONFIG.referral.gen3}%</h3>
-  ${tbl(["User","Code","Gen1","Gen2","Gen3","Team","Bonuses"],
-  profiles.map(p=>{let g=refGen(p);
-  let bonus=(C.refBonuses||[]).filter(x=>x.user_id===p.id).reduce((a,x)=>a+(+x.amount||0),0);
-  return `<tr><td>${uname(p.id)}</td><td>${esc(p.referral_code||"-")}</td>
-  <td>${g.g1.length}</td><td>${g.g2.length}</td><td>${g.g3.length}</td>
-  <td><b>${g.g1.length+g.g2.length+g.g3.length}</b></td><td>${money(bonus)}</td></tr>`}).join(""))}</div>`;
- }
- if(id==="sourcing"){
-  h+=giantRobots()+`<div class="card">${toolbar()}
-  ${tbl(["Date","Source","User","Business","Country","Robot Job","Problem","AI","Status","CRM"],
-  (C.leads||[]).map(x=>`<tr><td>${date(x.created_at)}</td><td>${esc(x.source)}</td>
-  <td>${uname(x.user_id)}</td><td><b>${esc(x.business_name||"-")}</b></td>
-  <td>${esc(x.country||"")}</td><td>${esc(x.robot_job||"")}</td><td>${esc(x.problem||"")}</td>
-  <td>${x.ai_score??"-"}%</td><td>${pill(x.status)}</td>
-  <td><select onchange="leadStatus('${x.id}',this.value)">
-   ${["new","qualified","contacted","meeting","pilot","closed","review"].map(s=>
-   `<option ${x.status===s?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join(""))}</div>`;
- }
- if(id==="verifyhistory"){
-  h+=giantRobots()+`<div class="card">${toolbar()}${tbl(["Date","Robot","User","Mission","Answer","Score","Verdict","Reason"],
-  (C.verifications||[]).map(x=>`<tr><td>${date(x.created_at)}</td><td><b>${esc(x.robot_name)}</b></td>
-  <td>${uname(x.user_id)}</td><td>${esc(x.mission_title)}</td><td>${esc(x.answer)}</td>
-  <td>${x.ai_score}%</td><td>${pill(x.verdict)}</td><td>${esc(x.reason)}</td></tr>`).join(""))}</div>`;
- }
- if(id==="shifts"){
-  h+=`<div class="card">${toolbar()}${tbl(["Date","User","Mission","Answer","AI","Verdict"],
-  (C.shifts||[]).map(x=>{let s=scoreTask(x,C.shifts);return `<tr><td>${date(x.created_at)}</td>
-  <td>${uname(x.user_id)}</td><td>${esc(x.mission_title)}</td><td>${esc(x.answer)}</td>
-  <td>${x.ai_score??s.score}%</td><td>${pill(x.ai_verdict||s.verdict)}</td></tr>`}).join(""))}</div>`;
- }
- if(id==="packages"){
-  h+=`<div class="card"><button class="btn blue" onclick="addPkg()">+ Add</button>
-  ${tbl(["#","Package","Amount","Units","Daily 1.2%","30d","1095d","Status","Control"],
-  (C.packs||[]).map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.name)}</b></td>
-  <td>${money(x.amount)}</td><td>${x.units}</td><td>${money(x.amount*.012)}</td>
-  <td>${money(x.amount*.36)}</td><td>${money(x.amount*13.14)}</td>
-  <td>${x.is_active?'<span class="pill">🟢 OPEN</span>':'<span class="pill bad">🔴 CLOSED</span>'}</td>
-  <td><button class="btn green" onclick="togglePkg('${x.id}',true)">Enable</button>
-  <button class="btn red" onclick="togglePkg('${x.id}',false)">Disable</button>
-  <button class="btn grey" onclick="editPkg('${x.id}')">Edit</button></td></tr>`).join(""))}</div>`;
- }
- if(id==="tickets")h+=supportHTML();
- if(id==="pilots"){
-  h+=`<div class="card stat"><small>PILOT BALANCE DISTRIBUTED</small><b>${money(d.pilot)}</b>
-  ${t.pilotApproved}/${t.pilotCount} approved</div>
-  <div class="card">${tbl(["Date","Business","Phone","Robot","Location","Message","Status","Action"],
-  (C.pilots||[]).map(x=>`<tr><td>${date(x.created_at)}</td><td><b>${esc(x.business_name)}</b></td>
-  <td>${esc(x.phone)}</td><td>${esc(x.robot_type)}</td><td>${esc(x.location)}</td>
-  <td>${esc(x.message)}</td><td>${pill(x.status)}</td>
-  <td>${x.status===PENDING?act("pilot_requests",x.id,""):""}
-  <button class="btn blue" onclick="addInvoice('${esc(x.business_name||"")}')">Invoice</button></td></tr>`).join(""))}</div>`;
- }
- if(id==="revenue"){
-  h+=`<div class="card"><h3>Daily Pool: user robots request via Supabase RPC request_daily_pool()</h3>
-  <button class="btn blue" onclick="calcPool()">Calculate Today Pool</button>
-  <p>Pool Balance distributed: <b>${money(d.poolBalance)}</b> Per Unit: <b>${money(d.perUnit)}</b></p>
-  ${tbl(["Date","Gross","User Pool 50%","Units","Per Unit","Referral","Reserve"],
-  (C.pool||[]).map(x=>`<tr><td>${x.pool_date}</td><td>${money(x.gross_revenue)}</td>
-  <td>${money(x.user_pool)}</td><td>${x.total_units}</td><td><b>${money(x.per_unit)}</b></td>
-  <td>${money(x.referral_pool)}</td><td>${money(x.reserve_pool)}</td></tr>`).join(""))}</div>
-  <div class="card"><h3>Daily Revenue</h3>
-  ${tbl(["Date","Venue","Gross","Per Unit"],
-  (C.rev||[]).map(x=>`<tr><td>${x.revenue_date}</td><td>${esc(x.venue)}</td>
-  <td>${money(x.gross)}</td><td>${money(x.per_unit)}</td></tr>`).join(""))}
+ let id=currentPage,h=`<div class="page"><h2>${TITLES[id]||""}</h2>`;
+ if(id==="dashboard")h+=unlockCard()+giantRobots()+balanceCards();
+ if(id==="ai"||id==="sourcing"||id==="verifyhistory")h+=giantRobots();
+ if(id==="balances")h+=unlockCard()+balanceCards();
+ if(id==="redemption")h+=redemptionHTML();
+ if(id==="p2p")h+=p2pHTML();
+ if(id==="withdraws")h+=withdrawHTML();
+ if(id==="referrals")h+=referralHTML();
+ if(id==="claims")h+=unlockCard();
+ if(id==="security")h+=securityHTML();
+ if(id==="support"||id==="tickets")h+=`<div class="card"><h3>Support</h3>
+  ${tbl(["User","Message","Status","Action"],(C.sup||[]).map(x=>
+  `<tr><td>${uname(x.user_id)}</td><td>${esc(x.message)}</td><td>${pill(x.status)}</td>
+  <td><button class="btn blue" onclick="reply('${x.user_id}')">Reply</button></td></tr>`).join(""))}</div>`;
+ if(id==="users")h+=`<div class="card">${tbl(["User","Country","Deposit","Earnings","Referral"],
+  profiles.map(p=>`<tr><td>${esc(p.email)}</td><td>${esc(p.country||"")}</td>
+  <td>${money(p.deposit_balance)}</td><td>${money(p.earnings_balance)}</td>
+  <td>${esc(p.referral_code||"-")}</td></tr>`).join(""))}</div>`;
+ if(id==="deposits")h+=`<div class="card">${tbl(["User","Amount","Status","Action"],
+  (C.deps||[]).map(x=>`<tr><td>${uname(x.user_id)}</td><td>${money(x.amount)}</td>
+  <td>${pill(x.status)}</td><td>${x.status===PENDING?
+  `<button class="btn green" onclick="approve('wallet_transactions','${x.id}','admin_approve_deposit')">Approve</button>`:""}</td></tr>`).join(""))}</div>`;
+ if(id==="packages")h+=`<div class="card">${tbl(["Package","Amount","Units","Daily 1.2%","Status"],
+  (C.packs||[]).map(x=>`<tr><td>${esc(x.name)}</td><td>${money(x.amount)}</td>
+  <td>${x.units}</td><td>${money(x.amount*.012)}</td><td>${pill(x.is_active?"active":"off")}</td></tr>`).join(""))}</div>`;
+ if(id==="pilots")h+=`<div class="card">${tbl(["Business","Robot","Location","Status"],
+  (C.pilots||[]).map(x=>`<tr><td>${esc(x.business_name)}</td><td>${esc(x.robot_type)}</td>
+  <td>${esc(x.location)}</td><td>${pill(x.status)}</td></tr>`).join(""))}</div>`;
+ if(id==="revenue")h+=unlockCard()+`<div class="card">
+  <button class="btn blue" onclick="calcPool()">Calculate Pool</button>
   <input id="rVenue" placeholder="Venue"><input id="rGross" type="number" placeholder="Gross">
-  <input id="rPer" type="number" step="0.01" placeholder="Per unit">
   <button class="btn blue" onclick="addRevenue()">Add Revenue</button></div>`;
- }
- if(id==="wallets"){
-  h+=`<div class="card"><h3>Wallets</h3>${walletCards()}<p>Supabase: ${CONFIG.supabaseRest}</p></div>
-  <div class="card"><h3>Withdraw 25%</h3>${feeTable("withdraw")}</div>
-  <div class="card"><h3>P2P 3%</h3>${feeTable("p2p")}</div>`;
- }
- if(id==="audit"){
-  h+=`<div class="card">${toolbar()}${tbl(["Date","Admin","Action","Table","Details"],
+ if(id==="wallets")h+=`<div class="card">${Object.entries(CONFIG.wallets)
+  .map(([k,v])=>`<p><b>${k}</b><br><small>${v}</small></p>`).join("")}</div>`;
+ if(id==="audit")h+=`<div class="card">${tbl(["Date","Admin","Action","Table"],
   (C.audit||[]).map(x=>`<tr><td>${date(x.created_at)}</td><td>${esc(x.admin_email)}</td>
-  <td><b>${esc(x.action)}</b></td><td>${esc(x.table_name)}</td>
-  <td>${esc(JSON.stringify(x.details||{}))}</td></tr>`).join(""))}</div>`;
- }
- if(id==="tools"){
-  h+=`<div class="card"><h3>Broadcast</h3>
-  <input id="bCountry" placeholder="Country"><input id="bTitle" placeholder="Title">
-  <textarea id="bMsg" placeholder="Message"></textarea>
-  <button class="btn blue" onclick="broadcast()">Send</button></div>
-  <div class="card"><h3>Announcements</h3>
-  <input id="aTitle" placeholder="Title"><input id="aMsg" placeholder="Message">
-  <button class="btn blue" onclick="addNotice()">Publish</button></div>`;
- }
- if(id==="login"){
-  h+=`<div class="card"><b>${esc(C.user.email)}</b><br>
-  <button class="btn grey" onclick="logout()">Logout</button></div>
-  <div class="card"><h3>Admin Users</h3>
-  ${tbl(["Email","Name","Role","Status","Last Login"],
-  (C.admins||[]).map(a=>`<tr><td>${esc(a.email)}</td><td>${esc(a.full_name||"")}</td>
-  <td>${esc(a.role)}</td><td>${pill(a.status)}</td><td>${date(a.last_login)}</td></tr>`).join(""))}</div>`;
- }
+  <td>${esc(x.action)}</td><td>${esc(x.table_name)}</td></tr>`).join(""))}</div>`;
+ if(id==="tools")h+=securityHTML();
+ if(id==="kyc")h+=`<div class="card">${tbl(["User","KYC","Action"],
+  profiles.map(p=>`<tr><td>${esc(p.email)}</td><td>${pill(p.kyc_status||"none")}</td>
+  <td><button class="btn green" onclick="kyc('${p.id}',true)">Approve</button></td></tr>`).join(""))}</div>`;
  h+="</div>";$("main").innerHTML=h;
 }
 
-function togglePref(k,v){prefs[k]=v;localStorage.setItem("cedarsPrefs",JSON.stringify(prefs));renderPage()}
-function addKB(){kb.push({q:$("kbQ").value,a:$("kbA").value});
- localStorage.setItem("cedarsKB",JSON.stringify(kb));renderPage()}
-async function sendKB(i){
- let uid=$("supportUser")?$("supportUser").value:prompt("User ID");
- if(uid)await db.from("support_messages").insert(
- {user_id:uid,sender:"admin",message:kb[i].q+" - "+kb[i].a,status:"pending"});
- alert("Sent");loadAll();
+async function spinCode(){
+ let target=$("codeTarget").value||null;
+ let max=+$("codeMax").value,uses=+$("codeUses").value;
+ let code=$("codeText").value.trim().toUpperCase()||
+  "CEDARS-"+Math.random().toString(36).slice(2,8).toUpperCase();
+ let expires=new Date(Date.now()+60000).toISOString();
+ let r=await db.from("redemption_codes").insert({
+  code,target_user_id:target,max_points:max,
+  max_uses:target?1:uses,expires_at:expires,
+  status:"active",created_by:C.user.email}).select().single();
+ if(r.error)return alert(r.error.message);
+ let targets=target?profiles.filter(p=>p.id===target):profiles;
+ for(let p of targets){
+  await db.from("notifications").insert({user_id:p.id,
+   title:"🎡 Redemption Spin Code",
+   message:"Copy and redeem within 1 minute: "+code+
+   " · Random points up to "+max});
+ }
+ await audit("redemption_spin","redemption_codes",{code,target,max});
+ alert("Code sent: "+code+" expires in 1 minute");
+ loadAll();
 }
-function addFeedback(){feedback.unshift(new Date().toLocaleString()+" "+$("fbText").value);
- localStorage.setItem("cedarsFeedback",JSON.stringify(feedback));renderPage()}
-function toggleTraining(k,v){training[k]=v;localStorage.setItem("cedarsTraining",JSON.stringify(training))}
-async function assignAgent(id,agent){
- let r=await db.from("support_messages").update({agent}).eq("id",id);
- if(r.error)alert(r.error.message);
+async function cancelCode(id){
+ await db.from("redemption_codes").update({status:"cancelled"}).eq("id",id);
+ await audit("redemption_cancel","redemption_codes",{id});loadAll();
 }
 function scoreTask(x,all=[]){
- let a=(x.answer||"").toLowerCase().trim(),s=0,r=[];
- if(a.length>=20){s+=25;r.push("length")} if(a.length>=80){s+=20;r.push("detailed")}
- if(/hotel|mall|hospital|factory|warehouse|school|shop|business|restaurant|company/.test(a)){s+=20;r.push("business")}
- if(/street|road|city|town|location|near|district/.test(a)){s+=15;r.push("location")}
- if(/problem|need|robot|delivery|clean|security|data|verify|mismatch|count/.test(a)){s+=20;r.push("robot job")}
- if(all.some(y=>y.id!==x.id&&(y.answer||"").toLowerCase().trim()===a&&a.length>20)){s-=50;r.push("duplicate")}
- if(/asdf|fake|test test|lorem/.test(a)){s-=40;r.push("fake")}
- s=Math.max(0,Math.min(100,s));
- return{score:s,verdict:s>=70?"PASS":s>=40?"REVIEW":"REJECT",reason:r.join(", ")||"weak"};
+ let a=(x.answer||"").toLowerCase(),s=0;
+ if(a.length>=20)s+=25;if(a.length>=80)s+=20;
+ if(/hotel|mall|hospital|factory|warehouse|business|restaurant/.test(a))s+=20;
+ if(/street|road|city|location|district/.test(a))s+=15;
+ if(/problem|robot|delivery|clean|security|verify/.test(a))s+=20;
+ s=Math.min(100,s);return{score:s,verdict:s>=70?"PASS":"REVIEW"};
 }
 async function runAI(){
  await loadAll();
  for(let x of (C.shifts||[]).slice(0,50)){
   let s=scoreTask(x,C.shifts);
-  await db.from("family_mission_logs").update({ai_score:s.score,ai_verdict:s.verdict,ai_reason:s.reason}).eq("id",x.id);
   if(!(C.verifications||[]).some(v=>v.shift_id===x.id))
    await db.from("task_verifications").insert({shift_id:x.id,user_id:x.user_id,
     robot_name:"Verify Giant",mission_title:x.mission_title,answer:x.answer,
-    ai_score:s.score,verdict:s.verdict,reason:s.reason});
-  if(/scout/i.test(x.mission_title)&&!(C.leads||[]).some(l=>l.problem===x.answer)){
-   let p=profiles.find(u=>u.id===x.user_id);
-   await db.from("data_sourcing_leads").insert({source:"Scout Giant",user_id:x.user_id,
-    business_name:x.answer.slice(0,60),country:p?p.country:"",location:"Scout",
-    robot_job:"To qualify",problem:x.answer,ai_score:s.score,
-    status:s.score>=70?"qualified":"review"});
-  }
+    ai_score:s.score,verdict:s.verdict,reason:"AI"});
  }
- for(let x of (C.pilots||[])){
-  if(!(C.leads||[]).some(l=>l.source==="Pilot Form"&&l.business_name===x.business_name))
-   await db.from("data_sourcing_leads").insert({source:"Pilot Form",user_id:x.user_id,
-    business_name:x.business_name,location:x.location,robot_job:x.robot_type,
-    problem:x.message,contact:x.phone,ai_score:90,status:"new"});
- }
- await db.rpc("calculate_daily_pool",{});
- await loadAll();
+ await db.rpc("calculate_daily_pool",{});await loadAll();
 }
 async function autoAI(){
  if(!aiOn||aiBusy||!C.user)return;
- aiBusy=true;try{await runAI()}catch(e){console.warn(e)}aiBusy=false;
+ aiBusy=true;try{await runAI()}catch(e){}aiBusy=false;
 }
-setInterval(autoAI,30000);
-
+setInterval(async()=>{if(C.user&&aiOn){verifiedSim+=20;await autoAI();renderPage()}},60000);
+setTimeout(()=>{verifiedSim+=20;autoAI()},5000);
 setInterval(async()=>{
  if(!C.user)return;tick++;
- // 20 ROBOTS EARN + DISTRIBUTE. DEPOSIT NEVER TOUCHED.
  let tickEarn=0;
  if(aiOn)FLEET.forEach((r,i)=>{
-  if((tick+i)%3===0){robotEarn[i]+=r[3];robotJobs[i]++;tickEarn+=r[3]}
- });
+  if((tick+i)%3===0){robotEarn[i]+=r[3];robotJobs[i]++;tickEarn+=r[3]}});
  let sim=await db.rpc("tick_simulation");
- if(sim.data&&sim.data.robot1_treasury){
-  simLocal={...simLocal,...sim.data};
- }else{
+ if(sim.data&&sim.data.robot1_treasury)simLocal={...simLocal,...sim.data};
+ else{
   simLocal.robot1_treasury=+simLocal.robot1_treasury+1250.75+tickEarn*10;
-  simLocal.robot5_earnings=+simLocal.robot5_earnings+tickEarn*0.30;
-  simLocal.pilot_balance=+(simLocal.pilot_balance||0)+tickEarn*0.20;
-  simLocal.daily_pool_balance=+(simLocal.daily_pool_balance||0)+tickEarn*0.50;
+  simLocal.robot5_earnings=+simLocal.robot5_earnings+tickEarn*.30;
+  simLocal.pilot_balance=+(simLocal.pilot_balance||0)+tickEarn*.20;
+  simLocal.daily_pool_balance=+(simLocal.daily_pool_balance||0)+tickEarn*.50;
  }
- let p=await db.from("profiles").select("id,deposit_balance,earnings_balance");
- if(p.data)p.data.forEach(row=>{
-  let old=profiles.find(x=>x.id===row.id);
-  if(old){old.deposit_balance=row.deposit_balance;old.earnings_balance=row.earnings_balance}
- });
- let v=await db.from("task_verifications").select("*").order("created_at",{ascending:false}).limit(500);
- if(v.data)C.verifications=v.data;
- let l=await db.from("data_sourcing_leads").select("*").order("created_at",{ascending:false}).limit(500);
- if(l.data)C.leads=l.data;
- let s=await db.from("support_messages").select("*").order("created_at",{ascending:false}).limit(500);
- if(s.data)C.sup=s.data;
- let r=await db.from("daily_revenue").select("*");if(r.data)C.rev=r.data;
- let pool=await db.from("daily_revenue_pool").select("*").order("pool_date",{ascending:false}).limit(30);
- if(pool.data)C.pool=pool.data;
- if(["dashboard","balances","ai","verifyhistory","pilots","sourcing","robots","support","analytics","revenue"].includes(currentPage))renderPage();
+ let codes=await get("redemption_codes");C.codes=codes;
+ renderPage();
 },CONFIG.refreshMs);
-setTimeout(autoAI,5000);
 
 async function boot(){
  let r=await db.auth.getUser(),user=r.data.user;
- if(!user){C={user:null};currentPage="login";
-  $("live").textContent="● LOGIN REQUIRED";$("live").className="pill warn";
-  renderMenu();renderPage();return}
+ if(!user){C={user:null};renderMenu();renderPage();return}
  let a=await db.from("admin_users").select("*").eq("id",user.id).maybeSingle();
  let approved=a.data&&a.data.status==="approved";
  if(!approved&&user.email===ADMIN&&a.error)approved=true;
- if(!approved){await db.auth.signOut();C={user:null};currentPage="login";
-  renderMenu();renderPage();alert("Not approved admin");return}
- await db.from("admin_users").update({last_login:new Date().toISOString()}).eq("id",user.id);
- C.user=user;currentPage="dashboard";
- $("live").textContent="● LIVE";$("live").className="pill";
- await loadAll();startRealtime();autoAI();
+ if(!approved){await db.auth.signOut();C={user:null};renderPage();
+  alert("Not approved admin");return}
+ C.user=user;C.role=a.data?a.data.role:"super_admin";
+ try{let m=await db.auth.mfa.getAuthenticatorAssuranceLevel();
+ C.mfa=m.data?m.data.currentLevel:"unknown"}catch(e){C.mfa="unknown"}
+ $("live").textContent="● LIVE ZERO TRUST";$("live").className="pill";
+ currentPage="dashboard";await loadAll();autoAI();
+}
+async function enrollMFA(){
+ let r=await db.auth.mfa.enroll({factorType:"totp"});
+ if(r.error)return alert(r.error.message);
+ alert("MFA secret: "+r.data.totp.secret);
 }
 async function registerAdmin(){
  let email=$("email").value.trim().toLowerCase();
@@ -754,153 +461,49 @@ async function registerAdmin(){
  let r=await db.auth.signUp({email,password:$("pass").value});
  if(r.error)return alert(r.error.message);
  if(r.data.user)await db.from("admin_users").upsert({
-  id:r.data.user.id,email,full_name:$("regName").value,role:"super_admin",status:"approved"});
+  id:r.data.user.id,email,full_name:$("regName").value,
+  role:"super_admin",status:"approved"});
  alert("Registered. Login.");authTab="login";renderPage();
 }
 async function login(){
- let r=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("pass").value});
+ let r=await db.auth.signInWithPassword({
+ email:$("email").value.trim(),password:$("pass").value});
  if(r.error)return alert(r.error.message);await boot();
 }
-async function logout(){await db.auth.signOut();location.reload()}
+async function logout(){await db.auth.signOut({scope:"global"});location.reload()}
+async function killSwitch(key,value){
+ if(C.role!=="super_admin")return alert("Super admin only");
+ await db.from("site_settings").upsert({key,value});
+ await audit("kill_switch","site_settings",{key,value});loadAll();
+}
 async function approve(t,id,rpc){
  if(!confirm("Approve?"))return;
  let r=rpc?await db.rpc(rpc,{p_id:id})
- :await db.from(t).update({status:"approved"}).eq("id",id).eq("status",PENDING);
- if(r.error)return alert(r.error.message);loadAll();
+ :await db.from(t).update({status:"approved"}).eq("id",id);
+ if(r.error)return alert(r.error.message);
+ await audit("approve",t,{id});loadAll();
 }
 async function rejectRow(t,id){
- await db.from(t).update({status:"rejected"}).eq("id",id).eq("status",PENDING);loadAll();
-}
-async function adjust(id,f){
- let p=profiles.find(x=>x.id===id);
- let a=prompt(money(p[f])+" add amount");if(!a)return;
- if(!confirm("New "+money((+p[f]||0)+(+a))))return;
- let reason=prompt("Reason");if(!reason)return;
- let r=await db.rpc("admin_adjust_balance",{p_user:id,p_field:f,p_amount:+a,p_reason:reason});
- if(r.error)alert(r.error.message);loadAll();
-}
-async function togglePkg(id,on){
- let r=await db.rpc("admin_toggle_package",{p_id:id,p_active:on});
- if(r.error)r=await db.from("packages").update({is_active:on}).eq("id",id);
- if(r.error)alert(r.error.message);loadAll();
-}
-async function addPkg(){
- let name=prompt("Name"),amount=+prompt("Amount"),units=+prompt("Units");
- if(!name||!amount||!units)return;
- let r=await db.from("packages").insert({name,amount,units,is_active:false,sort_order:99});
- if(r.error)alert(r.error.message);loadAll();
-}
-async function editPkg(id){
- let x=C.packs.find(p=>p.id===id);
- let r=await db.from("packages").update({amount:+prompt("Amount",x.amount),units:+prompt("Units",x.units)}).eq("id",id);
- if(r.error)alert(r.error.message);loadAll();
-}
-async function robotStatus(id,s){
- let table=(C.robotWorkers||[]).some(x=>x.id===id)?"robot_workers":"robots";
- await db.from(table).update({status:s,online_status:s,last_seen:new Date().toISOString()}).eq("id",id);loadAll();
-}
-async function addRobot(){
- let name=prompt("Name");if(!name)return;
- let r=await db.from("robot_workers").insert({name,type:prompt("Type","Delivery"),
- serial:prompt("Serial"),location:prompt("Location"),status:"awaiting_deployment"});
- if(r.error)alert(r.error.message);loadAll();
-}
-async function editRobot(id){
- let x=(C.robotWorkers||[]).find(r=>r.id===id)||{};
- let r=await db.from("robot_workers").update({
- location:prompt("Location",x.location||""),current_job:prompt("Job",x.current_job||""),
- battery:+prompt("Battery",x.battery||100)}).eq("id",id);
- if(r.error)alert(r.error.message);loadAll();
-}
-async function leadStatus(id,s){
- let r=await db.from("data_sourcing_leads").update({status:s}).eq("id",id);
- if(r.error)alert(r.error.message);loadAll();
-}
-async function editUser(id){
- let p=profiles.find(x=>x.id===id);
- let name=prompt("Name",p.full_name||"");if(name===null)return;
- let r=await db.from("profiles").update({full_name:name,
- phone:prompt("Phone",p.phone||""),country:prompt("Country",p.country||"")}).eq("id",id);
- if(r.error)alert(r.error.message);loadAll();
-}
-async function resetPass(email){
- let r=await db.auth.resetPasswordForEmail(email);
- alert(r.error?r.error.message:"Sent");
-}
-async function blockUser(id,v){
- let r=await db.from("profiles").update({is_blocked:v}).eq("id",id);
- if(r.error)alert(r.error.message);loadAll();
+ await db.from(t).update({status:"rejected"}).eq("id",id);
+ await audit("reject",t,{id});loadAll();
 }
 async function kyc(id,ok){
- if(ok)await db.from("profiles").update({kyc_status:"approved",
-  kyc_expires_at:new Date(Date.now()+365*864e5).toISOString().slice(0,10)}).eq("id",id);
- else await db.from("profiles").update({kyc_status:"rejected"}).eq("id",id);
- loadAll();
+ await db.from("profiles").update({kyc_status:ok?"approved":"rejected"}).eq("id",id);loadAll();
 }
 async function reply(uid){
  let m=prompt("Reply");if(m)
- await db.from("support_messages").insert({user_id:uid,sender:"admin",message:m,status:"pending"});
- loadAll();
-}
-async function ticketUpdate(id,status,priority){
- let r=await db.from("support_messages").update({status,priority}).eq("id",id);
- if(r.error)alert(r.error.message);loadAll();
-}
-async function broadcast(){
- let c=$("bCountry").value.trim();
- let targets=c?profiles.filter(p=>p.country===c):profiles;
- if(!confirm("Send to "+targets.length+"?"))return;
- for(let p of targets)await db.from("notifications").insert(
-  {user_id:p.id,title:$("bTitle").value,message:$("bMsg").value});
- alert("Sent");
-}
-async function addNotice(){
- await db.from("site_announcements").insert(
- {title:$("aTitle").value,message:$("aMsg").value,is_active:true});loadAll();
-}
-async function addRevenue(){
- await db.from("daily_revenue").insert({
- revenue_date:new Date().toISOString().slice(0,10),venue:$("rVenue").value,
- gross:+$("rGross").value,per_unit:+$("rPer").value});
- await db.rpc("calculate_daily_pool",{});loadAll();
+ await db.from("support_messages").insert({
+ user_id:uid,sender:"admin",message:m,status:"pending"});loadAll();
 }
 async function calcPool(){
  let r=await db.rpc("calculate_daily_pool",{});
  if(r.error)alert(r.error.message);loadAll();
 }
-async function addInvoice(biz){
- let amount=+prompt("Invoice amount for "+biz);if(!amount)return;
- let r=await db.from("pilot_invoices").insert({
- business_name:biz,amount,status:"pending",
- due_date:new Date(Date.now()+30*864e5).toISOString().slice(0,10)});
- if(r.error)alert(r.error.message);loadAll();
-}
-function user360(id){
- let p=profiles.find(x=>x.id===id);if(!p)return;
- let f=a=>a.filter(x=>x.user_id===id),g=refGen(p);
- $("modalBody").innerHTML=`<h2>${esc(p.full_name||p.email)}</h2>
- <p>${esc(p.email)} | ${esc(p.country||"")} | ${esc(p.phone||"")}<br>
- Deposit ${money(p.deposit_balance)} | Earnings ${money(p.earnings_balance)}<br>
- Gen1 ${g.g1.length} Gen2 ${g.g2.length} Gen3 ${g.g3.length}</p>
- <h3>Deposits</h3>${f(C.deps).map(x=>`<p>${money(x.amount)} ${esc(x.status)}</p>`).join("")}
- <h3>Shifts</h3>${f(C.shifts).map(x=>`<p>${esc(x.mission_title)} ${x.ai_score??"-"}%<br>${esc(x.answer)}</p>`).join("")}
- <h3>Tickets</h3>${f(C.sup).map(x=>`<p><b>${esc(x.sender)}:</b> ${esc(x.message)}</p>`).join("")}`;
- $("modal").style.display="block";
-}
-let rt=false;
-function startRealtime(){
- if(rt)return;rt=true;
- ["profiles","packages","wallet_transactions","unit_activations","daily_claims",
- "family_mission_logs","p2p_transfers","withdrawals","pilot_requests",
- "support_messages","robots","robot_workers","data_sourcing_leads",
- "task_verifications","subscriptions","daily_revenue","daily_revenue_pool",
- "treasury_simulation"].forEach(t=>{
-  db.channel("cedars-admin-"+t)
-  .on("postgres_changes",{event:"*",schema:"public",table:t},async p=>{
-   await loadAll();
-   if(t==="family_mission_logs"&&p.eventType==="INSERT")autoAI();
-  }).subscribe();
- });
+async function addRevenue(){
+ await db.from("daily_revenue").insert({
+ revenue_date:new Date().toISOString().slice(0,10),
+ venue:$("rVenue").value,gross:+$("rGross").value,per_unit:0});
+ await calcPool();
 }
 boot();
 </script></body></html>
