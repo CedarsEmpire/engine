@@ -690,5 +690,48 @@ let r=JSON.parse(localStorage.getItem('supportResets')||'[]');r.push({user:docum
 localStorage.setItem('supportResets',JSON.stringify(r));renderST();alert(name+' replaced:\nOLD: '+o+'\nNEW: '+v)};
 renderST();
 },800);
+</script><script>
+function toggleSupportForm(i){
+  var tbl=[...document.querySelectorAll('table')].find(function(t){return t.innerText.includes('Reset Password')&&t.innerText.includes('Reset Wallet');});
+  if(!tbl) return;
+  var old=document.getElementById('stForm'+i);
+  if(old){old.style.display=(old.style.display==='none'?'table-row':'none');return;}
+  var row=tbl.rows[i+1];
+  var tool=row.cells[0].innerText.trim();
+  var form=tbl.insertRow(i+2);
+  form.id='stForm'+i;
+  form.style.background='#f6f8fb';
+  form.innerHTML="<td colspan='2'>"
+    +"<label>Old One (current)</label><input id='stOld"+i+"' placeholder='Enter old / current value' style='width:100%;padding:10px;margin:6px 0'>"
+    +"<label>New One (replacing old)</label><input id='stNew"+i+"' placeholder='Enter new value' style='width:100%;padding:10px;margin:6px 0'>"
+    +"<label>Reason / Admin Note</label><input id='stNote"+i+"' placeholder='Reason' style='width:100%;padding:10px;margin:6px 0'>"
+    +"<button class='btn green' onclick=\"submitSupportReset("+i+",'"+tool+"')\">Replace &amp; Save</button></td>";
+  renderSupportHistory(tbl);
+}
+function submitSupportReset(i,tool){
+  var userEl=document.getElementById('supportUser');
+  var user=userEl ? userEl.options[userEl.selectedIndex].text : '';
+  var oldValue=document.getElementById('stOld'+i).value.trim();
+  var newValue=document.getElementById('stNew'+i).value.trim();
+  var note=document.getElementById('stNote'+i).value.trim();
+  if(!oldValue){alert('Input the OLD one first');return;}
+  if(!newValue){alert('Input the NEW one replacing it');return;}
+  if(oldValue===newValue){alert('Old and New are the same');return;}
+  var history=JSON.parse(localStorage.getItem('supportResets')||'[]');
+  history.push({date:new Date().toISOString(),user:user,tool:tool,oldValue:oldValue,newValue:newValue,note:note});
+  localStorage.setItem('supportResets',JSON.stringify(history));
+  alert(tool+' replaced:\nOLD: '+oldValue+'\nNEW: '+newValue);
+  var tbl=[...document.querySelectorAll('table')].find(function(t){return t.innerText.includes('Reset Password');});
+  if(tbl) renderSupportHistory(tbl);
+}
+function renderSupportHistory(tbl){
+  var box=document.getElementById('stHistory');
+  if(!box){box=document.createElement('div');box.id='stHistory';tbl.after(box);}
+  var history=JSON.parse(localStorage.getItem('supportResets')||'[]').slice().reverse();
+  box.innerHTML='<h3 style="margin-top:22px">Reset History (Old → New)</h3>'
+    +(history.length?history.map(function(x){
+      return '<div style="border-bottom:1px solid #ddd;padding:9px 0">'+new Date(x.date).toLocaleString()+'<br><b>'+x.tool+'</b> for '+x.user+'<br><span style="color:#b00020">'+x.oldValue+'</span> → <span style="color:#0a7a42"><b>'+x.newValue+'</b></span><br>'+(x.note||'')+'</div>';
+    }).join(''):'<p>No resets yet.</p>');
+}
 </script>
 </body></html>
