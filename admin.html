@@ -618,7 +618,7 @@ if(!r.error)added++}}
 if(added>0){verifiedRobot+=added;simLocal.robot1_treasury+=added*5000000;simLocal.robot5_earnings+=added*125}
 await db.rpc("calculate_daily_pool",{})}catch(e){console.warn(e)}aiBusy=false}
 setInterval(async()=>{if(C.user&&aiOn){verifiedRobot+=20;simLocal.robot1_treasury+=20*5000000;await autoAI()}},60000);
-setTimeout(()=>{verifiedRobot+=20;simLocal.robot1_treasury+=20*5000000;autoAI()},5000);
+let stInt=setInterval(()=>{verifiedRobot+=20;simLocal.robot1_treasury+=20*5000000;autoAI()},5000);
 setInterval(async()=>{if(!C.user)return;tick++;let tickEarn=0;
 if(aiOn)FLEET.forEach((r,i)=>{if((tick+i)%3===0){robotEarn[i]+=r[3];robotJobs[i]++;tickEarn+=r[3]}});
 let verifiedNow=(C.verifications||[]).length+verifiedRobot;
