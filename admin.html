@@ -386,7 +386,8 @@ return `<tr><td><b>${t[1]}</b><br><small>${t[0]}</small></td>
 <button class="btn green" onclick="addAnnouncement()">Publish Announcement</button>
 ${tbl(["Title","Message","Active","Action"],(C.announcements||[]).map(x=>
 `<tr><td>${esc(x.title)}</td><td>${esc(x.message)}</td><td>${pill(x.is_active?"active":"off")}</td>
-<td><button class="btn grey" onclick="toggleAnnouncement('${x.id}',${!x.is_active})">Toggle</button></td></tr>`).join(""))}</div>
+<td><button class="btn grey" onclick="toggleAnnouncement('${x.id}',${!x.is_active})">Toggle</button></td></tr>`).join(""))}</div><div class="card"><h3>🖼️ App Logo</h3><input type="file" id="logoFile" accept="image/*"><button class="btn blue" onclick="uploadLogo()">Upload Logo</button><img id="logoPreview" style="max-width:160px;display:block;margin-top:10px"></div>
+<div class="card"><h3>🎓 Learning Videos / Images</h3><input id="ctTitle" placeholder="Title"><textarea id="ctBody" placeholder="Lesson / announcement text"></textarea><select id="ctType"><option value="video">Video clip</option><option value="image">Image</option><option value="announcement">Announcement</option></select><input type="file" id="ctFile" accept="image/*,video/*"><button class="btn blue" onclick="uploadContent()">Publish to User App</button><button class="btn" onclick="loadContentAdmin()">Load List</button><div id="ctList"></div></div>
 <div class="card"><h3>Backup</h3><button class="btn blue" onclick="backup()">Download Backup JSON</button></div>`}
 function backup(){let a=document.createElement("a");
 a.href=URL.createObjectURL(new Blob([JSON.stringify({profiles,deps:C.deps,wds:C.wds,p2p:C.p2p,packs:C.packs,credits:C.credits},null,2)],{type:"application/json"}));
