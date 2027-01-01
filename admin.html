@@ -398,7 +398,7 @@ async function uploadContent(){let f=document.getElementById("ctFile").files[0];
 async function loadContentAdmin(){let r=await db.from("site_content").select("*").order("created_at",{ascending:false});if(r.error)return alert(r.error.message);document.getElementById("ctList").innerHTML=(r.data||[]).map(x=>`<div class="row"><span>${esc(x.type)}: ${esc(x.title||"")}</span><button class="btn grey" onclick="toggleContent('${x.id}',${!x.is_active})">${x.is_active?"Hide":"Show"}</button><button class="btn red" onclick="delContent('${x.id}')">Delete</button></div>`).join("")}
 async function toggleContent(id,v){await db.from("site_content").update({is_active:v}).eq("id",id);loadContentAdmin()}
 async function delContent(id){if(confirm("Delete?")){await db.from("site_content").delete().eq("id",id);loadContentAdmin()}}
-async function addAnnouncement(){await db.from("site_announcements").insert({title:$("bTitle").value,message:$("bMsg").value,is_active:true});await loadAll(true)}
+async function addAnnouncement()let t=document.getElementById("bTitle").value.trim(),m=document.getElementById("bMsg").value.trim();if(!t||!m)return alert("Enter title and message");{await db.from("site_announcements").insert({title:$("bTitle").value,message:$("bMsg").value,is_active:true});await loadAll(true)}
 async function toggleAnnouncement(id,on){await db.from("site_announcements").update({is_active:on}).eq("id",id);await loadAll(true)}
 function packagesHTML(){return `<div class="card"><h3>📦 Packages</h3><button class="btn blue" onclick="addPkg()">+ Add</button>
 ${tbl(["#","Package","Amount","Units","Daily 1.2%","Status","Enable/Disable","Edit"],
