@@ -666,24 +666,29 @@ async function calcPool(){let r=await db.rpc("calculate_daily_pool",{});if(r.err
 async function addRevenue(){let r=await db.from("daily_revenue").insert({revenue_date:new Date().toISOString().slice(0,10),venue:$("rVenue").value,gross:+$("rGross").value,per_unit:0});
 if(r.error)return alert(r.error.message);await calcPool()}
 boot();</script><div class="card"><h3>Admin Withdrawal</h3><p>Available Balance: $<b id="adminBalance">0.00</b></p><input id="awAmount" type="number" placeholder="Amount"><select id="awMethod"><option>USDT TRC20</option><option>USDT BEP20</option><option>BTC</option><option>ETH</option></select><input id="awWallet" placeholder="Wallet Address"><input id="awReason" placeholder="Reason"><button class="btn blue" onclick="adminWithdraw()">Request Withdrawal</button><div id="awHistory"></div></div><script>async function getAdminBalance(){let{data}=await db.from('transactions').select('amount').eq('type','admin_profit');let totalProfit=(data||[]).reduce((s,t)=>s+Number(t.amount||0),0);let{data:w}=await db.from('admin_withdrawals').select('amount').eq('status','paid');let totalPaid=(w||[]).reduce((s,t)=>s+Number(t.amount||0),0);let balance=totalProfit-totalPaid;document.getElementById("adminBalance").innerText=balance.toFixed(2);return balance}async function adminWithdraw(){let amount=parseFloat(document.getElementById("awAmount").value);let method=document.getElementById("awMethod").value;let wallet=document.getElementById("awWallet").value.trim();let reason=document.getElementById("awReason").value.trim();if(!amount||amount<=0)return alert("Enter valid amount");if(!wallet)return alert("Enter wallet address");let balance=await getAdminBalance();if(amount>balance)return alert("Insufficient balance");let{error}=await db.from('admin_withdrawals').insert([{amount,method,wallet,reason}]);if(error)return alert(error.message);alert("Withdrawal request recorded");loadAdminWithdrawals()}async function loadAdminWithdrawals(){await getAdminBalance();let{data,error}=await db.from('admin_withdrawals').select('*').order('created_at',{ascending:false});if(error)return console.log(error);let html="";(data||[]).forEach(w=>{html+='<div style="border-top:1px solid #333;padding:8px 0"><p>$'+Number(w.amount).toFixed(2)+' '+w.method+' to '+w.wallet+' - <b>'+w.status+'</b></p><small>'+(w.reason||'')+' '+(w.tx_id?'TX: '+w.tx_id:'')+'</small><br>'+(w.status==='pending'?'<button class="btn green" onclick="markPaid(\''+w.id+'\')">Mark Paid</button>':'')+'</div>'});document.getElementById("awHistory").innerHTML=html||"No withdrawals yet"}async function markPaid(id){let txId=prompt("Enter transaction ID");if(!txId)return;let{error}=await db.from('admin_withdrawals').update({status:'paid',tx_id:txId,paid_at:new Date().toISOString()}).eq('id',id);if(error)return alert(error.message);loadAdminWithdrawals()}setTimeout(loadAdminWithdrawals,3000);</script><script>setInterval(()=>{let c=document.querySelector('.card');let cards=document.querySelectorAll('.card');let aw=null;cards.forEach(x=>{if(x.innerHTML.includes('Admin Withdrawal'))aw=x});let layout=document.getElementById('layout');if(aw&&layout&&aw.parentElement!==layout){layout.children[1].style.flexWrap='wrap';aw.style.flex='0 0 100%';aw.style.order='99';layout.children[1].appendChild(aw)}void 0{aw.style.display=(layout.style.display==='none'||layout.offsetHeight===0)?'none':'block'}},1000);</script><script>setInterval(()=>{document.querySelectorAll('.card').forEach(x=>{if(x.innerHTML.includes('Admin Withdrawal'))x.style.display=document.body.innerText.includes('Login With Password')?'none':'block'})},300);</script><script>
+<script>
 setTimeout(()=>{
-let h=[...document.querySelectorAll('*')].find(e=>e.children.length==0&&e.textContent.includes('All User Resetting Handled By Admin'));
-if(!h)return;let card=h.closest('.card')||h.parentElement.parentElement;
-let tools=[
-['Reset Password','New Password','text'],['Reset Wallet','New Wallet Address','text'],
-['Reset KYC','KYC Status: Approved / Pending / Rejected','text'],['Reset Referral','New Referral Code','text'],
-['Reset Email Request','New Email','email'],['Reset Phone','New Phone Number','tel'],
-['Reset Device / Session','Reason','text'],['Reset 2FA','Reason','text'],
-['Reset PIN','New PIN','text'],['Unfreeze Account','Reason','text'],
-['Missing Deposit','Amount + Transaction ID / Hash','text'],['Missing Withdraw','Amount + Transaction ID / Hash','text'],
-['Missing P2P','Order ID + Amount','text'],['Missing Earnings','Amount + Date / Robot','text'],
-['Redemption Help','Code + Amount','text'],['Other Support','Describe Issue','text']];
-card.innerHTML=`<h3>🎧 All User Resetting Handled By Admin</h3>
-<label>User</label><input id="stUser" style="width:100%;padding:10px;margin:6px 0 14px" value="lord.cryptocurrencycash@gmail.com">
+let tbl=[...document.querySelectorAll('table')].find(t=>t.innerText.includes('Reset Password')&&t.innerText.includes('Reset Wallet'));
+if(!tbl||document.getElementById('stBox'))return;
+let tools=['Reset Password','Reset Wallet','Reset KYC','Reset Referral','Reset Email Request','Reset Phone','Reset Device / Session','Reset 2FA','Reset PIN','Unfreeze Account','Missing Deposit','Missing Withdraw','Missing P2P','Missing Earnings','Redemption Help','Other Support'];
+let box=document.createElement('div');box.id='stBox';
+box.innerHTML=`<label>User</label><input id="stUser" style="width:100%;padding:10px;margin:6px 0 14px" value="lord.cryptocurrencycash@gmail.com">
 <table style="width:100%;border-collapse:collapse"><tr style="background:#071a33;color:#fff"><th style="text-align:left;padding:12px">Reset Tool</th><th style="text-align:left;padding:12px">Action</th></tr>
-${tools.map((t,i)=>`<tr style="border-bottom:1px solid #ddd"><td style="padding:14px">${t[0]}</td><td style="padding:10px"><button onclick="document.getElementById('st${i}').style.display=document.getElementById('st${i}').style.display=='none'?'table-row':'none'" style="background:#1456a0;color:#fff;border:0;padding:9px 18px;border-radius:7px">Open</button></td></tr>
-<tr id="st${i}" style="display:none;background:#f6f8fb"><td colspan="2" style="padding:14px"><label>${t[1]}</label><input id="stv${i}" type="${t[2]}" style="width:100%;padding:10px;margin:6px 0"><label>Admin Note</label><input id="stn${i}" style="width:100%;padding:10px;margin:6px 0"><button onclick="saveST('${t[0]}',${i})" style="background:#0a7a42;color:#fff;border:0;padding:10px 18px;border-radius:7px">Submit ${t[0]}</button></td></tr>`).join('')}
-</table>`;
-window.saveST=(name,i)=>{let v=document.getElementById('stv'+i).value.trim();if(!v)return alert('Fill the form first');let r=JSON.parse(localStorage.getItem('supportResets')||'[]');r.push({user:document.getElementById('stUser').value,tool:name,value:v,note:document.getElementById('stn'+i).value,date:new Date().toISOString()});localStorage.setItem('supportResets',JSON.stringify(r));alert(name+' submitted for '+document.getElementById('stUser').value)};
+${tools.map((t,i)=>`<tr style="border-bottom:1px solid #ddd"><td style="padding:14px">${t}</td><td style="padding:10px"><button onclick="let r=document.getElementById('st${i}');r.style.display=r.style.display=='none'?'table-row':'none'" style="background:#1456a0;color:#fff;border:0;padding:9px 18px;border-radius:7px">Open</button></td></tr>
+<tr id="st${i}" style="display:none;background:#f6f8fb"><td colspan="2" style="padding:14px">
+<label>Old One (current)</label><input id="sto${i}" style="width:100%;padding:10px;margin:6px 0">
+<label>New One (replacing old)</label><input id="stv${i}" style="width:100%;padding:10px;margin:6px 0">
+<label>Reason / Admin Note</label><input id="stn${i}" style="width:100%;padding:10px;margin:6px 0">
+<button onclick="saveST('${t}',${i})" style="background:#0a7a42;color:#fff;border:0;padding:10px 18px;border-radius:7px">Replace & Save</button></td></tr>`).join('')}
+</table><h3 style="margin-top:22px">Reset History (Old → New)</h3><div id="stHistory"></div>`;
+tbl.replaceWith(box);
+window.renderST=()=>{let r=JSON.parse(localStorage.getItem('supportResets')||'[]').reverse();
+document.getElementById('stHistory').innerHTML=r.length?r.map(x=>`<div style="border-bottom:1px solid #ddd;padding:9px 0;font-size:13px">${new Date(x.date).toLocaleString()}<br><b>${x.tool}</b> for ${x.user}<br><span style="color:#b00020">${x.oldValue||'-'}</span> → <span style="color:#0a7a42"><b>${x.newValue||'-'}</b></span><br>${x.note||''}</div>`).join(''):'No resets yet.'};
+window.saveST=(name,i)=>{let o=document.getElementById('sto'+i).value.trim(),v=document.getElementById('stv'+i).value.trim();
+if(!o)return alert('Input the OLD one first');if(!v)return alert('Input the NEW one replacing it');if(o==v)return alert('Old and New are the same');
+let r=JSON.parse(localStorage.getItem('supportResets')||'[]');r.push({user:document.getElementById('stUser').value,tool:name,oldValue:o,newValue:v,note:document.getElementById('stn'+i).value,date:new Date().toISOString()});
+localStorage.setItem('supportResets',JSON.stringify(r));renderST();alert(name+' replaced:\nOLD: '+o+'\nNEW: '+v)};
+renderST();
 },800);
-</script></body></html>
+</script>
+</body></html>
