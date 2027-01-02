@@ -375,10 +375,19 @@ kycApproved=false,currentFeature="tabOverview",
 justLoggedOut=localStorage.getItem("ce_logged_out")==="1";
 function el(id){return document.getElementById(id)}
 function money(n){return "$"+Number(n||0).toFixed(2)}
-function setText(id,v){if(el(id))el(id).textContent=v}
+function setText(id,v){if(el(id))el(id).textContent=v}const PAGES=["home","robots","packages","book","register","login","dashboard"];
+function showPage(){
+  let id=(location.hash||"#home").slice(1);
+  if(!PAGES.includes(id))id="home";
+  PAGES.forEach(p=>{let s=el(p);if(s)s.style.display=p===id?"":"none"});
+  let t=el("tickerBar");if(t)t.style.display=id==="home"?"":"none";
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",showPage);
+showPage();
 function setQr(id,t){el(id).src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data="+encodeURIComponent(t)}
 function requireLogin(m){if(currentUser)return true;alert(m||"Login first");
-document.getElementById("login").scrollIntoView({behavior:"smooth"});return false}
+location.hash="login";return false}
 function statusIcon(s){s=(s||"").toLowerCase();
 return s.includes("approved")||s.includes("confirmed")||s.includes("credited")?"🟢":
 s.includes("rejected")?"🔴":"🟡"}
@@ -415,9 +424,9 @@ document.querySelectorAll(".dashBtn").forEach(b=>{let locked=
 (accountState==="guest"&&!guest.includes(b.dataset.tab))||
 (accountState==="registered"&&!reg.includes(b.dataset.tab));
 b.classList.toggle("locked",locked);b.textContent=b.dataset.label+(locked?" 🔒":"")})}
-function goLoginFromLogout(){document.getElementById("login").scrollIntoView({behavior:"smooth"});
-setTimeout(()=>el("loginEmail").focus(),600)}
-function goRegisterFromLogout(){document.getElementById("register").scrollIntoView({behavior:"smooth"})}
+function goLoginFromLogout(){location.hash="login";
+setTimeout(()=>el("loginEmail").focus(),300)}
+function goRegisterFromLogout(){location.hash="register"}
 function showLogoutState(){el("logoutBanner").style.display="flex";
 setText("dashboardTitle","Dashboard - LOGGED OUT");setText("accountStatusTitle","🔒 LOGGED OUT");
 setText("accountStatusText","Private dashboard locked. Login to unlock.");
@@ -622,7 +631,7 @@ if(!b.dataset.oldText)b.dataset.oldText=b.textContent;
 b.textContent=loading?text:b.dataset.oldText;b.disabled=loading;b.classList.toggle("loading",loading)}
 async function unlockDashboard(message){hideLogoutState();await refresh();await initUser();await loadBalances();
 updateAccountState();showTab("tabOverview");
-document.getElementById("dashboard").scrollIntoView({behavior:"smooth"});
+location.hash="dashboard";
 if(message)setAuthMsg("loginMsg","Success",message)}
 async function registerUser(){
 if(!el("ageConfirm").checked){setAuthMsg("regMsg","Error","❌ Confirm you are 18+");return}
@@ -643,7 +652,7 @@ if(r.data.session){setAuthMsg("regMsg","Success","✅ REGISTRATION SUCCESSFUL<br
 setTimeout(()=>unlockDashboard("✅ Welcome "+r.data.user.email+"<br>Dashboard unlocked"),800)}
 else{setAuthMsg("regMsg","Pending","✅ REGISTRATION SUCCESSFUL<br>📧 Verify email, then login.");
 el("loginEmail").value=el("regEmail").value.trim();
-setTimeout(()=>document.getElementById("login").scrollIntoView({behavior:"smooth"}),1200)}}
+location.hash="login"}
 async function loginUser(){
 if(!el("loginEmail").value||!el("loginPassword").value){
 setAuthMsg("loginMsg","Error","❌ Enter email and password");return}
