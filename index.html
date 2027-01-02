@@ -744,12 +744,12 @@ Deposit ${money(x.paid_from_deposit)} | Earned ${money(x.paid_from_earnings)} | 
 Status: <b>${(x.status||PENDING).replaceAll("_"," ").toUpperCase()}</b><br>
 ${new Date(x.created_at).toLocaleString()}</p>`).join("")||"No activation requests yet"}
 function updateP2pPreview(){let a=+el("p2pAmount").value||0;setText("pAmount",money(a));
-setText("pFee",money(a*.02));setText("pReceive",money(a*.98))}
+setText("pFee",money(a*.03));setText("pReceive",money(a*.97))}
 async function sendP2p(){await refresh();if(!requireLogin())return;let a=+el("p2pAmount").value;
 if(a<50||a>20000||!el("p2pReceiver").value){setText("p2pMsg","$50-$20,000 receiver required");return}
 await loadBalances();if(myDepositBal+myEarningsBal<a){setText("p2pMsg","Insufficient");return}
 const r=await db.from("p2p_transfers").insert({sender_id:currentUser.id,
-receiver_identifier:el("p2pReceiver").value.trim(),amount:a,fee:a*.02,receiver_amount:a*.98,status:PENDING});
+receiver_identifier:el("p2pReceiver").value.trim(),amount:a,fee:a*.03,receiver_amount:a*.97,status:PENDING});
 el("p2pMsg").innerHTML=r.error?"❌ "+r.error.message:"🟡 P2P SUBMITTED<br><b>PENDING ADMIN APPROVAL</b>"}
 function updateWithdrawPreview(){let a=+el("withdrawAmount").value||0;setText("wAmount",money(a));
 setText("wFee",money(a*.2));setText("wReceive",money(a*.8))}
